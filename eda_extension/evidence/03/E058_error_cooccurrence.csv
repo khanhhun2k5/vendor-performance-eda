@@ -1,0 +1,4 @@
+src,price_err,size_err,key_err,n
+purchases,False,True,False,3
+purchases,True,False,False,153
+sales,True,False,False,55

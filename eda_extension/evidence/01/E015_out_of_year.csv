@@ -1,0 +1,7 @@
+c,n,usd,phan_tich_can
+purchases.PODate<2024,47050,6950117.2200001115,lead time PO đầu năm (E098)
+purchases.InvoiceDate>2024,79665,11888145.989999957,độ trễ hóa đơn cuối năm (E099)
+purchases.PayDate>2024,320901,44982302.7399991,chu kỳ trả tiền cuối năm (E197)
+vendor_invoice.PODate<2024,169,6950117.22,ghép hóa đơn PODate (E169)
+vendor_invoice.InvoiceDate>2024,140,10295681.949999997,"E099,E197"
+vendor_invoice.PayDate>2024,677,45652193.54999993,E195–E197

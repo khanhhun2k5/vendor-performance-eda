@@ -1,0 +1,9 @@
+[
+  {
+    "file": "evidence/07/E130_multi_vendor_timeline.png",
+    "unit": "ngày nhận đầu–cuối",
+    "period": "2024",
+    "scope": "Brand có >1 NCC mua",
+    "source": "purchases.csv"
+  }
+]

@@ -1,0 +1,8 @@
+bang,grain,khoa_ung_vien
+begin_inventory,Một dòng = số dư onHand của một Brand tại một Store vào 2024-01-01,InventoryId
+end_inventory,Một dòng = số dư onHand của một Brand tại một Store vào 2024-12-31,InventoryId
+purchase_prices,"Một dòng = một Brand trong danh mục với giá niêm yết, giá mua và NCC danh mục",Brand
+purchases,Một dòng = một dòng hàng của PO giao về một Store vào một ReceivingDate (không có số dòng PO),PONumber×Store×Brand×ReceivingDate (kiểm E067)
+sales,Một dòng = tổng bán một Brand tại một Store trong một ngày (không phải giao dịch),InventoryId×SalesDate(×VendorNo) (kiểm E065–E066)
+vendor_invoice,"Một dòng = một hóa đơn NCC cho một PO, gồm tổng lượng, tiền hàng và cước",PONumber
+vendor_sales_summary,Một dòng = KPI năm của một cặp NCC×Brand (bảng dẫn xuất),VendorNumber×Brand (kiểm E070)

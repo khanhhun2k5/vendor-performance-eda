@@ -1,0 +1,5 @@
+t,n,bad_pattern,store_mismatch,brand_mismatch
+begin_inventory,206529,0,0,0
+end_inventory,224489,1284,0,0
+purchases,2372474,1726,0,0
+sales,12825363,1775,0,0

@@ -1,0 +1,4 @@
+gia_thuyet,du_doan,cach_kiem,ngay_vang_ca_hai
+H1 mất dữ liệu (lỗi trích xuất),ngày sau KHÔNG tăng bất thường; mọi Store cùng vắng,E094: tỷ lệ ngày sau / cùng thứ lân cận ≈ 1,['2024-03-27']
+H2 Store đóng cửa (ngày lễ/sự kiện),"vắng đồng loạt, ngày trước/sau bình thường",đối chiếu lịch lễ: 27/03/2024 không phải ngày lễ phổ biến; 25/12 là Giáng sinh (chỉ vắng nhận),['2024-03-27']
+H3 dồn ghi vào ngày kế tiếp,ngày sau tăng ≈ gấp đôi,"E094: tỷ lệ ngày sau ≥ 1,8",['2024-03-27']

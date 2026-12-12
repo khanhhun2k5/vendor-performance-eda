@@ -1,0 +1,4 @@
+col,non_positive,mn,mx,non_integer_raw_string
+purchases.Quantity,0,1,3816,0
+vendor_invoice.Quantity,0,1,141660,0
+sales.SalesQuantity,0,1,1231,0

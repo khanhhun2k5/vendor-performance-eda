@@ -1,0 +1,11 @@
+table,column,unparseable
+begin_inventory,startDate,0
+end_inventory,endDate,0
+purchases,PODate,0
+purchases,ReceivingDate,0
+purchases,InvoiceDate,0
+purchases,PayDate,0
+sales,SalesDate,0
+vendor_invoice,InvoiceDate,0
+vendor_invoice,PODate,0
+vendor_invoice,PayDate,0

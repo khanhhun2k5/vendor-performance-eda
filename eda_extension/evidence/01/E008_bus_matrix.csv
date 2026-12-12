@@ -1,0 +1,7 @@
+quy_trinh,Ngày,Store,Sản phẩm (Brand),NCC,PO,Classification
+Bán hàng (sales),SalesDate,Store,Brand,VendorNo,,Classification
+Nhận hàng (purchases),ReceivingDate,Store,Brand,VendorNumber,PONumber,Classification
+Hóa đơn NCC (vendor_invoice),InvoiceDate,,,VendorNumber,PONumber,
+Ảnh tồn đầu (begin_inventory),startDate,Store,Brand,,,
+Ảnh tồn cuối (end_inventory),endDate,Store,Brand,,,
+Danh mục giá (purchase_prices),,,Brand,VendorNumber,,Classification

@@ -1,0 +1,12 @@
+in_begin,in_end,in_purch,in_sales,n_ids
+False,False,True,True,20347
+False,True,False,False,988
+False,True,True,False,4828
+False,True,True,True,43697
+True,False,False,False,1532
+True,False,False,True,17462
+True,False,True,True,12559
+True,True,False,False,1411
+True,True,False,True,9089
+True,True,True,False,78
+True,True,True,True,164398

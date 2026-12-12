@@ -1,0 +1,11 @@
+ty_le,tu_so,mau_so,don_vi
+đơn giá thực thu,ΣSalesDollars,ΣSalesQuantity,USD/đv
+tỷ lệ cước,ΣFreight,ΣDollars hóa đơn,%
+biên chênh bán–mua,ΣSalesDollars−ΣDollars mua,ΣSalesDollars,%
+tỷ lệ bán/mua (lượng),ΣSalesQuantity,ΣQuantity mua,lần
+tỷ lệ doanh thu/tiền mua,ΣSalesDollars,ΣDollars mua,lần
+tỷ trọng chi tiêu NCC,ΣDollars NCC,ΣDollars toàn chuỗi,0–1
+HHI,Σ(thị phần²),—,0–1
+vòng quay giá trị,giá vốn bán ước tính,tồn bình quân (cùng cơ sở giá),lần/năm
+ngày đủ bán,onHand cuối,lượng bán bình quân ngày (28/56 ngày),ngày
+tỷ lệ ghép hóa đơn,#hóa đơn ghép chắc chắn,#hóa đơn,%

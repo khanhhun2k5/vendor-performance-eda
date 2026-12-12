@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\2026.1\Kho dữ liệu\eda_extension\run_all.py", line 39, in run_groups
+    mod.run(ctx)
+    ~~~~~~~^^^^^
+  File "D:\2026.1\Kho dữ liệu\eda_extension\groups\g14.py", line 75, in run
+    con.execute(f"COPY (SELECT *, (d_to - d_from + 1)::BIGINT days, d_to >= DATE '2024-03-27' AS unc_missing FROM ({iv_sql})) TO '{IV}' (FORMAT parquet)")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.ParserException: Parser Error: syntax error at or near "days"
+
+LINE 1: COPY (SELECT *, (d_to - d_from + 1)::BIGINT days, d_to >= DATE '2024-03-27' AS unc_missing FROM (
+                                                    ^^^^

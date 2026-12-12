@@ -1,0 +1,8 @@
+csv_table,staging_table,same_name
+begin_inventory,begin_inventory,True
+end_inventory,end_inventory,True
+purchase_prices,purchase_prices,True
+purchases,purchases,True
+sales,sales,True
+vendor_invoice,vendor_invoice,True
+vendor_sales_summary,ref_vendor_sales_summary,False

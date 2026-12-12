@@ -6,6 +6,9 @@ data/processed/
 *.db-journal
 *.csv
 !reports/table/*.csv
+!eda_extension/progress.csv
+!eda_extension/evidence/**/*.csv
+!eda_extension/tests/fixtures/*.csv
 
 # Python / Jupyter / pytest
 __pycache__/

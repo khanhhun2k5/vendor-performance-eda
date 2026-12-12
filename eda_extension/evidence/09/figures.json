@@ -1,0 +1,9 @@
+[
+  {
+    "file": "evidence/09/E166_week_mismatch.png",
+    "unit": "% hóa đơn",
+    "period": "2024",
+    "scope": "5 543 hóa đơn, tuần theo PODate dòng mua",
+    "source": "vendor_invoice.csv, purchases.csv"
+  }
+]

@@ -1,0 +1,8 @@
+table,path,bytes,sha256,mtime
+begin_inventory,data/raw/begin_inventory.csv,17447719,4491c859b1e5f23bc8cd976a9a4b00f7f844de8ac222a662174814d728b7a67f,2025-09-06T08:28:20
+end_inventory,data/raw/end_inventory.csv,18984007,28c842e5b7a89b2d5a853a7f35a659ff01867913f159035ff7982ed6eedd383d,2025-09-06T08:28:20
+purchase_prices,data/raw/purchase_prices.csv,1047443,15abfc6d80320b3a002da611a3fad7d44fffda50598a60268799a47cb4d7d0d6,2025-09-06T08:29:44
+purchases,data/raw/purchases.csv,361575302,d5be47b59eaaa577a64d5fb7f848c333ecf27f13cffe16c1244bc8c731345145,2025-09-06T08:29:44
+sales,data/raw/sales.csv,1596734110,bff8a8d22fa322463c7fca9ec5fde1bc976f17a936e12d9a629cbb80909b5808,2025-09-06T08:29:56
+vendor_invoice,data/raw/vendor_invoice.csv,509927,82aa656f87270a9902e64529a19e8c90664ffc2d260053751602ddcbab734caa,2025-09-06T08:30:36
+vendor_sales_summary,data/raw/vendor_sales_summary.csv,2136132,af16e8ff6a4914e9f618f65f6d1b2485e9b886fcd1d1bed63469a2fdb8502906,2025-09-06T08:30:36

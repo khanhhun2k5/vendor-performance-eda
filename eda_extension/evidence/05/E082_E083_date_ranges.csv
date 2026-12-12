@@ -1,0 +1,11 @@
+table,column,min,max,distinct,dict_min,dict_max,match
+purchases,PODate,2023-12-20,2024-12-23,319,2023-12-20,2024-12-23,True
+purchases,ReceivingDate,2024-01-01,2024-12-31,364,2024-01-01,2024-12-31,True
+purchases,InvoiceDate,2024-01-04,2025-01-10,373,2024-01-04,2025-01-10,True
+purchases,PayDate,2024-02-04,2025-02-19,382,2024-02-04,2025-02-19,True
+sales,SalesDate,2024-01-01,2024-12-31,364,2024-01-01,2024-12-31,True
+vendor_invoice,InvoiceDate,2024-01-04,2025-01-10,373,2024-01-04,2025-01-10,True
+vendor_invoice,PODate,2023-12-20,2024-12-23,319,2023-12-20,2024-12-23,True
+vendor_invoice,PayDate,2024-02-04,2025-02-19,382,2024-02-04,2025-02-19,True
+begin_inventory,startDate,2024-01-01,2024-01-01,1,2024-01-01,2024-01-01,True
+end_inventory,endDate,2024-12-31,2024-12-31,1,2024-12-31,2024-12-31,True

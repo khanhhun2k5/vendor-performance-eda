@@ -1,0 +1,12 @@
+field,kind,tol,n,n_match,n_diff,max_err,nonfinite_vss_vs_null_rebuild,example_key
+TotalPurchaseQuantity,int,0.0,10692,10692,0,0.0,0,
+TotalPurchaseDollars,money,0.005,10692,10692,0,4.656612873077393e-10,0,
+TotalSalesQuantity,int,0.0,10692,10692,0,0.0,0,
+TotalSalesDollars,money,0.005,10692,10692,0,2.3283064365386963e-10,0,
+TotalSalesPrice,money,0.005,10692,10692,0,1.1874362826347351e-08,0,
+TotalExciseTax,money,0.005,10692,10692,0,4.307366907596588e-09,0,
+FreightCost,money,0.005,10692,10692,0,5.820766091346741e-11,0,
+GrossProfit,money,0.005,10692,10692,0,4.656612873077393e-10,0,
+ProfitMargin,ratio,1e-06,10692,10692,0,2.367483986631579e-13,178,
+StockTurnover,ratio,1e-06,10692,10692,0,0.0,0,
+SalestoPurchaseRatio,ratio,1e-06,10692,10692,0,5.086327671632107e-16,0,

@@ -1,0 +1,79 @@
+Size,norm,confidence,changed_by_norm,unit_case_variant
+750mL,750mL,ok,False,False
+1000mL,1000mL,ok,False,False
+1750mL,1750mL,ok,False,False
+50mL,50mL,ok,False,False
+375mL,375mL,ok,False,False
+100mL 4 Pk,100mL 4 Pk,ok,False,False
+50mL 5 Pk,50mL 5 Pk,ok,False,False
+100mL,100mL,ok,False,False
+200mL,200mL,ok,False,False
+50mL 4 Pk,50mL 4 Pk,ok,False,False
+50mL 3 Pk,50mL 3 Pk,ok,False,False
+300mL,300mL,ok,False,False
+200mL 4 Pk,200mL 4 Pk,ok,False,False
+Unknown,Unknown,missing,False,False
+750mL 2 Pk,750mL 2 Pk,ok,False,False
+250mL 4 Pk,250mL 4 Pk,ok,False,False
+1500mL,1500mL,ok,False,False
+3000mL,3000mL,ok,False,False
+5000mL,5000mL,ok,False,False
+4000mL,4000mL,ok,False,False
+187mL 4 Pk,187mL 4 Pk,ok,False,False
+150mL,150mL,ok,False,False
+187mL,187mL,ok,False,False
+500mL,500mL,ok,False,False
+720mL,720mL,ok,False,False
+650mL,650mL,ok,False,False
+200mL 3 Pk,200mL 3 Pk,ok,False,False
+187mL 3 Pk,187mL 3 Pk,ok,False,False
+330mL,330mL,ok,False,False
+250mL,250mL,ok,False,False
+750mL + 3/,750mL + 3/,verify,False,False
+18000mL,18000mL,ok,False,False
+180mL,180mL,ok,False,False
+750mL + 4/,750mL + 4/,verify,False,False
+6000mL,6000mL,ok,False,False
+1000mL 2 Pk,1000mL 2 Pk,ok,False,False
+750mL 12 P,750mL 12 P,ok,False,False
+750mL 6 Pk,750mL 6 Pk,ok,False,False
+20mL 5 Pk,20mL 5 Pk,ok,False,False
+,,missing,False,False
+375mL 2 Pk,375mL 2 Pk,ok,False,False
+20000mL,20000mL,ok,False,False
+50mL 12 Pk,50mL 12 Pk,ok,False,False
+750mL 3 Pk,750mL 3 Pk,ok,False,False
+375mL 3 Pk,375mL 3 Pk,ok,False,False
+750mL + 1/,750mL + 1/,verify,False,False
+200mL 5 Pk,200mL 5 Pk,ok,False,False
+162.5mL,162.5mL,ok,False,False
+400mL,400mL,ok,False,False
+1100ml,1100ml,ok,False,True
+600mL,600mL,ok,False,False
+19500mL,19500mL,ok,False,False
+560mL,560mL,ok,False,False
+3750mL,3750mL,ok,False,False
+750mL  3,750mL 3,verify,True,False
+1500ml,1500ml,ok,False,True
+9000mL,9000mL,ok,False,False
+1.75L,1.75L,ok,False,False
+3/100mL,3/100mL,medium,False,False
+1.5L,1.5L,ok,False,False
+5L,5L,ok,False,False
+Liter,Liter,special,False,False
+3L,3L,ok,False,False
+750mL + 2/,750mL + 2/,verify,False,False
+4L,4L,ok,False,False
+22.0 Oz,22.0 Oz,ok,False,False
+6L,6L,ok,False,False
+18L,18L,ok,False,False
+5.0 Oz,5.0 Oz,ok,False,False
+20L,20L,ok,False,False
+187mL 2 Pk,187mL 2 Pk,ok,False,False
+128.0 Gal,128.0 Gal,ok,False,False
+5/2 oz,5/2 oz,medium,False,False
+25.0,25.0,verify,False,False
+750mL 4 Pk,750mL 4 Pk,ok,False,False
+9L,9L,ok,False,False
+19.5L,19.5L,ok,False,False
+25,25,verify,False,False

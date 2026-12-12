@@ -1,0 +1,10 @@
+rule_id,rule,rows,usd_affected,usd_total,muc,xu_ly,usd_share
+Q01,purchases.PurchasePrice=0,153,0.0,321900765.5299931,cảnh báo,loại khỏi đơn giá bình quân; giữ lượng,0.0
+Q02,sales.SalesPrice=0,55,0.0,452062952.0199151,cảnh báo,giữ lượng; loại khỏi giá thực thu,0.0
+Q03,purchases.Size NULL,3,181.92000000000002,321900765.5299931,cảnh báo,lấy Size danh mục,5.651431107983793e-07
+Q04,purchase_prices thiếu Description/Size/Volume,5,0.0,321900765.5299931,cảnh báo,Volume=NULL khi quy đổi lít,0.0
+Q05,end_inventory.City NULL,1284,0.0,1.0,cảnh báo,điền từ InventoryId nếu nhất quán (E138),0.0
+Q06,sales SalesDollars ≠ giá×lượng,0,0.0,452062952.0199151,—,dùng SalesDollars làm doanh thu,0.0
+Q07,"Classification ngoài {1,2}",0,0.0,1.0,—,—,0.0
+Q08,giá/tiền âm,0,0.0,1.0,—,—,0.0
+Q09,vendor_invoice PONumber xáo trộn (E164),1336,,,chặn,ghép lại hóa đơn (nhóm 09) trước khi phân bổ cước,

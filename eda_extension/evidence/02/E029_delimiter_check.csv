@@ -1,0 +1,8 @@
+table,newline_count,loaded_rows,records_plus_header_minus_lines,comma,dquote
+begin_inventory,206530,206529,0,0.0,131.0
+end_inventory,224490,224489,0,0.0,81.0
+purchase_prices,12262,12261,0,0.0,0.0
+purchases,2372475,2372474,0,0.0,0.0
+sales,12825364,12825363,0,0.0,0.0
+vendor_invoice,5544,5543,0,,
+vendor_sales_summary,10693,10692,0,,

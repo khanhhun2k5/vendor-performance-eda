@@ -1,0 +1,5 @@
+so_do,co_cot_Store,quy_tac
+sales.SalesQuantity/SalesDollars/ExciseTax,có,cộng được theo Store
+purchases.Quantity/Dollars,có,cộng được theo Store
+vendor_invoice.Freight/Dollars/Quantity,không,hóa đơn thiếu Store: chỉ cộng theo NCC/PO; theo Store phải qua phân bổ (nhóm 10)
+onHand,có,cộng theo Store tại cùng ngày chụp; không cộng qua thời gian

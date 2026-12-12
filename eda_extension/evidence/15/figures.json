@@ -1,0 +1,9 @@
+[
+  {
+    "file": "evidence/15/E284_value_bridge.png",
+    "unit": "triệu USD (giá bán niêm yết trên ảnh)",
+    "period": "2024",
+    "scope": "ảnh tồn 31/12/2023 → 31/12/2024",
+    "source": "begin_inventory, end_inventory"
+  }
+]
