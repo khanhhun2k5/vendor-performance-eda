@@ -151,7 +151,8 @@ def hist(ax, data: pd.Series | Mapping[str, pd.Series], bins: int = 60, log_x: b
     allv = pd.concat([pd.Series(v, dtype=float) for v in groups.values()]).dropna()
     if log_x:
         allv = allv[allv > 0]
-        edges = np.logspace(np.log10(allv.min()), np.log10(allv.max()), bins + 1)
+        # Giữ nguyên hai đầu mút để sai số log10 không loại quan sát nhỏ/lớn nhất.
+        edges = np.geomspace(allv.min(), allv.max(), bins + 1)
     else:
         edges = np.linspace(allv.min(), allv.max(), bins + 1)
     for (name, v), c in zip(groups.items(), colors):

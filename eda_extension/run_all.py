@@ -1,4 +1,4 @@
-"""Chạy các nhóm kiểm tra của CHECKLIST_EDA_400.md và cập nhật tiến độ.
+"""Chạy các nhóm kiểm tra của docs/CHECKLIST_EDA_400.md và cập nhật tiến độ.
 
     python eda_extension/run_all.py              # chạy mọi nhóm 01–20
     python eda_extension/run_all.py 3 4 5        # chỉ chạy nhóm 3, 4, 5
@@ -7,7 +7,7 @@
 Mỗi nhóm là eda_extension/groups/gNN.py với hàm run(ctx). Kết quả:
 - evidence/NN/*  : bảng, biểu đồ, ghi chú, queries.sql
 - progress.csv   : một dòng mỗi mã E001–E400
-- CHECKLIST_EDA_400.md : [x] chỉ cho DONE, kèm trạng thái và đường dẫn bằng chứng
+- docs/CHECKLIST_EDA_400.md : [x] chỉ cho DONE, kèm trạng thái và đường dẫn bằng chứng
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def update_checklist() -> dict:
         suffix = ""
         if st != "TODO":
             ev = first_evidence(r.get("evidence", ""))
-            link = f" · [bằng chứng](eda_extension/{ev})" if ev else ""
+            link = f" · [bằng chứng](../eda_extension/{ev})" if ev else ""
             why = ""
             if st in ("BLOCKED", "NA"):
                 why = f": {r.get('next_action') or r.get('observed')}"[:220]
@@ -110,7 +110,7 @@ def update_checklist() -> dict:
     block = (
         "<!-- PROGRESS:START -->\n## Tiến độ thực thi\n\n"
         f"Cập nhật tự động bởi `eda_extension/run_all.py` lúc {datetime.now():%Y-%m-%d %H:%M}. "
-        f"Nhật ký chi tiết: [eda_extension/progress.csv](eda_extension/progress.csv).\n\n"
+        f"Nhật ký chi tiết: [eda_extension/progress.csv](../eda_extension/progress.csv).\n\n"
         f"**DONE {counts['DONE']} · BLOCKED {counts['BLOCKED']} · NA {counts['NA']} · TODO {counts['TODO']}**\n\n"
         "| Nhóm | DONE | BLOCKED | NA | Mã tiếp theo |\n|---|---|---|---|---|\n" + "\n".join(per) +
         "\n<!-- PROGRESS:END -->"

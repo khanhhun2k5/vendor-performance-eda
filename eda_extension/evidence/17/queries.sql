@@ -1,4 +1,4 @@
--- Nhóm 17, run R20261213-033003. Mỗi khối là truy vấn tái lập cho mục ghi ở dòng tag.
+-- Nhóm 17, run R20261213-034915. Mỗi khối là truy vấn tái lập cho mục ghi ở dòng tag.
 
 -- [E321]
 SELECT VendorNumber, any_value(VendorName) VendorName, sum(round(Dollars*100))::BIGINT cents, sum(Quantity) qty,

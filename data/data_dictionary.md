@@ -213,7 +213,7 @@ Bảng **dẫn xuất** (đã được tạo sẵn trong dataset từ `purchases
 | 16 | Giá danh mục ≠ giá thực tế | `sales.SalesPrice`, `*_inventory.Price` vs `purchase_prices.Price` | 46 % dòng bán, 43–50 % dòng tồn kho | Giá danh mục chỉ là giá tham chiếu; doanh thu lấy từ `SalesDollars`. Giá mua thì luôn khớp danh mục. |
 | 17 | `Description` khác danh mục | `begin_inventory` vs `purchase_prices` | 2 755 dòng (vd “Glass Pack” ↔ “VAP”) | Nối theo `Brand`, không theo tên |
 
-> ✅ **Các kiểm tra đạt** (xem `notebook/01` §5–6, bảng `dq_consistency`):
+> ✅ **Các kiểm tra đạt** (xem phần 01 §5–6, bảng `dq_consistency`):
 > - Mọi ngày đúng định dạng và thứ tự đặt → nhận → hóa đơn → thanh toán.
 > - Thành tiền = đơn giá × số lượng.
 > - Không trùng khóa, không có Brand mồ côi, `InventoryId` luôn đúng mẫu `Store_City_Brand`.

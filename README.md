@@ -6,16 +6,20 @@ Phân tích khám phá bộ dữ liệu bán lẻ rượu năm 2024 (Kaggle *Ven
 
 | Thư mục | Nội dung |
 | --- | --- |
+| `docs/` | [Kiến trúc kho dữ liệu](docs/KIEN_TRUC_KHO.md) và [checklist 400 phép kiểm EDA](docs/CHECKLIST_EDA_400.md) |
+| `docs/references/` | Sách tham khảo PDF lưu cục bộ |
+| `eda_extension/` | Chạy các nhóm kiểm tra qua phần 05 của notebook, ghi [tiến độ](eda_extension/progress.csv) và lưu bằng chứng trong `evidence/` |
 | `data/raw/` | **6 CSV nguồn** + `vendor_sales_summary.csv` (chỉ để kiểm chứng). `inventory.db` **không được dùng** |
 | `data/interim/staging.db` | CSV nạp nguyên trạng vào SQLite (`sql/staging`) |
 | `data/processed/analytics.db` | Bảng tổng hợp do `sql/build` sinh ra (~89 MB) |
 | `sql/` | `staging/` nạp CSV, `build/` dựng mart và kiểm chứng, `queries/` chứa truy vấn cho notebook, `templates/` chứa mẫu profiling. Xem [sql/README.md](sql/README.md) |
 | `src/` | `config` (đường dẫn), `data_loader` (build + chạy SQL), `preprocessing` (thống kê, Pareto, định dạng), `visualization` (biểu đồ xuất bản, bảng màu đậm) |
-| `notebook/` | `01-data-profiling`, `02-distributions`, `03-relationships`, `04-exploration-notes` |
+| [notebooks/EDA.ipynb](notebooks/EDA.ipynb) | Phần 01–04 phân tích dữ liệu, 05 chạy và đọc EDA mở rộng, 06 kiểm tra hình |
+| [Kiểm tra 40 hình](reports/kiem_tra_hinh.md) | Phép tính đối chiếu, sai lệch ở bản gốc và cách đọc hình sau khi sửa |
 | `reports/figure/` | Biểu đồ PNG 300 dpi + PDF |
 | `reports/table/` | Bảng CSV xuất từ notebook |
 | `reports/eda_findings.md` | Báo cáo tổng hợp phát hiện EDA và chất lượng dữ liệu |
-| `tests/` | 21 test pytest: hàm thống kê và test tích hợp toàn bộ pipeline SQL trên CSV tổng hợp |
+| `tests/` | 22 test pytest: hàm thống kê và test tích hợp toàn bộ pipeline SQL trên CSV tổng hợp |
 
 ## Dữ liệu
 
@@ -33,12 +37,10 @@ data/raw/begin_inventory.csv   end_inventory.csv   purchase_prices.csv
 
 ```bash
 pip install -r requirements.txt
-# Lần đầu: nạp CSV → staging.db rồi dựng analytics.db (~10 phút). Notebook 01 cũng tự gọi bước này.
+# Lần đầu: nạp CSV → staging.db rồi dựng analytics.db (~10 phút). Phần 01 cũng tự gọi bước này.
 python -c "from src.data_loader import build_marts; build_marts()"
 python -m pytest tests -q          # kiểm tra src/ + pipeline SQL (~3 s)
-# Chạy toàn bộ notebook (mỗi notebook ~20–55 s, phần lớn là thời gian lưu hình)
-cd notebook
-for f in 0*.ipynb; do python -m nbconvert --to notebook --execute --inplace "$f"; done
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 notebooks/EDA.ipynb
 ```
 
-Chạy notebook theo thứ tự 01 → 04. Notebook 01 dựng `analytics.db` nếu file này chưa có.
+Chạy các ô từ trên xuống. Phần 05 mặc định đọc kết quả đã lưu. Đặt `RUN_EXTENSION = True` để tính lại các nhóm đã có mã, cập nhật bằng chứng và checklist. Phần 06 ghi nhận xét theo từng hình của bộ dữ liệu 2024.

@@ -28,7 +28,7 @@ WORK = EXT / "work"
 DB_PATH = WORK / "vpa.duckdb"
 EVID = EXT / "evidence"
 PROGRESS = EXT / "progress.csv"
-CHECKLIST = ROOT / "CHECKLIST_EDA_400.md"
+CHECKLIST = ROOT / "docs" / "CHECKLIST_EDA_400.md"
 
 SOURCES = {
     "begin_inventory": "begin_inventory.csv",

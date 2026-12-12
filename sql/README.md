@@ -1,6 +1,6 @@
 # Thư mục `sql/`
 
-Toàn bộ truy vấn SQL dùng cho 4 notebook EDA. Mục tiêu là chỉ quét dữ liệu lớn (`sales.csv`: 12,8 triệu dòng, 1,6 GB) **một lần duy nhất**, sau đó mọi notebook chỉ đọc các bảng tổng hợp nhỏ.
+Truy vấn SQL cho phần 01–04 của [notebook EDA](../notebooks/EDA.ipynb). Các bảng tổng hợp giúp tránh quét lại `sales.csv` (12,8 triệu dòng, 1,6 GB) mỗi khi vẽ hình.
 
 **Nguồn dữ liệu:** chỉ 6 file CSV trong `data/raw/`. **Không dùng `inventory.db`.** `vendor_sales_summary.csv` chỉ được nạp làm bảng tham chiếu `ref_vendor_sales_summary` và chỉ được dùng trong `build/07_validation.sql` để kiểm chứng.
 
@@ -17,7 +17,7 @@ sql/build/01…08_*.sql  +  sql/templates/profile_*.sql      ← chạy 1 lần 
 data/processed/analytics.db (~89 MB: dim_*, mart_*, sample_*, profile_columns, dq_checks)
       │
       ▼
-sql/queries/*.sql  ── dl.query("<tên>", **tham_số) ──►  notebook 01–04 (mili-giây / truy vấn)
+sql/queries/*.sql  ── dl.query("<tên>", **tham_số) ──►  EDA.ipynb, phần 01–04
 ```
 
 ## `staging/`: nạp CSV

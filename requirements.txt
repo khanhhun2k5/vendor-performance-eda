@@ -7,3 +7,9 @@ ipykernel>=7.3
 nbformat>=5.10
 nbconvert>=7.17    # chạy notebook từ dòng lệnh
 pytest>=8          # tests/
+
+# Chạy lại EDA mở rộng (phần 05)
+duckdb
+networkx
+scipy
+psutil

@@ -28,10 +28,10 @@ Giả định môn học cho phép công nghệ cục bộ, cần chứng minh c
 
 | Đã có trong dự án | Tận dụng thế nào |
 |---|---|
-| [Từ điển](data/data_dictionary.md) và [hồ sơ nguồn](reports/table/01_table_overview.csv) | 6 CSV nghiệp vụ khoảng 2 GB. 12.825.363 dòng bán, 2.372.474 dòng mua, 206.529 dòng tồn đầu, 224.489 dòng tồn cuối, 12.261 mã hàng, 5.543 hóa đơn |
-| [Pipeline SQLite](sql/README.md) và [báo cáo EDA](reports/eda_findings.md) | Giữ nguyên staging.db → analytics.db → notebook 01–04 để kiểm chứng độc lập. Các bảng tổng hợp hiện tại thiếu chi tiết cho một số tổ hợp bộ lọc |
-| [Bộ nạp DuckDB](eda_extension/lib/load.py) và [tiến độ](CHECKLIST_EDA_400.md) | Tái dùng quy ước kiểu và số thứ tự dòng. Tiến độ thay đổi theo lần chạy. Dùng bằng chứng theo mã E và run_id trong [nhật ký](eda_extension/progress.csv). Thư mục mở rộng chưa được Git theo dõi, cần bảo đảm bản triển khai chạy được trên máy mới |
-| [Môi trường](requirements.txt) | Chưa khai báo DuckDB trong danh sách này. Đã thử DuckLake trong môi trường tạm với DuckDB 2.0.1, xem §7. Các lớp dưới đây là thiết kế mới |
+| [Từ điển](../data/data_dictionary.md) và [hồ sơ nguồn](../reports/table/01_table_overview.csv) | 6 CSV nghiệp vụ khoảng 2 GB. 12.825.363 dòng bán, 2.372.474 dòng mua, 206.529 dòng tồn đầu, 224.489 dòng tồn cuối, 12.261 mã hàng, 5.543 hóa đơn |
+| [Pipeline SQLite](../sql/README.md) và [báo cáo EDA](../reports/eda_findings.md) | Giữ nguyên staging.db → analytics.db → notebook 01–04 để kiểm chứng độc lập. Các bảng tổng hợp hiện tại thiếu chi tiết cho một số tổ hợp bộ lọc |
+| [Bộ nạp DuckDB](../eda_extension/lib/load.py) và [tiến độ](CHECKLIST_EDA_400.md) | Tái dùng quy ước kiểu và số thứ tự dòng. Tiến độ thay đổi theo lần chạy. Dùng bằng chứng theo mã E và run_id trong [nhật ký](../eda_extension/progress.csv). Thư mục mở rộng chưa được Git theo dõi, cần bảo đảm bản triển khai chạy được trên máy mới |
+| [Môi trường](../requirements.txt) | Chưa khai báo DuckDB trong danh sách này. Đã thử DuckLake trong môi trường tạm với DuckDB 2.0.1, xem §7. Các lớp dưới đây là thiết kế mới |
 
 ### Hình 1 · Ranh giới hệ thống và trách nhiệm
 
@@ -148,7 +148,7 @@ DAG là đồ thị phụ thuộc không chu trình. Các nhánh biểu thị đ
 | purchase_prices | Brand duy nhất, Classification, VendorNumber, Price, PurchasePrice | Volume phi số giữ chuỗi gốc và cờ lỗi, không ép thành 0 |
 | vendor_invoice | Tệp + số bản ghi, PONumber gốc, VendorNumber, PODate, InvoiceDate, PayDate, Quantity, Dollars, Freight | Approval trống không suy ra từ chối. PONumber gốc chỉ là thuộc tính đối chiếu |
 
-**Kiểm tra đầu vào.** Đối chiếu toàn bộ tên cột với [schema nguồn](sql/staging/00_schema.sql), mã hóa và quy ước dấu thập phân trước khi nạp. Bổ sung cột tùy chọn thì giữ ở Bronze, ghi cảnh báo và chỉ đưa xuống Silver khi đã cập nhật hợp đồng. Thiếu cột bắt buộc, đổi nghĩa đơn vị, đổi khóa hoặc mất độ chính xác thì dừng lô. Không âm thầm đổi tên theo vị trí. Ghi số phiên bản hợp đồng và phép chuyển đổi tương ứng. [Các phép đổi schema DuckLake](https://ducklake.select/docs/stable/duckdb/usage/schema_evolution).
+**Kiểm tra đầu vào.** Đối chiếu toàn bộ tên cột với [schema nguồn](../sql/staging/00_schema.sql), mã hóa và quy ước dấu thập phân trước khi nạp. Bổ sung cột tùy chọn thì giữ ở Bronze, ghi cảnh báo và chỉ đưa xuống Silver khi đã cập nhật hợp đồng. Thiếu cột bắt buộc, đổi nghĩa đơn vị, đổi khóa hoặc mất độ chính xác thì dừng lô. Không âm thầm đổi tên theo vị trí. Ghi số phiên bản hợp đồng và phép chuyển đổi tương ứng. [Các phép đổi schema DuckLake](https://ducklake.select/docs/stable/duckdb/usage/schema_evolution).
 
 **Đường đi của dòng lỗi.** Ghi `run_id, source_hash, record_no, column_name, raw_value, rule_id, severity` trong vùng hạn chế truy cập. Nếu CSV hỏng cấu trúc đến mức không xác định ranh giới bản ghi, cách ly toàn tệp. Với tệp đọc được, đối chiếu số dòng nguồn bằng số dòng hợp lệ cộng số dòng bị loại duy nhất. Một dòng có thể vi phạm nhiều luật. Bất kỳ dòng tài chính bị loại nào cũng chặn phát hành.
 
@@ -246,15 +246,15 @@ flowchart TD
     H --> T["Thẻ năm và bảng rà soát"]
 ```
 
-**Điều kiện biên.** Tính cả giao dịch 01/01 và 31/12. [E253–255](eda_extension/evidence/13/E253_E255_conventions.csv) cho thấy loại ngày đầu làm lệch 25.178 mã đủ ảnh, loại ngày cuối làm lệch 59.602 mã. [E260](eda_extension/evidence/13/E260_balance_conclusion.md) phân biệt 81.066 mã thiếu một ảnh và 20.347 mã thiếu cả hai qua các kiểm tra liên quan. Cân được phương trình chỉ chứng minh nhất quán nội bộ. Dữ liệu thiếu sự kiện hao hụt và chuyển kho để kết luận về vận hành thực.
+**Điều kiện biên.** Tính cả giao dịch 01/01 và 31/12. [E253–255](../eda_extension/evidence/13/E253_E255_conventions.csv) cho thấy loại ngày đầu làm lệch 25.178 mã đủ ảnh, loại ngày cuối làm lệch 59.602 mã. [E260](../eda_extension/evidence/13/E260_balance_conclusion.md) phân biệt 81.066 mã thiếu một ảnh và 20.347 mã thiếu cả hai qua các kiểm tra liên quan. Cân được phương trình chỉ chứng minh nhất quán nội bộ. Dữ liệu thiếu sự kiện hao hụt và chuyển kho để kết luận về vận hành thực.
 
-**Tách phép tổng hợp (multipass SQL).** [E079](eda_extension/evidence/04/E079_join_explosion.csv) ước tính nối trực tiếp từng dòng bán và mua theo InventoryId sinh 287.908.822 dòng. Theo [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multipass-sql/), gom mỗi nguồn riêng theo tháng × Store × Brand rồi nối trên khóa chung. Một cách tương đương cho lượng là xếp dọc hai luồng có cột nhận và bán riêng, sau đó nhóm một lần. Đối chiếu tổng từng cột với nguồn trước khi tính tỷ lệ.
+**Tách phép tổng hợp (multipass SQL).** [E079](../eda_extension/evidence/04/E079_join_explosion.csv) ước tính nối trực tiếp từng dòng bán và mua theo InventoryId sinh 287.908.822 dòng. Theo [Kimball](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multipass-sql/), gom mỗi nguồn riêng theo tháng × Store × Brand rồi nối trên khóa chung. Một cách tương đương cho lượng là xếp dọc hai luồng có cột nhận và bán riêng, sau đó nhóm một lần. Đối chiếu tổng từng cột với nguồn trước khi tính tỷ lệ.
 
 **Mart số dư tháng tùy chọn.** Lấy 274.649 cặp hợp lệ nhân 12 tháng thành 3.295.788 dòng. Nối trái các phát sinh tháng, số dư tháng trước chuyển sang tháng sau kể cả khi không phát sinh. Tính lũy kế theo Store × Brand, sắp theo tháng, từ dòng đầu tới dòng hiện tại. Giữ cờ tháng có ngày trống và giả định đầu kỳ. So tháng 12 với tồn cuối cho từng cặp. Nếu có số âm, đưa vào danh sách điều tra, không chặn dưới bằng 0. Xuất bảng thưa cho biểu đồ phát sinh, chỉ dùng bảng dày khi cần xem số dư.
 
 ### 3.3. Ghép đơn mua và hóa đơn bằng tối ưu tổ hợp
 
-[SQL SQLite](sql/build/03_purchase_marts.sql) dùng hai lượt ghép cặp gần nhau. Thiết kế mới dùng [E167–E175](eda_extension/groups/g09.py) để có thể kiểm tra nghiệm duy nhất. Trên bộ hiện tại, so trực tiếp theo cặp số PO hóa đơn → PO mua giữa [E175](eda_extension/evidence/09/E175_invoice_map.csv) và map_invoice_po cho **0 khác biệt trên 5.543 cặp**. Lý do đổi thuật toán là phát hiện tranh chấp khi dữ liệu thay đổi.
+[SQL SQLite](../sql/build/03_purchase_marts.sql) dùng hai lượt ghép cặp gần nhau. Thiết kế mới dùng [E167–E175](../eda_extension/groups/g09.py) để có thể kiểm tra nghiệm duy nhất. Trên bộ hiện tại, so trực tiếp theo cặp số PO hóa đơn → PO mua giữa [E175](../eda_extension/evidence/09/E175_invoice_map.csv) và map_invoice_po cho **0 khác biệt trên 5.543 cặp**. Lý do đổi thuật toán là phát hiện tranh chấp khi dữ liệu thay đổi.
 
 ### Hình 7 · Quy trình ghép một-một
 
@@ -272,11 +272,11 @@ flowchart TD
 ```
 
 1. Gom lượng và cent của từng PO. Tạo đồ thị hai phía, một bên hóa đơn, một bên PO. Chỉ tạo cạnh nếu cùng VendorNumber, lượng và tổng cent. Không ép khớp số PO hoặc loại ứng viên theo ngưỡng ngày trước khi giải.
-2. Có 407 hóa đơn có nhiều ứng viên. Chọn gần nhất riêng lẻ tạo [tranh chấp ở PO 12806 và 13123](eda_extension/evidence/09/E172_po_conflicts.csv). Giải từng cụm độc lập, tối đa số cặp hợp lệ trước rồi tối thiểu tổng trị tuyệt đối chênh ngày đặt. Xem [bài toán gán tuyến tính của SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html). Nếu dùng nút giả cho trường hợp thiếu cặp, phạt bỏ cặp cao hơn tổng chi phí ngày khả dĩ trong cụm và cấm cạnh sai khóa.
-3. Cấm lần lượt từng cạnh đã chọn rồi giải lại. Nếu cùng số cặp và cùng chi phí thì đánh dấu đa nghiệm. Lưu số ứng viên, cụm, ngày lệch có dấu, số PO gốc, số PO thực ghép, phiên bản luật. [E174](eda_extension/evidence/09/E174_ambiguous_clusters.csv) không ghi nhận cụm đa nghiệm. Kết quả là duy nhất theo tiêu chí đã chọn, chưa phải xác nhận từ hệ thống phát hành hóa đơn.
-4. Dùng InvoiceDate và PayDate từ hóa đơn đã ghép. Tính lead time từ PODate của dòng mua đến lần nhận cuối. [E180](eda_extension/evidence/09/E180_freight_vendor_compare.csv) kiểm trong sai số 0,01 USD trên từng NCC. Cước theo NCC gốc hóa đơn đã đúng 126/126, nối thẳng số PO làm giảm còn 9/126, ánh xạ khôi phục 126/126. Tổng đúng toàn chuỗi vẫn có thể che giấu sai người nhận phí.
+2. Có 407 hóa đơn có nhiều ứng viên. Chọn gần nhất riêng lẻ tạo [tranh chấp ở PO 12806 và 13123](../eda_extension/evidence/09/E172_po_conflicts.csv). Giải từng cụm độc lập, tối đa số cặp hợp lệ trước rồi tối thiểu tổng trị tuyệt đối chênh ngày đặt. Xem [bài toán gán tuyến tính của SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html). Nếu dùng nút giả cho trường hợp thiếu cặp, phạt bỏ cặp cao hơn tổng chi phí ngày khả dĩ trong cụm và cấm cạnh sai khóa.
+3. Cấm lần lượt từng cạnh đã chọn rồi giải lại. Nếu cùng số cặp và cùng chi phí thì đánh dấu đa nghiệm. Lưu số ứng viên, cụm, ngày lệch có dấu, số PO gốc, số PO thực ghép, phiên bản luật. [E174](../eda_extension/evidence/09/E174_ambiguous_clusters.csv) không ghi nhận cụm đa nghiệm. Kết quả là duy nhất theo tiêu chí đã chọn, chưa phải xác nhận từ hệ thống phát hành hóa đơn.
+4. Dùng InvoiceDate và PayDate từ hóa đơn đã ghép. Tính lead time từ PODate của dòng mua đến lần nhận cuối. [E180](../eda_extension/evidence/09/E180_freight_vendor_compare.csv) kiểm trong sai số 0,01 USD trên từng NCC. Cước theo NCC gốc hóa đơn đã đúng 126/126, nối thẳng số PO làm giảm còn 9/126, ánh xạ khôi phục 126/126. Tổng đúng toàn chuỗi vẫn có thể che giấu sai người nhận phí.
 
-**Nếu cần giá nhập gồm cước.** Giữ Freight ở cấp PO. Tạo bảng phân bổ riêng theo dòng nhận, dùng trọng số tiền mua. Với cước F cent và trọng số w, lấy phần nguyên của F × w / tổng w rồi chia cent dư theo phần dư giảm dần, phá hòa bằng mã dòng ổn định. Ví dụ 100 cent chia đều ba dòng thành 34, 33, 33. Tổng trọng số bằng 0 hoặc chưa ghép đưa vào sổ chưa phân bổ. Kiểm tổng phân bổ cộng sổ treo bằng tổng cước từng PO. Không cộng cước gốc và cước phân bổ trên cùng chỉ số. Quy tắc dựa trên [E186–E190](eda_extension/groups/g10.py).
+**Nếu cần giá nhập gồm cước.** Giữ Freight ở cấp PO. Tạo bảng phân bổ riêng theo dòng nhận, dùng trọng số tiền mua. Với cước F cent và trọng số w, lấy phần nguyên của F × w / tổng w rồi chia cent dư theo phần dư giảm dần, phá hòa bằng mã dòng ổn định. Ví dụ 100 cent chia đều ba dòng thành 34, 33, 33. Tổng trọng số bằng 0 hoặc chưa ghép đưa vào sổ chưa phân bổ. Kiểm tổng phân bổ cộng sổ treo bằng tổng cước từng PO. Không cộng cước gốc và cước phân bổ trên cùng chỉ số. Quy tắc dựa trên [E186–E190](../eda_extension/groups/g10.py).
 
 <a id="screens"></a>
 
@@ -345,7 +345,7 @@ Các mũi tên liền biểu thị quan hệ 1 → nhiều. Đường chấm bi�
 | Giá trị tồn bán lẻ | Tổng onHand × Price từng dòng ảnh tại mốc chọn | Không dùng giá danh mục hiện tại hoặc gắn nhãn giá vốn |
 | Doanh thu / tiền nhận hàng | Tổng SalesDollars theo SalesDate / tổng Dollars theo ReceivingDate, hiển thị thành hai chỉ số riêng trong chi tiết tháng | Chênh lệch doanh thu và tiền mua trong EDA chưa xét biến động tồn nên không gọi là lợi nhuận gộp kế toán |
 | Tỷ lệ bán trên nhận | Tổng lượng bán chia tổng lượng nhận cùng phạm vi. Mẫu 0 trả trống | Có thể vượt 100% do tồn đầu. Không lấy trung bình các tỷ lệ dòng |
-| Cần rà soát | Đề xuất cho từng Store × Brand có tồn cuối > 0, nhận > 0, bán/nhận < 50% | Tách riêng có tồn nhưng không nhận. Ngưỡng gợi ý, khác cấp NCC × Brand của [phân tích cũ](sql/queries/slow_moving_brands.sql) |
+| Cần rà soát | Đề xuất cho từng Store × Brand có tồn cuối > 0, nhận > 0, bán/nhận < 50% | Tách riêng có tồn nhưng không nhận. Ngưỡng gợi ý, khác cấp NCC × Brand của [phân tích cũ](../sql/queries/slow_moving_brands.sql) |
 | Thời gian giao / trả tiền | Ngày nhận cuối − ngày đặt / ngày trả − ngày hóa đơn, tính riêng từng PO | Tính phân vị trên PO hợp lệ, kèm số PO. Chưa có ngày hẹn nên không kết luận trễ hạn |
 | Phí vận chuyển | Tổng Freight trên PO ghép thành công | Không lặp phí theo số lần nhận |
 
@@ -384,11 +384,11 @@ flowchart LR
 
 **Demo 5 phút.** Mở tổng quan, giải thích tồn tăng 666.501 đơn vị. Lọc cửa hàng 10, mã hàng 1003. Bản ghi `10_HORNSEY_1003` có đầu 0 theo quy ước, nhận 227, bán 154, cuối 73. Sau đó chọn PO 10417, chỉ ra 12 cửa hàng, 4 ngày nhận và thời gian nhận đủ 7 ngày. Mở trang kiểm chứng để giải thích ngày trống. Kết thúc bằng việc đọc cùng bảng thử nghiệm ở hai phiên bản DuckLake.
 
-**Căn cứ kiểm tra** gồm [KPI xuất sẵn](reports/table/04_kpi_overview.csv), [kiểm tra liên bảng](reports/table/01_consistency_checks.csv), [phạm vi ngày](reports/table/01_date_profile.csv), [hồ sơ PO](eda_extension/evidence/08/E141_po_profile.csv) và bảng `mart_stock_flow`, `dq_calendar` trong analytics.db tại máy khảo sát.
+**Căn cứ kiểm tra** gồm [KPI xuất sẵn](../reports/table/04_kpi_overview.csv), [kiểm tra liên bảng](../reports/table/01_consistency_checks.csv), [phạm vi ngày](../reports/table/01_date_profile.csv), [hồ sơ PO](../eda_extension/evidence/08/E141_po_profile.csv) và bảng `mart_stock_flow`, `dq_calendar` trong analytics.db tại máy khảo sát.
 
 ### Hai biểu đồ định lượng cho phần bảo vệ
 
-**A · Mức độ đầy đủ của ảnh tồn.** Mẫu số là 276.389 mã thô. Hai phần nhỏ thể hiện các trường hợp cần giả định khi đối chiếu. Nguồn [E260](eda_extension/evidence/13/E260_balance_conclusion.md) và [kiểm tra liên bảng](reports/table/01_consistency_checks.csv).
+**A · Mức độ đầy đủ của ảnh tồn.** Mẫu số là 276.389 mã thô. Hai phần nhỏ thể hiện các trường hợp cần giả định khi đối chiếu. Nguồn [E260](../eda_extension/evidence/13/E260_balance_conclusion.md) và [kiểm tra liên bảng](../reports/table/01_consistency_checks.csv).
 
 ```mermaid
 pie showData
@@ -398,7 +398,7 @@ pie showData
     "Thiếu hai ảnh" : 20347
 ```
 
-**B · Độ nhạy của phép kiểm kê với ngày biên.** Chỉ xét 174.976 mã đủ hai ảnh. Cột đầu có giá trị 0. Bỏ giao dịch đầu năm làm sai 25.178 mã, bỏ giao dịch cuối năm làm sai 59.602 mã. Nguồn [E253–E255](eda_extension/evidence/13/E253_E255_conventions.csv).
+**B · Độ nhạy của phép kiểm kê với ngày biên.** Chỉ xét 174.976 mã đủ hai ảnh. Cột đầu có giá trị 0. Bỏ giao dịch đầu năm làm sai 25.178 mã, bỏ giao dịch cuối năm làm sai 59.602 mã. Nguồn [E253–E255](../eda_extension/evidence/13/E253_E255_conventions.csv).
 
 ```mermaid
 xychart-beta
@@ -572,9 +572,9 @@ Bản dự thảo ngày **13/12/2026**. Trạng thái chung **proposed**. Ngư�
 
 | Mức | Lớp, bằng chứng và cơ chế | Biện pháp ưu tiên |
 |---|---|---|
-| Cao · 0,99 | Lớp 12, trạng thái lưu. [data_loader.py dòng 135 và 217](src/data_loader.py#L135) tái sử dụng DB khi tệp còn tồn tại và không ép dựng lại. Có thể lấy kết quả cũ sau thay đổi nguồn | So hash cả nguồn và SQL trước khi tái dùng. Xác minh staging và mart độc lập. Gắn run_id vào kết quả kiểm |
-| Cao · 0,98 | Lớp 8, diễn giải kết quả. [Báo cáo EDA mục 1](reports/eda_findings.md) tóm tắt cân tuyệt đối. [E260](eda_extension/evidence/13/E260_balance_conclusion.md) cho thấy 101.413 mã cần giả định | Bắt buộc trả riêng số đủ ảnh, số giả định và độ lệch trong kết quả máy đọc được. Không chuyển câu tóm tắt thành kết luận kiểm kê |
-| Vừa · 0,95 | Lớp 6–7, chọn và thực thi công cụ. [requirements.txt](requirements.txt) chưa khai báo DuckDB trong khi [bộ nạp mở rộng](eda_extension/lib/load.py) cần thư viện này. Máy mới có thể dừng trước khi chạy kiểm tra | Kiểm môi trường từ đầu, ghi phiên bản, lệnh, mã thoát và kết quả. Không suy ra đã chạy từ việc có file báo cáo |
+| Cao · 0,99 | Lớp 12, trạng thái lưu. [data_loader.py dòng 135 và 217](../src/data_loader.py#L135) tái sử dụng DB khi tệp còn tồn tại và không ép dựng lại. Có thể lấy kết quả cũ sau thay đổi nguồn | So hash cả nguồn và SQL trước khi tái dùng. Xác minh staging và mart độc lập. Gắn run_id vào kết quả kiểm |
+| Cao · 0,98 | Lớp 8, diễn giải kết quả. [Báo cáo EDA mục 1](../reports/eda_findings.md) tóm tắt cân tuyệt đối. [E260](../eda_extension/evidence/13/E260_balance_conclusion.md) cho thấy 101.413 mã cần giả định | Bắt buộc trả riêng số đủ ảnh, số giả định và độ lệch trong kết quả máy đọc được. Không chuyển câu tóm tắt thành kết luận kiểm kê |
+| Vừa · 0,95 | Lớp 6–7, chọn và thực thi công cụ. [requirements.txt](../requirements.txt) chưa khai báo DuckDB trong khi [bộ nạp mở rộng](../eda_extension/lib/load.py) cần thư viện này. Máy mới có thể dừng trước khi chạy kiểm tra | Kiểm môi trường từ đầu, ghi phiên bản, lệnh, mã thoát và kết quả. Không suy ra đã chạy từ việc có file báo cáo |
 
 **Chẩn đoán 12 lớp.** Lớp 1–5 về prompt, lịch sử và bộ nhớ chưa có dấu vết để xác minh. Lớp 6–8 và 12 có bằng chứng tĩnh như trên. Lớp 9–10 chỉ có thể kiểm phần Markdown và sơ đồ trong môi trường thử, chưa có đối chiếu với giao diện Claude. Lớp 11 chưa có bằng chứng về vòng sửa ngầm. Không đưa LLM vào quyết định duyệt số liệu.
 
@@ -582,6 +582,6 @@ Bản dự thảo ngày **13/12/2026**. Trạng thái chung **proposed**. Ngư�
 
 ## 11. Nguồn và phạm vi kiểm chứng
 
-- **Dữ liệu tại máy** · [Từ điển](data/data_dictionary.md), [SQL dựng mart](sql/README.md), [EDA mở rộng](eda_extension/progress.csv), SQLite analytics.db. Bằng chứng mở rộng có thể chưa đi cùng bản clone. Các con số chính và quy tắc đã được ghi trực tiếp trong tài liệu.
+- **Dữ liệu tại máy** · [Từ điển](../data/data_dictionary.md), [SQL dựng mart](../sql/README.md), [EDA mở rộng](../eda_extension/progress.csv), SQLite analytics.db. Bằng chứng mở rộng có thể chưa đi cùng bản clone. Các con số chính và quy tắc đã được ghi trực tiếp trong tài liệu.
 - **Phương pháp** · [Kimball Group về thiết kế chiều](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/), [Microsoft về mô hình sao](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema). Các liên kết chuyên sâu nằm tại mục áp dụng. Mục tiêu hiệu năng, chính sách phát hành và ngưỡng rà soát là lựa chọn thiết kế cần thử nghiệm.
 - **Skill đã dùng:** `system-design`, `architecture-decision-records`, `agent-architecture-audit`, `skill-installer` và [mermaid-diagrams](https://github.com/softaworks/agent-toolkit/tree/main/skills/mermaid-diagrams). Dự phòng cho thiết kế lõi, đặc tả và rủi ro bằng mẫu system-design, tài liệu chính thức và kiểm tra trực tiếp. ADR trình bày dạng sổ dự thảo trong file này. Architect và reviewer rà soát độc lập.

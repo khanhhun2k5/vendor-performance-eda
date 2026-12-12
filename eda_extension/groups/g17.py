@@ -161,7 +161,13 @@ def run(ctx):
             delta="—", evidence=ctx.save(d339.sort_values("shift", ascending=False), "E339_drop_largest_po.csv"))
     # ---------- E340 phiếu ----------
     issues = []
-    sc = sp[["VendorNumber", "VendorName", "rank", "share", "cents", "n_po"]].merge(lead.drop(columns=["usd"]), on="VendorNumber", how="left") \
+    # Hai nguồn cùng đếm PO theo NCC. Kiểm tra trước khi dùng số PO để xếp độ tin cậy.
+    counts = sp[["VendorNumber", "n_po"]].merge(
+        lead[["VendorNumber", "n_po"]], on="VendorNumber", how="outer", validate="one_to_one"
+    )
+    if not counts["n_po_x"].eq(counts["n_po_y"]).all():
+        raise ValueError("E340: số PO theo nhà cung cấp không khớp giữa mua hàng và giao hàng")
+    sc = sp[["VendorNumber", "VendorName", "rank", "share", "cents", "n_po"]].merge(lead.drop(columns=["usd", "n_po"]), on="VendorNumber", how="left") \
         .merge(cov[["VendorNumber", "cov_recv", "cov_sale"]], on="VendorNumber", how="left") \
         .merge(fr[["VendorNumber", "fr_per_100", "n_inv"]], on="VendorNumber", how="left") \
         .merge(d329[["VendorNumber", "top_brand_share", "n_brand"]], on="VendorNumber", how="left") \

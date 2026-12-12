@@ -2,7 +2,9 @@
 
 > **Dữ liệu:** 6 file CSV nguồn trong `data/raw/` (chuỗi bán lẻ rượu: 80 cửa hàng, 129 nhà cung cấp, 12 261 sản phẩm, năm 2024)
 > **Không dùng:** `inventory.db`. `vendor_sales_summary.csv` chỉ dùng để **kiểm chứng** kết quả tự tính.
-> **Chi tiết và biểu đồ:** `notebook/01`–`04`. Hình ở `reports/figure/`, bảng ở `reports/table/`.
+> [Kiểm tra toán học từng hình](kiem_tra_hinh.md). Các chỉ số ghi “LN gộp” trong báo cáo cũ là doanh thu trừ tiền mua, chưa điều chỉnh biến động tồn theo giá vốn.
+
+> **Chi tiết và biểu đồ:** [Notebook hợp nhất](../notebooks/EDA.ipynb), phần 01–04. Hình ở `reports/figure/`, bảng ở `reports/table/`.
 > Mọi con số dưới đây được tính lại từ `data/processed/analytics.db` (dựng bởi `sql/`).
 
 ---
@@ -16,7 +18,7 @@
 | 3 | Kết luận "lợi thế quy mô về vận chuyển" là **giả**, sinh ra do nối hóa đơn sai. Sau khi sửa, phí vận chuyển tỷ lệ thuận với tiền mua. | Hệ số log–log 1,00; ρ = 0,09 |
 | 4 | Thiếu dữ liệu bán ngày **27/03** và **24/11**. Năm nhuận có 366 ngày, `sales` chỉ có 364. | 2 ngày |
 | 5 | Tồn kho **cân đối tuyệt đối**: đầu kỳ + mua − bán = cuối kỳ. | 276 389/276 389 mã tồn kho |
-| 6 | Doanh thu tập trung vào ít NCC. | 18/129 NCC tạo 80 % doanh thu; Gini 0,84 |
+| 6 | Doanh thu tập trung vào ít NCC. | 18/129 NCC tạo 81,02 % doanh thu; Gini 0,84 |
 | 7 | Mùa vụ mạnh, đỉnh vào tháng 7 và tháng 12. | 29 → 50 → 52 triệu USD/tháng |
 | 8 | Có thể hành động ngay với hai nhóm sản phẩm. | 1 280 sản phẩm chậm luân chuyển (~3,3 triệu USD giá vốn); 524 ứng viên khuyến mãi |
 
@@ -30,7 +32,7 @@
 | Tổng hợp | Quét bảng lớn **một lần** để tạo các bảng `dim_*`, `mart_*`, `sample_*` (~89 MB) | `sql/build/01`–`05` |
 | Kiểm tra | Chất lượng (`dq_checks`), ngày tháng (`dq_dates`, `dq_calendar`), nhất quán giữa file (`dq_consistency`), cân đối tồn kho (`mart_stock_flow`) | `sql/build/06`, `08` |
 | Kiểm chứng | So kết quả tự tính với `vendor_sales_summary.csv`: khớp 10 692/10 692 cặp, phí vận chuyển khớp 126/126 NCC | `sql/build/07_validation.sql` |
-| Phân tích | 4 notebook gọi 32 truy vấn trong `sql/queries/` | `notebook/01`–`04` |
+| Phân tích | Notebook hợp nhất gọi 32 truy vấn trong `sql/queries/` | [Notebook hợp nhất](../notebooks/EDA.ipynb), phần 01–04 |
 
 **Định nghĩa KPI:**
 
@@ -44,7 +46,7 @@
 
 ## 3. Chất lượng dữ liệu
 
-### 3.1. Ngày tháng (`notebook/01` §5)
+### 3.1. Ngày tháng (phần 01 §5)
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -56,7 +58,7 @@
 
 ![Lịch doanh thu](figure/01_sales_calendar.png)
 
-### 3.2. Nhất quán giữa các file (`notebook/01` §6)
+### 3.2. Nhất quán giữa các file (phần 01 §6)
 
 Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
@@ -73,7 +75,7 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
 ![Ghép lại hóa đơn](figure/01_invoice_rematch.png)
 
-### 3.3. Vấn đề trong từng file (`notebook/01` §3–4)
+### 3.3. Vấn đề trong từng file (phần 01 §3–4)
 
 - `VendorName` có khoảng trắng thừa ở 85–93 % dòng → cần `TRIM`.
 - `Approval` rỗng ở 93,3 % dòng.
@@ -83,7 +85,7 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
 ---
 
-## 4. Phân phối (`notebook/02`)
+## 4. Phân phối (phần 02)
 
 - **Mọi biến tiền và số lượng đều lệch phải mạnh.**
   - Một dòng bán điển hình: 1 chai, giá khoảng 13 USD, doanh thu khoảng 19 USD.
@@ -110,13 +112,13 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
 ---
 
-## 5. Quan hệ giữa các biến (`notebook/03`)
+## 5. Quan hệ giữa các biến (phần 03)
 
-- **Quy mô chi phối:** các chỉ tiêu quy mô (số lượng, tiền mua, doanh thu, số cửa hàng bán) tương quan rất mạnh với nhau (ρ ≈ 0,84–0,95). Biên % và vòng quay gần như **độc lập với quy mô** (|ρ| < 0,2).
+- **Quy mô chi phối:** lượng mua và bán, tiền mua, doanh thu, số cửa hàng bán và cước phân bổ có tương quan thứ hạng mạnh (ρ từ 0,880 đến 0,999985). Tương quan yếu chưa chứng minh các biến độc lập.
 - **Đường cầu dốc xuống:** hệ số log–log giữa giá và số lượng bán ≈ −0,9. Đây là tương quan, chưa phải quan hệ nhân quả.
-- **Phân khúc giá:** biên giảm từ ~34 % (dưới 10 USD) xuống ~21 % (từ 100 USD trở lên). Rượu vang có biên cao hơn ở mọi phân khúc.
+- **Phân khúc giá:** biên bán–mua giảm từ 34,13 % (dưới 10 USD) xuống 22,34 % (từ 100 USD trở lên). Rượu vang có biên cao hơn ở mọi phân khúc.
 - **Nhà cung cấp:**
-  - Doanh thu tập trung: 18/129 NCC tạo 80 %; Diageo một mình ~15 %; top 10 ~65 %; HHI ≈ 584.
+  - Doanh thu tập trung: 18/129 NCC tạo 81,02 %; Diageo một mình ~15 %; top 10 ~65 %; HHI ≈ 584.
   - **Không có lợi thế quy mô về vận chuyển**: mọi NCC đều chịu ~0,5 %.
   - NCC lớn có lead time dài hơn (ρ ≈ +0,85), vì PO lớn được giao cho nhiều cửa hàng theo nhiều đợt.
 - **Mua theo sát bán:** tỷ lệ số lượng bán/mua lớn hơn 1 ở các tháng 4, 7 và 12 (rút tồn vào mùa cao điểm), thấp nhất ở tháng 8.
@@ -126,7 +128,7 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
 ---
 
-## 6. Gợi ý hành động (`notebook/04`)
+## 6. Gợi ý hành động (phần 04)
 
 | Nhóm | Số lượng | Hành động | File |
 | --- | --- | --- | --- |
@@ -153,7 +155,7 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 - Dữ liệu là **mô phỏng**: tồn kho cân đối tuyệt đối và mẫu hình theo thứ trong tuần khác thực tế. Kết luận kinh doanh chỉ mang tính minh họa.
 - Biên và vòng quay được tính trên cả năm, **chưa trừ tồn đầu kỳ**. Sản phẩm mua nhiều vào cuối năm sẽ bị đánh giá thấp.
 - Thuế tiêu thụ chưa được trừ khỏi lợi nhuận, vì chưa rõ nó có nằm trong `SalesDollars` hay không.
-- Thiếu dữ liệu bán ngày 27/03 và 24/11 làm doanh thu tháng 3 và tháng 11 thấp hơn thực tế.
+- Dữ liệu bán thiếu ngày 27/03 và 24/11. Chưa xác định được doanh thu thực tế của hai ngày này.
 
 ---
 
@@ -162,6 +164,6 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 ```bash
 pip install -r requirements.txt
 python -c "from src.data_loader import build_marts; build_marts()"    # ~10 phút lần đầu
-python -m pytest tests -q                                             # 21 test
-cd notebook && for f in 0*.ipynb; do python -m nbconvert --to notebook --execute --inplace "$f"; done
+python -m pytest tests -q                                             # 22 test
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 notebooks/EDA.ipynb
 ```
