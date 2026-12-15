@@ -26,7 +26,7 @@
   const storeName = s => `Cửa hàng ${STORE[s][0]}, ${title(STORE[s][1])}`;
   const ABCN = ['A', 'B', 'C'], ABCC = () => [cv('abcA'), cv('abcB'), cv('abcC')]; // nhóm có thứ tự → sắc độ một màu (tr.34)
 
-  // ------------------------------------------------------------ trạng thái (định dạng có điều kiện; ngưỡng ghi trong DAX)
+  // ------------------------------------------------------------ trạng thái (định dạng có điều kiện)
   const TH = { mg: { warn: 25, crit: 20, lab: 'Biên thấp' }, dos: { warn: 75, crit: 100, lab: 'Tồn lâu' }, pp90: { warn: 14, crit: 16, lab: 'Giao chậm' } };
   function level(id, v) {
     if (v == null) return 0;
@@ -82,30 +82,7 @@
     { id: 'opt', title: 'Tối ưu đặt hàng', tab: 'Tối ưu', type: 'Tối ưu', icon: 'target', render: pgOpt },
   ];
 
-  // ------------------------------------------------------------ DAX (đồng bộ với outputs/dashboard/powerbi/build_powerbi.py)
-  const DAX = [
-    ['Doanh thu', 'Bán hàng', "SUM('Bán hàng'[Doanh thu (USD)])"],
-    ['Biên bán – mua', 'Drill-across', 'DIVIDE([Doanh thu] - [Tiền mua], [Doanh thu])'],
-    ['Vòng quay tồn (quy năm)', 'Drill-across', 'DIVIDE([SL bán] * DIVIDE(366, [Số ngày kỳ phân tích]), [Tồn bình quân])'],
-    ['Số ngày cung ứng', 'Drill-across', 'DIVIDE([Tồn cuối kỳ], DIVIDE([SL bán], [Số ngày kỳ phân tích]))'],
-    ['Lead time P90', 'Đơn mua', "IF([Số PO] > 0, PERCENTILEX.INC('Đơn mua', 'Đơn mua'[Lead (ngày)], 0.9))"],
-    ['Khóa quý neo', 'Tăng trưởng', "-- quý cuối có doanh thu: chọn Q3 → Q3; cả năm → Q4\nMAXX(FILTER(VALUES('Lịch'[Khóa quý]), NOT ISBLANK([Doanh thu])), 'Lịch'[Khóa quý])"],
-    ['Doanh thu quý trước', 'Tăng trưởng', "VAR k = [Khóa quý neo]\nVAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1)   -- 20241 → 20234\nRETURN IF(NOT ISBLANK(k),\n    CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp))"],
-    ['Tăng trưởng QoQ', 'Tăng trưởng', 'DIVIDE([Doanh thu quý neo] - [Doanh thu quý trước], [Doanh thu quý trước])'],
-    ['Doanh thu tháng trước', 'Tăng trưởng', "CALCULATE([Doanh thu], DATEADD('Lịch'[Ngày], -1, MONTH))"],
-    ['Tăng trưởng MoM', 'Tăng trưởng', 'DIVIDE([Doanh thu] - [Doanh thu tháng trước], [Doanh thu tháng trước])'],
-    ['Δ Biên so quý trước', 'Tăng trưởng', "VAR k = [Khóa quý neo]\nVAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1)\nVAR a = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k)\nVAR b = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp)\nRETURN IF(NOT ISBLANK(k) && NOT ISBLANK(b), a - b)"],
-    ['Mức biên', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Biên bán – mua]), BLANK(),\n    [Biên bán – mua] < 0.20, 2,   -- cần xử lý\n    [Biên bán – mua] < 0.25, 1,   -- theo dõi\n    0)'],
-    ['Mức tồn', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Số ngày cung ứng]), BLANK(),\n    [Số ngày cung ứng] > 100, 2,\n    [Số ngày cung ứng] > 75, 1,\n    0)'],
-    ['Mức giao hàng', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Lead time P90]), BLANK(),\n    [Lead time P90] >= 16, 2,\n    [Lead time P90] > 14, 1,\n    0)'],
-    ['Mức cảnh báo NCC', 'Cảnh báo', 'MAX(MAX([Mức biên], [Mức tồn]), [Mức giao hàng])'],
-    ['Số NCC cảnh báo', 'Cảnh báo', "COUNTROWS(FILTER(\n    CALCULATETABLE(VALUES('Nhà cung cấp'[Nhà cung cấp]),\n        KEEPFILTERS(LEFT('Nhà cung cấp'[Nhóm NCC], 1) IN {\"A\", \"B\"})),\n    [Mức cảnh báo NCC] = 2)) + 0"],
-    ['Màu biên', 'Định dạng có điều kiện', 'SWITCH([Mức biên], 2, "#DC3C3D", 1, "#B77D00", 0, "#0A8A1E")'],
-    ['Màu cảnh báo', 'Định dạng có điều kiện', 'SWITCH([Mức cảnh báo NCC], 2, "#DC3C3D", 1, "#FBB315", 0, "#0AAC23")'],
-    ['Nhãn tăng trưởng', 'Định dạng có điều kiện', 'VAR g = [Tăng trưởng QoQ]\nRETURN IF(ISBLANK(g), BLANK(), IF(g >= 0, "▲ ", "▼ ") & FORMAT(ABS(g), "0.0%"))'],
-  ];
-
-  // Info icon (tr.11): cách tính của từng chỉ số, hiện kèm DAX
+  // Info icon (tr.11): cách tính của từng chỉ số
   const DESC = {
     'Doanh thu': 'Tổng tiền bán lẻ trong kỳ và bộ lọc đang chọn.',
     'Biên bán – mua': '(Doanh thu − tiền mua hàng) / doanh thu. Ghép fact Bán hàng và fact Nhận hàng theo chiều NCC dùng chung (drill-across).',
@@ -127,7 +104,7 @@
     $('#tabbar').innerHTML = PAGES.map(p => `<button class="${p.id === S.page ? 'on' : ''}"${p.id === S.page ? ' aria-current="page"' : ''} data-pg="${p.id}">${ic(p.icon)}<span>${esc(p.tab)}</span></button>`).join('');
     $('#dd').innerHTML = PAGES.map(p => `<button role="menuitem" class="${p.id === S.page && !p.subs ? 'on' : ''}" data-pg="${p.id}">${ic(p.icon)}${esc(p.title)}</button>` +
       (p.subs || []).map(x => `<button role="menuitem" class="sub${p.id === S.page && x.id === S.sub ? ' on' : ''}" data-pg="${x.id}">${esc(x.title)}</button>`).join('')).join('') +
-      `<hr><button role="menuitem" id="ddDax">${ic('fx')}Công thức DAX</button><button role="menuitem" id="ddShare">${ic('globe')}Chia sẻ dashboard</button>`;
+      `<hr><button role="menuitem" id="ddShare">${ic('globe')}Chia sẻ dashboard</button>`;
     document.title = `VPA 2024: ${pg.title}${cur ? ': ' + cur.title : ''}`;
   }
   const seg = (key, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-set="${key}" data-val="${v}" class="${String(cur) === String(v) ? 'on' : ''}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join('')}</div>`;
@@ -165,11 +142,11 @@
 
   // ============================================================ report (tr.10–11)
   // Report header: dòng 1 là câu kết luận (điền sau khi tính, qua say()), dòng 2 nói biểu đồ đo gì. Info icon = cách tính. Call to action = nút đi tiếp.
-  const infoBtn = name => name ? `<button class="info" data-dax="${esc(name)}" title="Cách tính: ${esc(name)}" aria-label="Cách tính ${esc(name)}">${ic('info')}</button>` : '';
+  const infoBtn = name => name ? `<button class="info" data-metric="${esc(name)}" title="Cách tính: ${esc(name)}" aria-label="Cách tính ${esc(name)}">${ic('info')}</button>` : '';
   const ctaBtn = (pg, label) => `<button class="cta" data-goto="${pg}">${esc(label)}${ic('arrowR')}</button>`;
   const card = (cls, h, opts = {}) => {
     const key = opts.hid || opts.chart || '';
-    return `<section class="card ${cls}${opts.hero ? ' hero' : ''}"><header><div class="hd"><h2${key ? ` id="h-${key}"` : ''}>${esc(h)}</h2>${opts.sub ? `<span class="sub">${opts.sub}</span>` : ''}</div><div class="tools">${opts.tools || ''}${opts.cta || ''}${infoBtn(opts.dax)}</div></header><div class="body">${opts.body || `<div class="chart ${opts.size || ''}" id="${opts.chart}"></div>`}</div></section>`;
+    return `<section class="card ${cls}${opts.hero ? ' hero' : ''}"><header><div class="hd"><h2${key ? ` id="h-${key}"` : ''}>${esc(h)}</h2>${opts.sub ? `<span class="sub">${opts.sub}</span>` : ''}</div><div class="tools">${opts.tools || ''}${opts.cta || ''}${infoBtn(opts.metric)}</div></header><div class="body">${opts.body || `<div class="chart ${opts.size || ''}" id="${opts.chart}"></div>`}</div></section>`;
   };
   const say = (key, text) => { const e = $('#h-' + key); if (e) e.textContent = text; };
   const subnav = () => {
@@ -186,9 +163,9 @@
   }
   function pgOverview(main) {
     main.innerHTML = `<div class="page" id="pg-overview"><div class="kpis" id="kpis"></div>
-      ${card('ga', 'Ma trận nhà cung cấp', { chart: 'cScatter', size: 'tall', dax: 'Biên bán – mua' })}
+      ${card('ga', 'Ma trận nhà cung cấp', { chart: 'cScatter', size: 'tall', metric: 'Biên bán – mua' })}
       ${card('gb', 'Cơ cấu doanh thu theo nhóm NCC', { chart: 'cAbc', size: 'short' })}
-      ${card('gc', 'Top 10 nhà cung cấp', { chart: 'cTop', dax: 'Mức cảnh báo NCC', cta: ctaBtn('ops', 'Xem cảnh báo') })}</div>`;
+      ${card('gc', 'Top 10 nhà cung cấp', { chart: 'cTop', metric: 'Mức cảnh báo NCC', cta: ctaBtn('ops', 'Xem cảnh báo') })}</div>`;
     const f = F(), fT = F({ noTime: true }), g = growthCtx();
     const tot = totals(f, ['sd', 'mg', 'turn', 'dos', 'pp90', 'plead']), noPO = poBlocked(f).length > 0;
     if (noPO) tot.pp90 = null;
@@ -206,16 +183,16 @@
     };
     const hi = S.q ? [(S.q - 1) * 3, S.q * 3 - 1] : null;
     const K = [
-      { id: 'kAl', lb: 'NCC nhóm A–B cần xử lý', hero: true, alert: nc > 0, v: `${ic(nc ? 'crit' : 'ok')}${nf(nc)}`, u: `/ ${wr.length} NCC`, g: `${stHTML(nw ? 1 : 0, `${nw} theo dõi`)}<span class="cta">Xem danh sách${ic('arrowR')}</span>`, bar: [wr.length - nc - nw, nw, nc], dax: 'Số NCC cảnh báo' },
-      { id: 'kSd', lb: 'Doanh thu', v: nf(tot.sd / 1000, 1), u: 'tr USD', cmp: true, g: qc && delta(qc.sd, qp.sd, 'pct'), spark: mv('sd'), dax: 'Tăng trưởng QoQ' },
-      { id: 'kMg', lb: 'Biên bán – mua', lv: level('mg', tot.mg), v: nf(tot.mg, 1), u: '%', cmp: true, g: qc && delta(qc.mg, qp.mg, 'pt'), dax: 'Biên bán – mua',
+      { id: 'kAl', lb: 'NCC nhóm A–B cần xử lý', hero: true, alert: nc > 0, v: `${ic(nc ? 'crit' : 'ok')}${nf(nc)}`, u: `/ ${wr.length} NCC`, g: `${stHTML(nw ? 1 : 0, `${nw} theo dõi`)}<span class="cta">Xem danh sách${ic('arrowR')}</span>`, bar: [wr.length - nc - nw, nw, nc], metric: 'Số NCC cảnh báo' },
+      { id: 'kSd', lb: 'Doanh thu', v: nf(tot.sd / 1000, 1), u: 'tr USD', cmp: true, g: qc && delta(qc.sd, qp.sd, 'pct'), spark: mv('sd'), metric: 'Tăng trưởng QoQ' },
+      { id: 'kMg', lb: 'Biên bán – mua', lv: level('mg', tot.mg), v: nf(tot.mg, 1), u: '%', cmp: true, g: qc && delta(qc.mg, qp.mg, 'pt'), metric: 'Biên bán – mua',
         bullet: tot.mg == null ? null : { value: tot.mg, max: Math.max(40, tot.mg * 1.2), bands: [[TH.mg.crit, 0], [TH.mg.warn, 1], [1e9, 2]], marks: [[TH.mg.crit, TH.mg.crit + '%'], [TH.mg.warn, TH.mg.warn + '%']] } },
-      { id: 'kTurn', lb: 'Vòng quay tồn', lv: level('dos', tot.dos), v: nf(tot.turn, 1), u: 'vòng/năm', g: `<span>Đủ bán <b>${nf(tot.dos, 0)}</b> ngày</span>`, dax: 'Số ngày cung ứng',
+      { id: 'kTurn', lb: 'Vòng quay tồn', lv: level('dos', tot.dos), v: nf(tot.turn, 1), u: 'vòng/năm', g: `<span>Đủ bán <b>${nf(tot.dos, 0)}</b> ngày</span>`, metric: 'Số ngày cung ứng',
         bullet: tot.dos == null ? null : { value: tot.dos, max: Math.max(150, tot.dos * 1.2), bands: [[TH.dos.warn, 2], [TH.dos.crit, 1], [1e9, 0]], marks: [[TH.dos.warn, String(TH.dos.warn)], [TH.dos.crit, String(TH.dos.crit)]] } },
-      { id: 'kLead', lb: 'Lead time P90', lv: noPO ? 0 : level('pp90', tot.pp90), v: nf(tot.pp90, 1), u: noPO ? '' : 'ngày', cmp: !noPO, g: noPO ? `<span title="${PO_NOTE}">Không áp dụng</span>` : qc && delta(qc.pp90, qp.pp90, 'inv', 1), dax: 'Lead time P90',
+      { id: 'kLead', lb: 'Lead time P90', lv: noPO ? 0 : level('pp90', tot.pp90), v: nf(tot.pp90, 1), u: noPO ? '' : 'ngày', cmp: !noPO, g: noPO ? `<span title="${PO_NOTE}">Không áp dụng</span>` : qc && delta(qc.pp90, qp.pp90, 'inv', 1), metric: 'Lead time P90',
         bullet: noPO || tot.pp90 == null ? null : { value: tot.pp90, max: Math.max(24, tot.pp90 * 1.3), bands: [[TH.pp90.warn, 2], [TH.pp90.crit, 1], [1e9, 0]], marks: [[TH.pp90.warn, String(TH.pp90.warn)], [TH.pp90.crit, String(TH.pp90.crit)]] } },
     ];
-    $('#kpis').innerHTML = K.map(k => `<div class="kpi${k.alert ? ' alert' : ''}${k.hero ? ' hero' : ''}" ${k.hero ? 'role="button" tabindex="0" data-goto="ops" title="Mở danh sách cảnh báo"' : ''}><span class="lb">${k.lb}</span>${infoBtn(k.dax)}
+    $('#kpis').innerHTML = K.map(k => `<div class="kpi${k.alert ? ' alert' : ''}${k.hero ? ' hero' : ''}" ${k.hero ? 'role="button" tabindex="0" data-goto="ops" title="Mở danh sách cảnh báo"' : ''}><span class="lb">${k.lb}</span>${infoBtn(k.metric)}
       <div class="v${k.lv ? ' lv' + k.lv : ''}">${k.v}<small>${k.u}</small></div>
       <div class="g">${k.cmp ? (qc ? `${k.g || ''}<span class="per">${g.label}</span>` : '<span class="delta flat">Q1: chưa có kỳ trước</span>') : (k.g || '')}</div>
       ${k.bar ? `<div class="sbar sp" title="Ổn / theo dõi / cần xử lý">${k.bar.map((n, i) => `<i style="flex:${n || 0.0001};background:var(--${['line', 'warn', 'crit'][i]})"></i>`).join('')}</div>` : `<div class="sp" id="${k.id}Sp"></div>`}</div>`).join('');
@@ -262,10 +239,10 @@
   // Trend line, time series, deviation bar; tương tác cao; so sánh theo kỳ.
   function pgTrend(main) {
     main.innerHTML = `<div class="page" id="pg-trend">${subnav()}
-      ${card('ga', 'Doanh thu và tiền mua theo tháng', { chart: 'tLine', hero: true, dax: 'Doanh thu' })}
-      ${card('gb', 'Tăng trưởng doanh thu so tháng trước', { chart: 'tGrow', dax: 'Tăng trưởng MoM' })}
-      ${card('gc', 'Biên theo tháng', { chart: 'tMg', dax: 'Mức biên' })}
-      ${card('gd', 'So sánh quý', { hid: 'tQ', body: '<div class="tbl" id="tQ"></div>', dax: 'Tăng trưởng QoQ' })}</div>`;
+      ${card('ga', 'Doanh thu và tiền mua theo tháng', { chart: 'tLine', hero: true, metric: 'Doanh thu' })}
+      ${card('gb', 'Tăng trưởng doanh thu so tháng trước', { chart: 'tGrow', metric: 'Tăng trưởng MoM' })}
+      ${card('gc', 'Biên theo tháng', { chart: 'tMg', metric: 'Mức biên' })}
+      ${card('gd', 'So sánh quý', { hid: 'tQ', body: '<div class="tbl" id="tQ"></div>', metric: 'Tăng trưởng QoQ' })}</div>`;
     const f = F({ noTime: true }), R = E.evaluate(['m'], ['sd', 'rd', 'mg'], f);
     const labs = Array.from({ length: 12 }, (_, i) => `T${i + 1}`), val = id => labs.map((_, i) => R.value(i + 1, id).v ?? null);
     const sd = val('sd').map(v => v == null ? null : v * 1000), rd = val('rd').map(v => v == null ? null : v * 1000), mg = val('mg');
@@ -476,10 +453,10 @@
   // Không quá 3–4 phần; threshold grid (bảng cảnh báo); deviation (waterfall); tập trung vào giá trị bất thường.
   function pgOps(main) {
     main.innerHTML = `<div class="page" id="pg-ops">
-      ${card('ga', 'Chu trình đơn mua', { chart: 'pPipe', size: 'short', dax: 'Lead time P90' })}
+      ${card('ga', 'Chu trình đơn mua', { chart: 'pPipe', size: 'short', metric: 'Lead time P90' })}
       ${card('gb', 'Phân phối lead time', { chart: 'pHist' })}
-      ${card('gw', 'Cân đối tồn kho', { chart: 'pWf', dax: 'Vòng quay tồn (quy năm)' })}
-      ${card('gt', 'Cảnh báo nhà cung cấp', { hid: 'pTbl', hero: true, body: '<div class="tbl" id="pTbl"></div>', tools: seg('alertOnly', [['1', 'Cần chú ý'], ['0', 'Tất cả A–B']], S.alertOnly ? '1' : '0'), dax: 'Mức cảnh báo NCC' })}</div>`;
+      ${card('gw', 'Cân đối tồn kho', { chart: 'pWf', metric: 'Vòng quay tồn (quy năm)' })}
+      ${card('gt', 'Cảnh báo nhà cung cấp', { hid: 'pTbl', hero: true, body: '<div class="tbl" id="pTbl"></div>', tools: seg('alertOnly', [['1', 'Cần chú ý'], ['0', 'Tất cả A–B']], S.alertOnly ? '1' : '0'), metric: 'Mức cảnh báo NCC' })}</div>`;
     const f = F(), noPO = poBlocked(f).length > 0, pos = noPO ? [] : E.drillThrough('po', f, 1e9).rows;
     const avg = i => pos.length ? pos.reduce((a, o) => a + o.lag[i], 0) / pos.length : 0;
     if (noPO) { V.empty($('#pPipe'), PO_NOTE); } else {
@@ -552,7 +529,7 @@
     }).filter(Boolean);
   }
   function tex(src, block = false) {
-    if (typeof katex === 'undefined') return mathML(src, block);
+    if (typeof katex === 'undefined') return esc(src);
     // Giữ nguyên chữ Việt trong \text để tránh KaTeX xếp chồng dấu thanh thủ công.
     const labels = [];
     const formula = src.replace(/\\text\{([^{}]*)\}/g, (_, label) => '\\text{VpagLabel' + (labels.push(label) - 1) + '}')
@@ -564,48 +541,6 @@
       console.error('Không thể hiển thị công thức', err);
       return esc(src);
     }
-  }
-  // Bản nhúng Power BI không kèm KaTeX dùng trình dựng MathML dự phòng.
-  // Hỗ trợ: \frac{}{}, \sqrt{}, \bar{}, \text{}, \mathrm{}, _ ^, \times \sigma \sum \Delta \le \, ; phép nhân viết ×, không dùng dấu chấm giữa.
-  const TSYM = { times: ['mo', '×'], sigma: ['mi', 'σ'], sum: ['mo', '∑'], Delta: ['mi', 'Δ', 1], le: ['mo', '≤'], prime: ['mo', '′'] };
-  function mathML(src, block = false) {
-    let i = 0;
-    const ws = () => { while (src[i] === ' ') i++; };
-    const raw = () => { ws(); const j = src.indexOf('}', i); const t = src.slice(i + 1, j); i = j + 1; return t; };
-    const arg = () => { ws(); if (src[i] === '{') { i++; const g = seq('}'); i++; return `<mrow>${g}</mrow>`; } return atom(); };
-    function atom() {
-      ws(); const c = src[i];
-      if (c === '{') { i++; const g = seq('}'); i++; return `<mrow>${g}</mrow>`; }
-      if (c === '\\') {
-        const m = /^\\([A-Za-z]+|.)/.exec(src.slice(i)); i += m[0].length; const n = m[1];
-        if (n === ',') return '<mspace width="0.2em"></mspace>';
-        if (n === 'frac') { const a = arg(), b = arg(); return `<mfrac>${a}${b}</mfrac>`; }
-        if (n === 'sqrt') return `<msqrt>${arg()}</msqrt>`;
-        if (n === 'bar') { const x = arg().replace(/^<mrow>(<mi>[^<]*<\/mi>)<\/mrow>$/, '$1'); return `<mover accent="true">${x}<mo stretchy="false">¯</mo></mover>`; }
-        if (n === 'text') return `<mtext>${esc(raw())}</mtext>`;
-        if (n === 'mathrm') return `<mi mathvariant="normal">${esc(raw())}</mi>`;
-        const s = TSYM[n]; if (s) return `<${s[0]}${s[2] ? ' mathvariant="normal"' : ''}>${s[1]}</${s[0]}>`;
-        return `<mo>${esc(n)}</mo>`;
-      }
-      const num = /^[0-9](?:[0-9.,]*[0-9])?/.exec(src.slice(i)); if (num) { i += num[0].length; return `<mn>${num[0]}</mn>`; }
-      i++;
-      if (/\p{L}/u.test(c)) return `<mi>${c}</mi>`;
-      return `<mo${'()[]'.includes(c) ? ' stretchy="false"' : ''}>${esc(c === '-' ? '−' : c === '*' ? '∗' : c === "'" ? '′' : c)}</mo>`;
-    }
-    function seq(end) {
-      let out = '';
-      for (;;) {
-        ws(); if (i >= src.length || src[i] === end) return out;
-        let a = atom();
-        for (;;) {
-          ws(); const k = src[i]; if (k !== '_' && k !== '^') break; i++;
-          const b = arg(); ws();
-          if (k === '_' && src[i] === '^') { i++; a = `<msubsup>${a}${b}${arg()}</msubsup>`; } else a = `<${k === '_' ? 'msub' : 'msup'}>${a}${b}</${k === '_' ? 'msub' : 'msup'}>`;
-        }
-        out += a;
-      }
-    }
-    return `<math${block ? ' display="block"' : ''}>${seq()}</math>`;
   }
   const n0 = v => nf(v, 0), n2 = v => nf(v, v < 10 ? 2 : v < 100 ? 1 : 0), n4 = v => nf(v, 4);
   // mỗi mục: [tên, [các dòng công thức tổng quát], dòng thế số, đơn vị, ghi chú]
@@ -741,14 +676,10 @@
     V.hbars($('#gTopV'), { items: tv, fmt: v => V.money(v, 1), color: cv('s1'), sel: S.v, onClick: it => toggle('v', it.id) });
   }
 
-  // ============================================================ modal: info (luồng thông tin), DAX, xuất bản
+  // ============================================================ modal: info (luồng thông tin), chỉ số, chia sẻ
   function modal(title, html) { $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#modal').classList.add('on'); $('#mClose').focus(); }
-  const daxBlock = ([n, g, c], hl) => `<div class="dax${hl ? ' hl' : ''}" data-n="${esc(n)}"><h5>${ic('fx')}${esc(n)}<span>${esc(g)}</span></h5>${DESC[n] ? `<p>${esc(DESC[n])}</p>` : ''}<pre>${esc(c)}</pre></div>`;
-  function showDax(focus) {
-    const f = DAX.find(d => d[0] === focus);
-    modal(f ? `Cách tính: ${focus}` : 'Công thức DAX (Power BI)', (f ? daxBlock(f, true) + '<h4>Các measure khác</h4>' : '') +
-      `<p class="note" style="margin:0 0 10px">Bảng <b>Chỉ số</b> trong <code>VPA_Dashboard.pbip</code>.</p>` +
-      DAX.filter(d => d !== f).map(d => daxBlock(d, false)).join(''));
+  function showMetric(name) {
+    if (Object.hasOwn(DESC, name)) modal(`Cách tính: ${name}`, `<p>${esc(DESC[name])}</p>`);
   }
   function showInfo() {
     const thr = (id, txt) => `<li>${esc(TH[id].lab)}: ${txt}</li>`;
@@ -768,7 +699,7 @@
         <li>Trên thẻ KPI và bảng: <span class="delta up">▲ xanh lá</span> là tốt, <span class="delta down">▼ đỏ</span> là xấu; trạng thái luôn có icon ${stHTML(0)} ${stHTML(1)} ${stHTML(2)}.</li></ul>
       <h4>Ngưỡng cảnh báo (chỉ xét NCC nhóm A–B)</h4>
       <ul class="steps">${thr('mg', `dưới ${TH.mg.warn}% theo dõi, dưới ${TH.mg.crit}% cần xử lý`)}${thr('dos', `trên ${TH.dos.warn} ngày theo dõi, trên ${TH.dos.crit} ngày cần xử lý`)}${thr('pp90', `lead time P90 trên ${TH.pp90.warn} ngày theo dõi, từ ${TH.pp90.crit} ngày cần xử lý`)}</ul>
-      <p class="note">Bấm icon ${ic('info').replace('class="ic ', 'style="display:inline;width:14px;height:14px;vertical-align:-2px" class="ic ')} cạnh mỗi tiêu đề để xem cách tính và DAX.</p>
+      <p class="note">Bấm icon ${ic('info').replace('class="ic ', 'style="display:inline;width:14px;height:14px;vertical-align:-2px" class="ic ')} cạnh mỗi tiêu đề để xem cách tính.</p>
       <h4>Phím tắt</h4>
       <div class="keys"><span><kbd>1</kbd>–<kbd>5</kbd></span><span>Chuyển màn hình</span><span><kbd>M</kbd></span><span>Mở menu dashboard</span><span><kbd>I</kbd></span><span>Mở trang này</span><span><kbd>R</kbd></span><span>Xóa mọi lựa chọn</span><span><kbd>X</kbd> / <kbd>U</kbd></span><span>Pivot / roll-up (màn hình OLAP)</span><span><kbd>Esc</kbd></span><span>Đóng</span></div>`);
   }
@@ -804,10 +735,10 @@
   function reset() { Object.assign(S, { q: null, c: null, abc: null, v: null, s: null, m: null, city: null }); S.olap.slice = {}; S.olap.stack = []; render(); }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-pg],[data-set],[data-clear],[data-dax],[data-preset],[data-goto]');
+    const t = e.target.closest('[data-pg],[data-set],[data-clear],[data-metric],[data-preset],[data-goto]');
     if (!t) return;
     if (t.dataset.pg) return go(t.dataset.pg);
-    if (t.dataset.dax) { e.stopPropagation(); return showDax(t.dataset.dax); }
+    if (t.dataset.metric) { e.stopPropagation(); return showMetric(t.dataset.metric); }
     if (t.dataset.goto) return go(t.dataset.goto);
     if (t.dataset.clear) { if (t.dataset.clear === 'v') S.abc = null; return set(t.dataset.clear, null); }
     if (t.dataset.preset) { const p = PRESETS[+t.dataset.preset]; Object.assign(S.olap, { rows: p.rows, rows2: p.rows2 || '', cols: p.cols, meas: p.meas, preset: +t.dataset.preset, stack: [], slice: {} }); return render(); }
@@ -830,7 +761,6 @@
     if (id === 'oSwap' && S.olap.cols) { [S.olap.rows, S.olap.cols] = [S.olap.cols, S.olap.rows]; S.olap.stack = []; render(); }
     if (id === 'oUp' && S.olap.stack.length) { const p = S.olap.stack.pop(); S.olap.rows = p.rows; S.olap.rows2 = p.rows2 || ''; S.olap.slice = p.slice; render(); }
     if (id === 'oClear') { S.olap.slice = {}; S.olap.stack = []; render(); }
-    if (id === 'ddDax') { closeDD(); showDax(); }
     if (id === 'ddShare') { closeDD(); showShare(); }
     if (id === 'oCsv' && S._csv) {
       const csv = '﻿' + S._csv.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');

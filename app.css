@@ -1,10 +1,10 @@
 /* VPA 2024 — giao diện theo "Guide to becoming a Data Storyteller" (Infocepts).
  * Số trang ghi trong ngoặc là trang của tài liệu.
- *  - Anatomy (tr.10–11): header có logo góc trên trái; primary navigation dạng button bar (≤ 4 màn hình) 
+ *  - Anatomy (tr.10–11): header có logo góc trên trái; primary navigation dạng button bar (≤ 4 màn hình)
  *    secondary navigation dạng radio; icon Home / Info / Menu; ngày dữ liệu và đơn vị tiền; summary trên cùng bên trái; footer.
- *  - Màu (tr.12–14): sequential xanh dương; diverging xanh ↔ cam; categorical tương phản, in đen trắng vẫn phân biệt 
+ *  - Màu (tr.12–14): sequential xanh dương; diverging xanh ↔ cam; categorical tương phản, in đen trắng vẫn phân biệt
  *    highlight một màu nhấn (cam); alert đỏ. Không dùng cặp đỏ – xanh lá để mã hóa nhóm; đỏ/xanh lá chỉ cho ngưỡng, luôn kèm ▲▼ hoặc icon.
- *  - Best practice (tr.16–20): vừa một màn hình; nền sáng, không nền tối cho lưới và biểu đồ; bỏ non-data ink 
+ *  - Best practice (tr.16–20): vừa một màn hình; nền sáng, không nền tối cho lưới và biểu đồ; bỏ non-data ink
  *    một họ chữ; tiêu đề báo cáo không viết hoa toàn bộ; bảng: thuộc tính canh trái, số canh phải, tổng nổi rõ.
  */
 :root {
@@ -202,8 +202,6 @@ tr.down td:first-child b { color: var(--crit); }
 @media (min-width: 760px) { #pg-opt .kpis { grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr)); } }
 .optpar { grid-area: n; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 0 2px; }
 .optpar .sl { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); }
-math { font-family: 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', math; font-size: 1.12em; }
-math[display="block"] { display: block math; margin: 0; text-align: left; }
 .katex { font-size: 1.12em; }
 .katex .mord.text { font-family: var(--font); font-size: .88em; white-space: nowrap; }
 .katex-display { margin: 0; }
@@ -212,7 +210,7 @@ math[display="block"] { display: block math; margin: 0; text-align: left; }
 .optpar .sl .sym + span { margin-left: -6px; }
 [data-fx] { cursor: help; }
 #pg-opt .kpi .g { gap: 12px; overflow: visible; padding-top: 2px; }
-#pg-opt .kpi .lb :is(.katex, math), #oTbl th :is(.katex, math), #pg-opt .kpi .g :is(.katex, math) { font-size: 1.22em; }
+#pg-opt .kpi .lb .katex, #oTbl th .katex, #pg-opt .kpi .g .katex { font-size: 1.22em; }
 .inp { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .inp td { padding: 5px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .inp td:nth-child(2) { white-space: normal; color: var(--ink2); }
@@ -295,12 +293,6 @@ math[display="block"] { display: block math; margin: 0; text-align: left; }
 .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 4px; }
 .flow span { border: 1px solid var(--line); border-left: 3px solid var(--s1); padding: 5px 9px; font-size: 12px; background: var(--surface2); }
 .flow .ic { width: 16px; height: 16px; color: var(--ink2); }
-.dax { border: 1px solid var(--line); border-radius: 4px; margin-bottom: 10px; overflow: hidden; }
-.dax h5 { margin: 0; padding: 7px 10px; font-size: 12.5px; background: var(--surface2); display: flex; gap: 8px; align-items: center; }
-.dax h5 span { margin-left: auto; font-weight: 500; color: var(--ink2); font-size: 11px; }
-.dax p { margin: 0; padding: 7px 10px 0; font-size: 12px; color: var(--ink2); }
-.dax pre { margin: 0; padding: 7px 10px 9px; font: 12px/1.5 Consolas, 'Cascadia Mono', monospace; white-space: pre-wrap; color: var(--ink); }
-.dax.hl { border-color: var(--s1); box-shadow: 0 0 0 2px var(--hl); }
 .steps { margin: 0; padding-left: 18px; } .steps li { margin: 4px 0; }
 .link { display: flex; gap: 8px; align-items: center; background: var(--surface2); border-radius: 4px; padding: 10px; word-break: break-all; margin: 8px 0 12px; }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12px; }
