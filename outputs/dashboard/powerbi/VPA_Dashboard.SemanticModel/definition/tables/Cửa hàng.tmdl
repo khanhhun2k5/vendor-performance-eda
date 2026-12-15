@@ -1,0 +1,48 @@
+table 'Cửa hàng'
+	lineageTag: d830e312-8e64-5ee5-a9b4-4d2928899fb8
+
+	column 'Mã cửa hàng'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c1a2d0f9-dd43-54b8-9159-8ece65adc657
+		summarizeBy: none
+		sourceColumn: Mã cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cửa hàng'
+		dataType: string
+		lineageTag: 1eac069b-2d2c-5ba9-8d8b-ddb19165186a
+		summarizeBy: none
+		sourceColumn: Cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Thành phố'
+		dataType: string
+		lineageTag: c1c4e66c-b61e-501c-95ee-e5e0b82a49f8
+		summarizeBy: none
+		sourceColumn: Thành phố
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Thành phố › Cửa hàng'
+		lineageTag: 123e21c7-c8b8-512e-bdc0-ab98ec81767f
+
+		level 'Thành phố'
+			lineageTag: d0781249-b259-52ed-ba1e-6f033d3d02c1
+			column: 'Thành phố'
+
+		level 'Cửa hàng'
+			lineageTag: fa5eab94-f484-5e87-a2cb-9d5f54f6ae04
+			column: 'Cửa hàng'
+
+	partition 'Cửa hàng' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_cua_hang.parquet"))
+				in
+				    Source
+

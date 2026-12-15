@@ -1,0 +1,65 @@
+table 'Chọn chỉ số'
+	lineageTag: 097332a8-ceaa-5f24-9a0f-8fef209ab29f
+
+	column 'Chọn chỉ số'
+		dataType: string
+		lineageTag: c1c6cc36-1da0-5ab2-95ba-be2dd7abfe64
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Chọn chỉ số Thứ tự'
+
+		relatedColumnDetails
+			groupByColumn: 'Chọn chỉ số Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chọn chỉ số Fields'
+		dataType: string
+		isHidden
+		lineageTag: 15dc0f6a-8897-5f5f-a372-db86e8df83fd
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Chọn chỉ số Thứ tự'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chọn chỉ số Thứ tự'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f549b57d-c9e9-58b7-967d-c18031c22529
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Chọn chỉ số' = calculated
+		mode: import
+		source =
+				{
+				    ("Doanh thu", NAMEOF('Chỉ số'[Doanh thu]), 0),
+				    ("SL bán", NAMEOF('Chỉ số'[SL bán]), 1),
+				    ("Giá bán TB / chai", NAMEOF('Chỉ số'[Giá bán TB / chai]), 2),
+				    ("Tỷ trọng doanh thu", NAMEOF('Chỉ số'[Tỷ trọng doanh thu]), 3),
+				    ("Tiền mua", NAMEOF('Chỉ số'[Tiền mua]), 4),
+				    ("SL nhận", NAMEOF('Chỉ số'[SL nhận]), 5),
+				    ("Chênh lệch bán – mua", NAMEOF('Chỉ số'[Chênh lệch bán – mua]), 6),
+				    ("Biên bán – mua", NAMEOF('Chỉ số'[Biên bán – mua]), 7),
+				    ("Tỷ lệ bán / nhận", NAMEOF('Chỉ số'[Tỷ lệ bán / nhận]), 8),
+				    ("Tồn cuối kỳ", NAMEOF('Chỉ số'[Tồn cuối kỳ]), 9),
+				    ("Tồn bình quân", NAMEOF('Chỉ số'[Tồn bình quân]), 10),
+				    ("Vòng quay tồn (quy năm)", NAMEOF('Chỉ số'[Vòng quay tồn (quy năm)]), 11),
+				    ("Số ngày cung ứng", NAMEOF('Chỉ số'[Số ngày cung ứng]), 12),
+				    ("Thuế TTĐB", NAMEOF('Chỉ số'[Thuế TTĐB]), 13),
+				    ("Số PO", NAMEOF('Chỉ số'[Số PO]), 14),
+				    ("Lead time TB", NAMEOF('Chỉ số'[Lead time TB]), 15),
+				    ("Lead time P90", NAMEOF('Chỉ số'[Lead time P90]), 16),
+				    ("Phí VC / giá trị PO", NAMEOF('Chỉ số'[Phí VC / giá trị PO]), 17)
+				}
+

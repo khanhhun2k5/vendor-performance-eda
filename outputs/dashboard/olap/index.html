@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPA 2024 · Dashboard OLAP nhà cung cấp</title>
+<link rel="stylesheet" href="app.css?v=9">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="nav" aria-label="Menu chính">
+    <div class="brand"><div class="logo">◆</div><span>Vendor Performance<small>Chuỗi bán lẻ rượu · 2024</small></span></div>
+    <nav id="menu"></nav>
+    <button class="mini" id="btnMini" title="Thu gọn / mở rộng menu (phím M)">⇔</button>
+    <div class="foot" id="navFoot"></div>
+  </aside>
+
+  <header class="top">
+    <button class="ibtn" id="btnMenu" title="Ẩn / hiện menu (phím M)" aria-label="Menu">☰</button>
+    <h1 id="pgTitle"></h1><span class="kind" id="pgKind"></span>
+    <div class="chips" id="chips"></div>
+    <span class="sp"></span>
+    <button class="ibtn" id="btnFilt" title="Ẩn / hiện thanh lọc (phím F)">⛃ Bộ lọc <span class="b" id="fCount" hidden></span></button>
+    <button class="ibtn" id="btnReset" title="Xóa mọi bộ lọc (phím R)">↺</button>
+    <button class="ibtn" id="btnTheme" title="Sáng / tối (phím T)">◐</button>
+    <button class="ibtn" id="btnHelp" title="Hướng dẫn và phím tắt (phím ?)">?</button>
+  </header>
+
+  <section class="filt" id="filt" aria-label="Bộ lọc toàn cục"></section>
+
+  <main id="main">
+    <!-- 1. Tổng quan -->
+    <section class="page" id="pg-overview" style="grid-template-rows:auto minmax(380px,1fr)">
+      <div class="kpis" id="kpis"></div>
+      <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:12px;min-height:0">
+        <div class="card">
+          <header><h2 id="ovTitle">Phân tích nhanh</h2>
+            <div class="tools">
+              <select class="s" id="ovMeas" title="Chọn chỉ số (field parameter)"></select>
+              <select class="s" id="ovBy" title="Phân tích theo chiều"></select>
+              <select class="s" id="ovSplit" title="Tách chuỗi theo chiều thứ hai"></select>
+              <div class="seg" id="ovType"></div>
+              <select class="s" id="ovTop" title="Số hạng mục"></select>
+            </div>
+            <div class="sub" id="ovSub"></div></header>
+          <div class="body"><div class="chart" id="ovChart"></div></div>
+        </div>
+        <div class="card">
+          <header><h2 id="ovTblTitle">Bảng so sánh</h2>
+            <div class="tools"><button class="ibtn" id="ovCsv" title="Xuất CSV">⇩ CSV</button></div>
+            <div class="sub">Drill-across: mỗi cột lấy từ fact riêng, ghép theo chiều dùng chung · bấm tiêu đề để sắp xếp · bấm dòng để lọc</div></header>
+          <div class="body"><div class="tbl" id="ovTable"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Khám phá OLAP -->
+    <section class="page olap" id="pg-olap">
+      <div class="card fields">
+        <header><h2>Trường dữ liệu</h2><div class="sub">Kéo vào ô bên phải, hoặc bấm để chọn vị trí</div></header>
+        <div class="body"><input id="fldSearch" placeholder="Tìm chiều hoặc chỉ số…"><div id="fldList"></div></div>
+      </div>
+      <div class="card">
+        <header><h2>Khối phân tích</h2>
+          <div class="tools">
+            <select class="s" id="preset" style="max-width:330px" title="Câu hỏi mẫu"></select>
+          </div></header>
+        <div class="zones" id="zones"></div>
+        <div class="ptool" id="ptool"></div>
+      </div>
+      <div class="card">
+        <div class="body" style="padding-top:10px;gap:10px">
+          <div class="tbl pivot" id="pivot" style="max-height:52vh"></div>
+          <div class="ptool" style="padding:0" id="pchartTool"></div>
+          <div class="chart" id="pchart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Đơn mua -->
+    <section class="page" id="pg-po" style="grid-template-rows:auto minmax(300px,1fr) minmax(280px,1fr);min-height:940px">
+      <div class="kpis" id="poKpis" style="grid-template-columns:repeat(6,1fr)"></div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;min-height:0">
+        <div class="card"><header><h2>Chu trình đơn mua qua 4 mốc</h2>
+          <div class="tools"><select class="s" id="poBy" title="Phân tích theo"></select><select class="s" id="poRole" title="Vai trò của ngày khi lọc theo Tháng/Quý"></select><select class="s" id="poTop"></select></div>
+          <div class="sub">Accumulating snapshot: mỗi PO một dòng, cập nhật khi qua từng mốc · số ngày trung bình của mỗi chặng · bấm thanh để lọc</div></header>
+          <div class="body"><div class="chart" id="poPipe"></div></div></div>
+        <div class="card"><header><h2 id="poHistTitle">Phân phối</h2>
+          <div class="tools"><select class="s" id="poLag"></select></div>
+          <div class="sub">Đường đứt: trung vị (P50) và P90 · bấm cột để xem các PO trong khoảng đó</div></header>
+          <div class="body"><div class="chart" id="poHist"></div></div></div>
+      </div>
+      <div class="card"><header><h2>Danh sách đơn mua</h2>
+        <div class="tools"><input class="s" id="poSearch" placeholder="Tìm số PO hoặc NCC…" style="width:210px;padding:5px 8px"><button class="ibtn" id="poCsv">⇩ CSV</button></div>
+        <div class="sub" id="poTblSub"></div></header>
+        <div class="body"><div class="tbl" id="poTable"></div></div></div>
+    </section>
+
+    <!-- 4. Tồn kho -->
+    <section class="page" id="pg-inv" style="grid-template-rows:auto minmax(280px,0.9fr) minmax(300px,1fr);min-height:900px">
+      <div class="note" id="invNote"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0">
+        <div class="card"><header><h2>Cân đối tồn kho</h2><div class="sub">Tồn đầu + nhận − bán = tồn cuối (đơn vị chai) · tồn là số dư tại một thời điểm, không cộng qua thời gian</div></header>
+          <div class="body"><div class="chart" id="invWf"></div></div></div>
+        <div class="card"><header><h2 id="invBarTitle">Tồn đầu và tồn cuối</h2>
+          <div class="tools"><select class="s" id="invMeas"></select></div>
+          <div class="sub">Chiều “Ảnh tồn kho” đặt thành chuỗi · đổi chiều phân tích ở bảng dưới</div></header>
+          <div class="body"><div class="chart" id="invBar"></div></div></div>
+      </div>
+      <div class="card"><header><h2>Hiệu quả tồn kho</h2>
+        <div class="tools"><select class="s" id="invBy"></select><button class="ibtn" id="invCsv">⇩ CSV</button></div>
+        <div class="sub">Vòng quay = SL bán ÷ tồn bình quân · Số ngày cung ứng = tồn cuối ÷ SL bán bình quân/ngày (Kimball ch.4) · bấm dòng để lọc hoặc drill-down</div></header>
+        <div class="body"><div class="tbl" id="invTable"></div></div></div>
+    </section>
+
+    <!-- 5. Ma trận bus & chất lượng -->
+    <section class="page" id="pg-bus" style="grid-template-rows:auto minmax(300px,1fr)">
+      <div class="card"><header><h2>Ma trận bus của kho dữ liệu</h2><div class="sub">Hàng = quy trình nghiệp vụ (một fact table) · cột = chiều dùng chung · bấm ✓ để mở phân tích tương ứng trong trang OLAP</div></header>
+        <div class="body"><div class="tbl" id="bus" style="height:auto"></div></div></div>
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;min-height:0">
+        <div class="card"><header><h2>Nhật ký kiểm tra chất lượng</h2><div class="tools"><div class="seg" id="dqSeg"></div></div></header>
+          <div class="body"><div class="tbl" id="dq"></div></div></div>
+        <div class="card"><header><h2>Lịch phủ dữ liệu 2024</h2><div class="sub">Ngày không có dòng bán bị tô đỏ, không vẽ thành doanh thu 0</div></header>
+          <div class="body"><div class="chart" id="cal"></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stat" id="stat"></footer>
+</div>
+
+<div class="ctx" id="ctx"></div>
+<div class="modal" id="modal"><div class="box"><header><h3 id="mTitle"></h3><span class="sp"></span><span id="mTools"></span><button class="ibtn" id="mClose" title="Đóng (Esc)">✕</button></header><div id="mBody"></div></div></div>
+
+<script src="data.js"></script>
+<script src="engine.js?v=9"></script>
+<script src="charts.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

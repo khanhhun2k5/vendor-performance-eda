@@ -1,0 +1,70 @@
+relationship dca3d29d-eff4-525a-b141-d54c833ce54b
+	fromColumn: 'Bán hàng'.'Tháng'
+	toColumn: 'Lịch'.'Ngày'
+
+relationship b6a2923b-686a-54ad-8973-9477248f38d2
+	fromColumn: 'Bán hàng'.'Mã cửa hàng'
+	toColumn: 'Cửa hàng'.'Mã cửa hàng'
+
+relationship 9c730c94-2cf6-595a-ba13-3ed823137f5f
+	fromColumn: 'Bán hàng'.'Mã SP'
+	toColumn: 'Sản phẩm'.'Mã SP'
+
+relationship 285a6d13-e43a-5560-8018-1f00f3dd7067
+	fromColumn: 'Bán hàng'.'Mã NCC'
+	toColumn: 'Nhà cung cấp'.'Mã NCC'
+
+relationship 8a49d3ab-ffaf-5509-9e91-306fb61336b9
+	fromColumn: 'Nhận hàng'.'Tháng nhận'
+	toColumn: 'Lịch'.'Ngày'
+
+relationship 70bab7e0-5cf3-5712-a8be-1493f148f913
+	fromColumn: 'Nhận hàng'.'Mã cửa hàng'
+	toColumn: 'Cửa hàng'.'Mã cửa hàng'
+
+relationship d8cd31d7-2495-5fa6-8e52-39a5d2cfd1cd
+	fromColumn: 'Nhận hàng'.'Mã SP'
+	toColumn: 'Sản phẩm'.'Mã SP'
+
+relationship 35269529-dbcb-558b-a347-66445ad6d872
+	fromColumn: 'Nhận hàng'.'Mã NCC'
+	toColumn: 'Nhà cung cấp'.'Mã NCC'
+
+relationship 650f1ca7-2011-52be-8a7b-3a242cef9387
+	fromColumn: 'Tồn kho'.'Mã ảnh'
+	toColumn: 'Ảnh tồn'.'Mã ảnh'
+
+relationship 899a6fca-7627-5411-8df4-c86e2b000ffc
+	fromColumn: 'Tồn kho'.'Mã cửa hàng'
+	toColumn: 'Cửa hàng'.'Mã cửa hàng'
+
+relationship 763b813a-cb4f-561d-818f-3e4e651a16b1
+	fromColumn: 'Tồn kho'.'Mã SP'
+	toColumn: 'Sản phẩm'.'Mã SP'
+
+relationship 8404c854-73f6-57e5-a7e6-35cee3d27b05
+	fromColumn: 'Tồn kho'.'Mã NCC'
+	toColumn: 'Nhà cung cấp'.'Mã NCC'
+
+relationship 81d23582-a91e-5bf0-a32e-947e1182ab89
+	fromColumn: 'Đơn mua'.'Mã NCC'
+	toColumn: 'Nhà cung cấp'.'Mã NCC'
+
+relationship 85e1bc35-867f-5b2b-a919-cbca97fb7c03
+	fromColumn: 'Đơn mua'.'Ngày đặt'
+	toColumn: 'Lịch'.'Ngày'
+
+relationship 331ba9d6-6104-52f0-8611-5f021724f971
+	isActive: false
+	fromColumn: 'Đơn mua'.'Ngày nhận đủ'
+	toColumn: 'Lịch'.'Ngày'
+
+relationship cfec709d-a47a-5014-9b92-e8b49fc60f2e
+	isActive: false
+	fromColumn: 'Đơn mua'.'Ngày hóa đơn'
+	toColumn: 'Lịch'.'Ngày'
+
+relationship f52b88a2-126c-54a2-bdc5-291f98c7c9d9
+	isActive: false
+	fromColumn: 'Đơn mua'.'Ngày thanh toán'
+	toColumn: 'Lịch'.'Ngày'

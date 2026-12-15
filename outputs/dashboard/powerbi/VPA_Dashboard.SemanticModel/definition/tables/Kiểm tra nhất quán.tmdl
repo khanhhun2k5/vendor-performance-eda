@@ -1,0 +1,89 @@
+table 'Kiểm tra nhất quán'
+	lineageTag: 61f252a5-1f04-59ac-a58a-3328a9bef314
+
+	column 'Nhóm kiểm tra'
+		dataType: string
+		lineageTag: 69d9078c-7cf4-51b9-ab87-a2272ffa7425
+		summarizeBy: none
+		sourceColumn: Nhóm kiểm tra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kiểm tra'
+		dataType: string
+		lineageTag: ab4cc4a7-22e0-57ba-9cab-44021de41ea8
+		summarizeBy: none
+		sourceColumn: Kiểm tra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bảng'
+		dataType: string
+		lineageTag: 65edcab2-70f1-563e-9c06-2ecc138c6d82
+		summarizeBy: none
+		sourceColumn: Bảng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mức độ'
+		dataType: string
+		lineageTag: 3b967473-c62c-5706-a3b3-a73bf25f1f1d
+		summarizeBy: none
+		sourceColumn: Mức độ
+		sortByColumn: 'Thứ tự mức độ'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bị ảnh hưởng'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4aaf2298-658c-5c5a-810c-0014d2ed1540
+		summarizeBy: sum
+		sourceColumn: Bị ảnh hưởng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tổng số dòng'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e7544ce-7a94-5b70-a003-a76dc88f03e7
+		summarizeBy: sum
+		sourceColumn: Tổng số dòng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tỷ lệ'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1c28e5e5-43fe-5736-9aa3-ce7c4cffb6cc
+		summarizeBy: none
+		sourceColumn: Tỷ lệ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ghi chú'
+		dataType: string
+		lineageTag: 9a723271-2bc3-5a91-87fa-bbfe09b15aa2
+		summarizeBy: none
+		sourceColumn: Ghi chú
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Thứ tự mức độ'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a816691-875a-57f2-b12b-36a69f67617a
+		summarizeBy: none
+		sourceColumn: Thứ tự mức độ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Kiểm tra nhất quán' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dq_kiem_tra.parquet"))
+				in
+				    Source
+
