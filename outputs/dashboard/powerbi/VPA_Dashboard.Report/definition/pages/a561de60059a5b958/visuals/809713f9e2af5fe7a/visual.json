@@ -37,25 +37,11 @@
                       "Entity": "Chỉ số"
                     }
                   },
-                  "Property": "Tiền mua"
+                  "Property": "Tăng trưởng QoQ"
                 }
               },
-              "queryRef": "Chỉ số.Tiền mua",
-              "nativeQueryRef": "Tiền mua"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Chỉ số"
-                    }
-                  },
-                  "Property": "Chênh lệch bán – mua"
-                }
-              },
-              "queryRef": "Chỉ số.Chênh lệch bán – mua",
-              "nativeQueryRef": "Chênh lệch bán – mua"
+              "queryRef": "Chỉ số.Tăng trưởng QoQ",
+              "nativeQueryRef": "Tăng trưởng QoQ"
             },
             {
               "field": {
@@ -93,11 +79,25 @@
                       "Entity": "Chỉ số"
                     }
                   },
-                  "Property": "Lead time TB"
+                  "Property": "Lead time P90"
                 }
               },
-              "queryRef": "Chỉ số.Lead time TB",
-              "nativeQueryRef": "Lead time TB"
+              "queryRef": "Chỉ số.Lead time P90",
+              "nativeQueryRef": "Lead time P90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chỉ số"
+                    }
+                  },
+                  "Property": "Số NCC cảnh báo"
+                }
+              },
+              "queryRef": "Chỉ số.Số NCC cảnh báo",
+              "nativeQueryRef": "Số NCC cảnh báo"
             }
           ]
         }

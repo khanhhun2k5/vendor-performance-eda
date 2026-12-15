@@ -347,6 +347,34 @@ MEASURES = [
     ("6 Role-playing date", "Số PO theo ngày hóa đơn", f"CALCULATE([Số PO], USERELATIONSHIP({S('Đơn mua', 'Ngày hóa đơn')}, {S('Lịch', 'Ngày')}))", "#,0"),
     ("6 Role-playing date", "Số PO theo ngày thanh toán", f"CALCULATE([Số PO], USERELATIONSHIP({S('Đơn mua', 'Ngày thanh toán')}, {S('Lịch', 'Ngày')}))", "#,0"),
     ("7 Chất lượng dữ liệu", "Số kiểm tra", "COUNTROWS('Kiểm tra nhất quán')", "0"),
+    # Tăng trưởng (time intelligence trên bảng Lịch đã đánh dấu Date table)
+    # Neo vào quý cuối có doanh thu trong ngữ cảnh: chọn Q3 → Q3 so Q2; cả năm → Q4 so Q3 (giống bản web)
+    ("8 Tăng trưởng", "Khóa quý neo", f"MAXX(FILTER(VALUES({S('Lịch', 'Khóa quý')}), NOT ISBLANK([Doanh thu])), {S('Lịch', 'Khóa quý')})", "0"),
+    ("8 Tăng trưởng", "Doanh thu quý neo",
+     f"VAR k = [Khóa quý neo] RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), {S('Lịch', 'Khóa quý')} = k))", "#,0"),
+    ("8 Tăng trưởng", "Doanh thu quý trước",
+     f"VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) "
+     f"RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), {S('Lịch', 'Khóa quý')} = kp))", "#,0"),
+    ("8 Tăng trưởng", "Tăng trưởng QoQ", "DIVIDE([Doanh thu quý neo] - [Doanh thu quý trước], [Doanh thu quý trước])", "+0.0%;-0.0%;0.0%"),
+    ("8 Tăng trưởng", "Doanh thu tháng trước", f"CALCULATE([Doanh thu], DATEADD({S('Lịch', 'Ngày')}, -1, MONTH))", "#,0"),
+    ("8 Tăng trưởng", "Tăng trưởng MoM", "DIVIDE([Doanh thu] - [Doanh thu tháng trước], [Doanh thu tháng trước])", "+0.0%;-0.0%;0.0%"),
+    ("8 Tăng trưởng", "Δ Biên so quý trước",
+     f"VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) "
+     f"VAR a = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), {S('Lịch', 'Khóa quý')} = k) "
+     f"VAR b = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), {S('Lịch', 'Khóa quý')} = kp) "
+     "RETURN IF(NOT ISBLANK(k) && NOT ISBLANK(b), a - b)", "+0.0%;-0.0%;0.0%"),
+    # Cảnh báo — ngưỡng giống bản web (app.js: TH)
+    ("9 Cảnh báo", "Mức biên", "SWITCH(TRUE(), ISBLANK([Biên bán – mua]), BLANK(), [Biên bán – mua] < 0.20, 2, [Biên bán – mua] < 0.25, 1, 0)", "0"),
+    ("9 Cảnh báo", "Mức tồn", "SWITCH(TRUE(), ISBLANK([Số ngày cung ứng]), BLANK(), [Số ngày cung ứng] > 100, 2, [Số ngày cung ứng] > 75, 1, 0)", "0"),
+    ("9 Cảnh báo", "Mức giao hàng", "SWITCH(TRUE(), ISBLANK([Lead time P90]), BLANK(), [Lead time P90] >= 16, 2, [Lead time P90] > 14, 1, 0)", "0"),
+    ("9 Cảnh báo", "Mức cảnh báo NCC", "MAX(MAX([Mức biên], [Mức tồn]), [Mức giao hàng])", "0"),
+    ("9 Cảnh báo", "Số NCC cảnh báo",
+     f"COUNTROWS(FILTER(CALCULATETABLE(VALUES({S('Nhà cung cấp', 'Nhà cung cấp')}), KEEPFILTERS(LEFT({S('Nhà cung cấp', 'Nhóm NCC')}, 1) IN {{\"A\", \"B\"}})), [Mức cảnh báo NCC] = 2)) + 0", "0"),
+    # Định dạng có điều kiện theo giá trị trường (Format ▸ Conditional formatting ▸ Field value)
+    ("10 Định dạng có điều kiện", "Màu biên", 'SWITCH([Mức biên], 2, "#DC3C3D", 1, "#B77D00", 0, "#0A8A1E")', "General"),
+    ("10 Định dạng có điều kiện", "Màu cảnh báo", 'SWITCH([Mức cảnh báo NCC], 2, "#DC3C3D", 1, "#FBB315", 0, "#0AAC23")', "General"),
+    ("10 Định dạng có điều kiện", "Nhãn tăng trưởng",
+     'VAR g = [Tăng trưởng QoQ] RETURN IF(ISBLANK(g), BLANK(), IF(g >= 0, "▲ ", "▼ ") & FORMAT(ABS(g), "0.0%"))', "General"),
 ]
 # Chống "tổng toàn bộ lặp lại" khi lọc/đặt trục theo chiều mà fact không có (Kimball: drill-across chỉ qua chiều conformed chung)
 # - Đơn mua chỉ nối NCC + Lịch → BLANK khi Sản phẩm/Cửa hàng đang lọc hoặc ở trục
@@ -591,14 +619,16 @@ def build_pages() -> list[Page]:
 
     # ---------------- Trang 1: Tổng quan
     std_slicers(ov)
-    cards(ov, 188, 134, 1084, 86, ["Doanh thu", "Tiền mua", "Chênh lệch bán – mua", "Biên bán – mua", "Vòng quay tồn (quy năm)", "Lead time TB"])
+    cards(ov, 188, 134, 1084, 86, ["Doanh thu", "Tăng trưởng QoQ", "Biên bán – mua", "Vòng quay tồn (quy năm)", "Lead time P90", "Số NCC cảnh báo"])
     slicer(ov, 188, 228, 300, 76, F("c", "Chọn chỉ số", "Chọn chỉ số"), "Chỉ số (field parameter)", single=True, default=[ref(MT, "Doanh thu")])
     slicer(ov, 496, 228, 300, 76, F("c", "Chọn chiều", "Chọn chiều"), "Phân tích theo chiều", single=True, default=[ref("Nhà cung cấp", "Nhóm NCC")])
     ov.add("clusteredBarChart", 188, 312, 608, 400, query={"Category": FP("Chọn chiều", ["Nhóm NCC"]), "Y": FP("Chọn chỉ số", ["Doanh thu"])},
            title="Chỉ số đã chọn theo chiều đã chọn")
     ov.add("pivotTable", 804, 228, 468, 484, title="So sánh drill-across theo nhà cung cấp (⊕ để drill Nhóm NCC → NCC)",
            query={"Rows": [F("h", "Nhà cung cấp", "Nhóm NCC › NCC", "Nhóm NCC"), F("h", "Nhà cung cấp", "Nhóm NCC › NCC", "Nhà cung cấp")],
-                  "Values": [M(m) for m in ["Doanh thu", "Tiền mua", "Biên bán – mua", "Tỷ lệ bán / nhận", "Vòng quay tồn (quy năm)", "Tồn cuối kỳ", "Lead time TB"]]})
+                  "Values": [M(m) for m in ["Doanh thu", "Tiền mua", "Biên bán – mua", "Tỷ lệ bán / nhận", "Vòng quay tồn (quy năm)", "Tồn cuối kỳ", "Lead time TB"]]},
+           objects={"values": [{"properties": {"fontColor": {"solid": {"color": {"expr": {"Measure": {"Expression": {"SourceRef": {"Entity": MT}}, "Property": "Màu biên"}}}}}},
+                                "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": f"{MT}.Biên bán – mua"}}]})
 
     # ---------------- Trang 2: Khám phá OLAP
     slicer(olap, 188, 50, 200, 250, F("c", "Chiều hàng", "Chiều hàng"), "Chiều hàng (chọn nhiều = lồng cấp)", mode="VerticalList",

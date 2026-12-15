@@ -1,816 +1,548 @@
-/* Giao diện dashboard OLAP VPA 2024: menu, bộ lọc toàn cục, 5 trang, pivot kéo-thả, menu ngữ cảnh. */
+/* VPA 2024 · Dashboard hiệu quả nhà cung cấp.
+ * Một mục tiêu phân tích: "NCC nào nên ưu tiên, NCC nào cần xử lý?"
+ * 5 dashboard / 5 loại: Thống kê · Dòng thời gian · OLAP · Vận hành · Địa lý.
+ * Dữ liệu: engine.js (cube Kimball, drill-across, semi-additive). Biểu đồ: viz.js.
+ */
 'use strict';
 (() => {
-  const { ATTR, FACT, MEAS, MEAS_BY, HIER, PO, P, PO_ROLE_LABEL, evaluate, query, ignoredFilters, drillThrough, decodeKey, encodeKey, lastStats, quant } = VPA;
-  const { nf, compact } = Charts;
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const TIME_ATTRS = ['q', 'm', 'om', 'rm', 'im', 'pm', 't'];
-  const fmtM = (m, v) => v == null ? '—' : nf(v, m.dec ?? 0) + (m.unit === '%' ? '%' : '');
-  const unitOf = m => m.unit === '%' ? '' : m.unit;
+  const E = VPA, { ATTR, VEND, STORE, CITIES, P } = E;
+  const ABC = E.D.dim.vendor_abc;
+  const $ = s => document.querySelector(s);
+  const esc = V.esc, nf = V.nf, cv = V.cv;
+  const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+  const fillIcons = root => root.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ic(e.dataset.ic); });
+  const PUBLIC_URL = window.VPA_PUBLIC_URL || '';
 
-  // ================================================================ trạng thái
-  const LS = k => { try { return JSON.parse(localStorage.getItem('vpa.' + k)); } catch { return null; } };
-  const save = (k, v) => { try { localStorage.setItem('vpa.' + k, JSON.stringify(v)); } catch { } };
+  // ------------------------------------------------------------ tên dễ đọc (dữ liệu gốc viết HOA toàn bộ)
+  const KEEP = new Set(['USA', 'LLC', 'LLP', 'LTD', 'US', 'NA', 'II', 'III', 'MHW', 'DBA', 'CO', 'SA', 'NV']);
+  const title = s => String(s).trim().split(/\s+/).map(w => KEEP.has(w.replace(/[.,]/g, '')) ? w : w.toLowerCase().replace(/(^|[-&(/'.])(\p{L})/gu, (a, b, c) => b + c.toUpperCase())).join(' ');
+  const VN = VEND.map(v => title(v[1]));
+  const vName = v => v === 255 ? 'Chưa rõ NCC' : VN[v];
+  const vShort = v => vName(v).replace(/\b(Inc|Corp|Co|Llc|LLC|LLP|Company|Companies|USA|Ltd|Brands?|North America|Group)\b\.?/g, '').replace(/[,\s&]+$/, '').split(' ').slice(0, 2).join(' ');
+  const cityName = k => title(CITIES[k]);
+  const storeName = s => `Cửa hàng ${STORE[s][0]}, ${title(STORE[s][1])}`;
+  const ABCN = ['A', 'B', 'C'], ABCC = () => [cv('s1'), cv('s2'), cv('s3')];
+
+  // ------------------------------------------------------------ trạng thái (định dạng có điều kiện; ngưỡng ghi trong DAX)
+  const TH = { mg: { warn: 25, crit: 20, lab: 'Biên thấp' }, dos: { warn: 75, crit: 100, lab: 'Tồn lâu' }, pp90: { warn: 14, crit: 16, lab: 'Giao chậm' } };
+  function level(id, v) {
+    if (v == null) return 0;
+    const t = TH[id];
+    return id === 'mg' ? (v < t.crit ? 2 : v < t.warn ? 1 : 0) : id === 'pp90' ? (v >= t.crit ? 2 : v > t.warn ? 1 : 0) : (v > t.crit ? 2 : v > t.warn ? 1 : 0);
+  }
+  const LV = ['ok', 'warn', 'crit'], LVL = ['Ổn', 'Theo dõi', 'Cần xử lý'];
+  const stHTML = (l, label = LVL[l]) => `<span class="st ${LV[l]}">${ic(LV[l])}${label ? esc(label) : ''}</span>`;
+
+  // ------------------------------------------------------------ trạng thái ứng dụng
+  const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('vpa2.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('vpa2.' + k, JSON.stringify(v)); } catch { /* chế độ riêng tư */ } } };
   const S = {
-    page: 'overview', filters: {}, theme: LS('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-    nav: LS('nav') || 'full', filt: LS('filt') ?? true,
-    ov: { meas: 'sd', by: 'm', split: '', type: 'col', top: 12, sort: { id: 'sd', dir: -1 } },
-    pv: { rows: ['abc'], cols: ['q'], vals: ['sd', 'mg'], pf: {}, show: 'value', heat: true, totals: true, top: 0, sort: null, chart: 'col', chartMeas: 'sd', crumbs: [] },
-    po: { by: 'v', lag: 'lead', top: 12, search: '', sort: { k: 'lead', dir: -1 }, binFilter: null },
-    inv: { by: 'city', meas: 'iq', sort: { id: 'iq1', dir: -1 } },
-    dq: 'all',
+    page: 'overview', q: null, c: null, abc: null, v: null, s: null, m: null, city: null,
+    olap: { rows: 'abc', cols: 'q', meas: 'mg', slice: {}, stack: [], view: 'table', preset: 0 },
+    geo: 'sd', alertOnly: true, opsSort: null, rot: { x: -22, y: -36 },
   };
+  function F(o = {}) {
+    const f = {}, add = (k, v) => { if (v != null) f[k] = new Set([v]); };
+    if (!o.noTime) { add('q', S.q); add('m', S.m); }
+    add('c', S.c); add('abc', S.abc); add('v', S.v); add('city', S.city);
+    if (!o.noStore) add('s', S.s);
+    return f;
+  }
+  function merge(a, b) { const f = { ...a }; for (const k in b) f[k] = f[k] ? new Set([...f[k]].filter(x => b[k].has(x))) : b[k]; return f; }
+  const totals = (f, ids) => { const r = E.evaluate([], ids, f); return Object.fromEntries(ids.map(id => [id, r.value(0, id).v ?? null])); };
+
+  // ------------------------------------------------------------ bảng NCC dùng chung (drill-across 4 fact theo chiều NCC)
+  const MV = ['sd', 'rd', 'mg', 'turn', 'dos', 'pp90', 'plead', 'pn', 'iq1'];
+  const poBlocked = f => ['c', 'b', 'city', 's'].filter(a => f[a]); // fact Đơn mua không có các chiều này
+  const PO_NOTE = 'Đơn mua không có chiều nhóm hàng / cửa hàng';
+  function vendorRows(f) {
+    const R = E.evaluate(['v'], MV, f), noPO = poBlocked(f).length > 0;
+    return R.keys.filter(k => k !== 255).map(k => {
+      const r = { v: k, name: vName(k), abc: ABC[k] };
+      for (const m of MV) r[m] = R.value(k, m).v ?? null;
+      if (noPO) r.pp90 = r.plead = r.pn = null;
+      r.L = { mg: level('mg', r.mg), dos: level('dos', r.dos), pp90: level('pp90', r.pp90) };
+      r.level = Math.max(r.L.mg, r.L.dos, r.L.pp90);
+      r.issues = Object.keys(r.L).filter(k2 => r.L[k2]).map(k2 => TH[k2].lab);
+      return r;
+    }).filter(r => r.sd > 0);
+  }
+  const watched = r => r.abc <= 1; // cảnh báo chỉ xét NCC nhóm A–B (95% doanh thu)
+
+  // ------------------------------------------------------------ danh mục dashboard (thống kê số lượng theo loại)
   const PAGES = [
-    { id: 'overview', ic: '◎', label: 'Tổng quan', kind: 'Chiến lược', sec: 'Theo dõi' },
-    { id: 'olap', ic: '⊞', label: 'Khám phá OLAP', kind: 'Phân tích · tự phục vụ', sec: 'Phân tích' },
-    { id: 'po', ic: '⇄', label: 'Đơn mua & giao nhận', kind: 'Tác nghiệp · accumulating snapshot' },
-    { id: 'inv', ic: '▦', label: 'Tồn kho', kind: 'Tác nghiệp · periodic snapshot' },
-    { id: 'bus', ic: '✓', label: 'Ma trận bus & chất lượng', kind: 'Quản trị dữ liệu', sec: 'Kho dữ liệu' },
+    { id: 'overview', title: 'Tổng quan', tab: 'Tổng quan', type: 'Thống kê', icon: 'overview', visuals: 8, render: pgOverview },
+    { id: 'trend', title: 'Xu hướng', tab: 'Xu hướng', type: 'Dòng thời gian', icon: 'trend', visuals: 4, render: pgTrend },
+    { id: 'olap', title: 'Khám phá OLAP', tab: 'OLAP', type: 'OLAP', icon: 'cube', visuals: 3, render: pgOlap },
+    { id: 'ops', title: 'Vận hành', tab: 'Vận hành', type: 'Vận hành', icon: 'truck', visuals: 4, render: pgOps },
+    { id: 'geo', title: 'Bản đồ cửa hàng', tab: 'Bản đồ', type: 'Địa lý', icon: 'map', visuals: 3, render: pgGeo },
+  ];
+  const CHART_TYPES = ['Thẻ KPI', 'Sparkline', 'Bong bóng', 'Donut', 'Thanh ngang', 'Đường/vùng', 'Cột phân kỳ', 'Đường + ngưỡng', 'Bảng điều kiện', 'Khối 3D', 'Pivot nhiệt', 'Cột nhóm', 'Quy trình', 'Histogram', 'Waterfall', 'Bản đồ lục giác', 'Treemap'];
+  const SLICERS = 4;
+
+  // ------------------------------------------------------------ DAX (đồng bộ với outputs/dashboard/powerbi/build_powerbi.py)
+  const DAX = [
+    ['Doanh thu', 'Bán hàng', "SUM('Bán hàng'[Doanh thu (USD)])"],
+    ['Biên bán – mua', 'Drill-across', 'DIVIDE([Doanh thu] - [Tiền mua], [Doanh thu])'],
+    ['Vòng quay tồn (quy năm)', 'Drill-across', 'DIVIDE([SL bán] * DIVIDE(366, [Số ngày kỳ phân tích]), [Tồn bình quân])'],
+    ['Số ngày cung ứng', 'Drill-across', 'DIVIDE([Tồn cuối kỳ], DIVIDE([SL bán], [Số ngày kỳ phân tích]))'],
+    ['Lead time P90', 'Đơn mua', "IF([Số PO] > 0, PERCENTILEX.INC('Đơn mua', 'Đơn mua'[Lead (ngày)], 0.9))"],
+    ['Khóa quý neo', 'Tăng trưởng', "-- quý cuối có doanh thu: chọn Q3 → Q3; cả năm → Q4\nMAXX(FILTER(VALUES('Lịch'[Khóa quý]), NOT ISBLANK([Doanh thu])), 'Lịch'[Khóa quý])"],
+    ['Doanh thu quý trước', 'Tăng trưởng', "VAR k = [Khóa quý neo]\nVAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1)   -- 20241 → 20234\nRETURN IF(NOT ISBLANK(k),\n    CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp))"],
+    ['Tăng trưởng QoQ', 'Tăng trưởng', 'DIVIDE([Doanh thu quý neo] - [Doanh thu quý trước], [Doanh thu quý trước])'],
+    ['Doanh thu tháng trước', 'Tăng trưởng', "CALCULATE([Doanh thu], DATEADD('Lịch'[Ngày], -1, MONTH))"],
+    ['Tăng trưởng MoM', 'Tăng trưởng', 'DIVIDE([Doanh thu] - [Doanh thu tháng trước], [Doanh thu tháng trước])'],
+    ['Δ Biên so quý trước', 'Tăng trưởng', "VAR k = [Khóa quý neo]\nVAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1)\nVAR a = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k)\nVAR b = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp)\nRETURN IF(NOT ISBLANK(k) && NOT ISBLANK(b), a - b)"],
+    ['Mức biên', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Biên bán – mua]), BLANK(),\n    [Biên bán – mua] < 0.20, 2,   -- cần xử lý\n    [Biên bán – mua] < 0.25, 1,   -- theo dõi\n    0)'],
+    ['Mức tồn', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Số ngày cung ứng]), BLANK(),\n    [Số ngày cung ứng] > 100, 2,\n    [Số ngày cung ứng] > 75, 1,\n    0)'],
+    ['Mức giao hàng', 'Cảnh báo', 'SWITCH(TRUE(), ISBLANK([Lead time P90]), BLANK(),\n    [Lead time P90] >= 16, 2,\n    [Lead time P90] > 14, 1,\n    0)'],
+    ['Mức cảnh báo NCC', 'Cảnh báo', 'MAX(MAX([Mức biên], [Mức tồn]), [Mức giao hàng])'],
+    ['Số NCC cảnh báo', 'Cảnh báo', "COUNTROWS(FILTER(\n    CALCULATETABLE(VALUES('Nhà cung cấp'[Nhà cung cấp]),\n        KEEPFILTERS(LEFT('Nhà cung cấp'[Nhóm NCC], 1) IN {\"A\", \"B\"})),\n    [Mức cảnh báo NCC] = 2)) + 0"],
+    ['Màu biên', 'Định dạng có điều kiện', 'SWITCH([Mức biên], 2, "#DC3C3D", 1, "#B77D00", 0, "#0A8A1E")'],
+    ['Màu cảnh báo', 'Định dạng có điều kiện', 'SWITCH([Mức cảnh báo NCC], 2, "#DC3C3D", 1, "#FBB315", 0, "#0AAC23")'],
+    ['Nhãn tăng trưởng', 'Định dạng có điều kiện', 'VAR g = [Tăng trưởng QoQ]\nRETURN IF(ISBLANK(g), BLANK(), IF(g >= 0, "▲ ", "▼ ") & FORMAT(ABS(g), "0.0%"))'],
   ];
 
-  // ================================================================ bộ lọc toàn cục (slice & dice)
-  const filters = () => S.filters;
-  function merged(...more) {
-    const out = {};
-    for (const src of [S.filters, ...more]) for (const a in src) {
-      const set = src[a]; if (!set || !set.size) continue;
-      out[a] = out[a] ? new Set([...out[a]].filter(k => set.has(k))) : new Set(set);
-    }
-    return out;
+  // ============================================================ khung: menu, slicer, chip
+  function renderMenu() {
+    const pg = PAGES.find(p => p.id === S.page);
+    $('#menu').innerHTML = PAGES.map((p, i) => `<button class="mi${p.id === S.page ? ' on' : ''}" data-pg="${p.id}" title="${esc(p.title)} (${i + 1})"><span class="mic">${ic(p.icon)}</span><b>${esc(p.title)}</b><small>${esc(p.type)}</small></button>`).join('');
+    $('#tabbar').innerHTML = PAGES.map(p => `<button class="${p.id === S.page ? 'on' : ''}" data-pg="${p.id}">${ic(p.icon)}<span>${esc(p.tab)}</span></button>`).join('');
+    const types = [...new Set(PAGES.map(p => p.type))], maxV = Math.max(...PAGES.map(p => p.visuals));
+    $('#census').innerHTML = `<h4><span>Bộ dashboard</span><b>${PAGES.length}</b></h4>` +
+      types.map(t => { const ps = PAGES.filter(p => p.type === t), v = ps.reduce((a, p) => a + p.visuals, 0); return `<div class="cr"><span>${esc(t)}</span><i class="cbar" style="width:${Math.round(v / maxV * 46)}px"></i><span>${ps.length} · ${v} visual</span></div>`; }).join('') +
+      `<div class="tot"><span>${PAGES.reduce((a, p) => a + p.visuals, 0)} visual</span><span>${CHART_TYPES.length} loại biểu đồ</span><span>${SLICERS} slicer</span></div>`;
+    $('#pgTitle').textContent = pg.title; $('#pgKind').textContent = pg.type; $('#pgIcon').innerHTML = ic(pg.icon);
+    document.title = `${pg.title} · VPA 2024`;
   }
-  function setFilter(a, keys) { if (!keys || !keys.length) delete S.filters[a]; else S.filters[a] = new Set(keys); render(); }
-  function toggleFilter(a, k) {
-    const s = new Set(S.filters[a] || []);
-    s.has(k) ? s.delete(k) : s.add(k);
-    setFilter(a, [...s]);
-  }
-  const memberLabel = (a, k) => ATTR[a].lab(k);
-
-  // ================================================================ khung: menu, theme, phím tắt
-  function applyShell() {
-    document.documentElement.dataset.theme = S.theme;
-    const app = $('#app');
-    app.classList.toggle('nav-mini', S.nav === 'mini');
-    app.classList.toggle('nav-hidden', S.nav === 'hidden');
-    app.classList.toggle('filt-hidden', !S.filt);
-    $('#btnFilt').classList.toggle('on', S.filt);
-    $('#btnTheme').textContent = S.theme === 'dark' ? '☀' : '☾';
-    save('theme', S.theme); save('nav', S.nav); save('filt', S.filt);
-  }
-  function buildMenu() {
-    $('#menu').innerHTML = PAGES.map((p, i) => `${p.sec ? `<div class="sec">${p.sec}</div>` : ''}<a href="#${p.id}" data-p="${p.id}" title="${esc(p.label)} (phím ${i + 1})"><span class="ic">${p.ic}</span><span class="lbl">${esc(p.label)}</span><span class="kbd lbl">${i + 1}</span></a>`).join('');
-    $('#navFoot').innerHTML = `Kỳ: 01/01–31/12/2024<br>Dữ liệu dựng: ${esc(VPA.D.built_at.slice(0, 10))}<br><span style="color:var(--warn)">⚠ Thiếu dòng bán 27/03, 24/11</span>`;
-  }
-  function go(p) { if (!PAGES.find(x => x.id === p)) p = 'overview'; if (S.page !== p) $('#main').scrollTop = 0; S.page = p; if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); render(); }
-  const cycleNav = () => { S.nav = S.nav === 'full' ? 'mini' : S.nav === 'mini' ? 'hidden' : 'full'; applyShell(); rerenderSoon(); };
-
-  // ================================================================ thanh lọc
-  const FILTER_UI = [
-    { a: 'c', label: 'Nhóm hàng', kind: 'seg' },
-    { a: 'b', label: 'Phân khúc giá' }, { a: 'city', label: 'Thành phố' }, { a: 's', label: 'Cửa hàng' },
-    { a: 'abc', label: 'Nhóm NCC' }, { a: 'v', label: 'Nhà cung cấp' },
-  ];
-  function buildFilterBar() {
-    const f = $('#filt');
-    f.innerHTML = `<div class="fgrp"><span>Tháng</span><div class="months" id="fMonths"></div><button class="link" data-q="all">Cả năm</button><button class="link" data-q="1">Q1</button><button class="link" data-q="2">Q2</button><button class="link" data-q="3">Q3</button><button class="link" data-q="4">Q4</button></div>
-      <div class="fgrp"><span>Nhóm hàng</span><div class="seg" id="fClass"></div></div>
-      ${FILTER_UI.filter(x => !x.kind).map(x => `<div class="fgrp"><span>${x.label}</span>${ddHtml('f_' + x.a)}</div>`).join('')}
-      <div class="fgrp" title="Role-playing date: chọn ngày nào của đơn mua được hiểu là “Tháng”/“Quý” khi lọc và phân tích fact Đơn mua"><span>Tháng của đơn mua =</span><select class="s" id="fRole">${Object.entries(PO_ROLE_LABEL).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>`;
-    f.addEventListener('click', e => {
-      const q = e.target.dataset.q;
-      if (q) setFilter('m', q === 'all' ? [] : [1, 2, 3].map(i => (q - 1) * 3 + i));
-    });
-    $('#fRole').onchange = e => { VPA.state.poRole = e.target.value; render(); };
-    for (const x of FILTER_UI.filter(x => !x.kind)) bindDD($('#dd_f_' + x.a), x.a, () => S.filters[x.a], keys => setFilter(x.a, keys));
-  }
-  function paintFilterBar() {
-    const ms = S.filters.m;
-    $('#fMonths').innerHTML = Array.from({ length: 12 }, (_, i) => `<button class="${ms && ms.has(i + 1) ? 'on' : ''}" data-m="${i + 1}" title="Bấm để chọn/bỏ tháng; Shift+bấm để chọn khoảng">T${i + 1}</button>`).join('');
-    $$('#fMonths button').forEach(b => b.onclick = e => {
-      const m = +b.dataset.m;
-      if (e.shiftKey && ms && ms.size) { const a = Math.min(...ms, m), z = Math.max(...ms, m); setFilter('m', Array.from({ length: z - a + 1 }, (_, i) => a + i)); }
-      else toggleFilter('m', m);
-    });
-    const cs = S.filters.c;
-    $('#fClass').innerHTML = [['', 'Tất cả'], [1, 'Rượu mạnh'], [2, 'Rượu vang']].map(([k, l]) => `<button class="${(k === '' && !cs) || (cs && cs.size === 1 && cs.has(k)) ? 'on' : ''}" data-k="${k}">${l}</button>`).join('');
-    $$('#fClass button').forEach(b => b.onclick = () => setFilter('c', b.dataset.k ? [+b.dataset.k] : []));
-    for (const x of FILTER_UI.filter(x => !x.kind)) paintDD($('#dd_f_' + x.a), x.a, S.filters[x.a], x.label);
-    $('#fRole').value = VPA.state.poRole;
-    // chip ở thanh trên
-    const chips = Object.entries(S.filters).map(([a, set]) => {
-      const labs = [...set].sort((x, y) => x - y).map(k => memberLabel(a, k));
-      return `<span class="chip" title="${esc(ATTR[a].label)}: ${esc(labs.join(', '))}">${esc(ATTR[a].label)}: <b>${esc(labs.length > 2 ? labs.slice(0, 2).join(', ') + ` +${labs.length - 2}` : labs.join(', '))}</b><button data-x="${a}" title="Bỏ lọc">×</button></span>`;
-    });
-    $('#chips').innerHTML = chips.join('');
-    $$('#chips button').forEach(b => b.onclick = () => setFilter(b.dataset.x, []));
-    const n = Object.keys(S.filters).length;
+  const seg = (key, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-set="${key}" data-val="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  function renderSlicers() {
+    $('#slicers').innerHTML =
+      `<div class="sl" title="Kỳ">${ic('calendar')}${seg('q', [['', 'Cả năm'], [1, 'Q1'], [2, 'Q2'], [3, 'Q3'], [4, 'Q4']], S.q ?? '')}</div>` +
+      `<div class="sl" title="Nhóm hàng">${ic('wine')}${seg('c', [['', 'Tất cả'], [1, 'Mạnh'], [2, 'Vang']], S.c ?? '')}</div>` +
+      `<div class="sl" title="Nhóm NCC theo doanh thu (ABC)">${ic('layers')}${seg('abc', [['', 'Tất cả'], [0, 'A'], [1, 'B'], [2, 'C']], S.abc ?? '')}</div>` +
+      `<label class="search" title="Tìm nhà cung cấp">${ic('search')}<input id="vSearch" list="vList" placeholder="Tìm nhà cung cấp" value="${S.v != null ? esc(vName(S.v)) : ''}" aria-label="Tìm nhà cung cấp">${S.v != null ? `<button data-clear="v" aria-label="Bỏ chọn">${ic('close')}</button>` : ''}</label>` +
+      `<datalist id="vList">${VN.map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
+    const chips = [];
+    if (S.m != null) chips.push(['m', `Tháng ${S.m}`]);
+    if (S.v != null) chips.push(['v', vName(S.v)]);
+    if (S.city != null) chips.push(['city', cityName(S.city)]);
+    if (S.s != null) chips.push(['s', storeName(S.s)]);
+    $('#chips').innerHTML = chips.map(([k, l]) => `<span class="chip">${esc(l)}<button data-clear="${k}" aria-label="Bỏ lọc ${esc(l)}">${ic('close')}</button></span>`).join('');
+    const n = [S.q, S.c, S.abc, S.v, S.m, S.s, S.city].filter(x => x != null).length;
     $('#fCount').hidden = !n; $('#fCount').textContent = n;
   }
-
-  // ---------------- dropdown chọn nhiều thành viên (có tìm kiếm)
-  const ddHtml = id => `<div class="dd" id="dd_${id}"><button type="button"></button><div class="ddp"><input placeholder="Tìm…"><div class="list"></div><div class="acts"><button data-act="all">Chọn tất cả hiện thấy</button><button data-act="none">Bỏ chọn</button><button data-act="ok">Xong</button></div></div></div>`;
-  function paintDD(dd, a, set, label) {
-    const b = dd.querySelector(':scope>button');
-    b.textContent = !set || !set.size ? 'Tất cả' : set.size === 1 ? memberLabel(a, [...set][0]) : `${set.size} đã chọn`;
-    b.classList.toggle('act', !!(set && set.size)); b.title = label || ATTR[a].label;
+  function set(k, v) {
+    S[k] = v;
+    if (k === 'v' && v != null) S.abc = null;
+    if (k === 'm' && v != null) S.q = Math.ceil(v / 3);            // tháng thuộc quý → không thành giao rỗng
+    if (k === 'q' && S.m != null && (v == null || Math.ceil(S.m / 3) !== v)) S.m = null;
+    if (k === 'abc' && v != null && S.v != null && ABC[S.v] !== v) S.v = null;
+    render();
   }
-  function bindDD(dd, a, getSet, onApply) {
-    const btn = dd.querySelector(':scope>button'), inp = dd.querySelector('input'), list = dd.querySelector('.list');
-    let draft;
-    const members = () => ATTR[a].members().map(k => [k, memberLabel(a, k)]).sort((x, y) => a === 'v' || a === 'city' ? x[1].localeCompare(y[1]) : x[0] - y[0]);
-    const paint = () => {
-      const q = inp.value.trim().toLowerCase();
-      list.innerHTML = members().filter(([, l]) => l.toLowerCase().includes(q)).map(([k, l]) => `<label><input type="checkbox" value="${k}" ${draft.has(k) ? 'checked' : ''}>${esc(l)}</label>`).join('') || '<div class="hint" style="padding:6px">Không tìm thấy</div>';
+  const toggle = (k, v) => set(k, S[k] === v ? null : v);
+
+  // ============================================================ card helper
+  const card = (cls, icon, h, opts = {}) => `<section class="card ${cls}" ${opts.id ? `id="${opts.id}"` : ''}><header><h2>${ic(icon)}${esc(h)}</h2>${opts.hint ? `<span class="hint">${esc(opts.hint)}</span>` : ''}<div class="tools">${opts.tools || ''}${opts.dax ? `<button class="fx" data-dax="${esc(opts.dax)}" title="Xem DAX">${ic('fx')}DAX</button>` : ''}</div></header><div class="body">${opts.body || `<div class="chart ${opts.size || ''}" id="${opts.chart}"></div>`}</div></section>`;
+  const usd = k => V.money(k * 1000, 1); // engine trả nghìn USD
+
+  // ============================================================ 1. TỔNG QUAN (thống kê)
+  function growthCtx() {
+    const cur = S.q || 4, prev = cur - 1;
+    return { cur, prev, label: S.q ? `Q${cur} so Q${prev}` : 'Q4 so Q3' };
+  }
+  function pgOverview(main) {
+    main.innerHTML = `<div class="page" id="pg-overview"><div class="kpis" id="kpis"></div>
+      ${card('ga', 'target', 'Ma trận nhà cung cấp', { chart: 'cScatter', size: 'tall', hint: 'Doanh thu × biên, cỡ = tồn', dax: 'Biên bán – mua' })}
+      ${card('gb', 'layers', 'Cơ cấu ABC', { chart: 'cDonut', size: 'short' })}
+      ${card('gc', 'vendor', 'Top 10 NCC', { chart: 'cTop', hint: 'Doanh thu, trạng thái', dax: 'Mức cảnh báo NCC' })}</div>`;
+    const f = F(), fT = F({ noTime: true }), g = growthCtx();
+    const tot = totals(f, ['sd', 'mg', 'turn', 'dos', 'pp90', 'plead']), noPO = poBlocked(f).length > 0;
+    if (noPO) tot.pp90 = null;
+    const qc = g.prev >= 1 ? totals(merge(fT, { q: new Set([g.cur]) }), ['sd', 'mg', 'turn', 'pp90']) : null;
+    const qp = g.prev >= 1 ? totals(merge(fT, { q: new Set([g.prev]) }), ['sd', 'mg', 'turn', 'pp90']) : null;
+    const mon = E.evaluate(['m'], ['sd', 'mg', 'pp90'], fT), mv = id => Array.from({ length: 12 }, (_, i) => mon.value(i + 1, id).v ?? null);
+    const rows = vendorRows(f), wr = rows.filter(watched), nc = wr.filter(r => r.level === 2).length, nw = wr.filter(r => r.level === 1).length;
+    const delta = (a, b, mode, d = 1) => {
+      if (a == null || b == null) return `<span class="delta flat">—</span>`;
+      const x = mode === 'pct' ? (a / b - 1) * 100 : a - b, good = mode === 'inv' ? x < 0 : x > 0, suf = mode === 'pct' ? '%' : mode === 'pt' ? ' điểm' : ' ngày';
+      if (nf(Math.abs(x), d) === nf(0, d)) return `<span class="delta flat">= 0${suf}</span>`;
+      return `<span class="delta ${good ? 'up' : 'down'}">${x >= 0 ? '▲' : '▼'} ${nf(Math.abs(x), d)}${suf}</span>`;
     };
-    btn.onclick = e => {
-      e.stopPropagation(); const open = !dd.classList.contains('open');
-      $$('.dd.open').forEach(x => x.classList.remove('open'));
-      if (open) { draft = new Set(getSet() || []); inp.value = ''; paint(); dd.classList.add('open'); inp.focus(); }
-    };
-    inp.oninput = paint;
-    list.onchange = e => { const k = +e.target.value; e.target.checked ? draft.add(k) : draft.delete(k); };
-    dd.querySelector('.acts').onclick = e => {
-      const act = e.target.dataset.act; if (!act) return;
-      if (act === 'all') { $$('input[type=checkbox]', list).forEach(c => draft.add(+c.value)); paint(); }
-      if (act === 'none') { draft.clear(); paint(); }
-      if (act === 'ok') { dd.classList.remove('open'); onApply([...draft]); }
-    };
-    dd.querySelector('.ddp').onclick = e => e.stopPropagation();
-  }
-  document.addEventListener('click', () => { $$('.dd.open').forEach(dd => { dd.classList.remove('open'); dd.querySelector('[data-act=ok]')?.click(); }); hideCtx(); });
+    const hi = S.q ? [(S.q - 1) * 3, S.q * 3 - 1] : null;
+    const K = [
+      { id: 'kSd', icon: 'dollar', lb: 'Doanh thu', v: nf(tot.sd / 1000, 1), u: 'tr USD', g: qc && delta(qc.sd, qp.sd, 'pct'), spark: mv('sd'), color: cv('s1'), dax: 'Tăng trưởng QoQ' },
+      { id: 'kMg', icon: 'percent', lb: 'Biên bán – mua', v: nf(tot.mg, 1), u: '%', g: qc && delta(qc.mg, qp.mg, 'pt'), spark: mv('mg'), color: cv('s3'), dax: 'Δ Biên so quý trước' },
+      { id: 'kTurn', icon: 'turn', lb: 'Vòng quay tồn', v: nf(tot.turn, 1), u: 'vòng/năm', g: `<span>Cung ứng ${nf(tot.dos, 0)} ngày</span>`, dax: 'Vòng quay tồn (quy năm)' },
+      { id: 'kLead', icon: 'clock', lb: 'Lead time P90', v: nf(tot.pp90, 1), u: noPO ? '' : 'ngày', g: noPO ? `<span title="${PO_NOTE}">Không áp dụng</span>` : qc && delta(qc.pp90, qp.pp90, 'inv', 1), spark: noPO ? null : mv('pp90'), color: cv('s2'), dax: 'Lead time P90' },
+      { id: 'kAl', icon: 'alert', lb: 'NCC cần xử lý', v: nf(nc), u: `/ ${wr.length} NCC A–B`, g: `<span class="st warn">${ic('warn')}${nw} theo dõi</span>`, alert: nc > 0, bar: [wr.length - nc - nw, nw, nc], dax: 'Số NCC cảnh báo' },
+    ];
+    $('#kpis').innerHTML = K.map(k => `<div class="kpi${k.alert ? ' alert' : ''}" ${k.id === 'kAl' ? 'role="button" tabindex="0" data-goto="ops"' : ''}><span class="kic">${ic(k.icon)}</span><span class="lb">${k.lb}</span><button class="fx" data-dax="${esc(k.dax)}" title="Xem DAX">${ic('fx')}</button>
+      <div class="v">${k.v}<small>${k.u}</small></div><div class="g">${k.g || ''}${k.g && k.spark && qc ? `<span>${g.label}</span>` : ''}${!qc && k.spark ? '<span class="delta flat">Q1: chưa có kỳ trước</span>' : ''}</div>
+      ${k.bar ? `<div class="sbar sp" title="Ổn / theo dõi / cần xử lý">${k.bar.map((n, i) => `<i style="flex:${n || 0.0001};background:var(--${['good', 'warn', 'crit'][i]})"></i>`).join('')}</div>` : `<div class="sp" id="${k.id}Sp"></div>`}</div>`).join('');
+    for (const k of K) if (k.spark) V.sparkline($('#' + k.id + 'Sp'), k.spark, { color: k.color, hi });
 
-  // ================================================================ menu ngữ cảnh & modal
-  const ctx = $('#ctx');
-  function showCtx(e, title, items) {
-    e.stopPropagation();
-    ctx.innerHTML = `<div class="t">${esc(title)}</div>` + items.map((it, i) => it === '-' ? '<div style="border-top:1px solid var(--line);margin:4px 0"></div>' : `<button data-i="${i}" ${it.disabled ? 'disabled title="' + esc(it.disabled) + '"' : ''}><i>${it.ic || '•'}</i>${esc(it.label)}</button>`).join('');
-    ctx.style.display = 'block';
-    const x = Math.min(e.clientX, innerWidth - ctx.offsetWidth - 8), y = Math.min(e.clientY, innerHeight - ctx.offsetHeight - 8);
-    ctx.style.left = x + 'px'; ctx.style.top = y + 'px';
-    ctx.onclick = ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (!b || b.disabled) return; hideCtx(); items[+b.dataset.i].fn(); };
-  }
-  function hideCtx() { ctx.style.display = 'none'; }
-  function openModal(title, html, tools = '') {
-    $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#mTools').innerHTML = tools; $('#modal').classList.add('on');
-  }
-  const closeModal = () => $('#modal').classList.remove('on');
-  $('#mClose').onclick = closeModal;
-  $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
-
-  // Các hành động OLAP trên một thành viên chiều — dùng chung cho biểu đồ, bảng, pivot
-  function memberActions(a, k, opt = {}) {
-    const lab = memberLabel(a, k), child = ATTR[a].child, items = [];
-    items.push({ ic: '⛃', label: (S.filters[a]?.has(k) ? 'Bỏ lọc ' : 'Lọc toàn trang theo ') + `“${lab}” (slice)`, fn: () => toggleFilter(a, k) });
-    items.push({ ic: '⊘', label: `Loại “${lab}” khỏi phân tích (dice)`, fn: () => { const rest = ATTR[a].members().filter(x => x !== k && (!S.filters[a] || S.filters[a].has(x))); if (!rest.length) return alert('Không thể loại thành viên cuối cùng: khối sẽ rỗng.'); setFilter(a, rest); } });
-    if (child) items.push({ ic: '↓', label: `Drill-down: “${lab}” → ${ATTR[child].label}`, fn: () => { opt.onDrill ? opt.onDrill(child) : null; setFilter(a, [k]); } });
-    else items.push({ ic: '↓', label: 'Drill-down', disabled: 'Đây là cấp thấp nhất của phân cấp', fn: () => { } });
-    if (ATTR[a].parent && opt.onRollup) items.push({ ic: '↑', label: `Roll-up lên ${ATTR[ATTR[a].parent].label}`, fn: opt.onRollup });
-    items.push('-');
-    for (const f of opt.facts || ['sales']) items.push({ ic: '☰', label: `Drill-through: dòng chi tiết ${FACT[f].label}`, disabled: FACT[f].attrs.includes(a) ? null : `${ATTR[a].label} không thuộc fact ${FACT[f].label}`, fn: () => showDrillThrough(f, merged({ [a]: new Set([k]) }), lab) });
-    items.push({ ic: '⊞', label: 'Mở trong Khám phá OLAP', fn: () => { S.pv.rows = [child || a]; S.pv.cols = []; S.pv.pf = { [a]: new Set([k]) }; S.pv.crumbs = []; go('olap'); } });
-    return items;
-  }
-
-  // ---------------- drill-through: xuống dòng chi tiết nhất đang có
-  function showDrillThrough(fact, f, title) {
-    const r = drillThrough(fact, f, 500);
-    let head, rows, csv;
-    if (r.kind === 'po') {
-      head = ['Số PO', 'NCC', 'Ngày đặt', 'Nhận lô đầu', 'Nhận đủ', 'Hóa đơn', 'Thanh toán', 'Lead', 'Trả tiền', 'Giá trị (USD)', 'Phí VC', 'Ghép'];
-      const arr = r.rows.map(o => { const x = o.r; return [x[P.id], VPA.VEND[x[P.v]][1], x[P.od], x[P.fd], x[P.ld], x[P.idt], x[P.pd], x[P.lead], x[P.pay], x[P.dol], x[P.fr], x[P.rematch] ? 'Ghép lại' : 'Khớp']; });
-      rows = arr.map(a => `<tr class="clk" data-po="${a[0]}">${a.map((c, i) => `<td class="${[0, 7, 8, 9, 10].includes(i) ? 'n' : ''}">${esc(typeof c === 'number' && i >= 9 ? nf(c, 2) : c)}</td>`).join('')}</tr>`);
-      csv = [head, ...arr];
-    } else {
-      const c = r.cube.col, inv = fact === 'inv';
-      head = [inv ? 'Ảnh' : 'Tháng', 'Cửa hàng', 'Nhà cung cấp', 'Nhóm hàng', 'Phân khúc', inv ? 'Tồn (chai)' : 'Số lượng', inv ? 'Giá trị (USD)' : 'Thành tiền (USD)'];
-      const arr = r.rows.map(i => [inv ? ATTR.t.lab(c.t[i]) : ATTR.m.lab(c.m[i]), ATTR.s.lab(c.s[i]), ATTR.v.lab(c.v[i]), ATTR.c.lab(c.c[i]), ATTR.b.lab(c.b[i]), c.q[i], c.d[i] / 100]);
-      rows = arr.map(a => `<tr>${a.map((x, i) => `<td class="${i >= 5 ? 'n' : ''}">${esc(i === 5 ? nf(x) : i === 6 ? nf(x, 2) : x)}</td>`).join('')}</tr>`);
-      csv = [head, ...arr];
-    }
-    openModal(`Drill-through · ${FACT[fact].label} · ${title}`,
-      `<div class="pad" style="padding-bottom:4px"><div class="note">Hiển thị ${nf(r.rows.length)} / ${nf(r.total)} dòng ở grain chi tiết nhất của fact <b>${FACT[fact].label}</b> (${esc(FACT[fact].grain)}), sắp theo giá trị giảm dần. Bộ lọc đang áp dụng được giữ nguyên.</div></div>
-       <div class="tbl"><table><tr>${head.map((h, i) => `<th class="${i >= 5 ? 'n' : ''}">${h}</th>`).join('')}</tr>${rows.join('')}</table></div>`,
-      `<button class="ibtn" id="dtCsv">⇩ CSV</button>`);
-    $('#dtCsv').onclick = () => downloadCsv(`drill_through_${fact}.csv`, csv);
-    $$('#mBody tr[data-po]').forEach(tr => tr.onclick = () => showPO(+tr.dataset.po));
-  }
-  function showPO(id) {
-    const o = PO.find(x => x.r[P.id] === id); if (!o) return;
-    const x = o.r, steps = [['Đặt hàng', x[P.od]], ['Nhận lô đầu', x[P.fd]], ['Nhận đủ', x[P.ld]], ['Hóa đơn', x[P.idt]], ['Thanh toán', x[P.pd]]];
-    const tot = o.cycle || 1;
-    openModal(`Đơn mua PO ${id} · ${VPA.VEND[x[P.v]][1]}`, `<div class="pad">
-      <div style="display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 4px">${o.lag.map((d, i) => `<div title="${steps[i][0]} → ${steps[i + 1][0]}: ${d} ngày" style="flex:${Math.max(d, 0.4)};background:var(--s${i + 1});color:#fff;font-size:11px;display:grid;place-items:center">${d} ng</div>`).join('')}</div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">${steps.map(s => `<span><b style="color:var(--ink)">${s[0]}</b><br>${esc(s[1])}</span>`).join('')}</div>
-      <table style="margin-top:14px"><tr><th>Thuộc tính</th><th>Giá trị</th></tr>
-      ${[['Tổng chu trình đặt → trả', tot + ' ngày'], ['Số dòng hàng / số sản phẩm', `${nf(x[P.nbr])} sản phẩm`], ['Số cửa hàng nhận', x[P.nst]], ['Số lượng', nf(x[P.qty])], ['Giá trị', nf(x[P.dol], 2) + ' USD'], ['Phí vận chuyển', nf(x[P.fr], 2) + ' USD (' + nf(x[P.fr] / x[P.dol] * 100, 2) + '%)'], ['Hóa đơn', x[P.rematch] ? 'Ghép lại theo NCC + SL + tiền (số PO trên hóa đơn bị xáo trộn)' : 'Khớp số PO'], ['Duyệt', x[P.appr] ? 'Đã duyệt' : 'Chưa ghi nhận']].map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
-      <p class="hint">Mỗi PO là một dòng của accumulating snapshot: dòng được tạo khi đặt hàng và được cập nhật ở mỗi mốc (Kimball ch.6).</p></div>`);
-  }
-  function downloadCsv(name, rows) {
-    const s = '﻿' + rows.map(r => r.map(c => { let v = String(c ?? ''); if (typeof c === 'string' && /^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",;\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(',')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-
-  // ================================================================ tiện ích truy vấn cho biểu đồ/bảng
-  const attrsFor = ids => Object.keys(ATTR).filter(a => ids.every(id => MEAS_BY[id].facts.every(f => FACT[f].attrs.includes(a))));
-  function sortedMembers(a, keys, valOf, top, dir = -1) {
-    let ks = [...keys];
-    if (TIME_ATTRS.includes(a)) ks.sort((x, y) => x - y);
-    else ks.sort((x, y) => dir * ((valOf(x) ?? -Infinity) - (valOf(y) ?? -Infinity)));
-    if (top && !TIME_ATTRS.includes(a)) ks = ks.slice(0, top);
-    return ks;
-  }
-  function measOptions(sel, ids = MEAS.map(m => m.id)) {
-    const groups = [...new Set(ids.map(id => MEAS_BY[id].group))];
-    return groups.map(g => `<optgroup label="${g}">${ids.filter(id => MEAS_BY[id].group === g).map(id => `<option value="${id}" ${id === sel ? 'selected' : ''}>${esc(MEAS_BY[id].label)}</option>`).join('')}</optgroup>`).join('');
-  }
-  function attrOptions(sel, list, none) {
-    const groups = [...new Set(list.map(a => ATTR[a].group))];
-    return (none ? `<option value="">${none}</option>` : '') + groups.map(g => `<optgroup label="${g}">${list.filter(a => ATTR[a].group === g).map(a => `<option value="${a}" ${a === sel ? 'selected' : ''}>${esc(ATTR[a].label)}</option>`).join('')}</optgroup>`).join('');
-  }
-  function segHtml(cur, opts) { return opts.map(([k, l, t]) => `<button data-k="${k}" class="${k === cur ? 'on' : ''}" title="${t || l}">${l}</button>`).join(''); }
-  function heatBg(v, lo, hi) { if (v == null || hi <= lo) return ''; const a = 0.08 + 0.5 * (v - lo) / (hi - lo); return `background:rgba(var(--heat),${a.toFixed(3)})`; }
-
-  // Bảng so sánh nhiều chỉ số theo một chiều (drill-across) — dùng ở Tổng quan và Tồn kho
-  function compareTable(host, a, ids, sort, onSort, opt = {}) {
-    const ev = evaluate([a], ids, filters());
-    const valOf = (k, id) => ev.value(k, id).v;
-    let keys = [...new Set(ev.keys)];
-    keys.sort((x, y) => sort.id === '_lab' ? sort.dir * memberLabel(a, x).localeCompare(memberLabel(a, y)) : TIME_ATTRS.includes(a) && !sort.user ? x - y : sort.dir * ((valOf(x, sort.id) ?? -Infinity) - (valOf(y, sort.id) ?? -Infinity)));
-    // Sắp theo chỉ số tỷ lệ: hạng mục có quy mô < 1% hạng mục lớn nhất bị đẩy xuống cuối và làm mờ (vẫn giữ trong bảng)
-    const small = new Set(), sm = MEAS_BY[sort.id];
-    if (sm && !sm.add && !TIME_ATTRS.includes(a)) {
-      const sid = { sales: 'sd', recv: 'rd', inv: 'iq1', po: 'pn' }[sm.facts[0]], evs = evaluate([a], [sid], filters());
-      const sz = k => evs.value(k, sid).v || 0, mx = Math.max(0, ...keys.map(sz));
-      keys.forEach(k => { if (sz(k) < 0.01 * mx) small.add(k); });
-      keys = [...keys.filter(k => !small.has(k)), ...keys.filter(k => small.has(k))];
-    }
-    const tot = evaluate([], ids, filters());
-    const rng = Object.fromEntries(ids.map(id => { const vs = keys.map(k => valOf(k, id)).filter(v => v != null); return [id, [Math.min(...vs), Math.max(...vs)]]; }));
-    const sel = S.filters[a];
-    const head = `<tr><th class="sort" data-s="_lab">${esc(ATTR[a].label)}${sort.id === '_lab' ? `<span class="ar">${sort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>${ids.map(id => { const m = MEAS_BY[id]; return `<th class="n sort" data-s="${id}" title="${esc(m.group)} · ${esc(m.unit)}">${esc(m.label)}${unitOf(m) ? `<br><small>${esc(unitOf(m))}</small>` : ''}${sort.id === id ? `<span class="ar">${sort.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`; }).join('')}</tr>`;
-    const body = keys.map(k => `<tr class="clk ${sel && sel.has(k) ? 'sel' : ''}" data-k="${k}"${small.has(k) ? ' style="opacity:.5"' : ''}><td title="${esc(memberLabel(a, k))}${small.has(k) ? ' · quy mô < 1% hạng mục lớn nhất, xếp cuối' : ''}">${esc(memberLabel(a, k))}</td>${ids.map(id => {
-      const r = ev.value(k, id); if (r.na) return `<td class="na" title="${esc(r.na)}">n/a</td>`;
-      return `<td class="n" style="${opt.heat !== false ? heatBg(r.v, ...rng[id]) : ''}">${fmtM(MEAS_BY[id], r.v)}</td>`;
-    }).join('')}</tr>`).join('');
-    const totRow = `<tr class="tot"><td>Tổng (${nf(keys.length)})</td>${ids.map(id => { const r = tot.value(0, id); return `<td class="n">${r.na ? '' : fmtM(MEAS_BY[id], r.v)}</td>`; }).join('')}</tr>`;
-    host.innerHTML = `<table>${head}${body}${totRow}</table>`;
-    $$('th.sort', host).forEach(th => th.onclick = () => { const id = th.dataset.s; onSort({ id, dir: sort.id === id ? -sort.dir : (id === '_lab' ? 1 : -1), user: true }); });
-    $$('tr.clk', host).forEach(tr => tr.onclick = e => showCtx(e, memberLabel(a, +tr.dataset.k), memberActions(a, +tr.dataset.k, { facts: opt.facts, onDrill: opt.onDrill, onRollup: opt.onRollup })));
-    return { keys, ev, csv: [[ATTR[a].label, ...ids.map(id => `${MEAS_BY[id].label} (${MEAS_BY[id].unit})`)], ...keys.map(k => [memberLabel(a, k), ...ids.map(id => ev.value(k, id).v ?? '')])] };
-  }
-
-  // ================================================================ trang 1: Tổng quan
-  const KPI = [
-    { id: 'sd', label: 'Doanh thu', scale: 1e3, unit: 'tr USD', dec: 1 },
-    { id: 'rd', label: 'Tiền mua', scale: 1e3, unit: 'tr USD', dec: 1 },
-    { id: 'gp', label: 'Chênh lệch bán – mua', scale: 1e3, unit: 'tr USD', dec: 1 },
-    { id: 'mg', label: 'Biên bán – mua', unit: '%', dec: 1 },
-    { id: 'turn', label: 'Vòng quay tồn', unit: 'vòng/năm', dec: 2 },
-    { id: 'plead', label: 'Lead time TB', unit: 'ngày', dec: 1 },
-  ];
-  const KPI_NOTE = { sd: 'theo ngày bán', rd: 'theo ngày nhận hàng', gp: 'chưa trừ biến động tồn', mg: '(DT − tiền mua) ÷ DT', turn: 'SL bán ÷ tồn bình quân', plead: 'đặt → nhận đủ, theo PO' };
-  let ovCsv = null;
-  function renderOverview() {
-    const ids = KPI.map(k => k.id), tot = evaluate([], ids, filters());
-    $('#kpis').innerHTML = KPI.map(k => {
-      const m = MEAS_BY[k.id], r = tot.value(0, k.id), v = r.v == null ? null : r.v / (k.scale || 1);
-      return `<button class="kpi ${S.ov.meas === k.id ? 'on' : ''}" style="--c:var(--${m.color})" data-id="${k.id}" title="Bấm để phân tích chỉ số này"><div class="l">${k.label}</div><div class="v">${v == null ? '—' : nf(v, k.dec)} <small>${k.unit}</small></div><div class="d">${KPI_NOTE[k.id]}</div></button>`;
-    }).join('');
-    $$('#kpis .kpi').forEach(b => b.onclick = () => { S.ov.meas = b.dataset.id; S.ov.sort = { id: b.dataset.id, dir: -1 }; if (!attrsFor([S.ov.meas]).includes(S.ov.by)) S.ov.by = attrsFor([S.ov.meas])[0]; render(); });
-
-    const m = MEAS_BY[S.ov.meas], okAttrs = attrsFor([S.ov.meas]).filter(a => a !== 't' || m.semi);
-    if (!okAttrs.includes(S.ov.by)) S.ov.by = okAttrs.includes('m') ? 'm' : okAttrs[0];
-    if (S.ov.split && (!okAttrs.includes(S.ov.split) || S.ov.split === S.ov.by)) S.ov.split = '';
-    $('#ovMeas').innerHTML = measOptions(S.ov.meas);
-    $('#ovBy').innerHTML = attrOptions(S.ov.by, okAttrs);
-    $('#ovSplit').innerHTML = attrOptions(S.ov.split, okAttrs.filter(a => a !== S.ov.by && ['c', 'b', 'abc', 'q', 't', 'match', 'multi', 'appr', 'city'].includes(a)), '— không tách —');
-    $('#ovType').innerHTML = segHtml(S.ov.type, [['col', '▮▮', 'Cột'], ['bar', '☰', 'Thanh ngang'], ['line', '╱', 'Đường'], ['stack', '▥', 'Cột chồng'], ['stack100', '%', 'Cột chồng 100%']]);
-    $('#ovTop').innerHTML = [5, 10, 12, 20, 40, 0].map(n => `<option value="${n}" ${n === S.ov.top ? 'selected' : ''}>${n ? 'Top ' + n : 'Tất cả'}</option>`).join('');
-    const a = S.ov.by, sp = S.ov.split;
-    $('#ovTitle').textContent = `${m.label} theo ${ATTR[a].label.toLowerCase()}${sp ? ' · tách theo ' + ATTR[sp].label.toLowerCase() : ''}`;
-    const ign = ignoredFilters([S.ov.meas], filters());
-    const subHtml = () => `Đơn vị: ${esc(m.unit)} · ${m.add ? 'cộng được' : m.semi ? 'bán cộng dồn (không cộng qua thời gian)' : 'không cộng được — tính lại từ các thành phần'}` + (ign.length ? ` · <span style="color:var(--warn)">⚠ bộ lọc ${ign.map(([f, x]) => x.map(y => ATTR[y].label).join(', ') + ' không áp dụng cho ' + FACT[f].label).join('; ')}</span>` : '') + ' · bấm cột để lọc, drill-down, drill-through' + (hiddenSmall ? ` · đã ẩn ${hiddenSmall} hạng mục có quy mô < 1% hạng mục lớn nhất` : '');
-    const ev1 = evaluate([a], [m.id], filters());
-    // Chỉ số tỷ lệ: ẩn hạng mục quá nhỏ (< 1% hạng mục lớn nhất theo quy mô của fact) để xếp hạng không bị nhiễu
-    let cand = ev1.keys, hiddenSmall = 0;
-    if (!m.add && !TIME_ATTRS.includes(a)) {
-      const SIZE = { sales: 'sd', recv: 'rd', inv: 'iq1', po: 'pn' }, sid = SIZE[m.facts[0]], evs = evaluate([a], [sid], filters());
-      const sz = k => evs.value(k, sid).v || 0, mx = Math.max(0, ...cand.map(sz));
-      const kept = cand.filter(k => sz(k) >= 0.01 * mx); hiddenSmall = cand.length - kept.length; cand = kept;
-    }
-    const keys = sortedMembers(a, cand, k => ev1.value(k, m.id).v, S.ov.top);
-    $('#ovSub').innerHTML = subHtml();
-    let series;
-    if (sp) {
-      const ev2 = evaluate([a, sp], [m.id], filters());
-      const spKeys = [...new Set(ev2.keys.map(k => decodeKey(k, 2)[1]))].sort((x, y) => x - y);
-      series = spKeys.map(s2 => ({ key: s2, label: memberLabel(sp, s2), values: keys.map(k => ev2.value(encodeKey([k, s2]), m.id).v) }));
-    } else series = [{ key: m.id, label: m.label, color: `var(--${m.color})`, values: keys.map(k => ev1.value(k, m.id).v) }];
-    series.forEach(z => { if (z.color && z.color.startsWith('var(')) z.color = Charts.css(z.color.slice(6, -1)); });
-    const type = !sp && S.ov.type.startsWith('stack') ? 'col' : S.ov.type;
-    Charts.category($('#ovChart'), {
-      type: !TIME_ATTRS.includes(a) && type === 'col' && keys.length > 14 ? 'bar' : type, cats: keys.map(k => ({ key: k, label: memberLabel(a, k) })), series,
-      fmt: v => fmtM(m, v), unit: unitOf(m), selected: S.filters[a],
-      onClick: (c, e) => showCtx(e, c.label, memberActions(a, c.key, { facts: m.facts, onDrill: ch => { S.ov.by = ch; } })),
+    // ma trận NCC (bong bóng, trục x log)
+    const pts = rows.filter(r => r.sd >= 50 && r.mg != null && r.mg > -50 && r.mg < 90);
+    const maxIq = Math.max(1, ...pts.map(r => r.iq1 || 0)), cols = ABCC();
+    const top5 = new Set([...pts].sort((a, b) => b.sd - a.sd).slice(0, 5).map(r => r.v));
+    const medX = E.quant(pts.map(r => r.sd * 1000), 0.5);
+    V.scatter($('#cScatter'), {
+      points: pts.map(r => ({
+        id: r.v, x: r.sd * 1000, y: r.mg, r: 3.5 + 17 * Math.sqrt((r.iq1 || 0) / maxIq), color: cols[r.abc] || cols[2], label: r.name, lab: top5.has(r.v) ? vShort(r.v) : null,
+        tip: V.tipRow(cols[r.abc], 'Doanh thu', usd(r.sd)) + V.tipRow(cols[r.abc], 'Biên', V.pct(r.mg)) + V.tipRow(cols[r.abc], 'Tồn cuối', V.qty(r.iq1)) + `<div class="note">${stHTML(r.level, r.issues.join(', ') || 'Ổn')}</div>`,
+      })),
+      xFmt: v => V.money(v, 0, ''), yFmt: v => nf(v, 0) + '%', xRef: medX, yRef: tot.mg, sel: S.v,
+      quad: ['Ưu tiên giữ', 'Tiềm năng', 'Xem lại', 'Đàm phán giá'], legend: [[cols[0], 'Nhóm A'], [cols[1], 'Nhóm B'], [cols[2], 'Nhóm C']],
+      onClick: p => toggle('v', p.id),
     });
-    // bảng so sánh drill-across
-    const tIds = ['sd', 'rd', 'mg', 'st', 'turn', 'iq1', 'plead'];
-    const tblBy = ['t', 'om', 'rm', 'im', 'pm', 'match', 'multi', 'appr'].includes(a) ? 'v' : a;
-    $('#ovTblTitle').textContent = `So sánh theo ${ATTR[tblBy].label.toLowerCase()}`;
-    const res = compareTable($('#ovTable'), tblBy, tIds, S.ov.sort, s => { S.ov.sort = s; render(); }, { facts: ['sales', 'recv', 'inv', 'po'], onDrill: ch => { S.ov.by = ch; } });
-    ovCsv = res.csv;
+    // donut ABC
+    const fa = { ...f }; delete fa.abc;
+    const ab = E.evaluate(['abc'], ['sd'], fa);
+    const items = [0, 1, 2].map(k => ({ id: k, label: `Nhóm ${ABCN[k]}`, value: ab.value(k, 'sd').v || 0, color: cols[k] }));
+    const tsum = items.reduce((a, b) => a + b.value, 0), focus = S.abc ?? 0;
+    V.donut($('#cDonut'), { items, fmt: usd, sel: S.abc, center: [V.pct(items[focus].value / (tsum || 1) * 100, 0), `nhóm ${ABCN[focus]}`], onClick: it => toggle('abc', it.id) });
+    // top 10
+    const top = [...rows].sort((a, b) => b.sd - a.sd).slice(0, 10);
+    V.hbars($('#cTop'), {
+      items: top.map(r => ({ id: r.v, label: r.name, value: r.sd * 1000, color: cols[r.abc], status: watched(r) ? r.level + 1 : null, name: 'Doanh thu', extra: `${V.tipRow(cols[r.abc], 'Biên', V.pct(r.mg))}<div class="note">${stHTML(r.level, r.issues.join(', ') || 'Ổn')}</div>` })),
+      fmt: v => V.money(v, 1), sel: S.v, onClick: it => toggle('v', it.id), status: s => stHTML(s - 1, ''),
+    });
   }
-  $('#ovCsv').onclick = () => ovCsv && downloadCsv('so_sanh.csv', ovCsv);
-  $('#ovMeas').onchange = e => { S.ov.meas = e.target.value; S.ov.sort = { id: S.ov.sort.id, dir: -1 }; render(); };
-  $('#ovBy').onchange = e => { S.ov.by = e.target.value; render(); };
-  $('#ovSplit').onchange = e => { S.ov.split = e.target.value; if (S.ov.split && S.ov.type === 'col') S.ov.type = 'stack'; render(); };
-  $('#ovType').onclick = e => { const k = e.target.dataset.k; if (k) { S.ov.type = k; render(); } };
-  $('#ovTop').onchange = e => { S.ov.top = +e.target.value; render(); };
 
-  // ================================================================ trang 2: Khám phá OLAP (pivot)
+  // ============================================================ 2. XU HƯỚNG (dòng thời gian)
+  function pgTrend(main) {
+    main.innerHTML = `<div class="page" id="pg-trend">
+      ${card('ga', 'trend', 'Doanh thu và tiền mua theo tháng', { chart: 'tLine', hint: 'Bấm tháng để lọc', dax: 'Doanh thu' })}
+      ${card('gb', 'bars', 'Tăng trưởng doanh thu MoM', { chart: 'tGrow', dax: 'Tăng trưởng MoM' })}
+      ${card('gc', 'percent', 'Biên theo tháng', { chart: 'tMg', hint: 'Đỏ < 20%, vàng < 25%', dax: 'Mức biên' })}
+      ${card('gd', 'calendar', 'So sánh quý', { body: '<div class="tbl" id="tQ"></div>', dax: 'Tăng trưởng QoQ' })}</div>`;
+    const f = F({ noTime: true }), R = E.evaluate(['m'], ['sd', 'rd', 'mg'], f);
+    const labs = Array.from({ length: 12 }, (_, i) => `T${i + 1}`), val = id => labs.map((_, i) => R.value(i + 1, id).v ?? null);
+    const sd = val('sd').map(v => v == null ? null : v * 1000), rd = val('rd').map(v => v == null ? null : v * 1000), mg = val('mg');
+    const band = S.m ? [S.m - 1, S.m - 1] : S.q ? [(S.q - 1) * 3, S.q * 3 - 1] : null;
+    const mx = Math.max(...sd.filter(v => v != null), ...rd.filter(v => v != null));
+    V.lines($('#tLine'), { labels: labs, series: [{ name: 'Doanh thu', color: cv('s1'), values: sd, area: true }, { name: 'Tiền mua', color: cv('s2'), values: rd }], fmt: v => V.money(v, 1), axis: V.axisFmt(mx), band, onClick: i => toggle('m', i + 1) });
+    const gr = sd.map((v, i) => i === 0 || v == null || !sd[i - 1] ? null : (v / sd[i - 1] - 1) * 100);
+    V.diverging($('#tGrow'), { labels: labs.slice(1), values: gr.slice(1), fmt: v => V.signed(v), sel: S.m > 1 ? S.m - 2 : null, onClick: i => toggle('m', i + 2) });
+    const totMg = totals(f, ['mg']).mg;
+    V.lines($('#tMg'), {
+      labels: labs, series: [{ name: 'Biên', color: cv('s3'), values: mg }], fmt: v => V.pct(v), axis: v => nf(v, 0) + '%', yMin: Math.min(15, Math.floor(Math.min(...mg.filter(v => v != null)) - 2)), band,
+      ref: [{ from: -100, to: 20, color: cv('crit') }, { from: 20, to: 25, color: cv('warn') }, { v: totMg, label: `TB ${nf(totMg, 1)}%`, color: cv('ink2') }],
+      dots: v => cv(['good', 'warn', 'crit'][level('mg', v)]), onClick: i => toggle('m', i + 1),
+    });
+    // bảng quý: tăng trưởng QoQ + định dạng có điều kiện
+    const Q = E.evaluate(['q'], ['sd', 'mg', 'rd'], f), qs = [1, 2, 3, 4].map(k => ({ k, sd: Q.value(k, 'sd').v, mg: Q.value(k, 'mg').v }));
+    const mxq = Math.max(...qs.map(r => r.sd || 0));
+    const dl = (x, suf, d = 1) => x == null ? '<span class="delta flat">—</span>' : `<span class="delta ${x >= 0 ? 'up' : 'down'}">${x >= 0 ? '▲' : '▼'} ${nf(Math.abs(x), d)}${suf}</span>`;
+    $('#tQ').innerHTML = `<table><thead><tr><th>Quý</th><th class="n">Doanh thu<span class="u">USD</span></th><th class="n">QoQ</th><th class="n">Biên</th><th class="n">Δ biên</th></tr></thead><tbody>${qs.map((r, i) => {
+      const p = qs[i - 1];
+      return `<tr class="${S.q === r.k ? 'sel' : ''}" data-q="${r.k}"><td><b>Q${r.k}</b></td><td class="n dbar"><i style="width:${(r.sd || 0) / mxq * 100}%"></i><span>${usd(r.sd).replace(' USD', '')}</span></td><td class="n">${p && p.sd && r.sd != null ? dl((r.sd / p.sd - 1) * 100, '%') : dl(null)}</td><td class="n">${r.mg == null ? '—' : stHTML(level('mg', r.mg), V.pct(r.mg))}</td><td class="n">${p && p.mg != null && r.mg != null ? dl(r.mg - p.mg, ' đ') : dl(null)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+    $('#tQ').querySelectorAll('tr[data-q]').forEach(tr => tr.onclick = () => toggle('q', +tr.dataset.q));
+  }
+
+  // ============================================================ 3. OLAP (khối 3D + pivot)
+  const PIV_DIMS = ['q', 'm', 'abc', 'v', 'c', 'b', 'city', 's'];
+  const PIV_MEAS = [['Bán – mua', ['sd', 'rd', 'gp', 'mg', 'sq', 'sp', 'st']], ['Tồn kho', ['iq1', 'turn', 'dos']], ['Đơn mua', ['pn', 'plead', 'pp90', 'pfrp']]];
+  const MLAB = { sd: 'Doanh thu', rd: 'Tiền mua', gp: 'Chênh lệch bán – mua', mg: 'Biên bán – mua', sq: 'SL bán', sp: 'Giá bán TB', st: 'Tỷ lệ bán / nhận', iq1: 'Tồn cuối kỳ', turn: 'Vòng quay tồn', dos: 'Ngày cung ứng', pn: 'Số PO', plead: 'Lead time TB', pp90: 'Lead time P90', pfrp: 'Phí VC / giá trị PO' };
   const PRESETS = [
-    ['— Câu hỏi mẫu (chọn để dựng khối) —'],
-    ['Doanh thu, tiền mua, biên theo quý?', { rows: ['q'], cols: [], vals: ['sd', 'rd', 'gp', 'mg'] }],
-    ['Tháng nào doanh thu cao nhất, theo nhóm hàng?', { rows: ['m'], cols: ['c'], vals: ['sd'], chart: 'stack' }],
-    ['Nhóm NCC A/B/C chiếm bao nhiêu % doanh thu?', { rows: ['abc'], cols: [], vals: ['sd', 'share', 'mg'] }],
-    ['NCC nào lớn nhưng biên thấp?', { rows: ['v'], cols: [], vals: ['sd', 'mg', 'st'], top: 20, sort: { ck: null, id: 'sd', dir: -1 } }],
-    ['Biên theo phân khúc giá × nhóm hàng?', { rows: ['b'], cols: ['c'], vals: ['mg'] }],
-    ['Phân khúc nào bán chạy hơn lượng nhập?', { rows: ['c', 'b'], cols: [], vals: ['rq', 'sq', 'st'] }],
-    ['Doanh thu từng NCC lớn theo quý?', { rows: ['v'], cols: ['q'], vals: ['sd'], top: 10, sort: { ck: null, id: 'sd', dir: -1 }, chart: 'line' }],
-    ['Cơ cấu doanh thu theo phân khúc mỗi quý (%)?', { rows: ['q'], cols: ['b'], vals: ['sd'], show: 'pctRow', chart: 'stack100' }],
-    ['Thành phố nào bán nhiều nhất?', { rows: ['city'], cols: [], vals: ['sd', 'sq', 'sp'], top: 15, sort: { ck: null, id: 'sd', dir: -1 } }],
-    ['Cửa hàng nào tồn tăng mạnh nhất?', { rows: ['s'], cols: ['t'], vals: ['iq'], top: 15, sort: { ck: 1, id: 'iq', dir: -1 } }],
-    ['Vòng quay và số ngày cung ứng theo nhóm hàng?', { rows: ['c', 'b'], cols: [], vals: ['iqa', 'sq', 'turn', 'dos'] }],
-    ['Tồn kho đầu và cuối kỳ theo nhóm NCC?', { rows: ['abc'], cols: ['t'], vals: ['iq'], chart: 'col' }],
-    ['NCC nào giao hàng chậm nhất (P90)?', { rows: ['v'], cols: [], vals: ['pn', 'plead', 'pp90', 'pleadf'], top: 15, sort: { ck: null, id: 'pp90', dir: -1 } }],
-    ['Lead time theo tháng đặt hàng?', { rows: ['om'], cols: [], vals: ['pn', 'plead', 'pp90'], chart: 'line' }],
-    ['Tháng nào thanh toán nhiều nhất (role-playing)?', { rows: ['pm'], cols: [], vals: ['pn', 'pdol', 'ppay'] }],
-    ['Hóa đơn ghép lại tập trung ở tháng nào?', { rows: ['om'], cols: ['match'], vals: ['pn'], chart: 'stack' }],
-    ['Phí vận chuyển có tỷ lệ với giá trị PO?', { rows: ['abc', 'v'], cols: [], vals: ['pdol', 'pfr', 'pfrp'], top: 20 }],
-    ['Tỷ lệ PO giao nhiều đợt theo nhóm NCC?', { rows: ['abc'], cols: ['multi'], vals: ['pn'], show: 'pctRow' }],
-    ['Thuế tiêu thụ theo nhóm hàng và quý?', { rows: ['q'], cols: ['c'], vals: ['sx'] }],
-    ['Giá bán và giá mua bình quân theo phân khúc?', { rows: ['b'], cols: [], vals: ['sp', 'rp', 'mg'] }],
-    ['Doanh thu – tiền mua theo tháng (drill-across)?', { rows: ['m'], cols: [], vals: ['sd', 'rd', 'gp'], chart: 'line', chartMeas: 'gp' }],
-    ['NCC nào nhập nhiều nhưng bán ít (tồn chậm)?', { rows: ['v'], cols: [], vals: ['rq', 'sq', 'st', 'turn'], top: 20, sort: { ck: null, id: 'st', dir: 1 } }],
-    ['Thành phố × nhóm hàng: giá trị tồn cuối?', { rows: ['city'], cols: ['c'], vals: ['iv1'], top: 15, sort: { ck: null, id: 'iv1', dir: -1 } }],
+    { icon: 'percent', t: 'Biên: quý × nhóm NCC', rows: 'abc', cols: 'q', meas: 'mg' },
+    { icon: 'vendor', t: 'Top NCC theo quý', rows: 'v', cols: 'q', meas: 'sd' },
+    { icon: 'wine', t: 'Phân khúc × nhóm hàng', rows: 'b', cols: 'c', meas: 'sd' },
+    { icon: 'turn', t: 'Vòng quay theo phân khúc', rows: 'b', cols: '', meas: 'turn' },
+    { icon: 'clock', t: 'Giao chậm theo NCC', rows: 'v', cols: 'q', meas: 'pp90' },
+    { icon: 'store', t: 'Thành phố × quý', rows: 'city', cols: 'q', meas: 'sd' },
   ];
-  function applyPreset(cfg) {
-    Object.assign(S.pv, { rows: [], cols: [], vals: ['sd'], pf: {}, show: 'value', top: 0, sort: null, chart: 'col', chartMeas: null, crumbs: [] }, JSON.parse(JSON.stringify(cfg)));
-    S.pv.chartMeas = cfg.chartMeas || cfg.vals[0];
-    render();
+  function fmtMeas(id, v) {
+    if (v == null) return '—';
+    const m = E.MEAS_BY[id];
+    if (m.unit === 'nghìn USD') return V.money(v * 1000, 1, '');
+    if (m.unit === 'chai') return V.money(v, 1, '');
+    if (m.unit === '%') return nf(v, 1) + '%';
+    if (m.unit === 'USD') return nf(v, 2);
+    return nf(v, m.dec ?? 0);
   }
-  function buildPresets() {
-    $('#preset').innerHTML = PRESETS.map((p, i) => `<option value="${i}">${i ? i + '. ' : ''}${esc(p[0])}</option>`).join('');
-    $('#preset').onchange = e => { const p = PRESETS[+e.target.value]; if (p[1]) applyPreset(p[1]); e.target.value = 0; };
+  const unitOf = id => ({ 'nghìn USD': 'USD', chai: 'chai', '%': '', USD: 'USD/chai', ngày: 'ngày', PO: 'PO', 'vòng/năm': 'vòng/năm' }[E.MEAS_BY[id].unit] || '');
+  const memLab = (a, k) => a === 'v' ? vName(k) : a === 'city' ? cityName(k) : a === 's' ? storeName(k) : ATTR[a].lab(k);
+
+  function pgOlap(main) {
+    const O = S.olap;
+    const measSel = `<select class="s" id="oMeas" title="Chỉ số">${PIV_MEAS.map(([g, ids]) => `<optgroup label="${g}">${ids.map(id => `<option value="${id}"${id === O.meas ? ' selected' : ''}>${MLAB[id]}</option>`).join('')}</optgroup>`).join('')}</select>`;
+    const dimSel = (id, cur, none) => `<select class="s" id="${id}" title="${none ? 'Cột' : 'Hàng'}">${none ? `<option value="">— không cột —</option>` : ''}${PIV_DIMS.map(d => `<option value="${d}"${d === cur ? ' selected' : ''}>${ATTR[d].label}</option>`).join('')}</select>`;
+    main.innerHTML = `<div class="page" id="pg-olap">
+      ${card('ga', 'cube', 'Khối dữ liệu 3D', { hint: 'Kéo để xoay', body: `<div class="cubewrap" id="cubeWrap"><div class="cube3d" id="cube"></div></div><div class="cubebar"><div class="legend-seq" id="cubeLeg"></div><span style="flex:1"></span><button class="op" id="oClear"${Object.keys(O.slice).length ? '' : ' disabled'}>${ic('close')}Bỏ lát cắt</button></div><div class="qs" id="oPre"></div>` })}
+      ${card('gb', 'table', 'Pivot', {
+        tools: `${measSel}<span class="hint">Hàng</span>${dimSel('oRows', O.rows)}<span class="hint">Cột</span>${dimSel('oCols', O.cols, true)}`,
+        body: `<div class="cubebar" style="padding:0 0 6px"><div class="ops">
+            <button class="op" id="oSwap" title="Xoay hàng ↔ cột (X)"${O.cols ? '' : ' disabled'}>${ic('swap')}Pivot</button>
+            <button class="op" id="oUp" title="Roll-up (U)"${O.stack.length ? '' : ' disabled'}>${ic('zoomOut')}Roll-up</button>
+            <button class="op" id="oCsv">${ic('download')}CSV</button></div></div>
+          <div class="crumbs" id="oCrumbs"></div><div class="tbl pv" id="oPivot" style="flex:0 1 auto;max-height:56%"></div><div class="chart" id="oChart" style="min-height:150px;margin-top:8px"></div>`,
+      })}</div>`;
+    $('#oPre').innerHTML = PRESETS.map((p, i) => `<button class="q${O.preset === i ? ' on' : ''}" data-preset="${i}">${ic(p.icon)}${esc(p.t)}</button>`).join('');
+    drawCube(); drawPivot();
   }
-  // ---------------- danh sách trường + kéo thả
-  function renderFields() {
-    const q = ($('#fldSearch').value || '').toLowerCase(), pv = S.pv, used = new Set([...pv.rows, ...pv.cols, ...Object.keys(pv.pf)]);
-    const axis = [...pv.rows, ...pv.cols];
-    const dimGroups = [...new Set(Object.values(ATTR).map(a => a.group))];
-    let h = '<div class="fg"><div class="gh">Chiều <i>(thuộc tính để nhóm, lọc)</i></div>';
-    for (const g of dimGroups) {
-      const list = Object.values(ATTR).filter(a => a.group === g && a.label.toLowerCase().includes(q)); if (!list.length) continue;
-      h += `<div class="sg">${g}</div>` + list.map(a => `<div class="fld dim" draggable="true" data-kind="dim" data-id="${a.id}" style="${a.parent ? 'margin-left:14px' : ''}" title="${a.parent ? 'Cấp con của ' + ATTR[a.parent].label : a.child ? 'Phân cấp: ' + a.label + ' → ' + ATTR[a.child].label : ''}"><span class="ty">◇</span>${esc(a.label)}${used.has(a.id) ? '<span class="used">●</span>' : ''}</div>`).join('');
+  function cubeMeasure() { const m = E.MEAS_BY[S.olap.meas]; return m.facts.every(f => ['q', 'abc', 'c'].every(a => E.FACT[f].attrs.includes(a))) ? S.olap.meas : 'sd'; }
+  function drawCube() {
+    const host = $('#cubeWrap'), cube = $('#cube'); if (!host) return;
+    const f = F(); delete f.q; delete f.abc; delete f.c;
+    const cm = cubeMeasure(), R = E.evaluate(['q', 'abc', 'c'], [cm], f);
+    const W = host.clientWidth, H = host.clientHeight, cs = Math.max(26, Math.min(64, W / 8.6, H / 6)), g = cs * 0.14, st = cs + g;
+    const vals = []; for (let q = 1; q <= 4; q++) for (let a = 0; a < 3; a++) for (let c = 1; c <= 2; c++) vals.push(R.value(E.encodeKey([q, a, c]), cm).v);
+    const fin = vals.filter(v => v != null), lo = Math.min(...fin), hi = Math.max(...fin);
+    const ramp = [1, 2, 3, 4, 5].map(i => cv('seq' + i)), bin = v => v == null ? null : Math.min(4, Math.floor((v - lo) / (hi - lo || 1) * 5));
+    const sl = S.olap.slice, inSl = (k, v) => !sl[k] || sl[k].has(v);
+    let html = '';
+    const face = (t, col, b) => `<div class="f" style="width:${cs}px;height:${cs}px;transform:${t};background:${col};filter:brightness(${b})"></div>`;
+    let i = 0;
+    for (let q = 1; q <= 4; q++) for (let a = 0; a < 3; a++) for (let c = 1; c <= 2; c++) {
+      const v = vals[i++], col = v == null ? cv('surface2') : ramp[bin(v)], x = (q - 2.5) * st, y = (a - 1) * st, z = (c === 1 ? 0.5 : -0.5) * st;
+      const on = inSl('q', q) && inSl('abc', a) && inSl('c', c), h = cs / 2;
+      html += `<div class="cell${on ? '' : ' dim'}${Object.keys(sl).length === 3 && on ? ' pick' : ''}" data-q="${q}" data-a="${a}" data-c="${c}" style="width:${cs}px;height:${cs}px;left:${-h}px;top:${-h}px;transform:translate3d(${x}px,${y}px,${z}px)">` +
+        face(`translateZ(${h}px)`, col, 1) + face(`rotateY(180deg) translateZ(${h}px)`, col, 0.8) + face(`rotateY(90deg) translateZ(${h}px)`, col, 0.84) +
+        face(`rotateY(-90deg) translateZ(${h}px)`, col, 0.84) + face(`rotateX(90deg) translateZ(${h}px)`, col, 1.14) + face(`rotateX(-90deg) translateZ(${h}px)`, col, 0.7) + '</div>';
     }
-    h += '</div><div class="fg"><div class="gh">Chỉ số <i>(measure, theo fact)</i></div>';
-    for (const g of [...new Set(MEAS.map(m => m.group))]) {
-      const list = MEAS.filter(m => m.group === g && m.label.toLowerCase().includes(q)); if (!list.length) continue;
-      h += `<div class="sg">${g}</div>` + list.map(m => {
-        const bad = m.facts.flatMap(f => axis.filter(a => !FACT[f].attrs.includes(a)));
-        return `<div class="fld mea ${bad.length ? 'dis' : ''}" draggable="true" data-kind="mea" data-id="${m.id}" title="${esc(m.unit)} · ${m.add ? 'cộng được' : m.semi ? 'bán cộng dồn' : 'không cộng được'}${bad.length ? ' · không phân tích được theo ' + [...new Set(bad)].map(a => ATTR[a].label).join(', ') : ''}"><span class="ty">Σ</span>${esc(m.label)}${pv.vals.includes(m.id) ? '<span class="used">●</span>' : ''}</div>`;
-      }).join('');
-    }
-    $('#fldList').innerHTML = h + '</div>';
-    $$('#fldList .fld').forEach(el => {
-      el.ondragstart = e => e.dataTransfer.setData('text/plain', JSON.stringify({ kind: el.dataset.kind, id: el.dataset.id }));
-      el.onclick = e => {
-        const id = el.dataset.id;
-        if (el.dataset.kind === 'mea') showCtx(e, MEAS_BY[id].label, [{ ic: '+', label: pv.vals.includes(id) ? 'Bỏ khỏi Giá trị' : 'Thêm vào Giá trị', fn: () => { pv.vals.includes(id) ? removeFrom('vals', id) : dropTo('vals', { kind: 'mea', id }); } }]);
-        else showCtx(e, ATTR[id].label, [['rows', 'Hàng'], ['cols', 'Cột'], ['pf', 'Bộ lọc']].map(([z, l]) => ({ ic: '→', label: 'Đưa vào ' + l, fn: () => dropTo(z, { kind: 'dim', id }) })));
-      };
+    const lab = (k, v, text, tr) => `<span class="axl${sl[k] && sl[k].has(v) && sl[k].size === 1 ? ' on' : ''}" data-ax="${k}" data-v="${v}" style="transform:${tr} translate(-50%,-50%)">${text}</span>`;
+    for (let q = 1; q <= 4; q++) html += lab('q', q, `Q${q}`, `translate3d(${(q - 2.5) * st}px,${1.5 * st + cs * 0.3}px,${0.5 * st + cs * 0.5}px)`);
+    for (let a = 0; a < 3; a++) html += lab('abc', a, `Nhóm ${ABCN[a]}`, `translate3d(${-2.5 * st - cs * 0.55}px,${(a - 1) * st}px,${0.5 * st + cs * 0.5}px)`);
+    for (let c = 1; c <= 2; c++) html += lab('c', c, c === 1 ? 'Mạnh' : 'Vang', `translate3d(${2 * st + cs * 0.55}px,${1.5 * st + cs * 0.3}px,${(c === 1 ? 0.5 : -0.5) * st}px)`);
+    html += `<span class="axt" style="transform:translate3d(${-0.5 * st}px,${2.1 * st + cs * 0.3}px,${0.5 * st + cs * 0.5}px) translate(-50%,-50%)">Thời gian (quý)</span><span class="axt" style="transform:translate3d(${-2.5 * st - cs * 0.55}px,${-1.5 * st - cs * 0.2}px,${0.5 * st + cs * 0.5}px) translate(-50%,-50%)">Nhóm NCC</span><span class="axt" style="transform:translate3d(${2 * st + cs * 0.55}px,${2.1 * st + cs * 0.3}px,0) translate(-50%,-50%)">Nhóm hàng</span>`;
+    cube.innerHTML = html;
+    cube.style.transform = `rotateX(${S.rot.x}deg) rotateY(${S.rot.y}deg)`;
+    $('#cubeLeg').innerHTML = `<span>${esc(MLAB[cm])}${cm !== S.olap.meas ? ' (khối không có chiều này)' : ''}</span><span>${fmtMeas(cm, lo)}</span>${ramp.map(c => `<i style="background:${c}"></i>`).join('')}<span>${fmtMeas(cm, hi)}</span>`;
+    cube.querySelectorAll('.cell').forEach(c => {
+      const q = +c.dataset.q, a = +c.dataset.a, cc = +c.dataset.c, v = R.value(E.encodeKey([q, a, cc]), cm).v;
+      V.hover(c, `<h4>Q${q} · Nhóm ${ABCN[a]} · ${cc === 1 ? 'Rượu mạnh' : 'Rượu vang'}</h4>${V.tipRow(cv('s1'), MLAB[cm], (fmtMeas(cm, v) + ' ' + unitOf(cm)).trim())}<div class="note">Bấm: dice về ô này</div>`);
+      c.addEventListener('click', () => { if (dragged) return; const same = sl.q && sl.q.size === 1 && sl.q.has(q) && sl.abc && sl.abc.has(a) && sl.c && sl.c.has(cc) && Object.keys(sl).length === 3; S.olap.slice = same ? {} : { q: new Set([q]), abc: new Set([a]), c: new Set([cc]) }; S.olap.stack = []; render(); });
     });
+    cube.querySelectorAll('.axl').forEach(l => l.addEventListener('click', () => {
+      const k = l.dataset.ax, v = +l.dataset.v, cur = sl[k];
+      const ns = { ...sl }; if (cur && cur.size === 1 && cur.has(v)) delete ns[k]; else ns[k] = new Set([v]);
+      S.olap.slice = ns; S.olap.stack = []; render();
+    }));
   }
-  $('#fldSearch').oninput = renderFields;
-  function removeFrom(zone, id) {
-    const pv = S.pv;
-    if (zone === 'pf') delete pv.pf[id]; else pv[zone] = pv[zone].filter(x => x !== id);
-    if (zone === 'vals' && !pv.vals.length) pv.vals = ['sd'];
-    pv.sort = null; render();
-  }
-  function dropTo(zone, item, beforeId) {
-    const pv = S.pv;
-    if (item.kind === 'mea' && zone !== 'vals') zone = 'vals';
-    if (item.kind === 'dim' && zone === 'vals') zone = 'rows';
-    if (item.kind === 'dim') {
-      pv.rows = pv.rows.filter(x => x !== item.id); pv.cols = pv.cols.filter(x => x !== item.id);
-      if (zone === 'pf') { if (!pv.pf[item.id]) pv.pf[item.id] = new Set(); render(); openPfPicker(item.id); return; }
-      // bỏ cấp cùng phân cấp khỏi trục kia để tránh lặp
-      const arr = pv[zone]; const i = beforeId ? arr.indexOf(beforeId) : -1;
-      i >= 0 ? arr.splice(i, 0, item.id) : arr.push(item.id);
-    } else {
-      pv.vals = pv.vals.filter(x => x !== item.id);
-      const i = beforeId ? pv.vals.indexOf(beforeId) : -1;
-      i >= 0 ? pv.vals.splice(i, 0, item.id) : pv.vals.push(item.id);
-      if (!pv.chartMeas || !pv.vals.includes(pv.chartMeas)) pv.chartMeas = pv.vals[0];
-    }
-    pv.sort = null; render();
-  }
-  function openPfPicker(a) {
-    const dd = document.createElement('div'); dd.className = 'dd'; dd.innerHTML = ddHtml('pf').replace('<div class="dd" id="dd_pf">', '').replace(/<\/div>$/, '');
-    dd.style.position = 'fixed'; const z = $('#zone_pf').getBoundingClientRect(); dd.style.left = z.left + 'px'; dd.style.top = z.bottom + 'px'; dd.style.zIndex = 50;
-    document.body.appendChild(dd);
-    bindDD(dd, a, () => S.pv.pf[a], keys => { S.pv.pf[a] = new Set(keys); dd.remove(); render(); });
-    dd.querySelector(':scope>button').style.display = 'none';
-    setTimeout(() => dd.querySelector(':scope>button').click(), 0);
-    const obs = new MutationObserver(() => { if (!dd.classList.contains('open')) { obs.disconnect(); dd.remove(); } }); obs.observe(dd, { attributes: true });
-  }
-  function renderZones() {
-    const pv = S.pv;
-    const pill = (zone, kind, id) => {
-      const lab = kind === 'dim' ? ATTR[id].label : MEAS_BY[id].label;
-      const cnt = zone === 'pf' ? (pv.pf[id] && pv.pf[id].size ? `<span class="cnt">${pv.pf[id].size}</span>` : '<span class="hint">(tất cả)</span>') : '';
-      return `<span class="pill ${kind}" draggable="true" data-zone="${zone}" data-kind="${kind}" data-id="${id}" title="Kéo để di chuyển · bấm để tùy chọn">${esc(lab)}${cnt}<button class="x" data-rm="${id}" title="Bỏ">×</button></span>`;
+  let dragged = false;
+  function bindCubeDrag() {
+    const host = $('#cubeWrap'), cube = $('#cube'); if (!host) return;
+    let p0 = null;
+    host.onpointerdown = e => { p0 = { x: e.clientX, y: e.clientY, rx: S.rot.x, ry: S.rot.y }; dragged = false; cube.classList.add('drag'); };
+    host.onpointermove = e => {
+      if (!p0) return; const dx = e.clientX - p0.x, dy = e.clientY - p0.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+      S.rot.y = p0.ry + dx * 0.45; S.rot.x = Math.max(-70, Math.min(30, p0.rx - dy * 0.35));
+      cube.style.transform = `rotateX(${S.rot.x}deg) rotateY(${S.rot.y}deg)`;
     };
-    const Z = [['pf', 'Bộ lọc (slice / dice)', Object.keys(pv.pf).map(a => pill('pf', 'dim', a))], ['cols', 'Cột', pv.cols.map(a => pill('cols', 'dim', a))], ['rows', 'Hàng', pv.rows.map(a => pill('rows', 'dim', a))], ['vals', 'Giá trị (measure)', pv.vals.map(m => pill('vals', 'mea', m))]];
-    $('#zones').innerHTML = Z.map(([z, l, ps]) => `<div class="zone" id="zone_${z}" data-zone="${z}"><div class="zl"><span>${l}</span></div>${ps.join('') || '<span class="hint">Kéo trường vào đây</span>'}</div>`).join('');
-    $$('#zones .zone').forEach(zn => {
-      zn.ondragover = e => { e.preventDefault(); zn.classList.add('over'); };
-      zn.ondragleave = () => zn.classList.remove('over');
-      zn.ondrop = e => {
-        e.preventDefault(); zn.classList.remove('over');
-        let item; try { item = JSON.parse(e.dataTransfer.getData('text/plain')); } catch { return; }
-        if (item.from === 'pf' && zn.dataset.zone !== 'pf') delete pv.pf[item.id];
-        const before = e.target.closest('.pill')?.dataset.id;
-        dropTo(zn.dataset.zone, item, before !== item.id ? before : undefined);
-      };
-    });
-    $$('#zones .pill').forEach(p => {
-      p.ondragstart = e => e.dataTransfer.setData('text/plain', JSON.stringify({ kind: p.dataset.kind, id: p.dataset.id, from: p.dataset.zone }));
-      p.onclick = e => {
-        if (e.target.dataset.rm) { removeFrom(p.dataset.zone === 'vals' ? 'vals' : p.dataset.zone, e.target.dataset.rm); return; }
-        const id = p.dataset.id, zone = p.dataset.zone;
-        if (zone === 'pf') return openPfPicker(id);
-        if (zone === 'vals') return showCtx(e, MEAS_BY[id].label, [{ ic: '◔', label: 'Vẽ chỉ số này trên biểu đồ', fn: () => { pv.chartMeas = id; render(); } }, { ic: '×', label: 'Bỏ', fn: () => removeFrom('vals', id) }]);
-        const a = ATTR[id], items = [];
-        if (a.child) items.push({ ic: '↓', label: `Mở rộng xuống ${ATTR[a.child].label} (drill-down)`, fn: () => { pv[zone].splice(pv[zone].indexOf(id) + 1, 0, a.child); pv.cols = zone === 'cols' ? pv.cols : pv.cols.filter(x => x !== a.child); render(); } });
-        if (a.parent) items.push({ ic: '↑', label: `Thay bằng ${ATTR[a.parent].label} (roll-up)`, fn: () => { pv[zone] = pv[zone].map(x => x === id ? a.parent : x).filter((x, i, arr) => arr.indexOf(x) === i); render(); } });
-        items.push({ ic: '⇄', label: `Chuyển sang ${zone === 'rows' ? 'Cột' : 'Hàng'} (pivot)`, fn: () => dropTo(zone === 'rows' ? 'cols' : 'rows', { kind: 'dim', id }) });
-        items.push({ ic: '⛃', label: 'Chuyển vào Bộ lọc', fn: () => dropTo('pf', { kind: 'dim', id }) });
-        items.push({ ic: '×', label: 'Bỏ khỏi khối', fn: () => removeFrom(zone, id) });
-        showCtx(e, a.label, items);
-      };
-    });
+    const up = () => { p0 = null; cube.classList.remove('drag'); setTimeout(() => { dragged = false; }, 0); };
+    host.onpointerup = up; host.onpointerleave = up;
   }
-  function renderPtool() {
-    const pv = S.pv;
-    const canRoll = pv.crumbs.length || [...pv.rows, ...pv.cols].some(a => ATTR[a].parent);
-    $('#ptool').innerHTML = `
-      <button class="ibtn" id="pSwap" title="Xoay khối: đổi Hàng ↔ Cột (phím X)">⇄ Xoay hàng/cột</button>
-      <button class="ibtn" id="pUp" ${canRoll ? '' : 'disabled'} title="Roll-up: lên một cấp phân cấp (phím U)">↑ Roll-up</button>
-      <span class="crumb" id="pCrumb"></span>
-      <span style="flex:1"></span>
-      <label class="hint">Hiển thị <select class="s" id="pShow">${[['value', 'Giá trị'], ['pctGrand', '% tổng chung'], ['pctRow', '% tổng hàng'], ['pctCol', '% tổng cột']].map(([k, l]) => `<option value="${k}" ${pv.show === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label class="hint">Hàng <select class="s" id="pTop">${[0, 5, 10, 15, 20, 30].map(n => `<option value="${n}" ${pv.top === n ? 'selected' : ''}>${n ? 'Top ' + n : 'Tất cả'}</option>`).join('')}</select></label>
-      <button class="ibtn ${pv.heat ? 'on' : ''}" id="pHeat" title="Tô màu nhiệt theo giá trị">▦ Nhiệt</button>
-      <button class="ibtn ${pv.totals ? 'on' : ''}" id="pTot" title="Hiện dòng/cột tổng">Σ Tổng</button>
-      <button class="ibtn" id="pCsv" title="Xuất khối ra CSV">⇩ CSV</button>
-      <button class="ibtn" id="pReset" title="Làm lại khối">↺</button>`;
-    $('#pCrumb').innerHTML = pv.crumbs.length ? 'Đường drill: ' + pv.crumbs.map((c, i) => `<button data-i="${i}">${esc(ATTR[c.a].label)} = ${esc(memberLabel(c.a, c.k))}</button>`).join(' › ') : '<span class="hint">Bấm tiêu đề hàng/cột để drill-down, slice, drill-through · bấm đúp ô để xem dòng chi tiết</span>';
-    $$('#pCrumb button').forEach(b => b.onclick = () => { while (pv.crumbs.length > +b.dataset.i) rollup(); });
-    $('#pSwap').onclick = swap;
-    $('#pUp').onclick = rollup;
-    $('#pShow').onchange = e => { pv.show = e.target.value; render(); };
-    $('#pTop').onchange = e => { pv.top = +e.target.value; render(); };
-    $('#pHeat').onclick = () => { pv.heat = !pv.heat; render(); };
-    $('#pTot').onclick = () => { pv.totals = !pv.totals; render(); };
-    $('#pReset').onclick = () => applyPreset({ rows: ['abc'], cols: ['q'], vals: ['sd', 'mg'] });
-  }
-  function swap() { const pv = S.pv; [pv.rows, pv.cols] = [pv.cols, pv.rows]; pv.sort = null; render(); }
-  function rollup() {
-    const pv = S.pv, c = pv.crumbs.pop();
-    if (c) {
-      for (const z of ['rows', 'cols']) pv[z] = pv[z].map(x => x === c.child ? c.a : x);
-      // khôi phục đúng bộ lọc trước khi drill (kể cả bộ lọc cấp ngoài thêm cùng lúc)
-      for (const [x, prev] of Object.entries(c.prev || {})) { if (prev) pv.pf[x] = new Set(prev); else delete pv.pf[x]; }
-    } else {
-      for (const z of ['rows', 'cols']) { const i = pv[z].findIndex(a => ATTR[a].parent); if (i >= 0) { pv[z][i] = ATTR[pv[z][i]].parent; pv[z] = pv[z].filter((x, j, arr) => arr.indexOf(x) === j); break; } }
+
+  function drawPivot() {
+    const O = S.olap, meas = O.meas, rows = O.rows, cols = O.cols && O.cols !== rows ? O.cols : '';
+    const f = merge(F(), O.slice);
+    const axis = cols ? [rows, cols] : [rows];
+    const R = E.evaluate(axis, [meas], f), RR = E.evaluate([rows], [meas], f), RC = cols ? E.evaluate([cols], [meas], f) : null, RT = E.evaluate([], [meas], f);
+    const ignored = E.ignoredFilters([meas], f).flatMap(([, a]) => a).filter((a, i, arr) => arr.indexOf(a) === i);
+    // thứ tự hàng: chiều tự nhiên theo mã; NCC / cửa hàng / thành phố theo doanh thu, giới hạn 25
+    let rk = [...new Set(R.keys.map(k => E.decodeKey(k, axis.length)[0]))];
+    const big = ['v', 's', 'city'].includes(rows);
+    if (big) { const ord = E.evaluate([rows], ['sd'], f); rk.sort((a, b) => (ord.value(b, 'sd').v || 0) - (ord.value(a, 'sd').v || 0)); rk = rk.slice(0, 25); } else rk.sort((a, b) => a - b);
+    if (rows === 'v') rk = rk.filter(k => k !== 255);
+    let ck = cols ? [...new Set(R.keys.map(k => E.decodeKey(k, 2)[1]))].sort((a, b) => a - b) : [];
+    if (cols && ['v', 's', 'city'].includes(cols)) { const ord = E.evaluate([cols], ['sd'], f); ck.sort((a, b) => (ord.value(b, 'sd').v || 0) - (ord.value(a, 'sd').v || 0)); ck = ck.slice(0, 8); }
+    if (rows === 'q' || rows === 'm') rk = rk.filter(k => k >= 1 && k <= 12 && (rows === 'm' || k <= 4));
+    if (cols === 'q' || cols === 'm') ck = ck.filter(k => k >= 1 && k <= 12 && (cols === 'm' || k <= 4));
+    const cell = (r, c) => { const x = R.value(cols ? E.encodeKey([r, c]) : r, meas); return x.na ? { na: x.na } : x; };
+    const body = rk.map(r => cols ? ck.map(c => cell(r, c).v) : [cell(r).v]).flat().filter(v => v != null);
+    const lo = Math.min(...body), hi = Math.max(...body), stat = TH[meas] ? meas : null;
+    const heat = v => { if (v == null) return ''; const p = Math.round(8 + (v - lo) / (hi - lo || 1) * 52); return `background:color-mix(in srgb, var(--s1) ${p}%, transparent)${p > 46 ? ';color:#fff' : ''}`; };
+    const td = x => x.na ? `<td class="n" title="${esc(x.na)}">n/a</td>` : `<td class="n heat" style="${heat(x.v)}">${stat && x.v != null ? stHTML(level(stat, x.v), fmtMeas(meas, x.v)) : fmtMeas(meas, x.v)}</td>`;
+    const child = ATTR[rows].child && PIV_DIMS.includes(ATTR[rows].child) ? ATTR[rows].child : null;
+    const head = `<tr><th class="rh">${esc(ATTR[rows].label)}</th>${cols ? ck.map(c => `<th class="n">${esc(memLab(cols, c))}</th>`).join('') : `<th class="n">${esc(MLAB[meas])}<span class="u">${unitOf(meas)}</span></th>`}${cols ? `<th class="n">Tổng</th>` : ''}</tr>`;
+    const bodyH = rk.map(r => `<tr data-r="${r}"><td class="rh ${child ? 'drill' : ''}" title="${child ? 'Drill-down' : ''}">${esc(memLab(rows, r))}</td>${cols ? ck.map(c => td(cell(r, c))).join('') + `<td class="n"><b>${fmtMeas(meas, RR.value(r, meas).v)}</b></td>` : td(cell(r))}</tr>`).join('');
+    const foot = `<tr><td class="rh">Tổng</td>${cols ? ck.map(c => `<td class="n">${fmtMeas(meas, RC.value(c, meas).v)}</td>`).join('') : ''}<td class="n">${fmtMeas(meas, RT.value(0, meas).v)}</td></tr>`;
+    const naMsg = Object.values(R.na).length ? Object.entries(R.na).map(([fa, a]) => `${a.map(x => ATTR[x].label).join(', ')} không thuộc fact ${E.FACT[fa].label}`).join('; ') : '';
+    $('#oPivot').innerHTML = rk.length ? `<table><thead>${head}</thead><tbody>${bodyH}</tbody><tfoot>${foot}</tfoot></table>` : `<div class="empty">${esc(naMsg ? naMsg + ': đổi chiều hàng/cột' : 'Không có dữ liệu cho lát cắt này')}</div>`;
+    $('#oPivot').querySelectorAll('tr[data-r]').forEach(tr => tr.querySelector('.rh').onclick = () => {
+      if (!child) return; const r = +tr.dataset.r;
+      S.olap.stack.push({ rows, slice: S.olap.slice }); S.olap.slice = merge(S.olap.slice, { [rows]: new Set([r]) }); S.olap.rows = child; S.olap.preset = -1; render();
+    });
+    // đường drill + lát cắt + cảnh báo bộ lọc không áp dụng
+    const parts = Object.entries(O.slice).map(([k, set]) => `${ATTR[k].label}: <b>${[...set].map(v => esc(memLab(k, v))).join(', ')}</b>`);
+    $('#oCrumbs').innerHTML = `${ic('layers')}${parts.length ? parts.join(' › ') : 'Toàn khối'}${ignored.length ? ` <span class="st warn">${ic('warn')}Bỏ qua lọc: ${ignored.map(a => ATTR[a].label).join(', ')}</span>` : ''}${big && rk.length === 25 ? ' <span>(top 25)</span>' : ''}`;
+    // biểu đồ của pivot
+    {
+      const pal = [cv('s1'), cv('s2'), cv('s3'), '#f2a600', '#ee7fac'];
+      const series = cols ? ck.slice(0, 5).map((c, j) => ({ name: memLab(cols, c), color: pal[j], values: rk.map(r => cell(r, c).v ?? null) })) : [{ name: MLAB[meas], color: pal[0], values: rk.map(r => cell(r).v ?? null) }];
+      requestAnimationFrame(() => V.grouped($('#oChart'), { cats: rk.map(r => memLab(rows, r)), series, fmt: v => fmtMeas(meas, v) + ' ' + unitOf(meas) }));
     }
-    render();
-  }
-  function drillInto(zone, a, k, extra = {}) {
-    const pv = S.pv, child = ATTR[a].child; if (!child) return;
-    const prev = {};
-    for (const x of [a, ...Object.keys(extra)]) if (!(x in prev)) prev[x] = pv.pf[x] ? [...pv.pf[x]] : null;
-    pv.crumbs.push({ a, k, child, prev });
-    for (const x in extra) pv.pf[x] = extra[x];
-    pv.pf[a] = new Set([k]);
-    pv[zone] = pv[zone].map(x => x === a ? child : x).filter((x, i, arr) => arr.indexOf(x) === i);
-    render();
-  }
-  // ---------------- tính và vẽ khối pivot
-  let pvCsv = null;
-  function renderPivot() {
-    const pv = S.pv, f = merged(pv.pf), R = pv.rows, Cc = pv.cols, nr = R.length, ids = pv.vals;
-    const host = $('#pivot');
-    const full = evaluate([...R, ...Cc], ids, f), rT = evaluate(R, ids, f), cT = evaluate(Cc, ids, f), gT = evaluate([], ids, f);
-    const rowKeysSet = new Set(rT.keys), colKeysSet = new Set(cT.keys);
-    for (const k of full.keys) { const parts = decodeKey(k, nr + Cc.length); rowKeysSet.add(encodeKey(parts.slice(0, nr))); colKeysSet.add(encodeKey(parts.slice(nr))); }
-    if (!nr) rowKeysSet.add(0); if (!Cc.length) { colKeysSet.clear(); colKeysSet.add(0); }
-    let colKeys = [...colKeysSet].sort((x, y) => { const a = decodeKey(x, Cc.length), b = decodeKey(y, Cc.length); for (let i = Cc.length - 1; i >= 0; i--) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
-    // sắp theo cấp ngoài trước: phần tử đầu là cấp ngoài
-    colKeys.sort((x, y) => { const a = decodeKey(x, Cc.length), b = decodeKey(y, Cc.length); for (let i = 0; i < Cc.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; });
-    const tooManyCols = colKeys.length > 40; if (tooManyCols) colKeys = colKeys.slice(0, 40);
-    const fk = (rk, ck) => rk + ck * 256 ** nr;
-    const cell = (rk, ck, id) => Cc.length ? full.value(fk(rk, ck), id) : (nr ? rT.value(rk, id) : gT.value(0, id));
-    const rowTot = (rk, id) => nr ? rT.value(rk, id) : gT.value(0, id);
-    const colTot = (ck, id) => Cc.length ? cT.value(ck, id) : gT.value(0, id);
-    const show = (m, v, rk, ck) => {
-      if (v == null || pv.show === 'value' || !m.add) return v;
-      const base = pv.show === 'pctGrand' || (pv.show === 'pctRow' && rk == null) || (pv.show === 'pctCol' && ck == null) ? gT.value(0, m.id).v : pv.show === 'pctRow' ? rowTot(rk, m.id).v : colTot(ck, m.id).v;
-      return base ? v / base * 100 : null;
-    };
-    const disp = (m, v) => v == null ? '—' : pv.show !== 'value' && m.add ? nf(v, 1) + '%' : fmtM(m, v);
-    // sắp hàng
-    let rowKeys = [...rowKeysSet];
-    const nat = (x, y) => { const a = decodeKey(x, nr), b = decodeKey(y, nr); for (let i = 0; i < nr; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
-    if (pv.sort) {
-      const { ck, id, dir } = pv.sort, val = rk => (ck == null || !Cc.length ? rowTot(rk, id) : cell(rk, ck, id)).v ?? -Infinity;
-      if (nr > 1) { // giữ nhóm cấp ngoài, sắp trong nhóm
-        const outer = rk => decodeKey(rk, nr)[0], outerVal = new Map();
-        const o = evaluate([R[0]], [id], f); rowKeys.forEach(rk => outerVal.set(outer(rk), o.value(outer(rk), id).v ?? -Infinity));
-        rowKeys.sort((x, y) => outer(x) === outer(y) ? dir * (val(x) - val(y)) : dir * (outerVal.get(outer(x)) - outerVal.get(outer(y))));
-      } else rowKeys.sort((x, y) => dir * (val(x) - val(y)));
-    } else rowKeys.sort(nat);
-    const totalRows = rowKeys.length;
-    if (pv.top) rowKeys = rowKeys.slice(0, pv.top);
-    // thang màu nhiệt theo từng measure
-    const rng = {};
-    for (const id of ids) { let lo = Infinity, hi = -Infinity; for (const rk of rowKeys) for (const ck of colKeys) { const v = show(MEAS_BY[id], cell(rk, ck, id).v, rk, ck); if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } rng[id] = [lo, hi]; }
-    // tiêu đề
-    const nm = ids.length, rowHead = R.map(a => `<th rowspan="${Cc.length ? 2 : 1}">${esc(ATTR[a].label)}</th>`).join('') || `<th rowspan="${Cc.length ? 2 : 1}"></th>`;
-    const sortAr = (ck, id) => pv.sort && pv.sort.id === id && (pv.sort.ck ?? null) === (ck ?? null) ? `<span class="ar">${pv.sort.dir > 0 ? '▲' : '▼'}</span>` : '';
-    const mHead = (ck, id) => { const m = MEAS_BY[id]; return `<th class="n sort" data-ck="${ck ?? ''}" data-id="${id}" title="Bấm để sắp xếp · ${esc(m.unit)}">${esc(m.label)}${pv.show !== 'value' && m.add ? ' %' : unitOf(m) ? ` <small>(${esc(unitOf(m))})</small>` : ''}${sortAr(ck, id)}</th>`; };
-    let head;
-    if (Cc.length) {
-      const cLab = ck => decodeKey(ck, Cc.length).map((k, i) => memberLabel(Cc[i], k)).join(' · ');
-      head = `<tr>${rowHead}${colKeys.map(ck => `<th class="cg h" colspan="${nm}" data-ck="${ck}" style="cursor:pointer" title="Bấm để drill-down / slice">${esc(cLab(ck))}</th>`).join('')}${pv.totals ? `<th class="cg" colspan="${nm}">Tổng</th>` : ''}</tr><tr>${colKeys.map(ck => ids.map(id => mHead(ck, id)).join('')).join('')}${pv.totals ? ids.map(id => mHead(null, id)).join('') : ''}</tr>`;
-    } else head = `<tr>${rowHead}${ids.map(id => mHead(null, id)).join('')}</tr>`;
-    // thân
-    let prev = [];
-    const body = rowKeys.map(rk => {
-      const parts = decodeKey(rk, nr);
-      const hc = nr ? parts.map((k, i) => { const rep = prev.length && parts.slice(0, i + 1).every((x, j) => x === prev[j]) && i < nr - 1; return `<td class="h ${rep ? 'rep' : ''}" data-a="${R[i]}" data-k="${k}" title="${esc(memberLabel(R[i], k))}">${esc(memberLabel(R[i], k))}</td>`; }).join('') : '<td class="h">Tổng</td>';
-      prev = parts;
-      const cells = colKeys.map(ck => ids.map(id => {
-        const m = MEAS_BY[id], r = cell(rk, ck, id); if (r.na) return `<td class="na" title="${esc(r.na)}">n/a</td>`;
-        const v = show(m, r.v, rk, ck);
-        return `<td class="n c" data-rk="${rk}" data-ck="${ck}" data-id="${id}" style="${pv.heat ? heatBg(v, ...rng[id]) : ''}">${disp(m, v)}</td>`;
-      }).join('')).join('');
-      const tots = pv.totals && Cc.length ? ids.map(id => { const m = MEAS_BY[id], r = rowTot(rk, id); return r.na ? '<td class="na">n/a</td>' : `<td class="n" style="font-weight:700">${disp(m, show(m, r.v, rk, null))}</td>`; }).join('') : '';
-      return `<tr>${hc}${cells}${tots}</tr>`;
-    }).join('');
-    const totRow = pv.totals && nr ? `<tr class="tot"><td colspan="${nr}">Tổng chung${pv.top && totalRows > pv.top ? ` (cả ${nf(totalRows)} hàng)` : ''}</td>${colKeys.map(ck => ids.map(id => { const m = MEAS_BY[id], r = colTot(ck, id); return r.na ? '<td class="na">n/a</td>' : `<td class="n">${disp(m, show(m, r.v, null, ck))}</td>`; }).join('')).join('')}${Cc.length ? ids.map(id => { const m = MEAS_BY[id], r = gT.value(0, id); return `<td class="n">${r.na ? '' : disp(m, show(m, r.v, null, null))}</td>`; }).join('') : ''}</tr>` : '';
-    const ign = ignoredFilters(ids, f);
-    host.innerHTML = (tooManyCols ? '<div class="note warn">Chỉ hiện 40 cột đầu. Hãy đưa chiều nhiều thành viên vào Hàng hoặc thêm bộ lọc.</div>' : '') +
-      (ign.length ? `<div class="note warn" style="margin-bottom:6px">⚠ ${ign.map(([fa, x]) => `Bộ lọc <b>${x.map(y => esc(ATTR[y].label)).join(', ')}</b> không áp dụng cho fact <b>${FACT[fa].label}</b> (chiều không có trong fact này).`).join(' ')}</div>` : '') +
-      `<table>${head}${body}${totRow}</table>`;
-    // tương tác
-    $$('th.sort', host).forEach(th => th.onclick = () => { const ck = th.dataset.ck === '' ? null : +th.dataset.ck, id = th.dataset.id; pv.sort = pv.sort && pv.sort.id === id && (pv.sort.ck ?? null) === ck ? (pv.sort.dir < 0 ? { ck, id, dir: 1 } : null) : { ck, id, dir: -1 }; render(); });
-    $$('td.h[data-a]', host).forEach(td => td.onclick = e => headerMenu(e, 'rows', td.dataset.a, +td.dataset.k));
-    $$('th.cg.h', host).forEach(th => th.onclick = e => {
-      const parts = decodeKey(+th.dataset.ck, Cc.length), i = Cc.length - 1; headerMenu(e, 'cols', Cc[i], parts[i], Object.fromEntries(Cc.slice(0, i).map((a, j) => [a, new Set([parts[j]])])));
-    });
-    $$('td.c', host).forEach(td => {
-      const filt = () => { const rk = +td.dataset.rk, ck = +td.dataset.ck, o = {}; decodeKey(rk, nr).forEach((k, i) => o[R[i]] = new Set([k])); if (Cc.length) decodeKey(ck, Cc.length).forEach((k, i) => o[Cc[i]] = new Set([k])); return o; };
-      const title = () => { const rk = +td.dataset.rk, ck = +td.dataset.ck; return [...decodeKey(rk, nr).map((k, i) => memberLabel(R[i], k)), ...(Cc.length ? decodeKey(ck, Cc.length).map((k, i) => memberLabel(Cc[i], k)) : [])].join(' · ') || 'Tổng'; };
-      td.ondblclick = () => hideCtx() || showDrillThrough(MEAS_BY[td.dataset.id].facts[0], merged(pv.pf, filt()), title());
-      td.onclick = e => showCtx(e, `${title()} · ${MEAS_BY[td.dataset.id].label}`, [
-        ...MEAS_BY[td.dataset.id].facts.map(fa => ({ ic: '☰', label: `Drill-through: dòng chi tiết ${FACT[fa].label}`, fn: () => showDrillThrough(fa, merged(pv.pf, filt()), title()) })),
-        { ic: '⛃', label: 'Lọc toàn trang theo ô này (slice)', fn: () => { const o = filt(); for (const a in o) S.filters[a] = o[a]; render(); } },
-      ]);
-    });
-    // CSV
-    pvCsv = [[...R.map(a => ATTR[a].label), ...(Cc.length ? colKeys.flatMap(ck => ids.map(id => decodeKey(ck, Cc.length).map((k, i) => memberLabel(Cc[i], k)).join(' · ') + ' | ' + MEAS_BY[id].label)) : ids.map(id => MEAS_BY[id].label))],
-      ...rowKeys.map(rk => [...decodeKey(rk, nr).map((k, i) => memberLabel(R[i], k)), ...colKeys.flatMap(ck => ids.map(id => show(MEAS_BY[id], cell(rk, ck, id).v, rk, ck) ?? ''))])];
-    // biểu đồ của khối
-    renderPivotChart(rowKeys, colKeys, cell, show);
-  }
-  function headerMenu(e, zone, a, k, extra = {}) {
-    const items = memberActions(a, k, { facts: [...new Set(S.pv.vals.flatMap(id => MEAS_BY[id].facts))] });
-    items[0] = { ic: '⛃', label: `Chỉ giữ “${memberLabel(a, k)}” trong khối (slice)`, fn: () => { S.pv.pf[a] = new Set([k]); render(); } };
-    items[1] = { ic: '⊘', label: `Loại “${memberLabel(a, k)}” khỏi khối (dice)`, fn: () => { const rest = ATTR[a].members().filter(x => x !== k && (!S.pv.pf[a] || !S.pv.pf[a].size || S.pv.pf[a].has(x))); if (!rest.length) return alert('Không thể loại thành viên cuối cùng: khối sẽ rỗng.'); S.pv.pf[a] = new Set(rest); render(); } };
-    const child = ATTR[a].child;
-    if (child) {
-      items[2] = { ic: '↓', label: `Drill-down: “${memberLabel(a, k)}” → ${ATTR[child].label}`, fn: () => drillInto(zone, a, k, extra) };
-      items.splice(3, 0, { ic: '⤓', label: `Mở rộng mọi ${ATTR[a].label.toLowerCase()} xuống ${ATTR[child].label}`, fn: () => { const z = S.pv[zone]; if (!z.includes(child)) z.splice(z.indexOf(a) + 1, 0, child); render(); } });
-    }
-    if (ATTR[a].parent) items.splice(3, 0, { ic: '↑', label: `Roll-up lên ${ATTR[ATTR[a].parent].label}`, fn: () => { S.pv[zone] = S.pv[zone].map(x => x === a ? ATTR[a].parent : x).filter((x, i, arr) => arr.indexOf(x) === i); render(); } });
-    const tIdx = items.findIndex(it => it.label && it.label.startsWith('Mở trong'));
-    if (tIdx >= 0) items[tIdx] = { ic: '⛃', label: `Lọc toàn bộ dashboard theo “${memberLabel(a, k)}”`, fn: () => toggleFilter(a, k) };
-    showCtx(e, `${ATTR[a].label}: ${memberLabel(a, k)}`, items);
-  }
-  function renderPivotChart(rowKeys, colKeys, cell, show) {
-    const pv = S.pv, R = pv.rows, Cc = pv.cols, nr = R.length;
-    if (!pv.vals.includes(pv.chartMeas)) pv.chartMeas = pv.vals[0];
-    const m = MEAS_BY[pv.chartMeas];
-    $('#pchartTool').innerHTML = `<b style="font-size:12px">Biểu đồ của khối</b><select class="s" id="pcMeas">${pv.vals.map(id => `<option value="${id}" ${id === pv.chartMeas ? 'selected' : ''}>${esc(MEAS_BY[id].label)}</option>`).join('')}</select>
-      <div class="seg" id="pcType">${segHtml(pv.chart, [['col', '▮▮', 'Cột'], ['bar', '☰', 'Thanh'], ['line', '╱', 'Đường'], ['stack', '▥', 'Chồng'], ['stack100', '%', 'Chồng 100%'], ['none', '✕', 'Ẩn biểu đồ']])}</div>
-      <span class="hint">Danh mục = hàng (tối đa 30), chuỗi = cột (tối đa 10) · bấm danh mục để drill-down</span>`;
-    $('#pcMeas').onchange = e => { pv.chartMeas = e.target.value; render(); };
-    $('#pcType').onclick = e => { const k = e.target.dataset.k; if (k) { pv.chart = k; render(); } };
-    const host = $('#pchart');
-    host.style.display = pv.chart === 'none' ? 'none' : '';
-    if (pv.chart === 'none') return;
-    const rk = rowKeys.slice(0, 30), ck = colKeys.slice(0, 10);
-    const cats = rk.map(k => ({ key: k, label: nr ? decodeKey(k, nr).map((x, i) => memberLabel(R[i], x)).join(' · ') : 'Tổng' }));
-    const pal = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].map(Charts.css);
-    const series = Cc.length ? ck.map((c, j) => ({ key: c, label: decodeKey(c, Cc.length).map((x, i) => memberLabel(Cc[i], x)).join(' · '), color: pal[j % 8], values: rk.map(r => show(m, cell(r, c, m.id).v, r, c)) }))
-      : [{ key: m.id, label: m.label, color: Charts.css(m.color), values: rk.map(r => show(m, cell(r, 0, m.id).v, r, 0)) }];
-    Charts.category(host, {
-      type: pv.chart, cats, series, unit: pv.show !== 'value' && m.add ? '%' : unitOf(m), fmt: v => v == null ? '—' : pv.show !== 'value' && m.add ? nf(v, 1) + '%' : fmtM(m, v),
-      onClick: nr ? ((c, e) => { const parts = decodeKey(c.key, nr), i = nr - 1; headerMenu(e, 'rows', R[i], parts[i], Object.fromEntries(R.slice(0, i).map((a, j) => [a, new Set([parts[j]])]))); }) : null,
-    });
-  }
-  function renderOlap() { renderFields(); renderZones(); renderPtool(); renderPivot(); }
-  document.addEventListener('click', e => { if (e.target.id === 'pCsv' && pvCsv) downloadCsv('khoi_olap.csv', pvCsv); });
-
-  // ================================================================ trang 3: Đơn mua (accumulating snapshot)
-  const LAGS = { lead: ['Lead time: đặt → nhận đủ', o => o.r[P.lead]], leadF: ['Đặt → nhận lô đầu', o => o.r[P.leadF]], pay: ['Hóa đơn → thanh toán', o => o.r[P.pay]], cycle: ['Toàn chu trình: đặt → thanh toán', o => o.cycle] };
-  let poRowsCache = [];
-  function poFiltered() { const r = query('po', [], filters()).get(0); return r ? r.ids : []; }
-  function renderPO() {
-    const rows = poFiltered(), n = rows.length;
-    const avg = g => n ? rows.reduce((s, o) => s + g(o), 0) / n : null, leads = rows.map(o => o.r[P.lead]);
-    const dol = rows.reduce((s, o) => s + o.r[P.dol], 0), fr = rows.reduce((s, o) => s + o.r[P.fr], 0);
-    const K = [['Số PO', nf(n), `${nf(rows.filter(o => o.r[P.fd] !== o.r[P.ld]).length)} giao nhiều đợt`, 'purchase'], ['Giá trị PO', nf(dol / 1e6, 1) + ' <small>tr USD</small>', `phí VC ${nf(fr / dol * 100 || 0, 2)}%`, 'purchase'],
-      ['Lead time TB', nf(avg(o => o.r[P.lead]), 1) + ' <small>ngày</small>', `P50 ${quant(leads, .5) ?? '—'} · P90 ${quant(leads, .9) ?? '—'} ngày`, 'purchase'], ['Nhận lô đầu TB', nf(avg(o => o.r[P.leadF]), 1) + ' <small>ngày</small>', 'đặt → lô hàng đầu', 'profit'],
-      ['Trả tiền TB', nf(avg(o => o.r[P.pay]), 1) + ' <small>ngày</small>', 'hóa đơn → thanh toán', 'profit'], ['Hóa đơn ghép lại', nf(rows.filter(o => o.r[P.rematch]).length), 'số PO trên hóa đơn bị xáo trộn', 'bad']];
-    $('#poKpis').innerHTML = K.map(([l, v, d, c]) => `<div class="kpi" style="--c:var(--${c});cursor:default"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
-    // pipeline theo chiều chọn
-    const by = S.po.by;
-    $('#poBy').innerHTML = attrOptions(by, FACT.po.attrs);
-    $('#poRole').innerHTML = Object.entries(PO_ROLE_LABEL).map(([k, v]) => `<option value="${k}" ${k === VPA.state.poRole ? 'selected' : ''}>Tháng/Quý = ${v}</option>`).join('');
-    $('#poTop').innerHTML = [8, 12, 20, 0].map(x => `<option value="${x}" ${x === S.po.top ? 'selected' : ''}>${x ? 'Top ' + x : 'Tất cả'}</option>`).join('');
-    const g = query('po', [by], filters());
-    let keys = [...g.keys()];
-    keys = sortedMembers(by, keys, k => g.get(k).n, S.po.top);
-    const segs = ['Đặt → nhận lô đầu', 'Nhận lô đầu → nhận đủ', 'Nhận đủ → hóa đơn', 'Hóa đơn → thanh toán'];
-    Charts.category($('#poPipe'), {
-      type: 'barstack', cats: keys.map(k => ({ key: k, label: `${memberLabel(by, k)} (${nf(g.get(k).n)})` })),
-      series: segs.map((s, i) => ({ key: i, label: s, values: keys.map(k => { const ids = g.get(k).ids; return ids.reduce((a, o) => a + o.lag[i], 0) / ids.length; }) })).map(z => ({ ...z, values: z.values })),
-      fmt: v => nf(v, 1), unit: 'ngày', selected: S.filters[by],
-      onClick: (c, e) => showCtx(e, memberLabel(by, c.key), memberActions(by, c.key, { facts: ['po'] })),
-    });
-    // bar stacked: chuyển sang kiểu chồng ngang
-    // histogram
-    const [lagLabel, lagFn] = LAGS[S.po.lag];
-    $('#poLag').innerHTML = Object.entries(LAGS).map(([k, [l]]) => `<option value="${k}" ${k === S.po.lag ? 'selected' : ''}>${l}</option>`).join('');
-    $('#poHistTitle').textContent = 'Phân phối · ' + lagLabel;
-    const vals = rows.map(lagFn), cnt = new Map(); vals.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
-    const lo = Math.min(...vals), hi = Math.max(...vals), bins = vals.length ? Array.from({ length: hi - lo + 1 }, (_, i) => [lo + i, cnt.get(lo + i) || 0]) : [];
-    const p50 = quant(vals, .5), p90 = quant(vals, .9);
-    Charts.histogram($('#poHist'), { bins, unit: 'PO', xlab: x => x + 'ng', colorOf: x => x >= p90 ? Charts.css('bad') : Charts.css('purchase'), marks: [[p50, 'P50 ' + p50, Charts.css('ink')], [p90, 'P90 ' + p90, Charts.css('bad')]], onClick: x => { S.po.binFilter = { k: S.po.lag, x }; renderPOTable(); } });
-    poRowsCache = rows; renderPOTable();
-  }
-  function renderPOTable() {
-    const q = S.po.search.trim().toLowerCase(), bf = S.po.binFilter;
-    let rows = poRowsCache.filter(o => (!q || String(o.r[P.id]).includes(q) || VPA.VEND[o.r[P.v]][1].toLowerCase().includes(q)) && (!bf || LAGS[bf.k][1](o) === bf.x));
-    const SK = { id: o => o.r[P.id], v: o => VPA.VEND[o.r[P.v]][1], od: o => o.r[P.od], lead: o => o.r[P.lead], leadF: o => o.r[P.leadF], pay: o => o.r[P.pay], dol: o => o.r[P.dol], frp: o => o.r[P.fr] / o.r[P.dol], nst: o => o.r[P.nst] };
-    const { k, dir } = S.po.sort, g = SK[k];
-    rows.sort((a, b) => { const x = g(a), y = g(b); return dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); });
-    const total = rows.length; rows = rows.slice(0, 200);
-    const H = [['id', 'Số PO', 1], ['v', 'Nhà cung cấp'], ['od', 'Ngày đặt'], [null, 'Nhận đủ'], [null, 'Thanh toán'], ['lead', 'Lead', 1], ['leadF', 'Lô đầu', 1], ['pay', 'Trả tiền', 1], ['nst', 'Cửa hàng', 1], ['dol', 'Giá trị USD', 1], ['frp', 'Phí VC %', 1], [null, 'Hóa đơn']];
-    const ig = ignoredFilters(['pn'], filters());
-    $('#poTblSub').innerHTML = (ig.length ? `<span style="color:var(--warn)">⚠ Bộ lọc ${ig[0][1].map(a => esc(ATTR[a].label)).join(', ')} không áp dụng: fact Đơn mua không có chiều này ở grain 1 dòng/PO · </span>` : '') + `${nf(Math.min(200, total))} / ${nf(total)} PO theo bộ lọc${bf ? ` · đang lọc ${LAGS[bf.k][0].toLowerCase()} = ${bf.x} ngày <button class="link" id="poBf">bỏ</button>` : ''} · bấm dòng để xem dòng thời gian của PO`;
-    $('#poTable').innerHTML = `<table><tr>${H.map(([key, l, n]) => `<th class="${n ? 'n' : ''} ${key ? 'sort' : ''}" data-s="${key || ''}">${l}${key === k ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('')}</tr>${rows.map(o => { const x = o.r; return `<tr class="clk" data-po="${x[P.id]}"><td class="n">${x[P.id]}</td><td>${esc(VPA.VEND[x[P.v]][1])}</td><td>${esc(x[P.od])}</td><td>${esc(x[P.ld])}</td><td>${esc(x[P.pd])}</td><td class="n"><span class="tag ${x[P.lead] >= 13 ? 't-bad' : x[P.lead] >= 11 ? 't-warn' : 't-good'}">${x[P.lead]}</span></td><td class="n">${x[P.leadF]}</td><td class="n">${x[P.pay]}</td><td class="n">${x[P.nst]}</td><td class="n">${nf(x[P.dol], 0)}</td><td class="n">${nf(x[P.fr] / x[P.dol] * 100, 2)}</td><td>${x[P.rematch] ? '<span class="tag t-warn">ghép lại</span>' : '<span class="tag t-good">khớp</span>'}</td></tr>`; }).join('')}</table>`;
-    $$('#poTable th.sort').forEach(th => th.onclick = () => { const s = th.dataset.s; S.po.sort = { k: s, dir: S.po.sort.k === s ? -S.po.sort.dir : -1 }; renderPOTable(); });
-    $$('#poTable tr[data-po]').forEach(tr => tr.onclick = () => showPO(+tr.dataset.po));
-    if ($('#poBf')) $('#poBf').onclick = () => { S.po.binFilter = null; renderPOTable(); };
-  }
-  $('#poBy').onchange = e => { S.po.by = e.target.value; render(); };
-  $('#poRole').onchange = e => { VPA.state.poRole = e.target.value; render(); };
-  $('#poTop').onchange = e => { S.po.top = +e.target.value; render(); };
-  $('#poLag').onchange = e => { S.po.lag = e.target.value; S.po.binFilter = null; render(); };
-  $('#poSearch').oninput = e => { S.po.search = e.target.value; renderPOTable(); };
-  $('#poCsv').onclick = () => downloadCsv('don_mua.csv', [['PO', 'NCC', 'Ngày đặt', 'Nhận lô đầu', 'Nhận đủ', 'Hóa đơn', 'Thanh toán', 'Lead', 'Lô đầu', 'Trả tiền', 'Giá trị', 'Phí VC', 'Cửa hàng', 'Ghép lại'], ...poRowsCache.map(o => { const x = o.r; return [x[P.id], VPA.VEND[x[P.v]][1], x[P.od], x[P.fd], x[P.ld], x[P.idt], x[P.pd], x[P.lead], x[P.leadF], x[P.pay], x[P.dol], x[P.fr], x[P.nst], x[P.rematch]]; })]);
-
-  // ================================================================ trang 4: Tồn kho (periodic snapshot)
-  let invCsv = null;
-  function renderInv() {
-    const f = filters(), monthF = !!(f.m || f.q);
-    const ev = evaluate([], ['iq0', 'iq1', 'rq', 'sq'], f), v = id => ev.value(0, id).v ?? 0;
-    const b0 = v('iq0'), r = v('rq'), s = v('sq'), e1 = v('iq1'), gap = e1 - (b0 + r - s);
-    const steps = [{ label: 'Tồn đầu 01/01', v: b0, kind: 'total' }, { label: 'Nhận', v: r, kind: 'up' }, { label: 'Bán', v: -s, kind: 'down' }];
-    if (Math.abs(gap) > 0.5) steps.push({ label: monthF ? 'Ngoài kỳ lọc' : 'Chênh lệch', v: gap, kind: gap >= 0 ? 'up' : 'down', note: monthF ? 'Nhận/bán chỉ tính các tháng đã lọc, còn tồn là số dư cả năm' : 'Lệch kiểm kê' });
-    steps.push({ label: 'Tồn cuối 31/12', v: e1, kind: 'total' });
-    Charts.waterfall($('#invWf'), { steps, unit: 'chai' });
-    $('#invNote').innerHTML = `<span>ℹ</span><span><b>Tồn kho là fact bán cộng dồn (semi-additive):</b> cộng được qua cửa hàng, NCC, sản phẩm nhưng <b>không cộng qua thời gian</b>. Vì vậy hai ảnh 01/01 và 31/12 luôn tách riêng, và chỉ số “Tồn kho (theo ảnh)” lấy số cuối kỳ khi không chọn ảnh (Kimball ch.4, tr.114–115). Fact tồn kho không có chiều Tháng.${monthF ? ' <b style="color:var(--warn)">Đang lọc tháng/quý: bộ lọc này chỉ tác động lên nhận và bán, không tác động lên tồn.</b>' : ''} Cân đối: ${Math.abs(gap) < 0.5 ? '<span class="tag t-good">khớp tuyệt đối</span>' : `<span class="tag t-warn">lệch ${nf(gap)} chai</span>`}</span>`;
-    // biểu đồ hai ảnh theo chiều
-    const by = S.inv.by, meas = S.inv.meas;
-    $('#invMeas').innerHTML = [['iq', 'Số lượng tồn (chai)'], ['iv', 'Giá trị tồn (giá lẻ)']].map(([k, l]) => `<option value="${k}" ${k === meas ? 'selected' : ''}>${l}</option>`).join('');
-    $('#invBarTitle').textContent = `Tồn đầu và tồn cuối theo ${ATTR[by].label.toLowerCase()}`;
-    const g = query('inv', [by], f);
-    let keys = sortedMembers(by, [...g.keys()], k => g.get(k)[1], 12);
-    const idx = meas === 'iq' ? [0, 1] : [2, 3], sc = meas === 'iq' ? 1 : 1e5;
-    Charts.category($('#invBar'), {
-      type: 'bar', cats: keys.map(k => ({ key: k, label: memberLabel(by, k) })),
-      series: [{ key: 0, label: 'Đầu kỳ 01/01', color: Charts.css('s5'), values: keys.map(k => g.get(k)[idx[0]] / sc) }, { key: 1, label: 'Cuối kỳ 31/12', color: Charts.css('profit'), values: keys.map(k => g.get(k)[idx[1]] / sc) }],
-      fmt: v => meas === 'iq' ? nf(v) : nf(v, 0) + ' n USD', unit: meas === 'iq' ? 'chai' : '', selected: f[by],
-      onClick: (c, e) => showCtx(e, c.label, memberActions(by, c.key, { facts: ['inv', 'sales'], onDrill: ch => { S.inv.by = ch; } })),
-    });
-    $('#invBy').innerHTML = attrOptions(by, FACT.inv.attrs.filter(a => a !== 't'));
-    const res = compareTable($('#invTable'), by, ['iq0', 'iq1', 'idel', 'rq', 'sq', 'st', 'turn', 'dos', 'iv1'], S.inv.sort, s2 => { S.inv.sort = s2; render(); }, { facts: ['inv', 'sales', 'recv'], onDrill: ch => { S.inv.by = ch; }, onRollup: ATTR[by].parent ? () => { S.inv.by = ATTR[by].parent; render(); } : null });
-    invCsv = res.csv;
-  }
-  $('#invBy').onchange = e => { S.inv.by = e.target.value; render(); };
-  $('#invMeas').onchange = e => { S.inv.meas = e.target.value; render(); };
-  $('#invCsv').onclick = () => invCsv && downloadCsv('ton_kho.csv', invCsv);
-
-  // ================================================================ trang 5: Ma trận bus & chất lượng
-  const BUS_DIMS = [['Thời gian', ['q', 'm'], 'm'], ['Cửa hàng', ['city', 's'], 'city'], ['Nhà cung cấp', ['abc', 'v'], 'abc'], ['Sản phẩm', ['c', 'b'], 'b'], ['Ảnh tồn kho', ['t'], 't'], ['Ngày vai trò của PO', ['om', 'rm', 'im', 'pm'], 'om'], ['Đặc điểm PO (junk)', ['match', 'multi', 'appr'], 'match']];
-  const FACT_MAIN = { sales: ['sd', 'sq'], recv: ['rd', 'rq'], inv: ['iq'], po: ['pn', 'plead'] };
-  const STAKE = { sales: 'Ban GĐ, Ngành hàng', recv: 'Mua hàng, Kho', inv: 'Kho, Cửa hàng', po: 'Mua hàng, Kế toán' };
-  function renderBus() {
-    $('#bus').innerHTML = `<table class="bus"><tr><th>Quy trình nghiệp vụ (fact)</th><th>Loại fact</th><th>Grain</th><th class="n">Số dòng</th>${BUS_DIMS.map(d => `<th>${d[0]}</th>`).join('')}<th>Người dùng chính</th></tr>${Object.entries(FACT).map(([f, x]) => `<tr><td><b>${x.label}</b></td><td>${x.kind}</td><td style="max-width:240px" title="${esc(x.grain)}">${esc(x.grain)}</td><td class="n">${nf(x.rows)}</td>${BUS_DIMS.map(([l, attrs, top]) => {
-      const has = attrs.some(a => x.attrs.includes(a)), role = f === 'po' && l === 'Thời gian';
-      return has ? `<td class="${role ? 'r' : 'y'}" data-f="${f}" data-a="${x.attrs.includes(top) ? top : attrs.find(a => x.attrs.includes(a))}" title="${role ? 'Role-playing: Tháng/Quý theo ngày chọn ở thanh lọc' : 'Bấm để phân tích'}">${role ? '✓ vai trò' : '✓'}</td>` : '<td style="color:var(--muted)">—</td>';
-    }).join('')}<td>${STAKE[f]}</td></tr>`).join('')}</table>
-    <div class="note" style="margin-top:8px"><span>ℹ</span><span>Chiều có ✓ ở nhiều hàng là <b>conformed dimension</b>: cùng khóa, cùng nhãn, nên ghép được các fact (drill-across), ví dụ biên = doanh thu − tiền mua theo NCC. Ô “—” giải thích vì sao một chỉ số hiện <b>n/a</b>: fact đó không có chiều này ở grain của nó. Sản phẩm được thu gọn (shrunken) về Nhóm hàng × Phân khúc giá. Ba cube tổng hợp cho mỗi fact giao dịch giúp truy vấn nhanh; trình duyệt tự chọn cube nhỏ nhất đủ chiều (aggregate navigation, xem thanh trạng thái).</span></div>`;
-    $$('#bus td[data-f]').forEach(td => td.onclick = () => { const f = td.dataset.f, a = td.dataset.a; S.pv = { ...S.pv, rows: [a], cols: [], vals: FACT_MAIN[f], pf: {}, sort: null, crumbs: [], chartMeas: FACT_MAIN[f][0], show: 'value', top: 0 }; go('olap'); });
-    // chất lượng
-    $('#dqSeg').innerHTML = segHtml(S.dq, [['all', 'Tất cả'], ['Lỗi', 'Lỗi'], ['Cảnh báo', 'Cảnh báo'], ['Đạt', 'Đạt'], ['dq', 'Theo bảng']]);
-    $('#dqSeg').onclick = e => { const k = e.target.dataset.k; if (k) { S.dq = k; renderBus(); } };
-    const sevTag = s => `<span class="tag ${s === 'Lỗi' ? 't-bad' : s === 'Cảnh báo' ? 't-warn' : 't-good'}">${s}</span>`;
-    if (S.dq === 'dq') {
-      $('#dq').innerHTML = `<table><tr><th>Kiểm tra</th><th>Bảng</th><th class="n">Bị ảnh hưởng</th><th class="n">Tỷ lệ</th><th>Cách xử lý</th></tr>${VPA.D.dq.sort((a, b) => b[2] / b[3] - a[2] / a[3]).map(r => `<tr><td title="${esc(r[0])}">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${nf(r[2])}</td><td class="n">${nf(r[2] / r[3] * 100, 1)}%</td><td title="${esc(r[4])}">${esc(r[4])}</td></tr>`).join('')}</table>`;
-    } else {
-      const rows = VPA.D.dqc.filter(r => S.dq === 'all' || r[2] === S.dq);
-      $('#dq').innerHTML = `<table><tr><th>Nhóm</th><th>Kiểm tra chéo giữa các file</th><th>Mức</th><th class="n">Bị ảnh hưởng</th><th>Ghi chú</th></tr>${rows.map(r => `<tr><td>${esc(r[0])}</td><td title="${esc(r[1])}">${esc(r[1])}</td><td>${sevTag(r[2])}</td><td class="n">${nf(r[3])} / ${nf(r[4])}</td><td title="${esc(r[5])}">${esc(r[5])}</td></tr>`).join('')}</table>`;
-    }
-    Charts.calendar($('#cal'), { days: VPA.D.calendar, onClick: m => setFilter('m', [m]) });
+    S._csv = [[ATTR[rows].label, ...(cols ? ck.map(c => memLab(cols, c)) : [MLAB[meas]])], ...rk.map(r => [memLab(rows, r), ...(cols ? ck.map(c => cell(r, c).v ?? '') : [cell(r).v ?? ''])])];
   }
 
-  // ================================================================ thanh trạng thái, trợ giúp, render chung
-  function renderStat(ms) {
-    const by = {}; for (const s of lastStats) by[s.fact] = s;
-    const cubes = Object.values(by).map(s => `${FACT[s.fact].label}: <b>${esc(s.cube)}</b> ${nf(s.rows)}${s.rows < s.atomic ? `/${nf(s.atomic)}` : ''} dòng`).join(' · ');
-    $('#stat').innerHTML = `<span>Truy vấn ${nf(ms, 0)} ms</span><span title="Aggregate navigation: chọn cube nhỏ nhất đủ chiều cho truy vấn">⚙ ${cubes || '—'}</span><span style="margin-left:auto">Phím tắt: <span class="kb">1</span>–<span class="kb">5</span> trang · <span class="kb">M</span> menu · <span class="kb">F</span> lọc · <span class="kb">T</span> sáng/tối · <span class="kb">?</span> trợ giúp</span>`;
+  // ============================================================ 4. VẬN HÀNH (đơn mua, tồn, cảnh báo)
+  function pgOps(main) {
+    main.innerHTML = `<div class="page" id="pg-ops">
+      ${card('ga', 'truck', 'Chu trình đơn mua', { chart: 'pPipe', size: 'short', hint: 'Số ngày TB mỗi chặng', dax: 'Lead time P90' })}
+      ${card('gb', 'clock', 'Phân phối lead time', { chart: 'pHist', hint: 'Đặt → nhận đủ' })}
+      ${card('gw', 'box', 'Cân đối tồn kho', { chart: 'pWf', hint: 'Đầu + nhận − bán = cuối', dax: 'Vòng quay tồn (quy năm)' })}
+      ${card('gt', 'alert', 'Cảnh báo nhà cung cấp', { body: '<div class="tbl" id="pTbl"></div>', tools: seg('alertOnly', [['1', 'Cần chú ý'], ['0', 'Tất cả A–B']], S.alertOnly ? '1' : '0'), dax: 'Mức cảnh báo NCC' })}</div>`;
+    const f = F(), noPO = poBlocked(f).length > 0, pos = noPO ? [] : E.drillThrough('po', f, 1e9).rows;
+    const avg = i => pos.length ? pos.reduce((a, o) => a + o.lag[i], 0) / pos.length : 0;
+    if (noPO) { V.empty($('#pPipe'), PO_NOTE); } else V.pipeline($('#pPipe'), {
+      stages: [['Đặt hàng', 'Chờ lô đầu'], ['Lô đầu', 'Giao đủ'], ['Nhận đủ', 'Lập hóa đơn'], ['Hóa đơn', 'Thanh toán']].map(([from, short], i) => ({ from, short, label: `${from} → ${short.toLowerCase()}`, value: avg(i) })),
+      total: pos.length ? `Tổng ${nf(pos.reduce((a, o) => a + o.cycle, 0) / pos.length, 1)} ngày, ${nf(pos.length)} PO` : '',
+    });
+    const leads = pos.map(o => o.r[P.lead]);
+    if (leads.length) {
+      const mn = Math.min(...leads), mx = Math.max(...leads), bins = Array.from({ length: mx - mn + 1 }, (_, i) => ({ x: mn + i, n: 0 }));
+      leads.forEach(v => bins[v - mn].n++);
+      const p50 = E.quant(leads, 0.5), p90 = E.quant(leads, 0.9);
+      V.histogram($('#pHist'), { bins, marks: [{ i: Math.round(p50) - mn, label: `P50 ${nf(p50, 0)}` }, { i: Math.round(p90) - mn, label: `P90 ${nf(p90, 0)}` }] });
+    } else V.empty($('#pHist'), noPO ? PO_NOTE : undefined);
+    const t = totals(F({ noTime: true }), ['iq0', 'iq1', 'rq', 'sq']);
+    if (t.iq0 != null) V.waterfall($('#pWf'), {
+      steps: [{ label: 'Tồn đầu', value: t.iq0, total: true }, { label: 'Nhận', value: t.rq || 0 }, { label: 'Bán', value: -(t.sq || 0) }, { label: 'Chênh lệch', value: t.iq1 - t.iq0 - (t.rq || 0) + (t.sq || 0) }, { label: 'Tồn cuối', value: t.iq1, total: true }],
+      fmt: v => V.money(v, 1, ''), axis: V.axisFmt(Math.max(t.iq0, t.iq1, t.iq0 + (t.rq || 0))),
+    }); else V.empty($('#pWf'));
+    // bảng cảnh báo: định dạng có điều kiện (icon + màu + thanh dữ liệu)
+    let rows = vendorRows(f).filter(watched);
+    if (S.alertOnly) rows = rows.filter(r => r.level > 0);
+    const sk = S.opsSort || { k: 'level', d: -1 };
+    rows.sort((a, b) => (typeof a[sk.k] === 'string' ? a[sk.k].localeCompare(b[sk.k], 'vi') : (a[sk.k] ?? -1e9) - (b[sk.k] ?? -1e9)) * sk.d || b.sd - a.sd);
+    const mx = Math.max(1, ...rows.map(r => r.sd));
+    const H = [['level', 'Trạng thái', ''], ['name', 'Nhà cung cấp', ''], ['abc', 'Nhóm', ''], ['sd', 'Doanh thu', 'USD'], ['mg', 'Biên', '%'], ['turn', 'Vòng quay', 'vòng/năm'], ['dos', 'Cung ứng', 'ngày'], ['pp90', 'Lead P90', 'ngày'], ['pn', 'Số PO', 'PO']];
+    $('#pTbl').innerHTML = rows.length ? `<table><thead><tr>${H.map(([k, l, u]) => `<th class="${['name', 'level', 'abc'].includes(k) ? '' : 'n'}${k === 'name' ? ' rh' : ''}" data-sort="${k}">${l}${sk.k === k ? (sk.d < 0 ? ' ▼' : ' ▲') : ''}${u ? `<span class="u">${u}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr data-v="${r.v}" class="${S.v === r.v ? 'sel' : ''}">
+      <td>${stHTML(r.level)}</td><td class="rh" title="${esc(r.name)}">${esc(r.name)}</td><td>${ABCN[r.abc]}</td>
+      <td class="n dbar"><i style="width:${r.sd / mx * 100}%"></i><span>${usd(r.sd).replace(' USD', '')}</span></td>
+      <td class="n">${stHTML(r.L.mg, V.pct(r.mg))}</td><td class="n">${nf(r.turn, 1)}</td><td class="n">${stHTML(r.L.dos, nf(r.dos, 0))}</td><td class="n">${r.pp90 == null ? '—' : stHTML(r.L.pp90, nf(r.pp90, 1))}</td><td class="n">${nf(r.pn)}</td></tr>`).join('')}</tbody></table>`
+      : `<div class="empty">${stHTML(0, 'Không có NCC nào cần chú ý với bộ lọc này')}</div>`;
+    $('#pTbl').querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => { const k = th.dataset.sort; S.opsSort = { k, d: sk.k === k ? -sk.d : -1 }; render(); });
+    $('#pTbl').querySelectorAll('tr[data-v]').forEach(tr => tr.onclick = () => toggle('v', +tr.dataset.v));
   }
-  function showHelp() {
-    openModal('Hướng dẫn thao tác', `<div class="pad" style="font-size:12.5px;line-height:1.55">
-      <h4 style="margin:0 0 6px">Điều hướng</h4>
-      <table><tr><th>Thao tác</th><th>Cách làm</th></tr>
-      ${[['Chuyển trang', 'Menu trái hoặc phím 1–5'], ['Thu gọn / ẩn menu', 'Nút ⇔ dưới menu, nút ☰ hoặc phím M (đầy đủ → biểu tượng → ẩn)'], ['Ẩn / hiện thanh lọc', 'Nút ⛃ Bộ lọc hoặc phím F'], ['Sáng / tối', 'Nút ◐ hoặc phím T (lưu cho lần mở sau)'], ['Xóa mọi bộ lọc', 'Nút ↺ hoặc phím R'], ['Đóng hộp thoại', 'Esc']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
-      <h4 style="margin:14px 0 6px">Phép toán OLAP</h4>
-      <table><tr><th>Phép</th><th>Ý nghĩa</th><th>Làm thế nào trên dashboard</th></tr>
-      ${[['Slice', 'Cố định một thành viên của một chiều', 'Bấm một cột/thanh/dòng → “Lọc theo …”; hoặc chọn ở thanh lọc'], ['Dice', 'Lọc nhiều chiều, nhiều thành viên', 'Kết hợp nhiều bộ lọc; “Loại … khỏi phân tích”; ô Bộ lọc của khối OLAP'], ['Drill-down', 'Xuống cấp chi tiết hơn của phân cấp (Quý→Tháng, Thành phố→Cửa hàng, Nhóm NCC→NCC, Nhóm hàng→Phân khúc)', 'Bấm tiêu đề hàng/cột → “Drill-down”, hoặc “Mở rộng mọi …”'], ['Roll-up', 'Lên cấp tổng hợp hơn', 'Nút ↑ Roll-up, đường drill phía trên khối, hoặc bấm chip của chiều'], ['Pivot (xoay)', 'Đổi chiều giữa hàng và cột', 'Nút ⇄ Xoay hàng/cột (phím X), hoặc kéo chip từ Hàng sang Cột'], ['Drill-across', 'Ghép chỉ số của nhiều fact theo chiều chung', 'Chọn cùng lúc chỉ số Bán + Nhận + Tồn + Đơn mua; nhóm “Drill-across” trong danh sách chỉ số'], ['Drill-through', 'Xem dòng chi tiết làm nên một con số', 'Bấm đúp một ô của khối, hoặc menu ngữ cảnh → “Drill-through”'], ['Xếp hạng / Top N', 'Sắp xếp theo chỉ số, giữ N hạng mục đầu', 'Bấm tiêu đề cột chỉ số; ô “Hàng: Top N”'], ['Tỷ trọng', 'Hiển thị % tổng chung / hàng / cột', 'Ô “Hiển thị” của khối OLAP']].map(r => `<tr><td><b>${r[0]}</b></td><td style="white-space:normal">${r[1]}</td><td style="white-space:normal">${r[2]}</td></tr>`).join('')}</table>
-      <p class="hint">Ô <b>n/a</b>: chỉ số thuộc một fact không có chiều đang chọn (xem trang Ma trận bus). Bộ lọc không áp dụng cho một fact sẽ được cảnh báo màu vàng.</p></div>`);
+
+  // ============================================================ 5. ĐỊA LÝ (bản đồ lục giác cửa hàng)
+  function pgGeo(main) {
+    const GM = { sd: ['Doanh thu', v => usd(v)], mg: ['Biên', v => V.pct(v)], turn: ['Vòng quay', v => nf(v, 1) + ' vòng/năm'] };
+    main.innerHTML = `<div class="page" id="pg-geo">
+      ${card('ga', 'map', 'Bản đồ 80 cửa hàng', { chart: 'gMap', size: 'tall', hint: 'Lớn nhất ở tâm, bố cục minh họa', tools: seg('geo', Object.entries(GM).map(([k, [l]]) => [k, l]), S.geo) })}
+      ${card('gb', 'pin', 'Doanh thu theo thành phố', { chart: 'gTree', size: 'short' })}
+      ${card('gc', 'store', 'Cửa hàng đang chọn', { body: '<div id="gDet" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0"></div>' })}</div>`;
+    const f = F({ noStore: true }), R = E.evaluate(['s'], ['sd', 'mg', 'turn', 'sq'], f);
+    const rows = R.keys.map(k => ({ s: k, sd: R.value(k, 'sd').v, mg: R.value(k, 'mg').v, turn: R.value(k, 'turn').v, sq: R.value(k, 'sq').v })).filter(r => r.sd > 0).sort((a, b) => b.sd - a.sd);
+    const m = S.geo, vs = rows.map(r => r[m]).filter(v => v != null).sort((a, b) => a - b);
+    const qb = [0.2, 0.4, 0.6, 0.8].map(p => E.quant(vs, p)), ramp = [1, 2, 3, 4, 5].map(i => cv('seq' + i));
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const color = v => { const b = v == null ? 0 : qb.filter(t => v > t).length; return { fill: v == null ? cv('surface2') : ramp[b], ink: (dark ? b < 3 : b >= 3) ? '#fff' : cv('ordInk') }; };
+    V.hexmap($('#gMap'), {
+      cells: rows.map(r => ({ id: r.s, short: String(STORE[r.s][0]), label: storeName(r.s), value: r[m], tip: V.tipRow(cv('s1'), 'Doanh thu', usd(r.sd)) + V.tipRow(cv('s3'), 'Biên', V.pct(r.mg)) + V.tipRow(cv('s2'), 'Vòng quay', nf(r.turn, 1)) })),
+      color, sel: S.s, onClick: c => toggle('s', c.id), legend: { steps: ramp, lo: GM[m][1](vs[0]), hi: GM[m][1](vs.at(-1)) },
+    });
+    const fc = { ...f }; delete fc.city;
+    const C = E.evaluate(['city'], ['sd'], fc), cs = C.keys.map(k => ({ id: k, label: cityName(k), value: (C.value(k, 'sd').v || 0) * 1000 })).sort((a, b) => b.value - a.value);
+    const head = cs.slice(0, 14), rest = cs.slice(14).reduce((a, b) => a + b.value, 0);
+    if (rest > 0) head.push({ id: -1, label: `Khác (${cs.length - 14})`, value: rest, color: cv('axis') });
+    V.treemap($('#gTree'), { items: head, fmt: v => V.money(v, 1), sel: S.city, onClick: it => it.id >= 0 && toggle('city', it.id) });
+    const sel = S.s ?? rows[0]?.s;
+    if (sel == null) return V.empty($('#gDet'));
+    const one = totals(merge(F({ noStore: true }), { s: new Set([sel]) }), ['sd', 'mg', 'turn', 'sq']);
+    $('#gDet').innerHTML = `<b style="font-size:13.5px">${esc(storeName(sel))}${S.s == null ? ' <span class="hint">(lớn nhất)</span>' : ''}</b><div class="kv"><div><small>Doanh thu</small><b>${usd(one.sd)}</b></div><div><small>Biên</small><b>${stHTML(level('mg', one.mg), V.pct(one.mg))}</b></div><div><small>Vòng quay</small><b>${nf(one.turn, 1)}</b></div><div><small>SL bán</small><b>${V.qty(one.sq)}</b></div></div><div class="chart short" id="gTopV"></div>`;
+    const TV = E.evaluate(['v'], ['sd'], merge(F({ noStore: true }), { s: new Set([sel]) }));
+    const tv = TV.keys.filter(k => k !== 255).map(k => ({ id: k, label: vName(k), value: (TV.value(k, 'sd').v || 0) * 1000, color: ABCC()[ABC[k]] })).sort((a, b) => b.value - a.value).slice(0, 5);
+    V.hbars($('#gTopV'), { items: tv, fmt: v => V.money(v, 1), onClick: it => toggle('v', it.id) });
   }
-  let timer;
-  function rerenderSoon() { clearTimeout(timer); timer = setTimeout(render, 200); }
+
+  // ============================================================ modal: DAX, xuất bản
+  function modal(title, html) { $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#modal').classList.add('on'); $('#mClose').focus(); }
+  function showDax(focus) {
+    modal('Công thức DAX (Power BI)', `<p class="hint" style="margin:0 0 10px">Measure trong bảng <b>Chỉ số</b> của <code>VPA_Dashboard.pbip</code>. Ngưỡng cảnh báo giống hệt bản web.</p>` +
+      DAX.map(([n, g, c]) => `<div class="dax${n === focus ? ' hl' : ''}" data-n="${esc(n)}"><h5>${ic('fx')}${esc(n)}<span>${esc(g)}</span></h5><pre>${esc(c)}</pre></div>`).join(''));
+    const t = $('#mBody').querySelector('.dax.hl'); if (t) t.scrollIntoView({ block: 'center' });
+  }
+  function showShare() {
+    modal('Xuất bản lên web', `${PUBLIC_URL ? `<div class="link">${ic('globe')}<a href="${esc(PUBLIC_URL)}" target="_blank" rel="noopener">${esc(PUBLIC_URL)}</a></div>` : ''}
+      <b>Bản web (HTML này)</b><ol class="steps"><li>Thư mục <code>outputs/dashboard/olap/</code> là trang tĩnh, không cần máy chủ.</li><li>GitHub Pages: đẩy thư mục lên repo, bật <i>Settings › Pages</i>.</li></ol>
+      <b>Bản Power BI</b><ol class="steps"><li>Mở <code>VPA_Dashboard.pbip</code>, bấm <i>Refresh</i>, rồi <i>Publish</i> lên workspace.</li><li>Trên Power BI Service: <i>File › Embed report › Publish to web (public)</i>.</li><li>Dán mã nhúng hoặc đường link vào báo cáo.</li></ol>`);
+  }
+
+  // ============================================================ điều phối
+  let lastPage = null;
   function render() {
-    hideCtx(); applyShell(); paintFilterBar();
-    const p = PAGES.find(x => x.id === S.page);
-    $$('#menu a').forEach(a => a.classList.toggle('on', a.dataset.p === S.page));
-    $$('.page').forEach(pg => pg.classList.toggle('on', pg.id === 'pg-' + S.page));
-    $('#pgTitle').textContent = p.label; $('#pgKind').textContent = p.kind; document.title = `${p.label} · VPA 2024`;
-    lastStats.length = 0;
-    const t0 = performance.now();
-    try { ({ overview: renderOverview, olap: renderOlap, po: renderPO, inv: renderInv, bus: renderBus })[S.page](); }
-    catch (err) { console.error(err); const old = $('#main > .render-err'); if (old) old.outerHTML = ''; $('#main').insertAdjacentHTML('afterbegin', `<div class="note warn render-err">Lỗi hiển thị: ${esc(err.message)}</div>`); }
-    renderStat(performance.now() - t0);
+    const pg = PAGES.find(p => p.id === S.page) || PAGES[0]; S.page = pg.id;
+    renderMenu(); renderSlicers();
+    const main = $('#main'), t0 = performance.now();
+    E.lastStats.length = 0;
+    pg.render(main);
+    if (pg.id === 'olap') bindCubeDrag();
+    if (lastPage !== pg.id) { main.scrollTop = 0; lastPage = pg.id; }
+    main.dataset.ms = Math.round(performance.now() - t0);
   }
+  function go(id) { if (!PAGES.some(p => p.id === id)) return; S.page = id; if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); $('#app').classList.remove('navOpen'); render(); }
+  function reset() { Object.assign(S, { q: null, c: null, abc: null, v: null, s: null, m: null, city: null }); S.olap.slice = {}; S.olap.stack = []; render(); }
+  function theme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); document.querySelector('#btnTheme [data-ic], #btnTheme span').innerHTML = ic(t === 'dark' ? 'sun' : 'moon'); }
 
-  // ================================================================ sự kiện chung
-  $('#btnMenu').onclick = cycleNav;
-  $('#btnMini').onclick = () => { S.nav = S.nav === 'mini' ? 'full' : 'mini'; applyShell(); rerenderSoon(); };
-  $('#btnFilt').onclick = () => { S.filt = !S.filt; applyShell(); rerenderSoon(); };
-  $('#btnTheme').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; render(); };
-  $('#btnReset').onclick = () => { S.filters = {}; S.po.binFilter = null; render(); };
-  $('#btnHelp').onclick = showHelp;
-  addEventListener('hashchange', () => go(location.hash.slice(1)));
-  addEventListener('resize', rerenderSoon);
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeModal(); hideCtx(); $$('.dd.open').forEach(d => d.classList.remove('open')); return; }
-    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key.toLowerCase();
-    if (k >= '1' && k <= '5') go(PAGES[+k - 1].id);
-    else if (k === 'm') cycleNav();
-    else if (k === 'f') $('#btnFilt').click();
-    else if (k === 't') $('#btnTheme').click();
-    else if (k === 'r') $('#btnReset').click();
-    else if (k === '?') showHelp();
-    else if (k === 'x' && S.page === 'olap') swap();
-    else if (k === 'u' && S.page === 'olap') rollup();
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-pg],[data-set],[data-clear],[data-dax],[data-preset],[data-goto]');
+    if (!t) return;
+    if (t.dataset.pg) return go(t.dataset.pg);
+    if (t.dataset.goto) return go(t.dataset.goto);
+    if (t.dataset.dax) { e.stopPropagation(); return showDax(t.dataset.dax); }
+    if (t.dataset.clear) { if (t.dataset.clear === 'v') S.abc = null; return set(t.dataset.clear, null); }
+    if (t.dataset.preset) { const p = PRESETS[+t.dataset.preset]; Object.assign(S.olap, { rows: p.rows, cols: p.cols, meas: p.meas, preset: +t.dataset.preset, stack: [], slice: {} }); return render(); }
+    const k = t.dataset.set, raw = t.dataset.val;
+    if (k === 'view') { S.olap.view = raw; return render(); }
+    if (k === 'alertOnly') { S.alertOnly = raw === '1'; return render(); }
+    if (k === 'geo') { S.geo = raw; return render(); }
+    set(k, raw === '' ? null : +raw);
   });
+  document.addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'vSearch') { const i = VN.findIndex(n => n.toLowerCase() === e.target.value.trim().toLowerCase()); set('v', i >= 0 ? i : null); }
+    if (id === 'oMeas') { S.olap.meas = e.target.value; S.olap.preset = -1; render(); }
+    if (id === 'oRows') { S.olap.rows = e.target.value; if (S.olap.cols === S.olap.rows) S.olap.cols = ''; S.olap.stack = []; S.olap.preset = -1; render(); }
+    if (id === 'oCols') { S.olap.cols = e.target.value; S.olap.preset = -1; render(); }
+  });
+  document.addEventListener('click', e => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'oSwap' && S.olap.cols) { [S.olap.rows, S.olap.cols] = [S.olap.cols, S.olap.rows]; S.olap.stack = []; render(); }
+    if (id === 'oUp' && S.olap.stack.length) { const p = S.olap.stack.pop(); S.olap.rows = p.rows; S.olap.slice = p.slice; render(); }
+    if (id === 'oClear') { S.olap.slice = {}; S.olap.stack = []; render(); }
+    if (id === 'oCsv' && S._csv) {
+      const csv = '﻿' + S._csv.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'pivot_vpa2024.csv'; a.click();
+    }
+  });
+  $('#btnReset').onclick = reset;
+  $('#btnDax').onclick = () => showDax();
+  $('#btnShare').onclick = showShare;
+  $('#btnTheme').onclick = () => { theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); render(); };
+  $('#btnCollapse').onclick = () => { if (innerWidth >= 1200) { $('#app').classList.toggle('mini'); store.set('mini', $('#app').classList.contains('mini')); } else $('#app').classList.toggle('navOpen'); render(); };
+  $('#btnMenuM').onclick = () => $('#app').classList.toggle('navOpen');
+  $('#btnFilt').onclick = () => $('#app').classList.toggle('filtOpen');
+  $('#mClose').onclick = () => $('#modal').classList.remove('on');
+  $('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); };
+  $('#main').addEventListener('click', () => $('#app').classList.remove('navOpen'));
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,select,textarea')) return;
+    if (e.key === 'Escape') { $('#modal').classList.remove('on'); $('#app').classList.remove('navOpen'); }
+    if (e.key === 'Enter' && e.target.dataset.goto) go(e.target.dataset.goto);
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const n = +e.key; if (n >= 1 && n <= PAGES.length) go(PAGES[n - 1].id);
+    if (e.key === 't') $('#btnTheme').click();
+    if (e.key === 'r') reset();
+    if (e.key === 'm') $('#btnCollapse').click();
+    if (S.page === 'olap' && e.key === 'x') $('#oSwap')?.click();
+    if (S.page === 'olap' && e.key === 'u') $('#oUp')?.click();
+  });
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 120); }).observe($('#main'));
 
-  // ================================================================ khởi động + tự kiểm tổng
-  buildMenu(); buildFilterBar(); buildPresets();
-  const chk = VPA.D.check, g = evaluate([], ['sd', 'rd', 'iq0', 'iq1', 'pn'], {});
-  const ok = Math.abs(g.value(0, 'sd').v * 1e5 - chk.sales_d) < 1 && Math.abs(g.value(0, 'rd').v * 1e5 - chk.recv_d) < 1 && g.value(0, 'iq0').v === chk.inv0_q && g.value(0, 'iq1').v === chk.inv1_q && (chk.po_n == null || g.value(0, 'pn').v === chk.po_n);
-  if (!ok) console.warn('Tổng kiểm soát không khớp', chk);
-  window.VPA_SELFTEST = ok;
-  go(location.hash.slice(1) || 'overview');
+  // khởi động
+  fillIcons(document);
+  if (store.get('mini', false)) $('#app').classList.add('mini');
+  theme(store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  S.page = PAGES.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  // tự kiểm tra tổng kiểm soát với lúc dựng cube
+  const chk = E.D.check, tt = totals({}, ['sd', 'rd', 'iq0', 'iq1']);
+  window.VPA_SELFTEST = { sales: Math.abs(tt.sd * 1e5 - chk.sales_d) < 1, recv: Math.abs(tt.rd * 1e5 - chk.recv_d) < 1, inv0: tt.iq0 === chk.inv0_q, inv1: tt.iq1 === chk.inv1_q, po: E.PO.length === chk.po_n };
+  render();
+  if (document.fonts) document.fonts.ready.then(render);
 })();
