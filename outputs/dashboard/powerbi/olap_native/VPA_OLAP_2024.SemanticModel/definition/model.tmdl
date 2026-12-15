@@ -1,0 +1,32 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: vi-VN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Lịch", "Nhà cung cấp", "Cửa hàng", "Sản phẩm", "Ảnh tồn", "Bán hàng", "Nhận hàng", "Tồn kho", "Đơn mua", "Kiểm tra nhất quán", "Ma trận bus", "Bước cân đối tồn"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Lịch'
+ref table 'Nhà cung cấp'
+ref table 'Cửa hàng'
+ref table 'Sản phẩm'
+ref table 'Ảnh tồn'
+ref table 'Bán hàng'
+ref table 'Nhận hàng'
+ref table 'Tồn kho'
+ref table 'Đơn mua'
+ref table 'Kiểm tra nhất quán'
+ref table 'Ma trận bus'
+ref table 'Bước cân đối tồn'
+ref table 'Chỉ số'
+ref table 'Chọn chỉ số'
+ref table 'Chọn chiều'
+ref table 'Chiều hàng'
+ref table 'Chiều cột'
+ref table 'Vai trò ngày PO'
+
+ref table 'Lọc cảnh báo'

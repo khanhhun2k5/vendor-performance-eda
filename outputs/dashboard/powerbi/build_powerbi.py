@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
+RESOURCES = OUT
 RAW = ROOT / "data" / "raw"
 DB = ROOT / "data" / "processed" / "analytics.db"
 DATA = OUT / "data"
@@ -686,7 +687,7 @@ def build_pages() -> list[Page]:
 
 
 def themes() -> tuple[dict, dict]:
-    light = json.loads((OUT.parent / "vpa_powerbi_theme.json").read_text(encoding="utf-8"))
+    light = json.loads((RESOURCES.parent / "vpa_powerbi_theme.json").read_text(encoding="utf-8"))
     light["name"] = "VPA_sang.json"
     dark = json.loads(json.dumps(light).replace("#FFFFFF", "#16202C").replace("#1F2933", "#E6ECF2").replace("#E4E8EE", "#2C3A4A")
                       .replace("#66707D", "#9AA8B6").replace("#F7F7F7", "#1E2A38"))
@@ -696,11 +697,17 @@ def themes() -> tuple[dict, dict]:
     return light, dark
 
 
-def build_report(pages: list[Page]) -> None:
+def build_report(pages: list[Page], *, width=1280, height=720, palette=None) -> None:
     if RP.exists():
         _warn_overwrite(RP / "definition")
         shutil.rmtree(RP / "definition", ignore_errors=True)
     light, dark = themes()
+    if palette:
+        light["dataColors"] = palette
+        light["tableAccent"] = palette[0]
+        for style in light["textClasses"].values():
+            style["fontFace"] = "Segoe UI"
+        light["visualStyles"]["*"]["*"]["title"][0]["fontFamily"] = "Segoe UI Semibold"
     wjson(OUT / "themes" / "VPA_sang.json", light)
     wjson(OUT / "themes" / "VPA_toi.json", dark)
     wjson(OUT / f"{NAME}.pbip", {"$schema": f"{SCHEMA}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
@@ -713,7 +720,7 @@ def build_report(pages: list[Page]) -> None:
     wjson(d / "version.json", {"$schema": f"{SCHEMA}/item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
     base = RP / "StaticResources" / "SharedResources" / "BaseThemes" / "Fluent2-CY26SU10.json"
     base.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(OUT / "template" / "Fluent2-CY26SU10.json", base)
+    shutil.copy(RESOURCES / "template" / "Fluent2-CY26SU10.json", base)
     wjson(RP / "StaticResources" / "RegisteredResources" / "VPA_sang.json", light)
     ver = {"visual": "2.11.0", "report": "3.4.0", "page": "2.3.1"}
     wjson(d / "report.json", {
@@ -731,7 +738,7 @@ def build_report(pages: list[Page]) -> None:
         ids.append(pid)
         wjson(d / "pages" / pid / "page.json", {
             "$schema": f"{SCHEMA}/item/report/definition/page/2.1.0/schema.json", "name": pid, "displayName": p.title,
-            "displayOption": "FitToPage", "height": 720, "width": 1280,
+            "displayOption": "FitToPage", "height": height, "width": width,
             "objects": {"background": props(color=color(C["page"]), transparency=0)}})
         for v in p.visuals:
             wjson(d / "pages" / pid / "visuals" / v["name"] / "visual.json", v)

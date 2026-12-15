@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "VPA_Dashboard_HTML"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "81350ec4-87f0-58e6-bf79-5e3cc0b91463"
+  }
+}

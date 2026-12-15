@@ -1,0 +1,17 @@
+{
+		"version": "1.0.0.1",
+		"author": {"name":"VPA Dashboard","email":"vpa@example.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/VpaDashboardHtmlA8B18152E52D4DDB91B0E5B6EE51AE9F.pbiviz.json"
+			}
+		],
+		"visual": {"name":"VpaDashboardHtml","displayName":"VPA Dashboard OLAP","guid":"VpaDashboardHtmlA8B18152E52D4DDB91B0E5B6EE51AE9F","visualClassName":"Visual","version":"1.0.0.1","description":"Dashboard OLAP phân tích nhà cung cấp 2024","supportUrl":"https://github.com/khanhhun2k5/vendor-performance-eda/issues","gitHubUrl":"https://github.com/khanhhun2k5/vendor-performance-eda"},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

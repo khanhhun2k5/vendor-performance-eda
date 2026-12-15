@@ -7,6 +7,7 @@ import base64
 import gzip
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -21,7 +22,8 @@ OLAP = HERE.parent / "olap"
 NAME = "VPA_Dashboard_HTML"
 GUID = "VpaDashboardHtmlA8B18152E52D4DDB91B0E5B6EE51AE9F"
 API = "5.11.0"
-TOOLS = {"powerbi-visuals-tools": "7.2.2", "powerbi-visuals-api": "5.11.2"}
+TOOLS = {"powerbi-visuals-tools": "7.2.2", "powerbi-visuals-api": "5.11.2",
+         "@fontsource/be-vietnam-pro": "5.3.1"}
 REPO = "https://github.com/khanhhun2k5/vendor-performance-eda"
 
 
@@ -31,11 +33,25 @@ def replace_once(source: str, old: str, new: str) -> str:
     return source.replace(old, new, 1)
 
 
-def dashboard_module() -> str:
+def dashboard_module(modules: Path | None = None) -> str:
+    # Chromium does not register @font-face declarations inside a shadow root.
+    fonts = []
+    if modules is None:
+        modules = npm_tools(Path(tempfile.gettempdir()) / "vpa-powerbi-visual-tools")
+    package = modules / "@fontsource/be-vietnam-pro"
+    license_text = (package / "LICENSE").read_text(encoding="utf-8")
+    for weight in (400, 500, 600, 700):
+        rules = (package / f"{weight}.css").read_text(encoding="utf-8")
+        for path, unicode_range in re.findall(r"url\(([^)]+\.woff2)\).*?unicode-range: ([^;]+);", rules, re.S):
+            fonts.append((str(weight), unicode_range, base64.b64encode((package / path).read_bytes()).decode("ascii")))
+    if len(fonts) != 12:
+        raise ValueError("Unexpected Be Vietnam Pro font package")
+
     html = (OLAP / "index.html").read_text(encoding="utf-8").split("<body>", 1)[1].split("<script ", 1)[0]
     css = (OLAP / "app.css").read_text(encoding="utf-8")
-    css = replace_once(css, ":root{", ".vpa-root{")
-    css = replace_once(css, "html,body{", ".vpa-root{")
+    css = css.replace(":root", ".vpa-root")
+    css = replace_once(css, "html, body {", ".vpa-root {")
+    css = replace_once(css, "\nbody {", "\n.vpa-root {")
     css += "\n:host{display:block;height:100%;width:100%}.vpa-root{overflow:hidden;outline:none}"
     data_js = (OLAP / "data.js").read_text(encoding="utf-8").strip()
     assignment = "window.VPA_DATA = "
@@ -46,45 +62,29 @@ def dashboard_module() -> str:
     payload = base64.b64encode(gzip.compress(data, mtime=0)).decode("ascii")
     engine = (OLAP / "engine.js").read_text(encoding="utf-8")
     engine = replace_once(engine, "window.VPA_DATA", "data")
-    charts = (OLAP / "charts.js").read_text(encoding="utf-8")
+    icons = replace_once((OLAP / "icons.js").read_text(encoding="utf-8"), "window.ICONS", "const ICONS")
+    charts = (OLAP / "viz.js").read_text(encoding="utf-8")
     app = (OLAP / "app.js").read_text(encoding="utf-8")
-    app = replace_once(app, "if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p); ", "")
-    app = replace_once(app, " document.title = `${p.label} · VPA 2024`;", "")
-    app = replace_once(app, "addEventListener('hashchange', () => go(location.hash.slice(1)));", """
-      $('#menu').onclick = e => {
-        const link = e.target.closest('a[data-p]');
-        if (!link) return;
-        e.preventDefault();
-        go(link.dataset.p);
-      };
-    """)
-    app = replace_once(app, "addEventListener('resize', rerenderSoon);", """
-      const observer = new ResizeObserver(rerenderSoon);
-      observer.observe(root);
-      signal.addEventListener('abort', () => {
-        observer.disconnect();
-        clearTimeout(timer);
-      }, { once: true });
-    """)
-    app = replace_once(app, "addEventListener('keydown', e => {", "root.addEventListener('keydown', e => {")
-    app = replace_once(app, "window.VPA_SELFTEST = ok;", "root.dataset.selftest = String(ok);")
-    app = replace_once(app, "go(location.hash.slice(1) || 'overview');", "go('overview');")
-    app = replace_once(app, "function downloadCsv(name, rows)", "async function downloadCsv(name, rows)")
-    start = app.index("    const a = document.createElement('a'); a.href = URL.createObjectURL")
-    app = app[:start] + """    try {
-      if (await exportCsv(name, s) || signal.aborted) return;
-    } catch {
-      if (signal.aborted) return;
-    }
-    openModal('Xuất CSV', '<div class="pad">Power BI chưa cho phép lưu tệp CSV hoặc thao tác đã bị hủy.</div>');
-""" + app[app.index("\n  }", start):]
-    app = app.replace("return alert(", "return showNotice(")
-    app = replace_once(app, "  function showHelp() {", """
-  function showNotice(message) {
-    openModal('Bộ lọc', `<div class="pad">${esc(message)}</div>`);
-  }
-  function showHelp() {""")
-    app = app.replace("Nút ◐ hoặc phím T (lưu cho lần mở sau)", "Nút ◐ hoặc phím T")
+    app = replace_once(app, "window.VPA_PUBLIC_URL || ''", "''")
+    app = replace_once(app, "if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); ", "")
+    app = replace_once(app, "document.title = `${pg.title} · VPA 2024`;", "")
+    app = replace_once(app, "addEventListener('hashchange', () => go(location.hash.slice(1)));", "")
+    app = replace_once(app, "PAGES.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'overview'", "'overview'")
+    app = replace_once(app, "let rt; new ResizeObserver", "let rt; const observer = new ResizeObserver")
+    app = replace_once(app, "}).observe($('#main'));", """
+  });
+  observer.observe($('#main'));
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    clearTimeout(rt);
+  }, { once: true });""")
+    app = replace_once(app, "window.VPA_SELFTEST = ", "const checks = ")
+    app = replace_once(app, "if (document.fonts) document.fonts.ready.then(render);",
+                       "root.dataset.selftest = JSON.stringify(checks);")
+    start = app.index("      const a = document.createElement('a'); a.href = URL.createObjectURL")
+    app = app[:start] + """      exportCsv('pivot_vpa2024.csv', csv).catch(() => false).then(ok => {
+        if (!ok && !signal.aborted) modal('Xuất CSV', '<p>Power BI chưa cho phép lưu tệp CSV hoặc thao tác đã bị hủy.</p>');
+      });""" + app[app.index("\n", start):]
 
     return f"""// @ts-nocheck
 // Generated from the original OLAP dashboard. Edit the HTML, CSS and JS in ../../olap.
@@ -99,12 +99,19 @@ export async function mountDashboard(element, signal, exportCsv) {{
   if (signal.aborted) return;
 
   const doc = element.ownerDocument;
+  const fonts = {json.dumps(fonts)}.map(([weight, unicodeRange, src]) =>
+    new FontFace("Be Vietnam Pro", "url(data:font/woff2;base64," + src + ")", {{ weight, unicodeRange }}));
+  await Promise.allSettled(fonts.map(font => font.load()));
+  if (signal.aborted) return;
+  for (const font of fonts) doc.fonts.add(font);
+  signal.addEventListener("abort", () => fonts.forEach(font => doc.fonts.delete(font)), {{ once: true }});
   const shadow = element.attachShadow({{ mode: "open" }});
   const style = doc.createElement("style");
   style.textContent = css;
   const root = doc.createElement("div");
   root.className = "vpa-root";
   root.lang = "vi";
+  root.dataset.fontLicense = {json.dumps(license_text)};
   root.tabIndex = 0;
   root.innerHTML = markup;
   shadow.append(style, root);
@@ -122,6 +129,7 @@ export async function mountDashboard(element, signal, exportCsv) {{
   const localStorage = new Map();
   localStorage.getItem = localStorage.get.bind(localStorage);
   localStorage.setItem = localStorage.set.bind(localStorage);
+{icons}
 {engine}
 {charts}
 {app}
@@ -150,15 +158,16 @@ def build_visual(project: Path, modules: Path) -> bytes:
                                       "dependencies": {"powerbi-visuals-api": TOOLS["powerbi-visuals-api"]}})
     wjson(project / "pbiviz.json", {
         "visual": {"name": "VpaDashboardHtml", "displayName": "VPA Dashboard OLAP", "guid": GUID,
-                   "visualClassName": "Visual", "version": "1.0.0.0",
+                   "visualClassName": "Visual", "version": "1.0.0.1",
                    "description": "Dashboard OLAP phân tích nhà cung cấp 2024",
                    "supportUrl": f"{REPO}/issues", "gitHubUrl": REPO},
         "apiVersion": API, "author": {"name": "VPA Dashboard", "email": "vpa@example.com"},
         "assets": {"icon": "assets/icon.png"}, "style": "style/visual.less", "capabilities": "capabilities.json",
-        "dependencies": None, "stringResources": [], "version": "1.0.0.0",
+        "dependencies": None, "stringResources": [], "version": "1.0.0.1",
     })
     wjson(project / "capabilities.json", {
-        "dataRoles": [], "dataViewMappings": [], "supportsEmptyDataView": True,
+        "dataRoles": [], "dataViewMappings": [],
+        "supportsLandingPage": True, "supportsEmptyDataView": True,
         "privileges": [{"name": "ExportContent", "essential": False}],
     })
     wjson(project / "tsconfig.json", {
@@ -167,7 +176,7 @@ def build_visual(project: Path, modules: Path) -> bytes:
         "files": ["src/visual.ts"],
     })
     write(project / "style" / "visual.less", "")
-    write(project / "generated" / "dashboard.ts", dashboard_module())
+    write(project / "generated" / "dashboard.ts", dashboard_module(modules))
     (project / "src").mkdir()
     shutil.copyfile(HERE / "html_visual" / "visual.ts", project / "src" / "visual.ts")
     (project / "assets").mkdir()
