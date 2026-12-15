@@ -1,22 +1,32 @@
-# Dashboard OLAP tương tác: Vendor Performance Analysis 2024
+# Dashboard Vendor Performance 2024: thiết kế
 
-> Bản nâng cấp của [THIET_KE_DASHBOARD.md](THIET_KE_DASHBOARD.md), dựa trên lý thuyết của Kimball & Ross,
-> *The Data Warehouse Toolkit*, 3rd ed. (2013). Tệp sách: `docs/references/`. Số trang ghi trong tài liệu
-> là số trang in của sách.
-> Bản chạy được: `outputs/dashboard/olap/index.html`, ảnh chụp ở `outputs/dashboard/olap/png/`.
+> Lý thuyết: Kimball & Ross, *The Data Warehouse Toolkit*, 3rd ed. (2013), số trang theo bản in.
+> Bản chạy được: `outputs/dashboard/olap/index.html`. Bản Power BI: `outputs/dashboard/powerbi/VPA_Dashboard.pbip`.
 
-## 1. Mục tiêu và nguyên tắc
+## 1. Mục tiêu phân tích
 
-Kimball đặt ra hai yêu cầu cho hệ DW/BI: dữ liệu phải **dễ hiểu, truy cập nhanh** ("simple and fast")
-và phải **nhất quán** (ch.1, tr.3–4). Người dùng cần tự **cắt lát và xoay** dữ liệu ("slice and dice")
-mà không phải nhờ người viết SQL. Từ đó, dashboard được thiết kế theo bốn nguyên tắc:
+Bộ dashboard trả lời **một câu hỏi**: *nhà cung cấp (NCC) nào nên ưu tiên, NCC nào cần xử lý?*
+EDA chỉ dùng để khám phá dữ liệu ở giai đoạn trước (notebook). Dashboard không lặp lại EDA.
 
-| # | Nguyên tắc | Hiện thực |
+| Câu hỏi con | Chỉ số | Trang |
 |---|---|---|
-| 1 | **Ít biểu đồ, nhiều câu hỏi** | Mỗi trang có 1–3 visual "linh hoạt": người dùng đổi chỉ số, chiều phân tích, kiểu biểu đồ thay vì phải có thêm visual mới |
-| 2 | **Chỉ số phải đúng bản chất cộng dồn** | Fact cộng được, bán cộng dồn và không cộng được xử lý riêng (mục 3.2) |
-| 3 | **Mọi thứ đều thao tác được** | Bấm, bấm chuột phải hoặc bấm đúp lên cột, thanh, dòng, ô đều mở được slice, dice, drill-down, roll-up, drill-through |
-| 4 | **Tùy chỉnh giao diện** | Theme sáng/tối, thanh menu có 3 trạng thái, ẩn/hiện thanh lọc, phím tắt; lựa chọn được lưu giữa các lần mở |
+| NCC nào tạo giá trị? | Doanh thu, biên bán – mua, nhóm ABC | Tổng quan |
+| Giá trị đó tăng hay giảm? | Tăng trưởng MoM, QoQ, Δ biên | Xu hướng |
+| Vì sao, ở đâu? | Pivot hàng × cột × chỉ số, drill, slice, dice | Khám phá OLAP |
+| NCC nào gây rủi ro vận hành? | Lead time P90, số ngày cung ứng, cảnh báo | Vận hành |
+| Cửa hàng nào bán tốt NCC nào? | Doanh thu, biên, vòng quay theo cửa hàng | Bản đồ cửa hàng |
+
+### Ngưỡng cảnh báo (định dạng có điều kiện)
+
+Chỉ xét NCC nhóm A và B (95% doanh thu). Mức cao nhất trong ba tiêu chí là mức của NCC.
+
+| Tiêu chí | Theo dõi (vàng) | Cần xử lý (đỏ) | Cơ sở |
+|---|---|---|---|
+| Biên bán – mua | < 25% | < 20% | Trung vị NCC A–B ≈ 28% |
+| Số ngày cung ứng | > 75 ngày | > 100 ngày | P75 ≈ 77, P90 ≈ 104 ngày |
+| Lead time P90 | > 14 ngày | ≥ 16 ngày | P90 toàn chuỗi = 13 ngày |
+
+Trạng thái luôn hiện bằng **icon + nhãn + màu**, không dùng màu đơn độc.
 
 ## 2. Mô hình chiều (dimensional model)
 
@@ -50,8 +60,7 @@ mà không phải nhờ người viết SQL. Từ đó, dashboard được thi�
 | Ngày của PO: đặt / nhận đủ / hóa đơn / thanh toán | – | – | – | ✓ |
 | Đặc điểm PO (ghép hóa đơn, số đợt giao, người duyệt) | – | – | – | ✓ *junk dimension* |
 
-Trang **"Ma trận bus & chất lượng"** hiển thị đúng ma trận này. Bấm vào một ô ✓ để mở trang OLAP
-với chiều và fact tương ứng.
+Ma trận bus là thiết kế của kho dữ liệu, ghi trong tài liệu này; dashboard không dành trang riêng cho nó.
 
 ### 2.4 Các kỹ thuật Kimball được áp dụng
 
@@ -60,127 +69,77 @@ với chiều và fact tương ứng.
 | Conformed dimension, drill across | ch.2 tr.51 | Đặt Doanh thu (F_SALES) cạnh Tiền mua (F_RECV) và Tồn (F_INV) trong cùng một bảng. Mỗi fact được truy vấn riêng rồi ghép theo chiều chung. Chỉ số "Biên", "Tỷ lệ bán/nhận", "Vòng quay" là chỉ số drill-across |
 | Shrunken dimension | ch.2 tr.51 | Nhóm ABC là bản thu gọn của chiều NCC; Quý là bản thu gọn của Tháng |
 | Drill down = thêm thuộc tính vào GROUP BY | ch.2 tr.47 | Menu chuột phải → *Drill-down*: Quý → Tháng, Thành phố → Cửa hàng, ABC → NCC, Nhóm hàng → Phân khúc |
-| Role-playing dimension (ngày) | ch.2 tr.48–49 | Bộ chọn **"Tháng của đơn mua ="** đổi vai ngày giữa Ngày đặt, Nhận đủ, Hóa đơn, Thanh toán |
+| Role-playing dimension (ngày) | ch.2 tr.48–49 | Trang Vận hành lọc PO theo **ngày đặt**. Power BI có field parameter `Vai trò ngày PO` đổi giữa Ngày đặt, Nhận đủ, Hóa đơn, Thanh toán (`USERELATIONSHIP`) |
 | Junk dimension | ch.2 tr.49 | Gộp các cờ của PO (ghép hóa đơn, giao nhiều đợt, người duyệt) thành các thuộc tính lọc |
 | Degenerate dimension | ch.2 tr.47 | Số PO nằm trong fact, dùng để tìm và drill-through |
-| Aggregate fact / OLAP cube, aggregate navigation | ch.2 tr.45 | Mỗi fact có 1 bảng atomic và 3 cube tổng hợp. Engine tự chọn cube **nhỏ nhất đủ chiều**. Thanh trạng thái ghi cube đã dùng, ví dụ `AGG_SALES_THÁNG×NCC×SP 5.172/223.442 dòng` |
+| Aggregate fact / OLAP cube, aggregate navigation | ch.2 tr.45 | Mỗi fact có 1 bảng atomic và 3 cube tổng hợp. Engine tự chọn cube **nhỏ nhất đủ chiều** (`VPA.lastStats` ghi cube đã dùng, ví dụ `AGG_SALES_THÁNG×NCC×SP` 5.172/223.442 dòng) |
 | Semi-additive fact (tồn kho) | ch.4 tr.114–115 | Tồn **không cộng qua thời gian**. Khi trục không có "Ảnh tồn kho", engine lấy tồn cuối kỳ; tồn bình quân = (đầu + cuối)/2 |
 | Vòng quay, số ngày cung ứng | ch.4 tr.115 | Vòng quay = SL bán ÷ tồn bình quân, **quy về năm** (× 366 ÷ số ngày của kỳ lọc tháng/quý); Số ngày cung ứng = tồn cuối ÷ (SL bán ÷ số ngày của kỳ lọc) |
 | Non-additive fact (tỷ lệ) | ch.2 tr.42 | Biên, giá bình quân, % phí vận chuyển luôn được **tính lại từ tổng các thành phần**, không cộng hay lấy trung bình các tỷ lệ |
 | Vai trò của OLAP | ch.7 tr.226 | Trang OLAP là pivot tự phục vụ trên cube |
 
-## 3. Cấu trúc dashboard: 5 trang, 9 visual chính
+## 3. Bộ dashboard: thống kê số lượng
 
-| # | Trang | Loại dashboard | Visual | Số câu hỏi trả lời được |
-|---|---|---|---|---|
-| 1 | **Tổng quan** | Chiến lược | 6 KPI bấm được · 1 biểu đồ linh hoạt · 1 bảng drill-across | 29 chỉ số × 16 chiều × 5 kiểu × tách theo 9 chiều |
-| 2 | **Khám phá OLAP** | Phân tích, tự phục vụ | 1 bảng pivot · 1 biểu đồ của khối | Bất kỳ tổ hợp hàng × cột × giá trị × bộ lọc nào |
-| 3 | **Đơn mua & giao nhận** | Tác nghiệp | 1 biểu đồ chu trình 4 chặng · 1 histogram độ trễ · 1 bảng PO | 4 độ trễ × 13 chiều nhóm × 4 vai trò ngày |
-| 4 | **Tồn kho** | Tác nghiệp | 1 waterfall cân đối tồn · 1 biểu đồ đầu/cuối kỳ · 1 bảng vòng quay | 9 chỉ số tồn × 8 chiều |
-| 5 | **Ma trận bus & chất lượng** | Quản trị dữ liệu | Ma trận bus · bảng kiểm tra chất lượng · lịch phủ dữ liệu | Fact nào có chiều nào? Dữ liệu có tin được không? |
+| # | Dashboard | Loại | Visual | Biểu đồ dùng |
+|---|---|---|---:|---|
+| 1 | Tổng quan | Thống kê | 8 | 5 thẻ KPI có sparkline và mũi tên tăng trưởng, bong bóng (ma trận NCC, trục log), donut ABC, thanh ngang Top 10 có cột trạng thái |
+| 2 | Xu hướng | Dòng thời gian | 4 | Đường/vùng doanh thu – tiền mua, cột phân kỳ MoM, đường biên có vùng ngưỡng và điểm tô màu, bảng quý QoQ |
+| 3 | Khám phá OLAP | OLAP | 3 | Khối 3D (Quý × Nhóm NCC × Nhóm hàng, xoay được), pivot tô nhiệt, cột nhóm |
+| 4 | Vận hành | Vận hành | 4 | Quy trình chu trình PO, histogram lead time có P50/P90, waterfall cân đối tồn, bảng cảnh báo có icon và thanh dữ liệu |
+| 5 | Bản đồ cửa hàng | Địa lý | 3 | Bản đồ lục giác 80 cửa hàng, treemap thành phố, chi tiết cửa hàng |
+| | **Tổng** | **5 loại** | **22** | **17 loại biểu đồ** |
 
-Ngoài các visual, dashboard còn có các thành phần dùng chung:
+Thanh menu bên trái hiện bảng thống kê này (số dashboard theo loại, số visual, số loại biểu đồ, số slicer).
 
-- **Thanh lọc toàn cục**: tháng (Shift để chọn khoảng), quý, nhóm hàng, phân khúc giá, thành phố, cửa hàng, nhóm NCC, NCC, vai trò ngày PO.
-- **Chip bộ lọc** đang áp dụng.
-- **Thanh trạng thái**: thời gian truy vấn và cube đã dùng.
+**Bản đồ.** Dữ liệu chỉ có tên thành phố (nhiều tên là địa danh hư cấu), không có tọa độ.
+Vì vậy bản đồ là *tile map* lục giác: mỗi ô là một cửa hàng, cửa hàng lớn nhất ở tâm, xếp xoắn ốc ra ngoài.
+Bố cục chỉ để minh họa, không thể hiện vị trí thật. Trên trang có ghi chú điều này.
 
-### 3.1 Các phép toán OLAP và cách thao tác
+**Khối 3D.** Khối thể hiện đúng khái niệm cube OLAP với 24 ô thật (4 quý × 3 nhóm NCC × 2 nhóm hàng).
+Màu ô theo chỉ số đang chọn ở pivot. Kéo chuột để xoay. Bấm một ô để **dice** về ô đó.
+Bấm nhãn trục (Q2, Nhóm A, Vang) để **slice** theo thành viên đó. Pivot bên cạnh cập nhật theo lát cắt.
 
-| Phép toán | Định nghĩa | Thao tác trên dashboard |
-|---|---|---|
-| **Slice** | Cố định một thành viên của một chiều | Bấm vào cột/thanh/dòng → *Lọc chỉ …*; hoặc dùng thanh lọc; hoặc kéo trường vào vùng **Bộ lọc** của trang OLAP |
-| **Dice** | Chọn một khối con trên nhiều chiều | Kết hợp nhiều bộ lọc; menu → *Loại bỏ …* để chọn phần bù |
-| **Drill-down** | Xuống mức chi tiết hơn của phân cấp | Menu → *Drill-down*; bấm danh mục trên biểu đồ của khối |
-| **Roll-up** | Gộp lên mức cao hơn | Nút **↑ Roll-up** (phím U); bấm vào đường drill để quay lại |
-| **Pivot (xoay)** | Đổi hàng ↔ cột | Nút **⇄ Xoay hàng/cột** (phím X); kéo trường giữa các vùng |
-| **Drill-across** | Ghép nhiều fact theo chiều chung | Đặt chỉ số của các fact khác nhau cùng vùng Giá trị; bảng "So sánh" ở trang Tổng quan và Tồn kho |
-| **Drill-through** | Xem dòng chi tiết phía sau một con số | Bấm đúp ô pivot; menu → *Xem dòng chi tiết*; modal có xuất CSV |
-| **Top N / sắp xếp** | Xếp hạng | Bấm tiêu đề hàng/cột; ô chọn Top N |
-| **% tổng / hàng / cột** | Cơ cấu | Ô chọn "Hiển thị" trong trang OLAP; kiểu biểu đồ cột chồng 100% |
-| **Cross-filter** | Visual này lọc visual khác | Bấm cột trên biểu đồ, cột trên histogram, dòng trong bảng |
+## 4. Slicer và thao tác
 
-Hàng và cột của pivot có thể lồng nhiều cấp, ví dụ Nhóm hàng › Phân khúc ở hàng và Quý ở cột.
-Pivot có dòng/cột tổng, tô màu nhiệt và xuất CSV.
+| Thành phần | Số lượng | Ghi chú |
+|---|---:|---|
+| Slicer toàn cục | 4 | Kỳ (Cả năm, Q1–Q4), Nhóm hàng, Nhóm NCC (ABC), tìm NCC |
+| Lọc chéo | không giới hạn | Bấm bong bóng, thanh, dòng bảng, tháng, ô bản đồ, ô treemap. Bộ lọc hiện thành chip, có nút xóa |
+| Ô chọn trong trang | 3 (OLAP), 1 (Vận hành, Bản đồ) | Chỉ số, chiều hàng, chiều cột của pivot. Bản cũ có 9 ô lọc và 8 ô chọn |
 
-### 3.2 Xử lý tính cộng dồn
-
-| Loại | Ví dụ | Cách gộp |
-|---|---|---|
-| Cộng được | Doanh thu, SL bán, tiền mua, thuế, phí vận chuyển, số PO | SUM theo mọi chiều |
-| Bán cộng dồn | Tồn kho (SL, giá trị) | SUM theo cửa hàng/NCC/sản phẩm; **không** SUM theo thời gian, lấy ảnh cuối kỳ hoặc bình quân |
-| Không cộng được | Biên %, giá bình quân, % phí VC, lead time TB, P90, vòng quay | Tính lại từ tổng thành phần, ví dụ biên = (ΣDT − Σtiền mua) ÷ ΣDT. P90 tính từ phân phối gốc, nội suy tuyến tính như PERCENTILE.INC |
-| Cần đủ hai ảnh tồn | Tồn đầu/cuối, tồn bình quân, thay đổi tồn, vòng quay, ngày cung ứng | Trả *n/a* nếu “Ảnh tồn kho” nằm trên trục. Nếu lọc “Ảnh tồn kho”, bộ lọc chỉ chọn ảnh cho chỉ số “Tồn kho (theo ảnh)”, không cắt các chỉ số này |
-
-Một biện pháp chống nhiễu: khi xếp hạng theo chỉ số tỷ lệ, các hạng mục có quy mô < 1% hạng mục lớn
-nhất được ẩn khỏi biểu đồ (có ghi chú số lượng đã ẩn). Trong bảng, chúng được đẩy xuống cuối và làm mờ.
-Nhờ vậy một NCC chỉ bán vài USD không "đứng đầu" với biên 100%.
-
-## 4. Câu hỏi ↔ thao tác
-
-Trang OLAP có sẵn 23 câu hỏi mẫu (ô "Câu hỏi mẫu"). Mỗi câu chỉ cần **một lần chọn** để dựng khối.
-Tất cả dùng chung **hai** visual: bảng pivot và biểu đồ của khối.
-
-| # | Câu hỏi | Hàng × Cột | Giá trị | Kỹ thuật |
-|---|---|---|---|---|
-| 1 | Doanh thu, tiền mua, biên theo quý? | Quý | DT, tiền mua, chênh lệch, biên | drill-across |
-| 2 | Tháng nào doanh thu cao nhất, theo nhóm hàng? | Tháng × Nhóm hàng | DT | cột chồng |
-| 3 | Nhóm NCC A/B/C chiếm bao nhiêu % doanh thu? | ABC | DT, tỷ trọng, biên | shrunken dim |
-| 4 | NCC nào lớn nhưng biên thấp? | NCC (Top 20) | DT, biên, tỷ lệ bán/nhận | sắp xếp |
-| 5 | Biên theo phân khúc giá × nhóm hàng? | Phân khúc × Nhóm | Biên | non-additive |
-| 6 | Phân khúc nào bán chạy hơn lượng nhập? | Nhóm › Phân khúc | SL nhận, SL bán, tỷ lệ | drill-across |
-| 7 | Doanh thu từng NCC lớn theo quý? | NCC × Quý | DT | pivot, đường |
-| 8 | Cơ cấu doanh thu theo phân khúc mỗi quý (%)? | Quý × Phân khúc | DT (% hàng) | cột chồng 100% |
-| 9 | Thành phố nào bán nhiều nhất? | Thành phố | DT, SL, giá bán TB | Top N |
-| 10 | Cửa hàng nào tồn tăng mạnh nhất? | Cửa hàng × Ảnh tồn | Tồn | periodic snapshot |
-| 11 | Vòng quay và số ngày cung ứng theo nhóm hàng? | Nhóm › Phân khúc | Tồn TB, SL bán, vòng quay, ngày cung ứng | ch.4 |
-| 12 | Tồn đầu và cuối kỳ theo nhóm NCC? | ABC × Ảnh tồn | Tồn | semi-additive |
-| 13 | NCC nào giao hàng chậm nhất (P90)? | NCC | Số PO, lead TB, P90, lô đầu | accumulating |
-| 14 | Lead time theo tháng đặt hàng? | Tháng đặt | Số PO, lead, P90 | role-playing |
-| 15 | Tháng nào thanh toán nhiều nhất? | Tháng thanh toán | Số PO, giá trị, ngày trả | role-playing |
-| 16 | Hóa đơn ghép lại tập trung ở tháng nào? | Tháng đặt × Ghép HĐ | Số PO | junk dim |
-| 17 | Phí vận chuyển có tỷ lệ với giá trị PO? | ABC › NCC | Giá trị, phí VC, % phí | non-additive |
-| 18 | Tỷ lệ PO giao nhiều đợt theo nhóm NCC? | ABC × Số đợt | Số PO (% hàng) | junk dim |
-| 19 | Thuế tiêu thụ theo nhóm hàng và quý? | Quý × Nhóm | Thuế | pivot |
-| 20 | Giá bán và giá mua bình quân theo phân khúc? | Phân khúc | Giá bán TB, giá mua TB, biên | drill-across |
-| 21 | Doanh thu – tiền mua theo tháng? | Tháng | DT, tiền mua, chênh lệch | drill-across |
-| 22 | NCC nào nhập nhiều nhưng bán ít (tồn chậm)? | NCC | SL nhận, SL bán, tỷ lệ, vòng quay | sắp xếp tăng |
-| 23 | Thành phố × nhóm hàng: giá trị tồn cuối? | Thành phố × Nhóm | Giá trị tồn cuối | semi-additive |
-
-Từ bất kỳ câu nào ở trên, mỗi thao tác tiếp theo sinh thêm câu hỏi mới mà không cần visual mới:
-
-- Drill-down vào một hàng: "Trong Q3 thì tháng nào?"
-- Xoay: "Nhìn theo quý thay vì theo NCC?"
-- Slice: "Chỉ rượu vang?"
-- Drill-through: "Những dòng nào tạo ra con số này?"
-
-Trang Tổng quan cũng vậy: 1 biểu đồ có 29 chỉ số × 16 chiều × 9 chiều tách × 5 kiểu.
-Nó thay thế hàng chục biểu đồ tĩnh trong bản thiết kế đầu.
-
-## 5. Menu, thao tác, giao diện
-
-| Chức năng | Cách dùng |
+| Phép toán OLAP | Thao tác |
 |---|---|
-| Menu điều hướng | Thanh trái có 3 trạng thái: đầy đủ → thu gọn (chỉ biểu tượng) → ẩn. Nút ☰ hoặc phím **M** |
-| Thanh lọc | Nút **Bộ lọc** hoặc phím **F** để ẩn/hiện; chip bộ lọc luôn hiển thị trên thanh trên |
-| Theme sáng/tối | Nút ☾/☀ hoặc phím **T**. Màu lấy từ CSS variables nên biểu đồ đổi màu theo |
-| Xóa bộ lọc | Nút ↺ hoặc phím **R** |
-| Chuyển trang | Phím **1–5** |
-| OLAP | **X** xoay, **U** roll-up, **Esc** đóng menu/modal |
-| Trợ giúp | Phím **?**: danh sách phím tắt và bảng thuật ngữ OLAP |
+| Slice | Bấm nhãn trục của khối 3D; slicer đầu trang |
+| Dice | Bấm một ô của khối 3D; kết hợp nhiều slicer |
+| Drill-down | Bấm tên hàng trong pivot (Quý → Tháng, Nhóm NCC → NCC, Nhóm hàng → Phân khúc, Thành phố → Cửa hàng) |
+| Roll-up | Nút **Roll-up** (phím U) |
+| Pivot | Nút **Pivot** (phím X) đổi hàng ↔ cột |
+| Drill-across | Bảng cảnh báo và ma trận NCC ghép 4 fact theo chiều NCC conformed |
 
-Lựa chọn theme, menu và thanh lọc được lưu trong `localStorage`.
+6 câu hỏi nhanh dưới khối 3D dựng sẵn pivot chỉ với một lần bấm.
 
-**Bảng màu** giữ nguyên từ bản đầu để hai bản đồng bộ. Màu ở theme tối là biến thể sáng hơn.
+## 5. Giao diện
 
-| Vai trò | Màu |
+| Hạng mục | Lựa chọn |
 |---|---|
-| Bán | `#E07B39` |
-| Mua | `#0F4D92` |
-| Chênh lệch/biên | `#42949E` |
-| Rượu vang | `#9A4D8E` |
-| Rượu mạnh | `#3775BA` |
-| Tốt / cảnh báo / xấu | `#2E8B57` / `#C99A06` / `#B64342` |
+| Màn hình | ≥ 1200 px (16:9): menu đầy đủ, mỗi trang vừa một màn hình. 760–1199 px (4:3): menu thu thành thanh icon. < 760 px (điện thoại): thanh tab dưới đáy, slicer mở bằng nút lọc, các khối xếp dọc |
+| Chữ | Be Vietnam Pro (thiết kế cho tiếng Việt), số dạng tabular. Tiêu đề là từ khóa ngắn, không câu hướng dẫn |
+| Icon | 37 icon nét mảnh SVG nội tuyến (`icons.js`), không cần mạng |
+| Đơn vị | Tiền: `452,1 tr USD`, `420 nghìn USD`. Số lượng: `4,9 tr chai`. Thời gian: `13 ngày`. Tỷ lệ: `28,8%`. Trục dùng một đơn vị chung |
+| Màu dữ liệu | Doanh thu `#257DE0`, tiền mua `#F47230`, biên/tồn `#00B894`. Đã chạy `validate_palette.js` (skill dataviz): PASS ở cả theme sáng và tối, gồm kiểm tra mù màu |
+| Màu trạng thái | Ổn `#0AAC23`, theo dõi `#FBB315`, cần xử lý `#DC3C3D`, luôn đi kèm icon |
+| Theme | Sáng/tối (phím T), lưu trong `localStorage` |
+| Phím tắt | 1–5 chuyển trang, R xóa lọc, M thu menu, X pivot, U roll-up, Esc đóng |
+
+## 5b. Đối chiếu checklist của giảng viên
+
+| Yêu cầu | Đáp ứng |
+|---|---|
+| Thống kê số lượng dashboard | Mục 3; khối "Bộ dashboard" trên menu |
+| Đa dạng biểu đồ | 17 loại (mục 3), kể cả bản đồ và khối 3D |
+| Slicer để đi sâu một vấn đề | 4 slicer + lọc chéo + slice/dice/drill trên khối 3D và pivot |
+| Định dạng có điều kiện, DAX | Bảng cảnh báo, bảng quý, pivot tô nhiệt, điểm biên tô màu theo ngưỡng. Nút **ƒx** trên mỗi KPI/visual hiện measure DAX tương ứng; các measure có thật trong `VPA_Dashboard.pbip` |
+| Public dashboard lên web | Trang tĩnh, đưa lên GitHub Pages hoặc host bất kỳ; bản Power BI dùng *Publish to web*. Nút **Xuất bản** trên menu ghi các bước |
 
 ## 6. Bản Power BI chỉnh sửa được (PBIP)
 
@@ -208,8 +167,9 @@ python outputs/dashboard/powerbi/build_powerbi.py --no-data  # chỉ sinh lại 
 | Chiều conformed | `Lịch` (đánh dấu Date table), `Nhà cung cấp` (kèm nhóm ABC), `Cửa hàng`, `Sản phẩm`, `Ảnh tồn` |
 | Hierarchy (drill) | Quý › Tháng › Ngày; Nhóm NCC › NCC; Thành phố › Cửa hàng; Nhóm hàng › Phân khúc › Sản phẩm |
 | Role-playing date | `Đơn mua`→`Lịch`: Ngày đặt active; Ngày nhận đủ, Ngày hóa đơn, Ngày thanh toán inactive, gọi bằng `USERELATIONSHIP` |
-| Measure | Khoảng 40 measure trong bảng `Chỉ số`, chia theo display folder. Tồn dùng `CALCULATE(…, 'Ảnh tồn'[Mã ảnh]=0/1)` (semi-additive); vòng quay quy năm; P50/P90 dùng `PERCENTILEX.INC` |
+| Measure | Khoảng 53 measure trong bảng `Chỉ số`, chia theo display folder. Tồn dùng `CALCULATE(…, 'Ảnh tồn'[Mã ảnh]=0/1)` (semi-additive); vòng quay quy năm; P50/P90 dùng `PERCENTILEX.INC` |
 | Field parameter | `Chọn chỉ số`, `Chọn chiều`, `Chiều hàng`, `Chiều cột`, `Vai trò ngày PO` |
+| Tăng trưởng, cảnh báo | Nhóm *8 Tăng trưởng* (QoQ, MoM, Δ biên bằng `DATEADD`), *9 Cảnh báo* (`SWITCH` theo ngưỡng), *10 Định dạng có điều kiện* (`Màu biên`, `Màu cảnh báo`, `Nhãn tăng trưởng`). Cột Biên của ma trận trang Tổng quan đổi màu chữ theo `Màu biên` (field value) |
 | Bảng phụ | `Ma trận bus`, `Kiểm tra nhất quán` (39 kiểm tra), `Bước cân đối tồn` (waterfall) |
 
 ### 6.3 Thao tác OLAP trong Power BI
@@ -248,22 +208,17 @@ Report đã qua `powerbi-report-authoring-cli validate` với 0 lỗi, 0 cảnh 
 ## 7. Cách chạy
 
 ```bash
-# 1. Dựng cube từ data/raw/*.csv và data/processed/analytics.db (~9 giây, sinh data.js ~11 MB)
-python outputs/dashboard/olap/build_cube.py
-
-# 2a. Mở trực tiếp (không cần mạng, không thư viện ngoài)
-start outputs/dashboard/olap/index.html
-
-# 2b. Hoặc chạy qua HTTP
-cd outputs/dashboard/olap && python -m http.server 8766   # rồi mở http://127.0.0.1:8766
+python outputs/dashboard/olap/build_cube.py        # dựng cube, sinh data.js (~11 MB)
+cd outputs/dashboard/olap && python -m http.server 8766   # mở http://127.0.0.1:8766
 ```
 
-Khi nạp, dashboard tự kiểm tra tổng doanh thu, tiền mua, tồn và số PO so với tổng kiểm soát lúc dựng
-cube (`window.VPA_SELFTEST`). Giải mã cube mất khoảng 50 ms, mỗi truy vấn 8–75 ms.
+Mở trực tiếp `index.html` cũng chạy được; khi không có mạng, chữ dùng font hệ thống thay cho Be Vietnam Pro.
+Khi nạp, trang tự đối chiếu tổng doanh thu, tiền mua, tồn đầu/cuối và số PO với tổng kiểm soát lúc dựng cube (`window.VPA_SELFTEST`).
 
 ## 8. Giới hạn
 
-- Grain của cube là **tháng**, không phải ngày. Câu hỏi theo ngày cần dùng `analytics.db` hoặc Power BI ở grain ngày.
-- Fact Đơn mua không có chiều Cửa hàng/Sản phẩm (một PO phục vụ nhiều cửa hàng). Khi lọc theo các chiều này, trang PO hiện cảnh báo bộ lọc không áp dụng.
-- Tồn kho chỉ có 2 ảnh (đầu năm, cuối năm), nên vòng quay là xấp xỉ theo tồn bình quân 2 điểm.
-- Thiếu dữ liệu bán ngày 27/03 và 24/11; thanh bên luôn hiển thị cảnh báo này.
+- Cube ở grain **tháng**. Câu hỏi theo ngày dùng `analytics.db` hoặc Power BI.
+- Fact Đơn mua không có chiều Cửa hàng/Sản phẩm. Khi lọc theo các chiều này, chỉ số đơn mua bỏ qua bộ lọc và trang ghi rõ.
+- Tồn kho chỉ có 2 ảnh (đầu và cuối năm), nên vòng quay là xấp xỉ theo tồn bình quân 2 điểm.
+- Chỉ có dữ liệu 2024: tăng trưởng khi chọn "Cả năm" so Q4 với Q3; Q1 không có kỳ trước.
+- Bản đồ là bố cục minh họa (mục 3).

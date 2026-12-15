@@ -196,6 +196,81 @@ table 'Chỉ số'
 		displayFolder: 7 Chất lượng dữ liệu
 		lineageTag: f3b6eda3-7100-5c67-8df7-db3f5e0a02a1
 
+	measure 'Khóa quý neo' = MAXX(FILTER(VALUES('Lịch'[Khóa quý]), NOT ISBLANK([Doanh thu])), 'Lịch'[Khóa quý])
+		formatString: 0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 83dfbfdd-b84f-538e-b69c-8d943a1392f6
+
+	measure 'Doanh thu quý neo' = VAR k = [Khóa quý neo] RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: cbf60d17-5009-5c56-860a-c8893e8f212b
+
+	measure 'Doanh thu quý trước' = VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 28afb16a-20d3-577a-8286-7aa7ebc1defe
+
+	measure 'Tăng trưởng QoQ' = DIVIDE([Doanh thu quý neo] - [Doanh thu quý trước], [Doanh thu quý trước])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 00f03fe8-a868-5a8d-8034-e760acdb9ea0
+
+	measure 'Doanh thu tháng trước' = CALCULATE([Doanh thu], DATEADD('Lịch'[Ngày], -1, MONTH))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 02030635-13a0-56ca-925c-8adf8c648c8a
+
+	measure 'Tăng trưởng MoM' = DIVIDE([Doanh thu] - [Doanh thu tháng trước], [Doanh thu tháng trước])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 81ac14bc-117d-5118-bc8d-713c435191e5
+
+	measure 'Δ Biên so quý trước' = VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) VAR a = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k) VAR b = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp) RETURN IF(NOT ISBLANK(k) && NOT ISBLANK(b), a - b)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 72e33eab-204c-520c-b252-f2f1d706c1f4
+
+	measure 'Mức biên' = SWITCH(TRUE(), ISBLANK([Biên bán – mua]), BLANK(), [Biên bán – mua] < 0.20, 2, [Biên bán – mua] < 0.25, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: df33c835-4d76-5560-adc7-a08144e1be38
+
+	measure 'Mức tồn' = SWITCH(TRUE(), ISBLANK([Số ngày cung ứng]), BLANK(), [Số ngày cung ứng] > 100, 2, [Số ngày cung ứng] > 75, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: b52ca01f-61ba-5875-8364-dd398c468925
+
+	measure 'Mức giao hàng' = SWITCH(TRUE(), ISBLANK([Lead time P90]), BLANK(), [Lead time P90] >= 16, 2, [Lead time P90] > 14, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: 583bba43-97e6-5799-933a-518092e918d6
+
+	measure 'Mức cảnh báo NCC' = MAX(MAX([Mức biên], [Mức tồn]), [Mức giao hàng])
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: 2334355c-fc9f-51a3-bb8e-214c48167d63
+
+	measure 'Số NCC cảnh báo' = COUNTROWS(FILTER(CALCULATETABLE(VALUES('Nhà cung cấp'[Nhà cung cấp]), KEEPFILTERS(LEFT('Nhà cung cấp'[Nhóm NCC], 1) IN {"A", "B"})), [Mức cảnh báo NCC] = 2)) + 0
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: df10145b-3559-50b2-a65c-8c8903e451fe
+
+	measure 'Màu biên' = SWITCH([Mức biên], 2, "#DC3C3D", 1, "#B77D00", 0, "#0A8A1E")
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 31f3c654-3af2-5ae0-aa46-9c6adff963ce
+
+	measure 'Màu cảnh báo' = SWITCH([Mức cảnh báo NCC], 2, "#DC3C3D", 1, "#FBB315", 0, "#0AAC23")
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 09af89f6-256c-554b-af42-e74b1b7f174f
+
+	measure 'Nhãn tăng trưởng' = VAR g = [Tăng trưởng QoQ] RETURN IF(ISBLANK(g), BLANK(), IF(g >= 0, "▲ ", "▼ ") & FORMAT(ABS(g), "0.0%"))
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 7637c1d3-8545-5ef0-9217-a76d789d84bc
+
 	column 'Cột ẩn'
 		dataType: string
 		isHidden
