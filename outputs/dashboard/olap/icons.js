@@ -39,4 +39,7 @@ window.ICONS = {
   pin: '<path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
   chevron: '<path d="m15 18-6-6 6-6"/>',
   fx: '<path d="M10 4H8a2 2 0 0 0-2 2v14M3 11h7"/><path d="m14 10 6 8M20 10l-6 8"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
+  arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
 };

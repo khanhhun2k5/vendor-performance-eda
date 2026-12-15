@@ -55,8 +55,8 @@ const VPA = (() => {
     q: { label: 'Quý', group: 'Thời gian', base: 'm', key: m => qOf(m), lab: QTR_LAB, members: () => range(1, 4), child: 'm', po: o => qOf(o[state.poRole]) },
     m: { label: 'Tháng', group: 'Thời gian', base: 'm', key: m => m, lab: MONTH_LAB, members: () => range(1, 12), parent: 'q', po: o => o[state.poRole] },
     city: { label: 'Thành phố', group: 'Cửa hàng', base: 's', key: s => cityOf[s], lab: k => CITIES[k], members: () => range(0, CITIES.length - 1), child: 's' },
-    s: { label: 'Cửa hàng', group: 'Cửa hàng', base: 's', key: s => s, lab: k => `CH ${STORE[k][0]} · ${STORE[k][1]}`, members: () => range(0, STORE.length - 1), parent: 'city' },
-    abc: { label: 'Nhóm NCC (ABC)', group: 'Nhà cung cấp', base: 'v', key: v => v === 255 ? 3 : ABC[v], lab: k => ['A · tạo 80% DT', 'B · 80–95% DT', 'C · 5% cuối', 'Chưa rõ NCC'][k], members: () => [0, 1, 2], child: 'v', po: o => ABC[o.r[P.v]] },
+    s: { label: 'Cửa hàng', group: 'Cửa hàng', base: 's', key: s => s, lab: k => `CH ${STORE[k][0]}: ${STORE[k][1]}`, members: () => range(0, STORE.length - 1), parent: 'city' },
+    abc: { label: 'Nhóm NCC (ABC)', group: 'Nhà cung cấp', base: 'v', key: v => v === 255 ? 3 : ABC[v], lab: k => ['A: tạo 80% DT', 'B: 80–95% DT', 'C: 5% cuối', 'Chưa rõ NCC'][k], members: () => [0, 1, 2], child: 'v', po: o => ABC[o.r[P.v]] },
     v: { label: 'Nhà cung cấp', group: 'Nhà cung cấp', base: 'v', key: v => v, lab: k => k === 255 ? 'Chưa rõ NCC' : VEND[k][1], members: () => range(0, VEND.length - 1), parent: 'abc', po: o => o.r[P.v] },
     c: { label: 'Nhóm hàng', group: 'Sản phẩm', base: 'c', key: c => c, lab: k => k === 1 ? 'Rượu mạnh' : 'Rượu vang', members: () => [1, 2], child: 'b' },
     b: { label: 'Phân khúc giá', group: 'Sản phẩm', base: 'b', key: b => b, lab: k => BANDS[k].replace(/^\d\.\s*/, ''), members: () => range(0, 4), parent: 'c' },
@@ -108,7 +108,7 @@ const VPA = (() => {
     { id: 'pn', label: 'Số PO', group: 'Đơn mua', unit: 'PO', facts: ['po'], add: true, color: 'purchase', f: c => c.po.n },
     { id: 'pdol', label: 'Giá trị PO', group: 'Đơn mua', unit: 'nghìn USD', facts: ['po'], add: true, color: 'purchase', f: c => c.po.dol / 1e3 },
     { id: 'pfr', label: 'Phí vận chuyển', group: 'Đơn mua', unit: 'USD', facts: ['po'], add: true, color: 'purchase', f: c => c.po.fr },
-    { id: 'pfrp', label: 'Phí VC / giá trị PO', group: 'Đơn mua', unit: '%', facts: ['po'], dec: 2, color: 'purchase', f: c => pct(c.po.fr, c.po.dol) },
+    { id: 'pfrp', label: 'Phí VC / giá trị PO', group: 'Đơn mua', unit: '%', facts: ['po'], dec: 1, color: 'purchase', f: c => pct(c.po.fr, c.po.dol) },
     { id: 'plead', label: 'Lead time TB (nhận đủ)', group: 'Đơn mua', unit: 'ngày', facts: ['po'], dec: 1, color: 'purchase', f: c => c.po.n ? c.po.lead / c.po.n : null },
     { id: 'pp90', label: 'Lead time P90', group: 'Đơn mua', unit: 'ngày', facts: ['po'], dec: 0, color: 'purchase', f: c => quant(c.po.leads, 0.9) },
     { id: 'pleadf', label: 'Nhận lô đầu TB', group: 'Đơn mua', unit: 'ngày', facts: ['po'], dec: 1, color: 'purchase', f: c => c.po.n ? c.po.leadF / c.po.n : null },
@@ -119,7 +119,7 @@ const VPA = (() => {
     { id: 'gp', label: 'Chênh lệch bán – mua', group: 'Drill-across', unit: 'nghìn USD', facts: ['sales', 'recv'], add: true, color: 'profit', f: c => (c.sales[1] - c.recv[1]) / 1e5 },
     { id: 'mg', label: 'Biên bán – mua', group: 'Drill-across', unit: '%', facts: ['sales', 'recv'], dec: 1, color: 'profit', f: c => c.sales[1] ? (c.sales[1] - c.recv[1]) / c.sales[1] * 100 : null },
     { id: 'st', label: 'Tỷ lệ bán / nhận', group: 'Drill-across', unit: '%', facts: ['sales', 'recv'], dec: 1, color: 'profit', f: c => pct(c.sales[0], c.recv[0]) },
-    { id: 'turn', both: true, label: 'Vòng quay tồn kho (quy năm)', group: 'Drill-across', unit: 'vòng/năm', facts: ['sales', 'inv'], dec: 2, color: 'profit', f: (c, x) => { const a = (c.inv[0] + c.inv[1]) / 2; return a ? c.sales[0] * (366 / x.days) / a : null; } },
+    { id: 'turn', both: true, label: 'Vòng quay tồn kho (quy năm)', group: 'Drill-across', unit: 'vòng/năm', facts: ['sales', 'inv'], dec: 1, color: 'profit', f: (c, x) => { const a = (c.inv[0] + c.inv[1]) / 2; return a ? c.sales[0] * (366 / x.days) / a : null; } },
     { id: 'dos', both: true, label: 'Số ngày cung ứng', group: 'Drill-across', unit: 'ngày', facts: ['sales', 'inv'], dec: 0, color: 'profit', f: (c, x) => c.sales[0] ? c.inv[1] / (c.sales[0] / x.days) : null },
   ];
   const MEAS_BY = Object.fromEntries(MEAS.map(m => [m.id, m]));
@@ -244,6 +244,52 @@ const VPA = (() => {
     return { kind: fact, total: idx.length, cube: cb, rows: idx.slice(0, limit) };
   }
 
+  // ------------------------------------------------------------ chuỗi ngày (fact Bán hàng ở grain ngày, 2 cube tổng hợp)
+  // Ngày cả chuỗi không có giao dịch nào → NaN (thiếu quan sát), khác với ngày NCC/cửa hàng đang lọc bán 0.
+  const DAYCUBES = (D.facts.sday ? D.facts.sday.aggs : []).map(a => cube(a, a.name));
+  const NDAY = 366, OPEN = new Uint8Array(NDAY);
+  if (DAYCUBES[0]) for (let i = 0; i < DAYCUBES[0].n; i++) OPEN[DAYCUBES[0].col.d[i]] = 1;
+  const DAY_ATTRS = ['c', 'abc', 'v', 'city', 's'];
+  /** filters: như evaluate (chiều thời gian bị bỏ qua). meas: 'y' doanh thu USD | 'q' số chai.
+   *  Trả { values: Float64Array(366), cube } hoặc { na: lý do } khi không cube nào trả lời được. */
+  function daily(filters, meas = 'y') {
+    const keys = Object.keys(filters).filter(a => filters[a]);
+    const bad = keys.filter(a => !DAY_ATTRS.includes(a) && !['q', 'm'].includes(a));
+    if (bad.length) return { na: `${bad.map(a => ATTR[a].label).join(', ')} không có ở grain ngày` };
+    const use = keys.filter(a => DAY_ATTRS.includes(a));
+    const need = new Set(use.map(a => ATTR[a].base));
+    const cb = DAYCUBES.find(c => [...need].every(b => c.dims.includes(b)));
+    if (!cb) return { na: 'Chưa có cube Ngày × Cửa hàng × NCC: bỏ lọc cửa hàng hoặc lọc nhà cung cấp' };
+    lastStats.push({ fact: 'sday', cube: cb.name, rows: cb.n, atomic: cb.n });
+    const fl = use.map(a => [cb.col[ATTR[a].base], lookupFor(a, filters[a])]);
+    const out = new Float64Array(NDAY), dc = cb.col.d, m = cb.col[meas], k = meas === 'y' ? 0.01 : 1;
+    outer: for (let i = 0; i < cb.n; i++) {
+      for (let j = 0; j < fl.length; j++) if (!fl[j][1][fl[j][0][i]]) continue outer;
+      out[dc[i]] += m[i] * k;
+    }
+    for (let d = 0; d < NDAY; d++) if (!OPEN[d]) out[d] = NaN;
+    return { values: out, cube: cb.name };
+  }
+  /** Giá trị theo thuộc tính attr (v, abc, s, city, c) ở các ngày trong dayList (drill-through của một ngày bất thường).
+   *  Trả { map: Map(khóa thành viên → Float64Array(dayList.length)) } hoặc { na }. */
+  function dailyBy(filters, attr, dayList, meas = 'y') {
+    const use = Object.keys(filters).filter(a => filters[a] && DAY_ATTRS.includes(a));
+    const need = new Set([...use, attr].map(a => ATTR[a].base));
+    const cb = DAYCUBES.find(c => [...need].every(b => c.dims.includes(b)));
+    if (!cb) return { na: `Không có cube Ngày × ${ATTR[attr].label} với bộ lọc hiện tại` };
+    const pos = new Int16Array(NDAY).fill(-1); dayList.forEach((d, i) => { if (d >= 0 && d < NDAY) pos[d] = i; });
+    const fl = use.map(a => [cb.col[ATTR[a].base], lookupFor(a, filters[a])]);
+    const kc = cb.col[ATTR[attr].base], kf = ATTR[attr].key, dc = cb.col.d, m = cb.col[meas], k = meas === 'y' ? 0.01 : 1, out = new Map();
+    outer: for (let i = 0; i < cb.n; i++) {
+      const p = pos[dc[i]]; if (p < 0) continue;
+      for (let j = 0; j < fl.length; j++) if (!fl[j][1][fl[j][0][i]]) continue outer;
+      const key = kf(kc[i]); let a = out.get(key);
+      if (!a) { a = new Float64Array(dayList.length); out.set(key, a); }
+      a[p] += m[i] * k;
+    }
+    return { map: out };
+  }
+
   const loadMs = performance.now() - t0;
-  return { D, ATTR, HIER, FACT, MEAS, MEAS_BY, PO, P, PO_ROLE_LABEL, state, CITIES, STORE, VEND, evaluate, query, ignoredFilters, drillThrough, decodeKey, encodeKey, lastStats, loadMs, quant };
+  return { D, ATTR, HIER, FACT, MEAS, MEAS_BY, PO, P, PO_ROLE_LABEL, state, CITIES, STORE, VEND, evaluate, query, ignoredFilters, drillThrough, decodeKey, encodeKey, lastStats, loadMs, quant, daily, dailyBy, OPEN, NDAY };
 })();

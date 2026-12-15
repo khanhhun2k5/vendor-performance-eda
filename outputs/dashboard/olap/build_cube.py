@@ -96,6 +96,17 @@ def main() -> None:
             count(*) FILTER (WHERE p.Brand IS NULL) nob
         FROM read_csv_auto('{(RAW / 'purchases.csv').as_posix()}') r LEFT JOIN prod p USING (Brand)
         GROUP BY ALL ORDER BY 1,2,3,4,5""").df()
+    # ------------------------------------------------------------------ F_SALES_DAY (grain ngày, cho phân tích chuỗi thời gian)
+    # Atomic Ngày × CH × NCC × Nhóm hàng quá lớn (1,6 tr dòng) → chỉ lưu 2 cube tổng hợp (aggregate fact, ch.2 tr.45).
+    # d = số thứ tự ngày trong năm 2024 (0 = 01/01). Ngày cả chuỗi không bán không có dòng nào (khác ngày bán = 0).
+    day_v = con.execute(f"""SELECT (dayofyear(SalesDate) - 1)::INT d, {vmap.replace('CASE', 'CASE s.VendorNo')} v, s.Classification::INT c,
+            sum(SalesQuantity)::BIGINT q, round(sum(SalesDollars) * 100)::BIGINT y
+        FROM read_csv_auto('{(RAW / 'sales.csv').as_posix()}') s GROUP BY ALL ORDER BY 1,2,3""").df()
+    day_s = con.execute(f"""SELECT (dayofyear(SalesDate) - 1)::INT d, {smap.replace('CASE', 'CASE s.Store')} s, s.Classification::INT c,
+            sum(SalesQuantity)::BIGINT q, round(sum(SalesDollars) * 100)::BIGINT y
+        FROM read_csv_auto('{(RAW / 'sales.csv').as_posix()}') s GROUP BY ALL ORDER BY 1,2,3""").df()
+    for name, df in (("day_v", day_v), ("day_s", day_s)):
+        assert df.notna().all().all(), f"{name}: có Store/Vendor không có trong chiều"
     # sản phẩm không có trong dim_product sẽ bị dồn vào phân khúc mặc định (ELSE 2) → không cho phép ở bán/nhận
     for name, df in (("sales", sales), ("recv", recv)):
         assert df.pop("nob").sum() == 0, f"{name}: có dòng Brand không có trong dim_product"
@@ -128,6 +139,11 @@ def main() -> None:
                 dict(name=f"AGG_{name.upper()}_NCC×CH×SP", dims=["v", "s", "c", "b"], **pack(agg(df, ["v", "s", "c", "b"], meas), ["v", "s", "c", "b"], meas)),
             ],
         }
+    day_cols = {"d": "u16", "v": "u8", "s": "u8", "c": "u8", "q": "i32", "y": "i32"}
+    facts["sday"] = {"aggs": [
+        dict(name="AGG_SALES_NGÀY×NCC×NHÓM", dims=["d", "v", "c"], **encode(day_v, {k: day_cols[k] for k in ["d", "v", "c", "q", "y"]})),
+        dict(name="AGG_SALES_NGÀY×CH×NHÓM", dims=["d", "s", "c"], **encode(day_s, {k: day_cols[k] for k in ["d", "s", "c", "q", "y"]})),
+    ]}
     facts["inv"] = {"atomic": dict(dims=["t", "s", "v", "c", "b"], **encode(inv, {"t": "u8", "s": "u8", "v": "u8", "c": "u8", "b": "u8", "q": "i32", "d": "i32"})), "aggs": []}
 
     # ------------------------------------------------------------------ F_PO (accumulating snapshot)
@@ -156,11 +172,13 @@ def main() -> None:
         "dq": [list(r) for r in dq], "dqc": [list(r) for r in dqc],
         "check": {  # tổng kiểm soát để app tự kiểm tra khi nạp
             "sales_d": int(sales["d"].sum()), "recv_d": int(recv["d"].sum()),
+            "sday_v": int(day_v["y"].sum()), "sday_s": int(day_s["y"].sum()),
             "inv0_q": int(inv[inv.t == 0]["q"].sum()), "inv1_q": int(inv[inv.t == 1]["q"].sum()), "po_n": len(po_rows),
         },
     }
     OUT.write_text("window.VPA_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    print(f"sales {len(sales):,} dòng · recv {len(recv):,} · inv {len(inv):,} · PO {len(po_rows):,}")
+    assert data["check"]["sday_v"] == data["check"]["sday_s"] == data["check"]["sales_d"], "cube ngày lệch tổng doanh thu"
+    print(f"sales {len(sales):,} dòng · ngày×NCC {len(day_v):,} · ngày×CH {len(day_s):,} · recv {len(recv):,} · inv {len(inv):,} · PO {len(po_rows):,}")
     print(f"Tổng kiểm soát: DT {data['check']['sales_d']/1e8:,.2f} tr USD · tiền mua {data['check']['recv_d']/1e8:,.2f} tr USD · "
           f"tồn đầu {data['check']['inv0_q']:,} · tồn cuối {data['check']['inv1_q']:,}")
     print(f"Đã ghi {OUT.relative_to(ROOT)} ({OUT.stat().st_size/1e6:.1f} MB)")

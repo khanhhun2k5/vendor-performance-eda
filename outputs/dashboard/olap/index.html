@@ -1,63 +1,65 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>
+  // Đặt giao diện trước khi tải CSS để không nháy nền sáng.
+  try {
+    if (localStorage.getItem('vpa2024.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch { /* Trình duyệt chặn lưu trữ vẫn dùng được nút đổi giao diện. */ }
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Dashboard hiệu quả nhà cung cấp 2024 của chuỗi bán lẻ rượu: thống kê, xu hướng, OLAP, vận hành, bản đồ cửa hàng.">
-<title>VPA 2024 · Hiệu quả nhà cung cấp</title>
-<meta name="claude:search" content="Dashboard tương tác đánh giá hiệu quả nhà cung cấp của một chuỗi bán lẻ rượu năm 2024. Người xem lọc theo quý, nhóm hàng, nhóm nhà cung cấp, rồi xem KPI, xu hướng theo tháng, khối OLAP 3D với pivot, cảnh báo vận hành và bản đồ lục giác 80 cửa hàng. Giao diện thanh menu xanh đậm, thẻ trắng, theme sáng và tối. Còn gọi là BI dashboard, OLAP cube, vendor scorecard.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23e3a42b'/%3E%3Cpath d='M8 20h8M12 14v6M7.5 4h9l-1 6a3.5 3.5 0 0 1-7 0z' fill='none' stroke='%231d1503' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="app.css?v=20">
+<meta name="description" content="Dashboard hiệu quả nhà cung cấp 2024 của chuỗi bán lẻ rượu: tổng quan, phân tích theo thời gian và cửa hàng, OLAP, vận hành.">
+<title>VPA 2024: Hiệu quả nhà cung cấp</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23003A70'/%3E%3Cpath d='M8 20h8M12 14v6M7.5 4h9l-1 6a3.5 3.5 0 0 1-7 0z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/be-vietnam-pro/fonts.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="app.css?v=41">
 </head>
 <body>
 <div class="app" id="app">
-  <aside class="nav" id="nav" aria-label="Menu dashboard">
-    <div class="brand">
+  <!-- Dashboard header: logo + tên ở góc trên trái, primary navigation dạng button bar, icon Home / Info / Menu -->
+  <header class="hdr">
+    <button class="brand" id="btnHome" title="Về màn hình chính">
       <span class="logo" aria-hidden="true" data-ic="wine"></span>
-      <div class="bt"><b>Vendor Performance</b><small>Chuỗi bán lẻ rượu · 2024</small></div>
+      <span class="bt"><b>Vendor Performance 2024</b><small class="asof"><span>Đến 31/12/2024</span><span>Đơn vị: USD</span></small></span>
+    </button>
+    <nav class="pnav" id="menu" aria-label="Màn hình"></nav>
+    <div class="hicons">
+      <button class="hb" id="btnHome2" title="Màn hình chính" aria-label="Màn hình chính"><span data-ic="home"></span></button>
+      <button class="hb" id="btnInfo" title="Luồng thông tin và cách tính" aria-label="Thông tin"><span data-ic="info"></span></button>
+      <button class="hb" id="btnMenu" title="Danh sách dashboard (M)" aria-label="Menu" aria-expanded="false" aria-controls="dd"><span data-ic="menu"></span></button>
     </div>
-    <div class="goal" title="Mục tiêu phân tích duy nhất của bộ dashboard"><span class="gi" data-ic="target"></span><span>Ưu tiên NCC nào, xử lý NCC nào?</span></div>
-    <nav id="menu"></nav>
-    <section class="census" id="census" aria-label="Thống kê dashboard"></section>
-    <div class="navfoot">
-      <button class="nbtn" id="btnTheme" title="Sáng / tối (T)"><span data-ic="moon"></span><em>Giao diện</em></button>
-      <button class="nbtn" id="btnShare" title="Xuất bản web"><span data-ic="globe"></span><em>Xuất bản</em></button>
-      <button class="nbtn" id="btnCollapse" title="Thu gọn menu (M)"><span data-ic="chevron"></span><em>Thu gọn</em></button>
-    </div>
-  </aside>
-
-  <header class="top">
-    <div class="ttl">
-      <button class="ibtn only-m" id="btnMenuM" aria-label="Menu"><span data-ic="menu"></span></button>
-      <span class="pic" id="pgIcon"></span>
-      <h1 id="pgTitle"></h1>
-      <span class="kind" id="pgKind"></span>
-    </div>
-    <div class="slicers" id="slicers" aria-label="Slicer"></div>
-    <div class="acts">
-      <button class="ibtn only-m" id="btnFilt" aria-label="Bộ lọc"><span data-ic="filter"></span><span class="badge" id="fCount" hidden></span></button>
-      <button class="ibtn" id="btnDax" title="Công thức DAX"><span data-ic="fx"></span></button>
-      <button class="ibtn" id="btnReset" title="Xóa lọc (R)"><span data-ic="reset"></span></button>
-    </div>
-    <div class="chips" id="chips"></div>
   </header>
+
+  <!-- Thanh lựa chọn + ngày dữ liệu và đơn vị tiền -->
+  <div class="selbar">
+    <button class="ibtn only-m" id="btnFilt" aria-label="Bộ lọc"><span data-ic="filter"></span><span class="badge" id="fCount" hidden></span></button>
+    <div class="slicers" id="slicers" role="group" aria-label="Bộ lọc"></div>
+    <div class="chips" id="chips"></div>
+    <button class="lnk" id="btnReset" title="Xóa mọi lựa chọn (R)" hidden><span data-ic="reset"></span>Xóa lọc</button>
+  </div>
 
   <main id="main"></main>
 
-  <nav class="tabbar" id="tabbar" aria-label="Chuyển dashboard"></nav>
+  <footer class="ftr" id="ftr"></footer>
+
+  <nav class="tabbar" id="tabbar" aria-label="Chuyển màn hình"></nav>
 </div>
+
+<!-- Menu icon: điều hướng tới dashboard và dashboard con -->
+<div class="dd" id="dd" role="menu" hidden></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box"><header><h3 id="mTitle"></h3><button class="ibtn" id="mClose" aria-label="Đóng"><span data-ic="close"></span></button></header><div id="mBody"></div></div>
 </div>
 
 <script src="data.js"></script>
-<script src="icons.js?v=20"></script>
-<script src="engine.js?v=20"></script>
-<script src="viz.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="icons.js?v=41"></script>
+<script src="engine.js?v=41"></script>
+<script src="ts.js?v=41"></script>
+<script src="viz.js?v=41"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
