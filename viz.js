@@ -215,12 +215,25 @@ const V = (() => {
       if (sel === p.id) { c.setAttribute('stroke', cv('ink')); c.setAttribute('stroke-width', 2); }
       hover(c, () => `<h4>${esc(p.label)}</h4>${p.tip}`, onClick && (() => onClick(p)));
     }
-    const placed = [];
-    for (const p of points.filter(p => p.lab).sort((a, b) => b.r - a.r)) {
-      let ly = Y(p.y) - p.r - 4; const lx = X(p.x), wd = p.lab.length * 6.2;
-      for (let k = 0; k < 6 && placed.some(q => Math.abs(q[0] - lx) < (wd + q[2]) / 2 && Math.abs(q[1] - ly) < 13); k++) ly -= 13;
-      placed.push([lx, ly, wd]);
-      txt(s, lx, ly, p.lab, { 'text-anchor': 'middle', fill: p.ring ? cv('hiInk') : cv('ink'), 'font-size': 10.5, 'font-weight': 600, 'pointer-events': 'none' });
+    // Nhãn: thử 8 vị trí quanh bong bóng, chọn vị trí đè ít nhất lên bong bóng khác và nhãn đã đặt; có viền nền để luôn đọc được
+    const placed = [], circ = points.map(p => [X(p.x), Y(p.y), p.r]);
+    const hitR = (bx, by, bw2, bh2, c) => { const dx = Math.max(Math.abs(c[0] - bx) - bw2, 0), dy = Math.max(Math.abs(c[1] - by) - bh2, 0); return dx * dx + dy * dy < c[2] * c[2] ? Math.min(c[2], 20) : 0; };
+    const lg = el('g', { 'pointer-events': 'none' }, s);
+    for (const p of points.filter(p => p.lab).sort((a, b) => (b.ring ? 1e6 : 0) + b.r - (a.ring ? 1e6 : 0) - a.r)) {
+      const cx = X(p.x), cy = Y(p.y), wd = p.lab.length * 6.2, hh = 13, rr = p.r + 3;
+      const cand = [[0, -rr - 4], [0, rr + 12], [rr + wd / 2 + 2, 4], [-rr - wd / 2 - 2, 4], [rr * 0.8 + wd / 2, -rr * 0.8], [-rr * 0.8 - wd / 2, -rr * 0.8], [0, -rr - 18], [0, rr + 26]];
+      let best = null;
+      for (const [dx, dy] of cand) {
+        const lx = Math.max(left + wd / 2, Math.min(w - right - wd / 2, cx + dx)), ly = Math.max(top + 10, Math.min(h - bot - 2, cy + dy)), by = ly - 4;
+        let cost = 0;
+        circ.forEach(c => { if (c[0] !== cx || c[1] !== cy) cost += hitR(lx, by, wd / 2, hh / 2, c); });
+        placed.forEach(q => { if (Math.abs(q[0] - lx) < (wd + q[2]) / 2 + 2 && Math.abs(q[1] - ly) < hh) cost += 100; });
+        cost += Math.hypot(dx, dy) * 0.05;
+        if (!best || cost < best.cost) best = { lx, ly, cost, far: Math.hypot(dx, dy) > rr + 16 };
+      }
+      placed.push([best.lx, best.ly, wd]);
+      if (best.far) el('line', { x1: cx, y1: cy, x2: best.lx, y2: best.ly + (best.ly > cy ? -10 : 2), stroke: cv('ink2'), 'stroke-width': 0.8, opacity: 0.7 }, lg);
+      txt(lg, best.lx, best.ly, p.lab, { 'text-anchor': 'middle', fill: p.ring ? cv('hiInk') : cv('ink'), 'font-size': 10.5, 'font-weight': 600, 'paint-order': 'stroke', stroke: cv('surface'), 'stroke-width': 3.5, 'stroke-linejoin': 'round' });
     }
     if (legend.length) { let lx = left; for (const [c, l] of legend) { if (c === 'ring') el('circle', { cx: lx + 5, cy: 10, r: 4.5, fill: 'none', stroke: cv('hi'), 'stroke-width': 2.5 }, s); else el('circle', { cx: lx + 5, cy: 10, r: 5, fill: c }, s); txt(s, lx + 14, 14, l, { fill: cv('ink') }); lx += 26 + l.length * 6.2; } }
   }
@@ -309,13 +322,13 @@ const V = (() => {
   }
 
   // ------------------------------------------------------------ waterfall cân đối tồn
-  function waterfall(host, { steps, fmt, axis, yTitle = null }) {
+  function waterfall(host, { steps, fmt, axis, yTitle = null, maxBar = null }) {
     const [s, w, h] = svg(host, 140);
     const left = 54, right = 8, top = yTitle ? 26 : 18, bot = 26;
     axisTitles(s, { y: yTitle }, { left, right, top, bot, w, h });
     let run = 0; const bars = steps.map(st => { const a = st.total ? 0 : run, b = st.total ? st.value : run + st.value; run = st.total ? st.value : b; return { ...st, a, b }; });
     const mx = niceMax(Math.max(...bars.map(b => Math.max(b.a, b.b))));
-    const n = bars.length, bw = (w - left - right) / n, X = i => left + i * bw, Y = v => top + (mx - v) / mx * (h - top - bot);
+    const n = bars.length, bw = Math.min((w - left - right) / n, maxBar ? maxBar * 1.5 : Infinity), x0 = left + ((w - left - right) - n * bw) / 2, X = i => x0 + i * bw, Y = v => top + (mx - v) / mx * (h - top - bot);
     yAxis(s, left, w - right, Y, ticks(0, mx, 3), axis || fmt);
     bars.forEach((b, i) => {
       const c = b.total ? cv('abcA') : b.value >= 0 ? cv('seq3') : cv('neg'), y = Y(Math.max(b.a, b.b)), hh = Math.max(1.5, Math.abs(Y(b.a) - Y(b.b)));
@@ -593,6 +606,49 @@ const V = (() => {
     if (ref) { el('line', { x1: left, x2: w - right, y1: Y(ref.v), y2: Y(ref.v), stroke: cv('ink2'), 'stroke-width': 1 }, s); txt(s, w - right + 4, Y(ref.v) + 4, ref.label, { 'font-size': 10 }); }
   }
 
+  // ------------------------------------------------------------ hệ số tự tương quan: thanh mảnh theo độ trễ, dải ±1,96/√n
+  function stems(host, { values, band, hi = () => false, xTitle = null, yTitle = null, tipAt }) {
+    const [s, w, h] = svg(host, 140);
+    if (!values.length) return empty(host);
+    const left = 50, right = 46, top = 18 + (yTitle ? 14 : 0), bot = xTitle ? 38 : 26, n = values.length;
+    const mx = Math.max(band * 1.4, ...values.map(Math.abs)), lo = Math.min(-band * 1.4, ...values), tks = ticks(lo, mx, 4);
+    const y0 = Math.min(lo, tks[0]), y1 = Math.max(mx, tks.at(-1)), bw = (w - left - right) / n, X = k => left + (k + 0.5) * bw, Y = v => top + (y1 - v) / (y1 - y0) * (h - top - bot);
+    axisTitles(s, { y: yTitle, x: xTitle }, { left, right, top, bot, w, h });
+    yAxis(s, left, w - right, Y, tks, v => nf(v, 1));
+    el('line', { x1: left, x2: w - right, y1: Y(0), y2: Y(0), stroke: cv('axis') }, s);
+    for (const b of [band, -band]) el('line', { x1: left, x2: w - right, y1: Y(b), y2: Y(b), stroke: cv('ink2'), 'stroke-dasharray': '4 3' }, s);
+    txt(s, w - right + 4, Y(band) + 4, '+' + nf(band, 2), { 'font-size': 10 }); txt(s, w - right + 4, Y(-band) + 4, '−' + nf(band, 2), { 'font-size': 10 });
+    values.forEach((v, k) => {
+      const c = hi(k) ? cv('hi') : Math.abs(v) > band ? cv('s1') : cv('seq2');
+      el('line', { x1: X(k), x2: X(k), y1: Y(0), y2: Y(v), stroke: c, 'stroke-width': Math.max(2, Math.min(6, bw * 0.45)) }, s);
+      if ((k + 1) % 7 === 0) txt(s, X(k), h - bot + 16, String(k + 1), { 'text-anchor': 'middle' });
+      const hit = el('rect', { x: X(k) - bw / 2, y: top, width: bw, height: h - top - bot, fill: 'transparent' }, s);
+      hover(hit, () => tipAt(k));
+    });
+  }
+  // ------------------------------------------------------------ periodogram: mật độ phổ theo tần số, ghi chu kỳ tại các đỉnh
+  function spectrum(host, { spec, peaks = [], xTitle = null, yTitle = null }) {
+    const [s, w, h] = svg(host, 140);
+    if (!spec.length) return empty(host);
+    const left = 58, right = 16, top = 22 + (yTitle ? 14 : 0), bot = xTitle ? 38 : 26, n = spec.length; // spec[i] = { f, period, I }
+    const mx = niceMax(Math.max(...spec.map(p => p.I))), tks = ticks(0, mx, 3), y1 = Math.max(mx, tks.at(-1));
+    const fx = f => left + f / 0.5 * (w - left - right), Y = v => top + (1 - v / y1) * (h - top - bot);
+    axisTitles(s, { y: yTitle, x: xTitle }, { left, right, top, bot, w, h });
+    yAxis(s, left, w - right, Y, tks, v => money(v, null, ''));
+    for (const f of [0, 0.1, 0.2, 0.3, 0.4, 0.5]) txt(s, fx(f), h - bot + 16, nf(f, 1), { 'text-anchor': 'middle' });
+    const pts = spec.map(p => `${fx(p.f)},${Y(p.I)}`);
+    el('polyline', { points: pts.join(' '), fill: 'none', stroke: cv('s1'), 'stroke-width': 1.5 }, s);
+    peaks.forEach((p, j) => {
+      const x = fx(p.f), y = Y(p.I);
+      el('circle', { cx: x, cy: y, r: 4.5, fill: j ? cv('s3') : cv('hi'), stroke: cv('surface'), 'stroke-width': 1.5 }, s);
+      txt(s, Math.min(w - right - 40, x + 8), Math.max(top + 4, y + 4), `${nf(p.period, 2)} ngày`, { 'font-weight': 600, fill: cv('ink'), 'font-size': 11, 'paint-order': 'stroke', stroke: cv('surface'), 'stroke-width': 3 });
+    });
+    const cross = el('line', { y1: top, y2: h - bot, stroke: cv('ink2'), opacity: 0 }, s);
+    const ov = el('rect', { x: left, y: top, width: w - left - right, height: h - top - bot, fill: 'transparent' }, s);
+    ov.addEventListener('pointermove', e => { const r = s.getBoundingClientRect(), x = Math.max(left, Math.min(w - right, e.clientX - r.left)), f = (x - left) / (w - left - right) * 0.5, p = spec.reduce((a, b) => Math.abs(b.f - f) < Math.abs(a.f - f) ? b : a); cross.setAttribute('x1', fx(p.f)); cross.setAttribute('x2', fx(p.f)); cross.setAttribute('opacity', 0.5); tip(e, `<h4>Chu kỳ ${nf(p.period, 2)} ngày</h4>${tipRow(cv('s1'), 'Tần số', nf(p.f, 3))}${tipRow(cv('s1'), 'Mật độ phổ', money(p.I, null, ''))}`); });
+    ov.addEventListener('pointerleave', () => { tip(null); cross.setAttribute('opacity', 0); });
+  }
+
   // ------------------------------------------------------------ lưới nhiệt hàng × cột (tháng × thứ): màu tuần tự một sắc (tr.12, 54)
   function heatgrid(host, { rows, cols, value, color, tipAt, onClick = null, selRow = null, legend = null, xTitle = null, yTitle = null }) {
     const [s, w, h] = svg(host, 140);
@@ -639,5 +695,5 @@ const V = (() => {
     });
   }
 
-  return { sig, dbars, pp, days, price, tsChart, colBars, heatgrid, cv, nf, money, qty, pct, signed, axisFmt, tip, hover, esc, empty, sparkline, bullet, lines, diverging, hbars, scatter, stack100, histogram, pipeline, waterfall, hexmap, treemap, grouped, tipRow, costCurve, sawtooth };
+  return { sig, dbars, pp, days, price, tsChart, colBars, heatgrid, cv, nf, money, qty, pct, signed, axisFmt, tip, hover, esc, empty, sparkline, bullet, lines, diverging, hbars, scatter, stack100, histogram, pipeline, waterfall, hexmap, treemap, grouped, tipRow, costCurve, sawtooth, stems, spectrum };
 })();
