@@ -173,8 +173,16 @@
     const pg = PAGES.find(p => p.id === S.page), cur = pg.subs ? pg.subs.find(x => x.id === S.sub) : null;
     $('#menu').innerHTML = PAGES.map((p, i) => `<button class="${p.id === S.page ? 'on' : ''}" data-pg="${p.id}" title="${esc(p.title)} (phím ${i + 1})"${p.id === S.page ? ' aria-current="page"' : ''}>${ic(p.icon)}${esc(p.title)}</button>`).join('');
     $('#tabbar').innerHTML = PAGES.map(p => `<button class="${p.id === S.page ? 'on' : ''}"${p.id === S.page ? ' aria-current="page"' : ''} data-pg="${p.id}">${ic(p.icon)}<span>${esc(p.tab)}</span></button>`).join('');
-    $('#dd').innerHTML = PAGES.map(p => `<button role="menuitem" class="${p.id === S.page && !p.subs ? 'on' : ''}" data-pg="${p.id}">${ic(p.icon)}${esc(p.title)}</button>` +
-      (p.subs || []).map(x => `<button role="menuitem" class="sub${p.id === S.page && x.id === S.sub ? ' on' : ''}" data-pg="${x.id}">${ic(x.icon || 'bars')}${esc(x.title)}</button>`).join('')).join('') +
+    const expandedId = $('#dd').hidden ? 'dd-' + S.page : $('#dd [aria-expanded="true"]')?.getAttribute('aria-controls');
+    $('#dd').innerHTML = PAGES.map(p => {
+      const active = p.id === S.page;
+      const label = ic(p.icon) + esc(p.title);
+      if (!p.subs) return `<button role="menuitem" class="${active ? 'on' : ''}" data-pg="${p.id}">${label}</button>`;
+      const items = p.subs.map(x => `<button role="menuitem" class="sub${active && x.id === S.sub ? ' on' : ''}" data-pg="${x.id}">${ic(x.icon || 'bars')}${esc(x.title)}</button>`).join('');
+      const expanded = expandedId === 'dd-' + p.id;
+      return `<button role="menuitem" aria-expanded="${expanded}" aria-controls="dd-${p.id}">${label}${ic('chevron')}</button>
+        <div id="dd-${p.id}" role="group" aria-label="${esc(p.title)}"${expanded ? '' : ' hidden'}>${items}</div>`;
+    }).join('') +
       `<hr><button role="menuitemcheckbox" id="ddTheme" aria-checked="${document.documentElement.dataset.theme === 'dark'}">${ic('moon')}Chế độ tối<span class="theme-switch" aria-hidden="true"></span></button>
        <button role="menuitem" id="ddShare">${ic('globe')}Chia sẻ dashboard</button>`;
     document.title = `VPA 2024: ${pg.title}${cur ? ': ' + cur.title : ''}`;
@@ -199,7 +207,7 @@
   }
   function renderFooter() {
     const d = new Date(), p2 = n => String(n).padStart(2, '0');
-    $('#ftr').innerHTML = `<span>Nguồn: <a href="${SRC_URL}" target="_blank" rel="noopener">Vendor Performance Analysis (Kaggle)</a></span>` +
+    $('#ftr').innerHTML = `<span>Nguồn dữ liệu: <a href="${SRC_URL}" target="_blank" rel="noopener">Vendor Performance Analysis (Kaggle)</a></span>` +
       `<span>Cập nhật ${p2(d.getHours())}:${p2(d.getMinutes())} ${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}</span>`;
   }
   function set(k, v) {
@@ -1275,7 +1283,7 @@
       { fx: 'B', lb: `Điểm đặt hàng ${tex('B')}`, v: n0(r.B), u: 'chai', g: `<span data-fx="Bs">${tex(`B^{*} = ${n0(r.Bs)}`)}</span><span data-fx="bh">${tex(`D_{\\text{bh}} = ${n0(r.bh)}`)}</span>` },
       { fx: 'dF', lb: `Chi phí giảm ${tex('\\Delta F')}`, v: V.money(r.dF, 1, ''), u: 'USD/năm', g: `<span data-fx="F">Giảm ${V.pct(r.dF / r.Fc * 100)}</span>` },
     ];
-    $('#oKpis').innerHTML = K.map(k => `<div class="kpi${k.hero ? ' hero' : ''}"><span class="lb" data-fx="${k.fx}">${k.lb}</span><span></span><div class="v" data-fx="${k.fx}">${k.v}<small>${k.u}</small></div><div class="g">${k.g}</div><div class="sp"></div></div>`).join('');
+    $('#oKpis').innerHTML = K.map(k => `<div class="kpi${k.hero ? ' hero' : ''}"><span class="lb" data-fx="${k.fx}">${k.lb}</span><div class="v" data-fx="${k.fx}">${k.v}<small>${k.u}</small></div><div class="g">${k.g}</div></div>`).join('');
 
     // dữ liệu đầu vào (ký hiệu theo giáo trình)
     const IN = [['Q', 'Q', 'Nhu cầu năm', n0(r.Q), 'chai'], ['C', 'C', 'Đơn giá', n2(r.C), 'USD'], ['I', 'I', 'Hệ số chi phí dự trữ', nf(r.I, 2), ''], ['A', 'A', 'Chi phí mỗi lần đặt', n0(r.A), 'USD'], ['T0', 'T_0', 'Thời gian đặt hàng', V.sig(r.T0d), 'ngày'], ['sd', '\\sigma', 'Độ lệch chuẩn nhu cầu ngày', n0(r.sD), 'chai'], ['z', 'z', 'Hệ số mức phục vụ', nf(r.z, 3), '']];
@@ -1709,6 +1717,15 @@
   $('#btnReset').onclick = reset;
   $('#btnHome').onclick = $('#btnHome2').onclick = () => go('overview');
   $('#btnInfo').onclick = () => { closeDD(); showInfo(); };
+  $('#dd').addEventListener('click', e => {
+    const toggle = e.target.closest('button[aria-controls]');
+    if (!toggle) return;
+    for (const button of $('#dd').querySelectorAll('button[aria-controls]')) {
+      const open = button === toggle && button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    }
+  });
   $('#btnMenu').onclick = () => { const open = $('#dd').hidden; $('#dd').hidden = !open; $('#btnMenu').setAttribute('aria-expanded', String(open)); };
   document.addEventListener('pointerdown', e => { if (!$('#dd').hidden && !e.target.closest('#dd,#btnMenu')) closeDD(); });
   $('#btnFilt').onclick = () => $('#app').classList.toggle('filtOpen');

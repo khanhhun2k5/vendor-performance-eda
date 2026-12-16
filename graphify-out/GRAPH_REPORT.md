@@ -1,10 +1,10 @@
 # Graph Report - Kho dữ liệu  (2026-12-16)
 
 ## Corpus Check
-- 130 files · ~1,138,194 words
+- 130 files · ~1,138,273 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 347 file(s) not represented in the graph (top: .csv 300, .woff2 32, .log 7)
-- WARNING: 347 of 605 files seen (57%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 347 of 606 files seen (57%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
 - 852 nodes · 1464 edges · 95 communities (29 shown, 66 thin omitted)
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `655f7fac`
+- Built from commit: `50161423`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
