@@ -108,10 +108,8 @@
 <text x="911" y="312" font-size="17" fill="#ca5408" font-weight="700" text-anchor="start">B. Vùng staging</text>
 <text x="912" y="341" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">staging.db · 7 bảng</text>
 <text x="912" y="365" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">15.657.351 dòng</text>
-<text x="912" y="389" font-size="16" fill="#17223c" font-weight="400" text-anchor="start"></text>
 <text x="912" y="413" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">Giữ từng dòng nguồn</text>
 <text x="912" y="437" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">để tra cứu và đối chiếu.</text>
-<text x="912" y="461" font-size="16" fill="#17223c" font-weight="400" text-anchor="start"></text>
 <text x="912" y="485" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">Sau khi nạp, SQL sẽ</text>
 <text x="912" y="509" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">chuẩn hóa tên NCC,</text>
 <text x="912" y="533" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">ghép hóa đơn với PO</text>
@@ -145,10 +143,10 @@
 <text x="1200" y="437" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">fact_don_mua</text>
 <rect x="1185.5" y="481" width="233" height="158" rx="12" fill="#fff" stroke="#2561cd9c" stroke-width="1.2" stroke-dasharray="5 5"/>
 <text x="1199" y="511" font-size="17" fill="#2561cd" font-weight="700" text-anchor="start">Mô hình sao</text>
-<text x="1200" y="540" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">DuckDB đọc CSV và</text>
-<text x="1200" y="565" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">analytics.db, sau đó</text>
-<text x="1200" y="590" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">xuất 12 tệp Parquet,</text>
-<text x="1200" y="615" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">gồm 3 bảng hỗ trợ.</text>
+<text x="1200" y="540" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">DuckDB đọc CSV,</text>
+<text x="1200" y="565" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">tổng hợp dữ liệu</text>
+<text x="1200" y="590" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">theo các chiều và</text>
+<text x="1200" y="615" font-size="16" fill="#17223c" font-weight="400" text-anchor="start">ghi vào data.js.</text>
 <rect x="1185" y="661" width="234" height="100" rx="13" fill="#fff" stroke="none" stroke-width="0" stroke-dasharray="none"/>
 <use xlink:href="#DuckDB" transform="translate(1242 675) scale(0.44)"/>
 <text x="1264" y="742" font-size="13" fill="#2561cd" font-weight="700" text-anchor="middle">DuckDB</text>
@@ -173,26 +171,25 @@
 <text x="1488" y="313" font-size="16" font-weight="400" fill="#17223c">Đối chiếu KPI và kiểm tra</text>
 <text x="1488" y="334" font-size="16" font-weight="400" fill="#17223c">cân đối nhập – xuất – tồn.</text>
 <rect x="1473.5" y="359" width="233" height="84" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5"/>
-<text x="1487" y="384" font-size="17" font-weight="700" fill="#cf3036">Power Query</text>
-<text x="1488" y="408" font-size="16" font-weight="400" fill="#17223c">Đọc các tệp Parquet</text>
-<text x="1488" y="429" font-size="16" font-weight="400" fill="#17223c">từ thư mục DataFolder.</text>
+<text x="1487" y="384" font-size="17" font-weight="700" fill="#cf3036">Khối OLAP</text>
+<text x="1488" y="408" font-size="16" font-weight="400" fill="#17223c">Tải dữ liệu tổng hợp</text>
+<text x="1488" y="429" font-size="16" font-weight="400" fill="#17223c">từ tệp data.js.</text>
 <rect x="1473.5" y="454" width="233" height="188" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5"/>
-<text x="1487" y="479" font-size="17" font-weight="700" fill="#cf3036">Power BI · 5 trang</text>
+<text x="1487" y="479" font-size="17" font-weight="700" fill="#cf3036">Dashboard · 5 trang</text>
 <rect x="1486" y="490" width="29" height="20" rx="5" fill="#ffebeb"/><text x="1491" y="505" font-size="13" font-weight="700" fill="#b5252d">D1</text>
 <text x="1522" y="505" font-size="16" font-weight="400" fill="#17223c">Tổng quan</text>
 <rect x="1486" y="515" width="29" height="20" rx="5" fill="#ffebeb"/><text x="1491" y="530" font-size="13" font-weight="700" fill="#b5252d">D2</text>
-<text x="1522" y="530" font-size="16" font-weight="400" fill="#17223c">Khám phá OLAP</text>
+<text x="1522" y="530" font-size="16" font-weight="400" fill="#17223c">Phân tích</text>
 <rect x="1486" y="540" width="29" height="20" rx="5" fill="#ffebeb"/><text x="1491" y="555" font-size="13" font-weight="700" fill="#b5252d">D3</text>
-<text x="1522" y="555" font-size="16" font-weight="400" fill="#17223c">Đơn mua &amp; giao nhận</text>
+<text x="1522" y="555" font-size="16" font-weight="400" fill="#17223c">Khám phá OLAP</text>
 <rect x="1486" y="565" width="29" height="20" rx="5" fill="#ffebeb"/><text x="1491" y="580" font-size="13" font-weight="700" fill="#b5252d">D4</text>
-<text x="1522" y="580" font-size="16" font-weight="400" fill="#17223c">Tồn kho</text>
+<text x="1522" y="580" font-size="16" font-weight="400" fill="#17223c">Vận hành</text>
 <rect x="1486" y="590" width="29" height="20" rx="5" fill="#ffebeb"/><text x="1491" y="605" font-size="13" font-weight="700" fill="#b5252d">D5</text>
-<text x="1522" y="605" font-size="16" font-weight="400" fill="#17223c">Ma trận bus &amp;</text>
-<text x="1522" y="626" font-size="16" font-weight="400" fill="#17223c">chất lượng dữ liệu</text>
+<text x="1522" y="605" font-size="16" font-weight="400" fill="#17223c">Tối ưu đặt hàng</text>
 <rect x="1473" y="661" width="234" height="100" rx="13" fill="#fff" stroke="none" stroke-width="0" stroke-dasharray="none"/>
-<defs><image id="PowerBI" width="100" height="100" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA5NiA5NiIgaWQ9Ik1pY3Jvc29mdC1Qb3dlci1CaS0tU3RyZWFtbGluZS1TdmctTG9nb3MiIGhlaWdodD0iMjQiIHdpZHRoPSIyNCI+CiAgPGRlc2M+CiAgICBNaWNyb3NvZnQgUG93ZXIgQmkgU3RyZWFtbGluZSBJY29uOiBodHRwczovL3N0cmVhbWxpbmVocS5jb20KICA8L2Rlc2M+CiAgPG1hc2sgaWQ9ImEiIHdpZHRoPSI3MiIgaGVpZ2h0PSI5NCIgeD0iMTIiIHk9IjEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIj4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik01MS45MTY3IDQuOTE2NjdDNTEuOTE2NyAyLjc1MzU1IDUzLjY3MDMgMSA1NS44MzMzIDFoMjMuNUM4MS40OTY0IDEgODMuMjUgMi43NTM1NSA4My4yNSA0LjkxNjY3VjkxLjA4MzNDODMuMjUgOTMuMjQ2NCA4MS40OTY0IDk1IDc5LjMzMzMgOTVIMTYuNjY2N2MtMi4xNjMxIDAtMy45MTY3LTEuNzUzNi0zLjkxNjctMy45MTY3VjUxLjkxNjdDMTIuNzUgNDkuNzUzNiAxNC41MDM2IDQ4IDE2LjY2NjcgNDhoMTUuNjY2N1YyOC40MTY3YzAtMi4xNjMxIDEuNzUzNi0zLjkxNjcgMy45MTY3LTMuOTE2N2gxNS42NjY2VjQuOTE2NjdaIj48L3BhdGg+CiAgPC9tYXNrPgogIDxnIG1hc2s9InVybCgjYSkiPgogICAgPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTTgzLjI1MDMgMXY5NEg1MS45MTdWMWgzMS4zMzMzWiI+PC9wYXRoPgogIDwvZz4KICA8bWFzayBpZD0iYyIgd2lkdGg9IjcyIiBoZWlnaHQ9Ijk0IiB4PSIxMiIgeT0iMSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgc3R5bGU9Im1hc2stdHlwZTpsdW1pbmFuY2UiPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTUxLjkxNjcgNC45MTY2N0M1MS45MTY3IDIuNzUzNTUgNTMuNjcwMyAxIDU1LjgzMzMgMWgyMy41QzgxLjQ5NjQgMSA4My4yNSAyLjc1MzU1IDgzLjI1IDQuOTE2NjdWOTEuMDgzM0M4My4yNSA5My4yNDY0IDgxLjQ5NjQgOTUgNzkuMzMzMyA5NUgxNi42NjY3Yy0yLjE2MzEgMC0zLjkxNjctMS43NTM2LTMuOTE2Ny0zLjkxNjdWNTEuOTE2N0MxMi43NSA0OS43NTM2IDE0LjUwMzYgNDggMTYuNjY2NyA0OGgxNS42NjY3VjI4LjQxNjdjMC0yLjE2MzEgMS43NTM2LTMuOTE2NyAzLjkxNjctMy45MTY3aDE1LjY2NjZWNC45MTY2N1oiPjwvcGF0aD4KICA8L21hc2s+CiAgPGcgbWFzaz0idXJsKCNjKSI+CiAgICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9Ii4yIiBkPSJNNjMuNjY2MyAyOC44MDgzdjY2LjU4MzNIMzIuMzMzdi03MC41aDI3LjQxNjdjMi4xNjMxIDAgMy45MTY2IDEuNzUzNiAzLjkxNjYgMy45MTY3WiI+PC9wYXRoPgogIDwvZz4KICA8bWFzayBpZD0iZCIgd2lkdGg9IjcyIiBoZWlnaHQ9Ijk0IiB4PSIxMiIgeT0iMSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgc3R5bGU9Im1hc2stdHlwZTpsdW1pbmFuY2UiPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTUxLjkxNjcgNC45MTY2N0M1MS45MTY3IDIuNzUzNTUgNTMuNjcwMyAxIDU1LjgzMzMgMWgyMy41QzgxLjQ5NjQgMSA4My4yNSAyLjc1MzU1IDgzLjI1IDQuOTE2NjdWOTEuMDgzM0M4My4yNSA5My4yNDY0IDgxLjQ5NjQgOTUgNzkuMzMzMyA5NUgxNi42NjY3Yy0yLjE2MzEgMC0zLjkxNjctMS43NTM2LTMuOTE2Ny0zLjkxNjdWNTEuOTE2N0MxMi43NSA0OS43NTM2IDE0LjUwMzYgNDggMTYuNjY2NyA0OGgxNS42NjY3VjI4LjQxNjdjMC0yLjE2MzEgMS43NTM2LTMuOTE2NyAzLjkxNjctMy45MTY3aDE1LjY2NjZWNC45MTY2N1oiPjwvcGF0aD4KICA8L21hc2s+CiAgPGcgbWFzaz0idXJsKCNkKSI+CiAgICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9Ii4xOCIgZD0iTTYzLjY2NjMgMzAuMzc1MnY2Ni41ODMzSDMyLjMzM3YtNzAuNWgyNy40MTY3YzIuMTYzMSAwIDMuOTE2NiAxLjc1MzYgMy45MTY2IDMuOTE2N1oiPjwvcGF0aD4KICA8L2c+CiAgPG1hc2sgaWQ9ImUiIHdpZHRoPSI3MiIgaGVpZ2h0PSI5NCIgeD0iMTIiIHk9IjEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIj4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik01MS45MTY3IDQuOTE2NjdDNTEuOTE2NyAyLjc1MzU1IDUzLjY3MDMgMSA1NS44MzMzIDFoMjMuNUM4MS40OTY0IDEgODMuMjUgMi43NTM1NSA4My4yNSA0LjkxNjY3VjkxLjA4MzNDODMuMjUgOTMuMjQ2NCA4MS40OTY0IDk1IDc5LjMzMzMgOTVIMTYuNjY2N2MtMi4xNjMxIDAtMy45MTY3LTEuNzUzNi0zLjkxNjctMy45MTY3VjUxLjkxNjdDMTIuNzUgNDkuNzUzNiAxNC41MDM2IDQ4IDE2LjY2NjcgNDhoMTUuNjY2N1YyOC40MTY3YzAtMi4xNjMxIDEuNzUzNi0zLjkxNjcgMy45MTY3LTMuOTE2N2gxNS42NjY2VjQuOTE2NjdaIj48L3BhdGg+CiAgPC9tYXNrPgogIDxnIG1hc2s9InVybCgjZSkiPgogICAgPHBhdGggZmlsbD0idXJsKCNmKSIgZD0iTTYzLjY2NjMgMjguNDE2N1Y5NUgzMi4zMzNWMjQuNWgyNy40MTY3YzIuMTYzMSAwIDMuOTE2NiAxLjc1MzYgMy45MTY2IDMuOTE2N1oiPjwvcGF0aD4KICA8L2c+CiAgPG1hc2sgaWQ9ImciIHdpZHRoPSI3MiIgaGVpZ2h0PSI5NCIgeD0iMTIiIHk9IjEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIj4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik01MS45MTY3IDQuOTE2NjdDNTEuOTE2NyAyLjc1MzU1IDUzLjY3MDMgMSA1NS44MzMzIDFoMjMuNUM4MS40OTY0IDEgODMuMjUgMi43NTM1NSA4My4yNSA0LjkxNjY3VjkxLjA4MzNDODMuMjUgOTMuMjQ2NCA4MS40OTY0IDk1IDc5LjMzMzMgOTVIMTYuNjY2N2MtMi4xNjMxIDAtMy45MTY3LTEuNzUzNi0zLjkxNjctMy45MTY3VjUxLjkxNjdDMTIuNzUgNDkuNzUzNiAxNC41MDM2IDQ4IDE2LjY2NjcgNDhoMTUuNjY2N1YyOC40MTY3YzAtMi4xNjMxIDEuNzUzNi0zLjkxNjcgMy45MTY3LTMuOTE2N2gxNS42NjY2VjQuOTE2NjdaIj48L3BhdGg+CiAgPC9tYXNrPgogIDxnIG1hc2s9InVybCgjZykiPgogICAgPHBhdGggZmlsbD0idXJsKCNoKSIgZD0iTTEyLjc1IDQ4djQ3aDMxLjMzMzNWNTEuOTE2N2MwLTIuMTYzMS0xLjc1MzYtMy45MTY3LTMuOTE2Ni0zLjkxNjdIMTIuNzVaIj48L3BhdGg+CiAgPC9nPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTM4Ni40OSIgeDI9IjQ4NDkuNzkiIHkxPSIxIiB5Mj0iNzM0Mi4wMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZTZhZDEwIj48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4N2UwZSI+PC9zdG9wPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjEyODkuNDgiIHgyPSI0MTc4LjczIiB5MT0iMjQuNSIgeTI9IjU2MjcuODkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2Y2ZDc1MSI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNmFkMTAiPjwvc3RvcD4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImgiIHgxPSI4ODMuMDA3IiB4Mj0iMjY0Mi4wMiIgeTE9IjQ4IiB5Mj0iNDIxNi44MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZjllNTg5Ij48L3N0b3A+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZDc1MSI+PC9zdG9wPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+Cjwvc3ZnPg=="/></defs>
-<use xlink:href="#PowerBI" transform="translate(1568 675) scale(0.44)"/>
-<text x="1590" y="742" font-size="13" fill="#cf3036" font-weight="700" text-anchor="middle">Power BI</text>
+
+<g fill="none" stroke="#2159a6" stroke-width="6" stroke-linejoin="round" transform="translate(1568 675) scale(0.44)"><rect x="4" y="10" width="92" height="80" rx="9"/><path d="M4 30H96M19 75L39 54L55 64L80 41"/></g>
+<text x="1590" y="742" font-size="13" fill="#cf3036" font-weight="700" text-anchor="middle">OLAP Web</text>
 <rect x="21" y="799" width="1698" height="70" rx="16" fill="#fff" stroke="#374964" stroke-width="2.5" stroke-dasharray="none"/>
 <text x="150" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Extract</text>
 <text x="294" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>

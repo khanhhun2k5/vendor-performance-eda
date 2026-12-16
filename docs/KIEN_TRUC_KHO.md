@@ -1,8 +1,8 @@
-# Dashboard quản lý kho | Kiến trúc dữ liệu từ CSV đến Power BI
+# Dashboard quản lý kho | Kiến trúc dữ liệu từ CSV đến dashboard
 
 **BTL Kho dữ liệu · 13/12/2026 · Thiết kế kỹ thuật v2 · trạng thái đề xuất**
 
-> **Quyết định đề xuất** — Chạy theo lô trên một máy Windows. Python điều phối, DuckDB xử lý SQL, DuckLake quản lý các bảng Parquet và lịch sử phiên bản. Dựng Data Warehouse theo Kimball ngay trong DuckLake. Power BI Desktop nhập các bảng báo cáo đã kiểm tra.
+> **Quyết định đề xuất** — Chạy theo lô trên một máy Windows. Python điều phối, DuckDB xử lý SQL, DuckLake quản lý các bảng Parquet và lịch sử phiên bản. Dựng Data Warehouse theo Kimball ngay trong DuckLake. Python đóng gói các bảng báo cáo đã kiểm tra cho dashboard HTML.
 >
 > **Câu hỏi mở đầu buổi demo** — Cuối năm còn bao nhiêu hàng, ở đâu, và có thể giải thích số đó bằng chứng từ nhập và bán hay không?
 
@@ -63,7 +63,7 @@ flowchart TD
     R["SQLite EDA và CSV tham chiếu"] -.-> F
     F -->|Đạt| G["Thư mục CSV theo run_id"]
     F -->|Lỗi| H["Ghi lỗi và giữ bản đã duyệt"]
-    G --> I["Power BI Import"]
+    G --> I["Dashboard HTML"]
     I --> J["Tổng quan · Tồn kho · Mua hàng · Kiểm chứng"]
     subgraph L["DuckLake · catalog cục bộ và Parquet"]
         C
@@ -72,7 +72,7 @@ flowchart TD
     end
 ```
 
-**Lakehouse** chịu trách nhiệm lưu bảng, quản lý giao dịch và đọc lại phiên bản cũ. **Warehouse** quy định ý nghĩa mỗi dòng, khóa, lịch và phép cộng hợp lệ. Hai lớp dùng chung dữ liệu vật lý. **Mart** là bảng phục vụ một nhóm câu hỏi, giúp Power BI tránh nạp toàn bộ giao dịch. Python chạy tuần tự các bước và ghi nhật ký, không cần dịch vụ API cho mô hình Import.
+**Lakehouse** chịu trách nhiệm lưu bảng, quản lý giao dịch và đọc lại phiên bản cũ. **Warehouse** quy định ý nghĩa mỗi dòng, khóa, lịch và phép cộng hợp lệ. Hai lớp dùng chung dữ liệu vật lý. **Mart** là bảng phục vụ một nhóm câu hỏi, giúp dashboard tránh nạp toàn bộ giao dịch. Python chạy tuần tự các bước và ghi nhật ký, không cần dịch vụ API.
 
 | Bước | Đầu vào → đầu ra | Quy tắc vận hành |
 |---|---|---|
@@ -80,7 +80,7 @@ flowchart TD
 | Silver | CSV → bảng cùng tên trong `silver`, thêm `map_invoice_po` | Đọc kiểu tường minh, ngày DATE, lượng số nguyên, tiền USD DECIMAL(18,2) sau kiểm tra độ chính xác, giữ giá đơn vị đủ chữ số. Lưu hash tệp và số bản ghi. Ghi lý do với dòng lỗi |
 | Gold | Silver → `dw.dim_*`, `dw.fact_*` | Nạp chiều trước, kiểm khóa rồi tạo sự kiện. Dựng lại toàn kỳ cho dữ liệu tĩnh. Mỗi lần chỉ một tiến trình ghi |
 | Phát hành | `bi.*` → `exports/<run_id>/` | Xuất vào thư mục tạm, kiểm lại số dòng và tổng sau xuất. Ghi manifest kèm phiên bản DuckLake, mã nguồn và kết quả kiểm tra. Chỉ công bố thư mục đủ bộ |
-| Tiêu thụ | Thư mục đã duyệt → Power BI Desktop | Dùng một tham số đường dẫn cho toàn bộ Power Query. CSV UTF-8, ngày ISO, tiền dùng dấu chấm thập phân, khai báo kiểu và locale. Refresh toàn bộ rồi kiểm thẻ tổng trước khi lưu PBIX |
+| Tiêu thụ | Thư mục đã duyệt → dashboard HTML | Đọc CSV UTF-8, ngày ISO, tiền dùng dấu chấm thập phân. Kiểm tra kiểu dữ liệu và đối chiếu tổng sau khi dựng dashboard |
 
 Cách chia lớp dựa trên [kiến trúc Medallion](https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion). Ở đây Bronze chỉ là kho tệp bất biến kèm manifest, tức bảng kê định danh tệp. Phạm vi giao dịch DuckLake bắt đầu từ Silver. Bản sao CSV xuất ra ngoài catalog cần cơ chế phát hành riêng.
 
@@ -100,12 +100,12 @@ flowchart TB
         D --> E["Thư mục ứng viên theo run_id"]
     end
     E --> V{"Đã kiểm tra và duyệt?"}
-    V -->|Có| B["Power BI Desktop · Import"]
+    V -->|Có| B["Dựng dashboard HTML"]
     V -->|Không| X["Cách ly và giữ bản trước"]
-    B --> U["PBIX đã duyệt cho buổi demo"]
+    B --> U["Dashboard đã duyệt cho buổi demo"]
 ```
 
-**Ranh giới ghi.** Người vận hành nạp tệp và kích hoạt runner. Runner có quyền ghi catalog, vùng dữ liệu, thư mục ứng viên và nhật ký. Người kiểm duyệt chuyển phiên bản sang trạng thái dùng được. Power Query chỉ đọc thư mục của một bản được chọn. Không sửa Parquet trực tiếp hoặc dùng glob quét toàn bộ thư mục của DuckLake, vì có thể đọc cả tệp thuộc phiên bản cũ. [Cấu hình DuckLake](https://ducklake.select/docs/stable/duckdb/introduction).
+**Ranh giới ghi.** Người vận hành nạp tệp và kích hoạt runner. Runner có quyền ghi catalog, vùng dữ liệu, thư mục ứng viên và nhật ký. Người kiểm duyệt chuyển phiên bản sang trạng thái dùng được. Bước dựng dashboard chỉ đọc thư mục của một bản được chọn. Không sửa Parquet trực tiếp hoặc dùng glob quét toàn bộ thư mục của DuckLake, vì có thể đọc cả tệp thuộc phiên bản cũ. [Cấu hình DuckLake](https://ducklake.select/docs/stable/duckdb/introduction).
 
 ### Hình 4 · DAG phụ thuộc của một batch
 
@@ -152,7 +152,7 @@ DAG là đồ thị phụ thuộc không chu trình. Các nhánh biểu thị đ
 
 **Đường đi của dòng lỗi.** Ghi `run_id, source_hash, record_no, column_name, raw_value, rule_id, severity` trong vùng hạn chế truy cập. Nếu CSV hỏng cấu trúc đến mức không xác định ranh giới bản ghi, cách ly toàn tệp. Với tệp đọc được, đối chiếu số dòng nguồn bằng số dòng hợp lệ cộng số dòng bị loại duy nhất. Một dòng có thể vi phạm nhiều luật. Bất kỳ dòng tài chính bị loại nào cũng chặn phát hành.
 
-**Chạy lại và phục hồi.** Nhận diện lô bằng hash của danh sách sáu tệp đã sắp theo tên, phiên bản hợp đồng, mã biến đổi, môi trường và cấu hình. Mỗi lần thử có run_id riêng. Hash tệp kiểm chứng chỉ ảnh hưởng kết quả kiểm chứng. Lô đã thành công thì dùng lại, lô lỗi dựng lại ở vùng riêng. Ghi từng bước, thời gian, số dòng vào/ra, dòng loại, trạng thái và mã phiên bản. Nếu lỗi, giữ nguyên tham số BI và bản PBIX đã duyệt. Khôi phục bằng cách chọn thư mục cũ rồi refresh. Giữ catalog cùng các tệp dữ liệu trong thời gian demo. Phiên bản lưu trữ DuckLake khác với ngày chụp tồn nghiệp vụ.
+**Chạy lại và phục hồi.** Nhận diện lô bằng hash của danh sách sáu tệp đã sắp theo tên, phiên bản hợp đồng, mã biến đổi, môi trường và cấu hình. Mỗi lần thử có run_id riêng. Hash tệp kiểm chứng chỉ ảnh hưởng kết quả kiểm chứng. Lô đã thành công thì dùng lại, lô lỗi dựng lại ở vùng riêng. Ghi từng bước, thời gian, số dòng vào/ra, dòng loại, trạng thái và mã phiên bản. Nếu lỗi, giữ nguyên bản đã duyệt. Khôi phục bằng cách mở lại dashboard từ thư mục phát hành cũ. Giữ catalog cùng các tệp dữ liệu trong thời gian demo. Phiên bản lưu trữ DuckLake khác với ngày chụp tồn nghiệp vụ.
 
 <a id="model"></a>
 
@@ -297,18 +297,18 @@ Tồn đầu (SL)      Nhận (SL)         Bán (SL)         Tồn cuối (SL)
 Kỳ dữ liệu · Phiên bản · Cảnh báo ngày thiếu · Mở trang kiểm chứng
 ```
 
-| Trang và quyết định | Thành phần và tương tác | Dữ liệu Power BI cần nhập |
+| Trang và quyết định | Thành phần và tương tác | Dữ liệu cần cho dashboard |
 |---|---|---|
 | 01 · Tổng quan — hàng tăng ở đâu? | Bốn thẻ theo phép cân đối, cột tháng, xếp hạng cửa hàng. Chọn cửa hàng lọc cả trang. Chọn tháng chỉ tô sáng dòng nhập/bán, giữ các thẻ cả năm | `bi.stock_year` một dòng/năm × Store × Brand và `bi.flow_month` một dòng/tháng × Store × Brand |
 | 02 · Tồn kho — nên kiểm tra mặt hàng nào? | Lọc Store, nhóm, Brand. Bảng ưu tiên tồn cuối lớn, cờ bán/nhận thấp, giá trị bán lẻ. Drill-through (mở chi tiết) sang lịch sử nhập/bán tháng của mã đã chọn | Hai mart trên. Giữ Store và Brand khi chuyển trang. Hiện cờ thiếu ảnh và phân biệt “không có bản ghi” với số 0 quan sát |
 | 03 · Mua hàng — NCC nào giao lâu? | Lọc NCC và tháng đặt. Số PO, trung vị và P90 số ngày nhận đủ, phí vận chuyển, danh sách PO và loại ghép. Bấm NCC xem PO chậm nhất. Không áp bộ lọc cửa hàng hay Brand | `bi.po` một dòng/PO, có ngày đặt gốc, ngày nhận cuối, ngày chứng từ và cờ ghép. Thêm số cửa hàng và số ngày nhận bằng `COUNT(DISTINCT Store)` và `COUNT(DISTINCT ReceivingDate)` theo PO từ `fact_receipt`. Mặc định toàn bộ PO có nhận trong 2024 |
 | 04 · Kiểm chứng — số nào cần thận trọng? | Số mã lệch tồn, số hóa đơn ghép lại, lịch ngày trống, trạng thái kiểm tra. Mở bảng ngoại lệ có mã nguồn, mức độ và lý do | `bi.checks` một dòng/phép kiểm/lô, `bi.calendar` một dòng/ngày 2024, `bi.exceptions` một dòng/vấn đề/khóa nguồn |
 
-**Hợp đồng lọc.** Xuất kèm chiều Store, Product, Vendor, Month và ngày đặt. Quan hệ 1 → nhiều, lọc một chiều từ chiều tới mart. Store và Product nối cả stock_year và flow_month. Month chỉ nối flow_month. Vendor và ngày đặt chỉ nối po. Trang kiểm chứng độc lập với các bộ lọc nghiệp vụ. Không nối mart trực tiếp với nhau. [Hướng dẫn mô hình sao của Microsoft](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema).
+**Hợp đồng lọc.** Xuất kèm chiều Store, Product, Vendor, Month và ngày đặt. Quan hệ 1 → nhiều, lọc một chiều từ chiều tới mart. Store và Product nối cả stock_year và flow_month. Month chỉ nối flow_month. Vendor và ngày đặt chỉ nối po. Trang kiểm chứng độc lập với các bộ lọc nghiệp vụ. Không nối mart trực tiếp với nhau.
 
 **Quy ước giao diện.** Nhập dùng xanh lam, bán dùng cam, sai lệch dùng ký hiệu cảnh báo kèm chữ. Cố định đơn vị ngay trên thẻ. Hiển thị “—” kèm lý do khi thiếu dữ liệu. Nếu không có kết quả lọc, cho phép đặt lại. Ghi riêng kỳ nghiệp vụ và thời điểm dựng báo cáo. Ngày thiếu dữ liệu không được vẽ thành số bán bằng 0.
 
-### Hình 8 · Mô hình ngữ nghĩa Power BI
+### Hình 8 · Quan hệ giữa các chiều và bảng báo cáo
 
 ```mermaid
 flowchart TD
@@ -323,7 +323,7 @@ flowchart TD
     L -.-> C["calendar"]
 ```
 
-Các mũi tên liền biểu thị quan hệ 1 → nhiều. Đường chấm biểu thị chọn thư mục nguồn khi refresh. Nếu cần lọc ngày đặt và ngày nhận cuối đồng thời, tạo hai bản lịch theo vai trò với quan hệ hoạt động riêng theo [khuyến nghị của Microsoft](https://learn.microsoft.com/en-us/power-bi/guidance/relationships-active-inactive). Chỉ công khai trường lọc từ bảng chiều, ẩn khóa kỹ thuật và trường số dễ cộng nhầm.
+Các mũi tên liền biểu thị quan hệ 1 → nhiều. Đường chấm biểu thị chọn thư mục nguồn khi dựng báo cáo. Nếu cần lọc ngày đặt và ngày nhận cuối đồng thời, tạo hai bản lịch theo vai trò với quan hệ hoạt động riêng. Chỉ công khai trường lọc từ bảng chiều, ẩn khóa kỹ thuật và trường số dễ cộng nhầm.
 
 | Mart | Các cột tối thiểu ngoài khóa | Kiểm thử tại nơi tiêu thụ |
 |---|---|---|
@@ -332,7 +332,7 @@ Các mũi tên liền biểu thị quan hệ 1 → nhiều. Đường chấm bi�
 | po | po_number, order_date, last_receipt_date, vendor_key, lead_days, pay_days, freight_cents, store_count, receipt_day_count, match_type | Một PO một dòng, các thẻ thống kê chỉ xét ngày hợp lệ |
 | checks, calendar, exceptions | rule_id, observed, expected, status hoặc date_key và cờ phủ lịch hoặc mã bản ghi và lý do lỗi theo từng bảng | Không trộn các lô. Phiên bản hiển thị lấy từ manifest đã nhập |
 
-**Quy tắc cho người viết measure** (phép tính trong mô hình BI). Dùng tổng lượng theo bộ lọc hiện tại trước khi chia. Ở trang 02 dùng lượng cả năm từ stock_year để xét cờ. Ở biểu đồ theo tháng dùng flow_month. Bộ lọc Month không được làm người dùng hiểu thẻ tồn là số cuối tháng đã chọn. Tắt tương tác không hợp lệ và ghi “Cả năm 2024” trên thẻ. Đối với tiền, cộng cent rồi mới đổi sang USD. Ẩn tổng cộng của cột đơn giá, tỷ lệ từng dòng và số ngày.
+**Quy tắc tính chỉ số**. Dùng tổng lượng theo bộ lọc hiện tại trước khi chia. Ở trang 02 dùng lượng cả năm từ stock_year để xét cờ. Ở biểu đồ theo tháng dùng flow_month. Bộ lọc Month không được làm người dùng hiểu thẻ tồn là số cuối tháng đã chọn. Tắt tương tác không hợp lệ và ghi “Cả năm 2024” trên thẻ. Đối với tiền, cộng cent rồi mới đổi sang USD. Ẩn tổng cộng của cột đơn giá, tỷ lệ từng dòng và số ngày.
 
 <a id="metrics"></a>
 
@@ -364,7 +364,7 @@ Các mốc dưới đây chỉ áp dụng cho bộ nguồn 2024 đang khảo sá
 | Giá trị tồn | Đầu 68.053.780,17 USD, cuối 79.704.851,13 USD | Kiểm giá theo từng mốc và bản ghi bị nhân |
 | PO và hóa đơn | 5.543 cặp duy nhất, 1.336 ghép lại theo baseline SQLite. Không còn cặp mơ hồ trước khi duyệt | Chặn xuất nếu còn mơ hồ, thất lạc hoặc nhân phí. Điều tra nếu cách ghép khác baseline |
 | Lịch 366 ngày | Thiếu bán 27/03 và 24/11, thiếu nhận 27/03 và 25/12 | Cảnh báo trên báo cáo. Kiểm tra riêng nếu phát sinh ngày thiếu mới |
-| Bộ lọc và chạy lại | Cùng lô cho cùng tổng và số dòng. Lọc tháng không đổi tồn quan sát. Lỗi giữa chừng không đổi bản BI đã duyệt | Dừng phát hành nếu kiểm thử thất bại |
+| Bộ lọc và chạy lại | Cùng lô cho cùng tổng và số dòng. Lọc tháng không đổi tồn quan sát. Lỗi giữa chừng không đổi bản báo cáo đã duyệt | Dừng phát hành nếu kiểm thử thất bại |
 
 **Đọc số lượng ảnh sau khi gộp.** Với từng cặp Store × Brand, số mã thiếu ảnh đầu bằng inventory_id_count trừ begin_present_count. Tương tự cho ảnh cuối. Số mã thiếu ít nhất một ảnh bằng inventory_id_count trừ both_present_count. Một dòng có onHand bằng 0 vẫn được đếm là ảnh hiện diện. Đếm các cờ trên từng ID trước khi cộng về cấp cặp.
 
@@ -420,7 +420,7 @@ sequenceDiagram
     participant R as Runner
     participant L as DuckLake
     participant X as Thư mục ứng viên
-    participant B as Power BI
+    participant B as Dashboard HTML
     U->>R: Chọn bộ nguồn và phiên bản luật
     R->>R: Khóa writer, xác minh hash và schema
     R->>L: Mở giao dịch, dựng bảng, chạy kiểm tra
@@ -432,15 +432,15 @@ sequenceDiagram
         L-->>X: Đọc đúng snapshot và xuất CSV
         R->>X: Kiểm hash, kiểu, số dòng và tổng tiền
         alt Đủ bộ và được duyệt
-            U->>B: Chọn thư mục và refresh bản nháp
-            B-->>U: Xác minh KPI và lưu PBIX
-        else Xuất hoặc refresh lỗi
+            U->>B: Mở bản nháp từ thư mục đã chọn
+            B-->>U: Hiển thị KPI để kiểm duyệt
+        else Xuất hoặc dựng báo cáo lỗi
             R-->>U: Giữ bản cũ và mã lần thử
         end
     end
 ```
 
-**Biên giao dịch.** Chỉ các bảng trong cùng catalog thuộc giao dịch DuckLake. Giữ khóa ghi đến khi lấy được snapshot đã commit. Nếu thao tác thay đổi schema cần tách giao dịch, thực hiện trên vùng ứng viên cô lập trước khi dựng lô. Khóa phiên bản khi xuất bằng [time travel](https://ducklake.select/docs/stable/duckdb/usage/time_travel). Việc xuất tệp, chuyển đường dẫn và lưu PBIX có các bước kiểm độc lập. Không hứa giao dịch xuyên cả ba hệ thống.
+**Biên giao dịch.** Chỉ các bảng trong cùng catalog thuộc giao dịch DuckLake. Giữ khóa ghi đến khi lấy được snapshot đã commit. Nếu thao tác thay đổi schema cần tách giao dịch, thực hiện trên vùng ứng viên cô lập trước khi dựng lô. Khóa phiên bản khi xuất bằng [time travel](https://ducklake.select/docs/stable/duckdb/usage/time_travel). Việc xuất tệp, dựng và phát hành dashboard có các bước kiểm độc lập. Không hứa giao dịch xuyên cả ba hệ thống.
 
 ### Hình 11 · Trạng thái của một bản phát hành
 
@@ -454,8 +454,8 @@ stateDiagram-v2
     Exporting --> ExportFailed : thiếu tệp hoặc sai tổng
     ExportFailed --> Exporting : cùng snapshot
     Exporting --> Ready : manifest đã kiểm
-    Ready --> Verified : refresh và đối chiếu đạt
-    Ready --> Held : BI lỗi
+    Ready --> Verified : dựng báo cáo và đối chiếu đạt
+    Ready --> Held : Lỗi dashboard
     Held --> Ready : sửa mô hình và kiểm lại
     Verified --> Published : duyệt báo cáo
     Published --> Archived : thay thế
@@ -475,7 +475,7 @@ Mượn ba khái niệm Dataset, Job, Run từ [OpenLineage](https://openlineage
 | ops.step | run_id, step_id, attempt, rows_read, rows_written, rejected_rows, elapsed_ms, error_code | Bước nào chậm hoặc làm mất dòng? |
 | ops.lineage | run_id, job, input_dataset, input_version, output_dataset, output_version | Khi thay một tệp phải dựng lại gì? |
 | ops.rule_result | run_id, rule_id, grain, actual, expected, severity, evidence_path | Vì sao lô bị chặn? |
-| ops.release | release_id, run_id, snapshot_id, manifest_hash, model_version, approver, published_utc | PBIX đang dùng dữ liệu và mô hình nào? |
+| ops.release | release_id, run_id, snapshot_id, manifest_hash, model_version, approver, published_utc | Dashboard đang dùng dữ liệu và mô hình nào? |
 
 ### Hình 12 · Truy vết một thẻ KPI về nguồn
 
@@ -503,16 +503,16 @@ Khi có khiếu nại số liệu, bắt đầu từ release_id và các bộ l�
 | Tích hợp | Hai hóa đơn tranh một PO, hai nghiệm cùng chi phí, phí không chia hết | Cụm mơ hồ bị giữ, phân bổ bảo toàn từng cent |
 | Hồi quy | Cố ý bỏ 01/01, nối PO thô, chỉ dùng hai ảnh lập khóa | Bộ kiểm tra phải phát hiện cả ba sai lệch đã biết |
 | Đầu cuối | Dựng sạch, chạy lặp, ngắt sau commit, làm thiếu một tệp export | Một bản được duyệt, có thể xuất lại, không đổi báo cáo đang dùng |
-| BI | Lọc một Store, một Brand, một tháng và một NCC theo thứ tự, sau đó reset | Đúng phạm vi từng trang, số liệu trở về §6, không có quan hệ mơ hồ |
+| Dashboard | Lọc một Store, một Brand, một tháng và một NCC theo thứ tự, sau đó reset | Đúng phạm vi từng trang, số liệu trở về §6, không có quan hệ mơ hồ |
 
-**Quy trình tích hợp.** Trên mỗi thay đổi, chạy kiểm tra schema, fixture nhỏ và đối chiếu kết quả kỳ vọng. Trước demo chạy đủ dữ liệu tại máy có CSV, giữ nhật ký cùng manifest. Kiểm tra PBIX thủ công trên máy đích. Không đưa CSV nguồn, catalog làm việc hoặc thông tin đăng nhập lên kho mã. Khi cần chia sẻ, gửi đúng bản báo cáo đã duyệt và kiểm tra quyền được chia sẻ dữ liệu nhập trong PBIX.
+**Quy trình tích hợp.** Trên mỗi thay đổi, chạy kiểm tra schema, fixture nhỏ và đối chiếu kết quả kỳ vọng. Trước demo chạy đủ dữ liệu tại máy có CSV, giữ nhật ký cùng manifest. Kiểm tra dashboard trên trình duyệt của máy đích. Không đưa CSV nguồn, catalog làm việc hoặc thông tin đăng nhập lên kho mã. Khi cần chia sẻ, gửi đúng bản báo cáo đã duyệt và kiểm tra quyền được chia sẻ dữ liệu đóng gói cùng dashboard.
 
 ### 7.3. Hiệu năng, dung lượng và khôi phục
 
 - **Đo trước khi phân vùng.** Ghi số dòng đọc, số dòng đầu ra và thời gian từng phép nối qua EXPLAIN ANALYZE. So hai bố trí trên cùng lô và cùng truy vấn lọc tháng, cửa hàng, sản phẩm. Bắt đầu bằng bảng không phân vùng, thử sắp theo ngày và Store. Nếu đạt quy mô nhiều năm, thử phân vùng theo tháng giao dịch. Tránh tách riêng từng Brand vì sinh quá nhiều tệp nhỏ.
-- **Ngân sách đĩa.** Cộng Bronze đang giữ, dữ liệu catalog và Parquet còn được tham chiếu, bản ứng viên, vùng tạm đỉnh, export, PBIX và bản sao lưu. Đo từng phần sau một lô mẫu. SQLite hiện hữu còn chiếm khoảng 2,18 GB staging và 0,089 GB analytics. Không suy dung lượng Parquet chỉ từ kích thước CSV.
-- **Mục tiêu do nhóm đặt.** Một phiên trình bày, một writer, nạp lại khi nguồn thay đổi. Đo 20 lần lọc sau khi mở, ít nhất 19 lần dưới 2 giây. Ghi cấu hình máy và tách thời gian truy vấn với thời gian vẽ bằng [Power BI Performance Analyzer](https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer). Đo riêng lần đầu và những lần có cache.
-- **Phục hồi.** Mục tiêu mở lại bản được duyệt gần nhất trong 5 phút, không mất bản đã duyệt gần nhất nếu còn bản sao độc lập. Chưa đo. Đóng writer, sao lưu nhất quán catalog, dữ liệu được tham chiếu, manifest, nguồn và PBIX sang vị trí riêng. Tập khôi phục ở thư mục khác, xác nhận đường dẫn dữ liệu, kiểm tra tổng và mã mẫu. Lịch sử snapshot trên cùng đĩa không bảo vệ khỏi mất đĩa. Trước khi [hết hạn snapshot](https://ducklake.select/docs/stable/duckdb/maintenance/expire_snapshots), kiểm tra các phiên bản release còn cần và chạy xem trước.
+- **Ngân sách đĩa.** Cộng Bronze đang giữ, dữ liệu catalog và Parquet còn được tham chiếu, bản ứng viên, vùng tạm đỉnh, export, dashboard và bản sao lưu. Đo từng phần sau một lô mẫu. SQLite hiện hữu còn chiếm khoảng 2,18 GB staging và 0,089 GB analytics. Không suy dung lượng Parquet chỉ từ kích thước CSV.
+- **Mục tiêu do nhóm đặt.** Một phiên trình bày, một writer, nạp lại khi nguồn thay đổi. Đo 20 lần lọc sau khi mở, ít nhất 19 lần dưới 2 giây. Ghi cấu hình máy và tách thời gian truy vấn với thời gian vẽ bằng công cụ đo hiệu năng của trình duyệt. Đo riêng lần đầu và những lần có cache.
+- **Phục hồi.** Mục tiêu mở lại bản được duyệt gần nhất trong 5 phút, không mất bản đã duyệt gần nhất nếu còn bản sao độc lập. Chưa đo. Đóng writer, sao lưu nhất quán catalog, dữ liệu được tham chiếu, manifest, nguồn và dashboard sang vị trí riêng. Tập khôi phục ở thư mục khác, xác nhận đường dẫn dữ liệu, kiểm tra tổng và mã mẫu. Lịch sử snapshot trên cùng đĩa không bảo vệ khỏi mất đĩa. Trước khi [hết hạn snapshot](https://ducklake.select/docs/stable/duckdb/maintenance/expire_snapshots), kiểm tra các phiên bản release còn cần và chạy xem trước.
 - **Mở rộng.** Nếu cùng cơ cấu tăng 10 lần, khoảng 20 GB CSV và 128 triệu dòng bán. Khi nguồn có định danh bền và nhật ký sửa, mới chuyển sang nạp tăng dần. Hash + số dòng có thể đổi khi tải lại cả tệp, vì vậy không dùng cặp này để suy ra thay đổi nghiệp vụ giữa hai tệp khác nhau.
 
 ### Hình 13 · Tác động của chứng từ đến muộn
@@ -532,7 +532,7 @@ flowchart TD
 
 Nếu chỉ có bản trích xuất toàn kỳ như bộ hiện nay, dựng lại toàn bộ vẫn là lựa chọn mặc định. Khi mở rộng, lưu cả khóa cũ và mới để xử lý giao dịch chuyển cửa hàng, chuyển tháng hoặc bị xóa.
 
-**Bằng chứng thử nghiệm cục bộ.** Đã thử DuckDB 2.0.1 với extension DuckLake trả mã build `08089b16dc` trong thư mục tạm. Tạo bảng thử có lượng 227, cập nhật thành 73, đóng kết nối rồi mở lại. Đọc phiên bản 1 trả 227, đọc hiện tại trả 73. Sau khi thử cập nhật thành −1 và rollback, giá trị vẫn là 73. Kết quả chỉ xác nhận thao tác cơ bản trên bảng thử. Chưa kiểm chứng toàn bộ pipeline mới, thời gian dựng, Power BI hoặc mục tiêu phục hồi.
+**Bằng chứng thử nghiệm cục bộ.** Đã thử DuckDB 2.0.1 với extension DuckLake trả mã build `08089b16dc` trong thư mục tạm. Tạo bảng thử có lượng 227, cập nhật thành 73, đóng kết nối rồi mở lại. Đọc phiên bản 1 trả 227, đọc hiện tại trả 73. Sau khi thử cập nhật thành −1 và rollback, giá trị vẫn là 73. Kết quả chỉ xác nhận thao tác cơ bản trên bảng thử. Chưa kiểm chứng toàn bộ pipeline mới, thời gian dựng dashboard hoặc mục tiêu phục hồi.
 
 <a id="adr"></a>
 
@@ -546,7 +546,7 @@ Bản dự thảo ngày **13/12/2026**. Trạng thái chung **proposed**. Ngư�
 | 0002 · Mô hình | Kho có nhiều grain. Chọn chòm sao gồm bốn fact và các chiều dùng chung | Bảng phẳng dễ nhập nhưng lặp phí và số dư. Mô hình chuẩn hóa dễ bảo toàn chứng từ nhưng phức tạp cho người làm báo cáo | Tái sử dụng chiều và kiểm soát phép cộng. Cần nhiều bảng, bắt buộc kiểm FK và chống nối fact trực tiếp |
 | 0003 · Nạp dữ liệu | CSV là bản toàn kỳ. Dựng lại theo batch có dấu vân tay nội dung | Nối thêm tệp nhanh nhưng dễ trùng. CDC theo dõi thay đổi tốt nhưng thiếu nhật ký nguồn | Dễ tái lập, tốn thời gian khi tăng dữ liệu. Đo thời gian và chuyển sang tăng dần khi có khóa bền và SLA phù hợp |
 | 0004 · Chứng từ | PO trên hóa đơn xáo trộn. Chọn ghép tối ưu theo cụm | Nối số PO rẻ nhưng sai phân bổ. Ghép gần nhất từng dòng dễ giải thích nhưng gây tranh chấp | Chứng minh được nghiệm theo tiêu chí. Tăng chi phí giải lại, cần cách ly đa nghiệm. Ưu tiên khóa chứng từ xác thực nếu nguồn bổ sung |
-| 0005 · Phân phối | Ưu tiên demo ngoại tuyến. Chọn Power BI Import từ mart có phiên bản | Truy vấn trực tiếp giảm bản sao nhưng phụ thuộc kết nối. Ứng dụng web linh hoạt nhưng phải xây thêm giao diện và vận hành | Ít phụ thuộc lúc trình bày, có độ trễ refresh. Hiện ngày dữ liệu, release_id, kiểm lại khi cần số liệu trong ngày |
+| 0005 · Phân phối | Ưu tiên demo ngoại tuyến. Đóng gói dashboard HTML cùng dữ liệu từ mart có phiên bản | Truy vấn trực tiếp giảm bản sao nhưng phụ thuộc kết nối | Mở được khi mất mạng. Cần dựng lại khi dữ liệu thay đổi. Hiển thị ngày dữ liệu và release_id |
 | 0006 · Tồn theo thời gian | Chỉ có hai mốc thật. Giữ ảnh thưa và tách bảng ước tính tháng | Chỉ hiển thị ảnh thật an toàn nhưng thiếu diễn biến. Lưu tồn ngày suy diễn chi tiết nhưng dễ tạo cảm giác chính xác giả | Xem được xu hướng nếu công bố giả định. Gắn cờ thiếu ngày, kiểm tháng 12 và thay bằng quan sát khi nguồn cung cấp |
 
 <a id="claude"></a>
@@ -555,14 +555,14 @@ Bản dự thảo ngày **13/12/2026**. Trạng thái chung **proposed**. Ngư�
 
 | Chặng | Công việc và đầu ra đề xuất | Điều kiện chuyển bước |
 |---|---|---|
-| 0 · Thử công nghệ | Thử DuckLake trong thư mục riêng, tạo bảng nhỏ, ghi hai phiên bản, đóng và mở lại. Nhập thử một mart CSV có tiền và ngày vào Power BI | Đọc lại được phiên bản cũ và đúng kiểu trong BI. Ghi phiên bản tương thích. Nếu không dùng được extension, tạm làm DuckDB + Parquet, ghi rõ còn thiếu quản lý phiên bản Lakehouse |
+| 0 · Thử công nghệ | Thử DuckLake trong thư mục riêng, tạo bảng nhỏ, ghi hai phiên bản, đóng và mở lại. Dựng thử dashboard từ một mart CSV có tiền và ngày | Đọc lại được phiên bản cũ và hiển thị đúng kiểu dữ liệu trên dashboard. Ghi phiên bản tương thích. Nếu không dùng được extension, tạm làm DuckDB + Parquet, ghi rõ còn thiếu quản lý phiên bản Lakehouse |
 | 1 · Lát cắt đầu tiên | Tạo `pipeline/` và `sql/lakehouse/` riêng. Nạp sáu nguồn, làm chiều, bán, nhận, tồn, stock_year và flow_month. Dựng trang 01–02 | Khớp toàn chuỗi, mã mẫu §6 và 274.649 dòng stock_year, kiểm riêng cửa hàng 46 và 81, có kiểm thử khóa chỉ xuất hiện trong giao dịch |
 | 2 · Chứng từ | Dựng ánh xạ hóa đơn, fact_po, mart PO, bảng ngoại lệ, trang 03–04 | Thử PO nhiều đợt, ghép sai số PO, ghép mơ hồ, ngày vắt năm và mẫu số 0 |
-| 3 · Bàn giao | Tạo lệnh dựng một lần, hướng dẫn môi trường, kiểm thử trong `tests/`, file `powerbi/Kho2024.pbix`, manifest và bằng chứng demo | Dựng từ thư mục sạch có CSV nguồn, chạy lại hai lần, thử lô lỗi, kiểm bộ lọc và khôi phục bản trước |
+| 3 · Bàn giao | Tạo lệnh dựng một lần, hướng dẫn môi trường, kiểm thử trong `tests/`, gói dashboard HTML, manifest và bằng chứng demo | Dựng từ thư mục sạch có CSV nguồn, chạy lại hai lần, thử lô lỗi, kiểm bộ lọc và khôi phục bản trước |
 
 **Chỉ dẫn có thể gửi thẳng cho Claude**
 
-> Đọc tài liệu này cùng README, sql/README.md và AGENTS.md nếu có. Xác định các tệp hiện có trước khi chỉnh sửa. Bảo toàn pipeline EDA và thay đổi chưa commit. Bắt đầu từ chặng 0 rồi hoàn thành luồng tồn kho trước khi làm PO. Không sao chép thẳng cú pháp SQLite sang DuckDB. Đối chiếu từng mart với SQLite, báo số kỳ vọng, số thực tế, sai khác và cách tái hiện. Giữ đủ khóa truy vết, không dùng CSV tham chiếu để tính KPI. Nếu thiếu Power BI Desktop, bàn giao bảng nhập, sơ đồ quan hệ và danh sách thao tác chưa kiểm chứng. Chỉ đánh dấu hoàn thành phần đã chạy thử.
+> Đọc tài liệu này cùng README, sql/README.md và AGENTS.md nếu có. Xác định các tệp hiện có trước khi chỉnh sửa. Bảo toàn pipeline EDA và thay đổi chưa commit. Bắt đầu từ chặng 0 rồi hoàn thành luồng tồn kho trước khi làm PO. Không sao chép thẳng cú pháp SQLite sang DuckDB. Đối chiếu từng mart với SQLite, báo số kỳ vọng, số thực tế, sai khác và cách tái hiện. Giữ đủ khóa truy vết, không dùng CSV tham chiếu để tính KPI. Chỉ đánh dấu hoàn thành phần đã chạy thử.
 
 <a id="audit"></a>
 
@@ -578,10 +578,10 @@ Bản dự thảo ngày **13/12/2026**. Trạng thái chung **proposed**. Ngư�
 
 **Chẩn đoán 12 lớp.** Lớp 1–5 về prompt, lịch sử và bộ nhớ chưa có dấu vết để xác minh. Lớp 6–8 và 12 có bằng chứng tĩnh như trên. Lớp 9–10 chỉ có thể kiểm phần Markdown và sơ đồ trong môi trường thử, chưa có đối chiếu với giao diện Claude. Lớp 11 chưa có bằng chứng về vòng sửa ngầm. Không đưa LLM vào quyết định duyệt số liệu.
 
-**Trình tự khắc phục đề xuất** — (1) kiểm môi trường và khóa nguồn trước khi chạy, (2) buộc chương trình xuất kết quả có cấu trúc, (3) người độc lập đối chiếu lô và báo cáo. Hợp đồng kết quả tối thiểu gồm schema_version, run_id, source_hashes, code_hash, tool_versions, exit_code, rule_results, evidence_paths và trạng thái PASS, FAIL hoặc NOT_RUN. Chỉ chương trình kiểm tra được đặt PASS cho luật tự động. Người duyệt ghi kết quả BI riêng.
+**Trình tự khắc phục đề xuất** — (1) kiểm môi trường và khóa nguồn trước khi chạy, (2) buộc chương trình xuất kết quả có cấu trúc, (3) người độc lập đối chiếu lô và báo cáo. Hợp đồng kết quả tối thiểu gồm schema_version, run_id, source_hashes, code_hash, tool_versions, exit_code, rule_results, evidence_paths và trạng thái PASS, FAIL hoặc NOT_RUN. Chỉ chương trình kiểm tra được đặt PASS cho luật tự động. Người duyệt ghi kết quả kiểm tra dashboard riêng.
 
 ## 11. Nguồn và phạm vi kiểm chứng
 
 - **Dữ liệu tại máy** · [Từ điển](../data/data_dictionary.md), [SQL dựng mart](../sql/README.md), [EDA mở rộng](../eda_extension/progress.csv), SQLite analytics.db. Bằng chứng mở rộng có thể chưa đi cùng bản clone. Các con số chính và quy tắc đã được ghi trực tiếp trong tài liệu.
-- **Phương pháp** · [Kimball Group về thiết kế chiều](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/), [Microsoft về mô hình sao](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema). Các liên kết chuyên sâu nằm tại mục áp dụng. Mục tiêu hiệu năng, chính sách phát hành và ngưỡng rà soát là lựa chọn thiết kế cần thử nghiệm.
+- **Phương pháp** · [Kimball Group về thiết kế chiều](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/). Các liên kết chuyên sâu nằm tại mục áp dụng. Mục tiêu hiệu năng, chính sách phát hành và ngưỡng rà soát là lựa chọn thiết kế cần thử nghiệm.
 - **Skill đã dùng:** `system-design`, `architecture-decision-records`, `agent-architecture-audit`, `skill-installer` và [mermaid-diagrams](https://github.com/softaworks/agent-toolkit/tree/main/skills/mermaid-diagrams). Dự phòng cho thiết kế lõi, đặc tả và rủi ro bằng mẫu system-design, tài liệu chính thức và kiểm tra trực tiếp. ADR trình bày dạng sổ dự thảo trong file này. Architect và reviewer rà soát độc lập.

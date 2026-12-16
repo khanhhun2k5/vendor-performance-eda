@@ -77,9 +77,9 @@ Nếu mọi tuyến đều được phép và cùng chi phí, phép tính cận 
 
 **Bước 5 — Xét thời gian.** Với thời gian giao thực, mô phỏng từng ngày từ lúc xuất đến hết kỳ. Trừ tại nguồn lúc xuất, cộng tại đích khi nhận. Chỉ tính phần thiếu còn cứu được sau ngày đến. Nếu nhiều tuyến đến khác ngày, dùng một lịch tồn chung ở đích để tránh bù trùng. Kiểm tra tồn toàn mạng gồm hàng đang đi.
 
-## 4. Tổ chức kho dữ liệu và Power BI
+## 4. Tổ chức kho dữ liệu và báo cáo
 
-Giữ quy trình SQLite hiện tại để chạy thử. Dùng Python xử lý theo lô và xuất bảng kết quả sang Power BI. Có thể chuyển cùng cấu trúc sang lớp dữ liệu phục vụ báo cáo trong kiến trúc DuckDB đã đề xuất. Chưa cần API hoặc dịch vụ trực tuyến.
+Giữ quy trình SQLite hiện tại để chạy thử. Dùng Python xử lý theo lô và xuất bảng kết quả cho dashboard. Có thể chuyển cùng cấu trúc sang lớp dữ liệu phục vụ báo cáo trong kiến trúc DuckDB đã đề xuất. Chưa cần API hoặc dịch vụ trực tuyến.
 
 | Bảng đề xuất | Mỗi dòng đại diện cho | Trường cần có |
 |---|---|---|
@@ -89,7 +89,7 @@ Giữ quy trình SQLite hiện tại để chạy thử. Dùng Python xử lý t
 | fact_transfer_plan | Một lần chạy × tuyến × mã × ngày xuất | lượng, ngày dự kiến nhận, chi phí biến đổi, lý do |
 | mart_transfer_evaluation | Một kỳ thử × kịch bản × chính sách | thiếu hai phía, lượng chuyển, chi phí, lượng bán mô phỏng, lỗi ràng buộc |
 
-Tách hai vai trò cửa hàng gửi và nhận bằng hai bản tham chiếu dim_store. Dùng chung chiều sản phẩm và lần chạy. Tính thiếu trước/sau từ bảng cân đối để không nhân bản khi một đích nhận từ nhiều nguồn. Tính lượng chuyển từ bảng kế hoạch một lần. Nếu có phí chuyến, lưu ở cấp chuyến. Chỉ chọn một lần chạy khi hiển thị tổng. Bộ lọc Power BI chọn kế hoạch đã tính sẵn. Thay đổi ngưỡng cần chạy lại bộ giải hoặc chọn kịch bản đã tính trước.
+Tách hai vai trò cửa hàng gửi và nhận bằng hai bản tham chiếu dim_store. Dùng chung chiều sản phẩm và lần chạy. Tính thiếu trước/sau từ bảng cân đối để không nhân bản khi một đích nhận từ nhiều nguồn. Tính lượng chuyển từ bảng kế hoạch một lần. Nếu có phí chuyến, lưu ở cấp chuyến. Chỉ chọn một lần chạy khi hiển thị tổng. Bộ lọc trên dashboard chọn kế hoạch đã tính sẵn. Thay đổi ngưỡng cần chạy lại bộ giải hoặc chọn kịch bản đã tính trước.
 
 ### Trải nghiệm người dùng
 

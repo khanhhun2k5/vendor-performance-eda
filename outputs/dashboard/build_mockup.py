@@ -1,7 +1,6 @@
-"""Sinh mockup giao diện 6 trang dashboard Power BI (HTML tĩnh, 1280×720/trang).
+"""Sinh mockup giao diện 6 trang dashboard (HTML tĩnh, 1280×720/trang).
 
-Số liệu lấy thật từ data/processed/analytics.db, để bố cục và tỷ lệ biểu đồ
-giống bản Power BI sẽ dựng. Chạy:  python outputs/dashboard/build_mockup.py
+Dữ liệu lấy từ data/processed/analytics.db. Chạy:  python outputs/dashboard/build_mockup.py
 Kết quả: outputs/dashboard/mockup_dashboard.html (mở bằng trình duyệt).
 """
 from __future__ import annotations
@@ -13,7 +12,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "data" / "processed" / "analytics.db"
 OUT = Path(__file__).with_name("mockup_dashboard.html")
-THEME = Path(__file__).with_name("vpa_powerbi_theme.json")
 
 
 def rows(con: sqlite3.Connection, sql: str) -> list[list]:
@@ -85,7 +83,7 @@ def collect() -> dict:
     return d
 
 
-# ---------------------------------------------------------------- bảng màu dùng chung (HTML + theme Power BI)
+# ---------------------------------------------------------------- bảng màu dùng chung
 COLORS = {
     "purchase": "#0F4D92",   # mua / nhập hàng — xanh lam đậm
     "sales": "#E07B39",      # bán / doanh thu — cam đất
@@ -100,37 +98,9 @@ COLORS = {
 }
 
 
-def theme_json() -> dict:
-    """Theme JSON cho Power BI Desktop (View ▸ Themes ▸ Browse for themes)."""
-    c = COLORS
-    return {
-        "name": "VPA 2024 — Hài hòa xanh–cam",
-        "dataColors": [c["purchase"], c["sales"], c["profit"], c["wine"], c["spirits"], "#7A8B99", "#D9A3C9", "#8CC5CB"],
-        "background": c["card"], "foreground": c["ink"], "tableAccent": c["purchase"],
-        "good": c["good"], "neutral": c["warn"], "bad": c["bad"],
-        "maximum": c["purchase"], "center": "#F7F7F7", "minimum": "#F6CFCB",
-        "textClasses": {
-            "callout": {"fontSize": 24, "fontFace": "Arial", "color": c["ink"]},
-            "title": {"fontSize": 12, "fontFace": "Arial", "color": c["ink"]},
-            "header": {"fontSize": 11, "fontFace": "Arial", "color": c["ink"]},
-            "label": {"fontSize": 9, "fontFace": "Arial", "color": c["muted"]},
-        },
-        "visualStyles": {
-            "*": {"*": {
-                "background": [{"show": True, "color": {"solid": {"color": c["card"]}}, "transparency": 0}],
-                "border": [{"show": True, "color": {"solid": {"color": c["grid"]}}, "radius": 8}],
-                "dropShadow": [{"show": False}],
-                "title": [{"show": True, "fontFamily": "Arial", "fontSize": 12, "bold": True, "fontColor": {"solid": {"color": c["ink"]}}}],
-                "valueAxis": [{"gridlineColor": {"solid": {"color": c["grid"]}}, "gridlineStyle": "dotted"}],
-            }},
-            "page": {"*": {"background": [{"color": {"solid": {"color": c["bg"]}}, "transparency": 0}]}},
-        },
-    }
-
-
 HTML = r"""<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Mockup dashboard Power BI · Vendor Performance 2024</title>
+<title>Mockup dashboard · Vendor Performance 2024</title>
 <style>
 :root{--purchase:%(purchase)s;--sales:%(sales)s;--profit:%(profit)s;--spirits:%(spirits)s;--wine:%(wine)s;
 --neutral:%(neutral)s;--good:%(good)s;--warn:%(warn)s;--bad:%(bad)s;--hl:%(highlight)s;--ink:%(ink)s;--muted:%(muted)s;
@@ -369,8 +339,7 @@ def main() -> None:
     data = collect()
     html = (HTML % COLORS).replace("/*DATA*/", json.dumps(data, ensure_ascii=False))
     OUT.write_text(html, encoding="utf-8")
-    THEME.write_text(json.dumps(theme_json(), ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Đã ghi {OUT.relative_to(ROOT)} và {THEME.relative_to(ROOT)}")
+    print(f"Đã ghi {OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

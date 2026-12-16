@@ -1,7 +1,6 @@
-# Thiết kế giao diện dashboard Power BI · Vendor Performance 2024
+# Thiết kế giao diện dashboard HTML · Vendor Performance 2024
 
-> Mockup: [outputs/dashboard/mockup_dashboard.html](../outputs/dashboard/mockup_dashboard.html) (mở bằng trình duyệt) · ảnh từng trang trong [outputs/dashboard/png/](../outputs/dashboard/png/).
-> Theme màu nhập thẳng vào Power BI: [outputs/dashboard/vpa_powerbi_theme.json](../outputs/dashboard/vpa_powerbi_theme.json) (View ▸ Themes ▸ Browse for themes).
+> Mở [bản mẫu dashboard HTML](../outputs/dashboard/mockup_dashboard.html) bằng trình duyệt.
 > Mọi con số trên mockup lấy thật từ `data/processed/analytics.db`. Sinh lại: `python outputs/dashboard/build_mockup.py`.
 > Tài liệu này mở rộng [mục 4 của KIEN_TRUC_KHO.md](KIEN_TRUC_KHO.md). Mục đó chỉ thiết kế bốn trang kho. Bản này bổ sung góc nhìn nhà cung cấp và sản phẩm.
 > **Bản nâng cấp tương tác (OLAP, theo Kimball):** [THIET_KE_DASHBOARD_OLAP.md](THIET_KE_DASHBOARD_OLAP.md) · chạy [outputs/dashboard/olap/index.html](../outputs/dashboard/olap/index.html).
@@ -28,7 +27,7 @@
 
 ## 2. Có mấy dashboard? Là những dashboard nào? Dựa vào đâu?
 
-Một file Power BI có **6 trang**. Thanh điều hướng nằm bên trái.
+Bản mẫu HTML có **6 trang**. Thanh điều hướng nằm bên trái.
 
 | # | Trang | Loại | Người dùng chính |
 |---|---|---|---|
@@ -49,7 +48,7 @@ Một file Power BI có **6 trang**. Thanh điều hướng nằm bên trái.
    |---|---|
    | Doanh thu tập trung vào ít NCC | 2 |
    | Biên theo phân khúc giá | 3 |
-   | 1 280 sản phẩm bán chậm, 524 ứng viên khuyến mãi | 3 |
+   | 1 280 cặp NCC–SKU có tỷ lệ bán/nhập < 0,5, 524 cặp NCC–SKU ứng viên khuyến mãi (523 SKU) | 3 |
    | Lead time 9,9 ngày | 4 |
    | Tồn kho tăng 17 % | 5 |
    | Lỗi hóa đơn, ngày thiếu dữ liệu | 6 |
@@ -68,7 +67,7 @@ Màu cố định trên mọi trang: **mua/nhập = xanh lam đậm**, **bán/do
 | Doanh thu và tiền mua theo tháng | **Cột ghép** (clustered column) | So sánh hai đại lượng cùng đơn vị trong từng tháng. Thấy rõ đỉnh T7 và T12 |
 | Top 10 NCC theo doanh thu, kèm tỷ trọng | **Thanh ngang** đã sắp xếp | Tên NCC dài nên đọc theo chiều ngang dễ hơn. Bấm vào một thanh để lọc cả trang |
 | Cơ cấu rượu mạnh và rượu vang theo tháng | **Cột chồng** (stacked column) | Thấy cả tổng lẫn phần của từng nhóm. Không dùng biểu đồ tròn vì khó so 12 tháng |
-| 3–5 điểm cần chú ý | **Hộp chữ** (smart narrative hoặc thẻ chữ từ measure) | Biến số liệu thành việc cần làm |
+| 3–5 điểm cần chú ý | **Hộp chữ** | Biến số liệu thành việc cần làm |
 
 ### Trang 2 · Hiệu quả nhà cung cấp
 
@@ -82,10 +81,10 @@ Màu cố định trên mọi trang: **mua/nhập = xanh lam đậm**, **bán/do
 
 | Thông tin tối thiểu | Biểu đồ | Lý do chọn |
 |---|---|---|
-| Số sản phẩm bán chậm (1 280), vốn kẹt (3,32 tr USD), ứng viên khuyến mãi (524), số cặp lỗ gộp (2 127) | **Thẻ KPI** | Cho biết quy mô vấn đề |
+| Số cặp NCC–SKU có tỷ lệ bán/nhập < 0,5 (1 280), ước tính giá trị lượng nhập chưa bán (3,32 tr USD), cặp NCC–SKU khuyến mãi (524; 523 SKU), số cặp lỗ gộp (2 127) | **Thẻ KPI** | Cho biết quy mô vấn đề |
 | Biên theo phân khúc giá × nhóm hàng | **Ma trận nhiệt** (matrix có tô màu nền) | Hai chiều phân loại, mỗi ô một giá trị, nên ma trận nhiệt là dạng phù hợp nhất |
 | Phân phối biên của các cặp NCC × sản phẩm | **Histogram**: cột âm màu đỏ, kèm vạch trung vị | Cho thấy biên lệch và có đuôi lỗ. Một số trung bình sẽ che mất điều này |
-| Danh sách hàng chôn vốn | **Bảng xếp hạng** theo vốn kẹt | Đây là danh sách việc cần làm |
+| Danh sách hàng chôn vốn | **Bảng xếp hạng** theo giá trị lượng nhập chưa bán (ước tính) | Đây là danh sách việc cần làm |
 | Ứng viên khuyến mãi | **Bảng** | Như trên |
 
 ### Trang 4 · Mua hàng & giao nhận

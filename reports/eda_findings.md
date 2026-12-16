@@ -13,14 +13,14 @@
 
 | # | Phát hiện | Con số chính |
 | --- | --- | --- |
-| 1 | Doanh thu 2024 ≈ **452,1 triệu USD**. Tiền mua ≈ 321,9 triệu. Lợi nhuận gộp ≈ 130,2 triệu (**biên 28,8 %**). | Phí vận chuyển 1,64 triệu (≈ 0,5 % tiền mua) |
+| 1 | Doanh thu 2024 ≈ **452,1 triệu USD**. Tiền nhập ≈ 321,9 triệu. **Chênh lệch bán–mua** ≈ 130,2 triệu (**biên bán–mua 28,8 %**). Đây không phải lợi nhuận gộp: tiền nhập trong kỳ chưa phải giá vốn hàng bán. | Phí vận chuyển 1,64 triệu (≈ 0,5 % tiền mua) |
 | 2 | **Lỗi dữ liệu nghiêm trọng nhất:** số PO trên `vendor_invoice` bị xáo trộn từ PO 12311 (đặt từ 25/09/2024). Đã ghép lại 100 % theo (NCC, số lượng, tiền). | 1 336/5 543 hóa đơn |
 | 3 | Kết luận "lợi thế quy mô về vận chuyển" là **giả**, sinh ra do nối hóa đơn sai. Sau khi sửa, phí vận chuyển tỷ lệ thuận với tiền mua. | Hệ số log–log 1,00; ρ = 0,09 |
 | 4 | Thiếu dữ liệu bán ngày **27/03** và **24/11**. Năm nhuận có 366 ngày, `sales` chỉ có 364. | 2 ngày |
 | 5 | Tồn kho **cân đối tuyệt đối**: đầu kỳ + mua − bán = cuối kỳ. | 276 389/276 389 mã tồn kho |
 | 6 | Doanh thu tập trung vào ít NCC. | 18/129 NCC tạo 81,02 % doanh thu; Gini 0,84 |
 | 7 | Mùa vụ mạnh, đỉnh vào tháng 7 và tháng 12. | 29 → 50 → 52 triệu USD/tháng |
-| 8 | Có thể hành động ngay với hai nhóm sản phẩm. | 1 280 sản phẩm chậm luân chuyển (~3,3 triệu USD giá vốn); 524 ứng viên khuyến mãi |
+| 8 | Có thể hành động ngay với hai nhóm sản phẩm. | 1 280 cặp NCC–SKU có tỷ lệ lượng bán/lượng nhập < 0,5 (~3,32 triệu USD *ước tính giá trị lượng nhập chưa bán*); 524 cặp NCC–SKU khuyến mãi (523 SKU) |
 
 ---
 
@@ -38,8 +38,8 @@
 
 - `lead_days` = ngày nhận **cuối** − ngày đặt (nhận đủ hàng).
 - `pay_days` = ngày trả − ngày hóa đơn.
-- Biên gộp = (doanh thu − tiền mua) / doanh thu.
-- "Vòng quay" = số lượng bán / số lượng mua (tỷ lệ bán/mua), không phải vòng quay kế toán.
+- Biên bán–mua = (doanh thu − tiền nhập) / doanh thu. Không gọi là biên gộp vì tiền nhập trong kỳ chưa phải giá vốn hàng bán.
+- Tỷ lệ lượng bán/lượng nhập = SL bán / SL nhập. Không phải vòng quay tồn kho kế toán (SL bán / tồn bình quân).
 - Giá trị tồn kho tính theo **giá bán lẻ** của từng ảnh chụp tồn kho.
 
 ---
@@ -80,7 +80,7 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 - `VendorName` có khoảng trắng thừa ở 85–93 % dòng → cần `TRIM`.
 - `Approval` rỗng ở 93,3 % dòng.
 - `end_inventory.City` thiếu ở 1 284 dòng, đều thuộc Store 46 → điền lại được từ đầu kỳ.
-- `Volume` có giá trị `Unknown` ở 5 dòng.
+- `Volume` trong `purchase_prices.csv` có 4 dòng `Unknown` và 1 dòng trống.
 - Giá bằng 0 ở dưới 0,01 % số dòng.
 
 ---
@@ -99,14 +99,14 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
   - Thời gian thanh toán trung bình 35,5 ngày.
   - Phí vận chuyển ≈ 0,50 % giá trị hóa đơn; 84 PO vượt 1 %.
 - **Hiệu quả sản phẩm:**
-  - Biên gộp trung vị ~31 %.
-  - ~19 % cặp NCC × sản phẩm lỗ gộp; 178 sản phẩm mua về nhưng không bán được.
+  - Biên bán–mua trung vị ~31 %.
+  - ~19 % cặp NCC × sản phẩm có doanh thu thấp hơn tiền nhập; 178 sản phẩm mua về nhưng không bán được.
 - **Thời gian:**
   - Doanh thu tăng từ ~29 triệu USD/tháng (quý 1) lên đỉnh tháng 7 (49,7 triệu) và tháng 12 (52,3 triệu).
   - Thứ 2–3 bán cao nhất, thứ 5–6 thấp nhất. Mẫu hình này bất thường so với bán lẻ thực tế, có thể do dữ liệu mô phỏng.
 - **Tồn kho:**
   - Giá trị tồn tăng ~17 % (68,1 → 79,7 triệu USD).
-  - ~31 nghìn mặt hàng biến mất và ~49 nghìn mặt hàng mới xuất hiện tại các cửa hàng.
+  - Theo `InventoryId`: 31 553 mã có ở ảnh chụp đầu kỳ nhưng không có ở cuối kỳ, 49 513 mã chỉ có ở cuối kỳ. Theo cặp cửa hàng–SKU: 30 346 và 48 306. Đây là *chỉ xuất hiện ở một ảnh chụp*, không có nghĩa sản phẩm đã ngừng bán hay mới bán.
 
 ![Doanh thu theo tháng](figure/02_sales_monthly_class.png)
 
@@ -133,8 +133,8 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 | Nhóm | Số lượng | Hành động | File |
 | --- | --- | --- | --- |
 | Sản phẩm bán chạy (top 15, dẫn đầu là Jack Daniels No 7 với 5,1 triệu USD) | 15 | Đảm bảo không đứt hàng | `reports/table/04_top_brands.csv` |
-| Chậm luân chuyển (vòng quay < 0,5) | 1 280 | Giảm nhập, xả tồn (~3,3 triệu USD giá vốn chưa bán) | `04_slow_moving_brands.csv` |
-| Ứng viên khuyến mãi (doanh thu ở 25 % thấp nhất, biên ở 25 % cao nhất) | 524 | Tăng trưng bày hoặc khuyến mãi | `04_promo_candidates.csv` |
+| Tỷ lệ lượng bán/lượng nhập < 0,5 | 1 280 cặp NCC–SKU | Giảm nhập, xả tồn (~3,32 triệu USD ước tính giá trị lượng nhập chưa bán) | `04_slow_moving_brands.csv` |
+| Ứng viên khuyến mãi (doanh thu ở 25 % thấp nhất, biên bán–mua ở 25 % cao nhất) | 524 cặp NCC–SKU (523 SKU) | Tăng trưng bày hoặc khuyến mãi | `04_promo_candidates.csv` |
 | Hóa đơn từ 25/09/2024 | 1 336 | Đối soát lại với NCC trước khi phân tích công nợ | `01_consistency_checks.csv` |
 
 ![Ma trận hành động](figure/04_brand_action_matrix.png)
@@ -143,9 +143,9 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 
 ## 7. Giả thuyết cho bước tiếp theo
 
-1. **H1:** NCC lớn và NCC nhỏ có biên gộp khác nhau không? Kiểm định Mann–Whitney, kiểm soát nhóm sản phẩm.
-2. **H2:** Hàng chậm luân chuyển có tập trung ở phân khúc giá cao không? Kiểm định χ² giữa `PriceBand` và cờ vòng quay < 0,5.
-3. **H3:** Mô phỏng tác động lên lợi nhuận khi giảm giá 5–15 % cho 524 ứng viên khuyến mãi, dùng độ co giãn ≈ −0,9.
+1. **H1:** NCC lớn và NCC nhỏ có biên bán–mua khác nhau không? Kiểm định Mann–Whitney, kiểm soát nhóm sản phẩm.
+2. **H2:** Hàng chậm luân chuyển có tập trung ở phân khúc giá cao không? Kiểm định χ² giữa `PriceBand` và cờ tỷ lệ bán/nhập < 0,5.
+3. **H3:** Mô phỏng tác động lên lợi nhuận khi giảm giá 5–15 % cho 524 cặp NCC–SKU ứng viên khuyến mãi, dùng độ co giãn ≈ −0,9.
 4. **H4:** Với 1 336 hóa đơn bị xáo trộn, ngày hóa đơn và ngày trả nào là đúng? Câu trả lời quyết định độ tin cậy của `pay_days`.
 
 ---
@@ -153,8 +153,8 @@ Có 39 kiểm tra chéo: **1 Lỗi, 16 Cảnh báo, 22 Đạt**.
 ## 8. Hạn chế
 
 - Dữ liệu là **mô phỏng**: tồn kho cân đối tuyệt đối và mẫu hình theo thứ trong tuần khác thực tế. Kết luận kinh doanh chỉ mang tính minh họa.
-- Biên và vòng quay được tính trên cả năm, **chưa trừ tồn đầu kỳ**. Sản phẩm mua nhiều vào cuối năm sẽ bị đánh giá thấp.
-- Thuế tiêu thụ chưa được trừ khỏi lợi nhuận, vì chưa rõ nó có nằm trong `SalesDollars` hay không.
+- Biên bán–mua và tỷ lệ bán/nhập được tính trên cả năm, **chưa trừ tồn đầu kỳ**. Sản phẩm mua nhiều vào cuối năm sẽ bị đánh giá thấp.
+- Thuế tiêu thụ chưa được trừ khỏi chênh lệch bán–mua, vì chưa rõ nó có nằm trong `SalesDollars` hay không.
 - Dữ liệu bán thiếu ngày 27/03 và 24/11. Chưa xác định được doanh thu thực tế của hai ngày này.
 
 ---

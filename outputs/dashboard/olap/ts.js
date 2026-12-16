@@ -200,6 +200,7 @@ const TS = (() => {
   };
   /** Dự báo điểm h = 1..H bước sau ngày n−1. */
   function point(id, f, H) {
+    if (f.ml) return f.point(H);
     const out = new Float64Array(H); let ph = 0;
     for (let h = 1; h <= H; h++) {
       const t = f.n + h - 1; if (id !== 'naive') ph += f.p.phi ** h; // φ_h = φ + φ² + … + φ^h
@@ -211,6 +212,7 @@ const TS = (() => {
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   /** Mô phỏng R đường đi với sai số N(0, σ²) đưa ngược vào phương trình trạng thái. Trả mảng R × H. */
   function simulate(id, f, H, R = 1000, seed = 7) {
+    if (f.ml) return f.simulate(H, Math.min(R, 300), seed);
     const u = rng(seed), gauss = () => { let a = 0; while (!a) a = u(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * u()); };
     const paths = [];
     for (let r = 0; r < R; r++) {
@@ -259,7 +261,9 @@ const TS = (() => {
     }
     if (fixed.b > fixed.a || fixed.g + fixed.a > 1) throw new RangeError('Tham số không tương thích');
     const dc = decompose(y), hwOk = dc.Fs >= 0.25; // Holt-Winters chỉ dùng khi chuỗi ngày có mùa vụ tuần đủ rõ
-    const ids = ['naive', 'holt', ...(hwOk ? ['hw'] : [])];
+    const ml = typeof TSML !== 'undefined' && opt.ml !== false ? Object.keys(TSML.MODELS) : [];
+    for (const k of ml) MODELS[k] = TSML.MODELS[k];
+    const ids = ['naive', 'holt', ...(hwOk ? ['hw'] : []), ...ml];
     const cv = {};
     for (const id of ids) {
       const pairs = [], folds = [];
@@ -273,7 +277,8 @@ const TS = (() => {
     const best = ids.reduce((a, b) => (cv[b].all.wape < cv[a].all.wape ? b : a));
     const fits = {}, fc = {};
     for (const id of ids) {
-      const f = MODELS[id].fit(y, n, fixed), pt = point(id, f, H), paths = simulate(id, f, H, opt.R || 1000);
+      const f = MODELS[id].fit(y, n, fixed); if (f.ml) f.scale = Math.max(1, cv[id].all.rmse / f.sigma);
+      const pt = point(id, f, H), paths = simulate(id, f, H, opt.R || 1000);
       const lo = new Float64Array(H), hi = new Float64Array(H);
       for (let h = 0; h < H; h++) { const col = paths.map(p => p[h]); lo[h] = Math.max(0, quantile(col, 0.025)); hi[h] = Math.max(0, quantile(col, 0.975)); }
       // tổng theo tháng 2025: khoảng 95% lấy trên tổng của từng đường đi (không cộng cận của từng ngày)

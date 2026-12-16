@@ -18,7 +18,7 @@ Trên máy hiện tại, thư mục gốc là `D:\2026.1\Kho dữ liệu`. Nếu
 | [`reports/figure/`](reports/figure/) và [`reports/table/`](reports/table/) | Biểu đồ PNG/PDF và bảng CSV do notebook xuất. |
 | [`reports/eda_findings.md`](reports/eda_findings.md) | Báo cáo tổng hợp phát hiện về kinh doanh và chất lượng dữ liệu. |
 | [`reports/kiem_tra_hinh.md`](reports/kiem_tra_hinh.md) | Phép tính đối chiếu và cách đọc 40 hình trong notebook. |
-| [`docs/KIEN_TRUC_KHO.md`](docs/KIEN_TRUC_KHO.md) | Thiết kế kho dữ liệu, mô hình bảng và định hướng báo cáo Power BI. |
+| [`docs/KIEN_TRUC_KHO.md`](docs/KIEN_TRUC_KHO.md) | Thiết kế kho dữ liệu, mô hình bảng và định hướng báo cáo trên web. |
 | [`docs/CHECKLIST_EDA_400.md`](docs/CHECKLIST_EDA_400.md) | Danh sách 400 phép kiểm EDA mở rộng, kèm trạng thái và bằng chứng. |
 | `docs/references/` | Sách PDF tham khảo lưu cục bộ. |
 | [`tests/`](tests/) | Kiểm thử Python và quy trình xử lý SQL trên dữ liệu mẫu. |

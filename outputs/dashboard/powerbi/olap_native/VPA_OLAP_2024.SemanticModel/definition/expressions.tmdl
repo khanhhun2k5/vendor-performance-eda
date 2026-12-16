@@ -1,6 +1,0 @@
-expression DataFolder = "D:\2026.1\Kho dữ liệu\outputs\dashboard\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: c9b3fd7d-b20c-571b-aae4-e0e6a9b8e16c
-
-	annotation PBI_ResultType = Text
-
-	annotation PBI_NavigationStepName = Navigation

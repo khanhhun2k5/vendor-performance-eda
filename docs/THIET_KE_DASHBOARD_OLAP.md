@@ -83,20 +83,30 @@ Ma trận bus là thiết kế của kho dữ liệu, ghi trong tài liệu này
 
 Tài liệu Infocepts khuyên một dashboard **không quá 3–4 màn hình** (tr.11) và chia ứng dụng phân tích làm 3 loại (tr.6–9).
 Vì vậy phần mô tả có 4 màn hình; *Bản đồ cửa hàng* trước đây là trang riêng, nay là panel con của *Phân tích* (secondary navigation, tr.11).
-Màn hình thứ 5, *Tối ưu đặt hàng*, giải bài toán EOQ (mục 3.1). Đây là loại ứng dụng thứ tư (tối ưu, prescriptive), nằm ngoài 3 loại của tài liệu, nên được tách thành màn hình riêng.
+Màn hình thứ 5, *Tối ưu đặt hàng*, giải bài toán EOQ (mục 3.1) và 4 bài toán mở rộng (mục 3.3).
+Màn hình *Vận hành* và *Tối ưu đặt hàng* cũng chia thành dashboard con (secondary navigation, tr.11) để mỗi trang không quá 6–7 phần. Đây là loại ứng dụng thứ tư (tối ưu, prescriptive), nằm ngoài 3 loại của tài liệu, nên được tách thành màn hình riêng.
 
 | # | Màn hình | Loại (tr.6) | Người xem | Số phần (giới hạn) | Visual | Biểu đồ dùng |
 |---|---|---|---|---:|---:|---|
 | 1 | Tổng quan | Chiến lược | Lãnh đạo | 4 (≤ 6–7) | 8 | 5 thẻ KPI (sparkline, 3 bullet chart, thanh trạng thái), bong bóng (ma trận NCC, trục log), thanh 100% xếp chồng ABC, thanh ngang Top 10 (NCC cần xử lý tô cam, trạng thái chi tiết ở tooltip) |
 | 2a | Phân tích › Theo thời gian | Phân tích | Quản lý, kế hoạch | 4 (≤ 6–7) | 4 | Đường doanh thu – tiền mua, cột phân kỳ MoM, đường biên có ngưỡng, bảng quý QoQ |
-| 2b | Phân tích › Xu hướng, mùa vụ | Phân tích | Kế hoạch | 5 | 8 | 4 KPI, đường xu hướng và MA tùy chỉnh, bản đồ nhiệt tháng × thứ, cột bình quân ngày, bảng chuỗi tăng giảm |
-| 2c | Phân tích › Dự báo | Phân tích | Kế hoạch | 5 | 9 | 5 KPI, dự báo kèm khoảng 95%, kiểm định, bảng tháng và bảng sai số |
-| 2d | Phân tích › Bất thường | Phân tích | Vận hành | 4 | 9 | 4 KPI, đường thực tế và kỳ vọng, bảng ngày, 3 biểu đồ đóng góp |
+| 2b | Phân tích › Xu hướng | Phân tích | Kế hoạch | 5 | 8 | 4 KPI, đường xu hướng và MA tùy chỉnh, bản đồ nhiệt tháng × thứ, cột bình quân ngày, bảng chuỗi tăng giảm |
+| 2b' | Phân tích › Mùa vụ | Phân tích | Kế hoạch | 6 | 10 | 5 KPI (chu kỳ trội, F_S, F_T, Kruskal–Wallis, Ljung–Box), phân rã STL 3 tầng, ACF có dải ±1,96/√n, periodogram, chỉ số theo thứ, chỉ số theo tháng |
+| 2c | Phân tích › Dự báo | Phân tích | Kế hoạch | 5 | 9 | 5 KPI, dự báo kèm khoảng 95% (chọn 1 trong 6 mô hình), kiểm định, bảng tháng và bảng sai số 6 mô hình |
+| 2d | Phân tích › Bất thường | Phân tích | Vận hành | 4 | 9 | 4 KPI, chọn phương pháp (z bền vững hoặc S-H-ESD), đường thực tế và kỳ vọng, bảng ngày, 3 biểu đồ đóng góp |
 | 2e | Phân tích › Theo cửa hàng | Phân tích | Quản lý, kế hoạch | 3 (≤ 6–7) | 4 | Bản đồ lục giác 80 cửa hàng, heat map (treemap) thành phố, thẻ chỉ số và thanh Top 5 NCC của cửa hàng |
 | 3 | Khám phá OLAP | Phân tích | Nhà phân tích | 2 (≤ 6–7) | 3 | Khối 3D (Quý × Nhóm NCC × Nhóm hàng, xoay được), pivot tô nhiệt, cột nhóm |
-| 4 | Vận hành | Vận hành | Bộ phận mua hàng | 4 (≤ 3–4) | 4 | Thanh quy trình chu trình PO, histogram lead time có P50/P90, waterfall cân đối tồn, bảng cảnh báo (threshold grid) |
-| 5 | Tối ưu đặt hàng | Tối ưu (prescriptive) | Bộ phận mua hàng | 5 | 9 | 5 thẻ lời giải (q*, n*, t*, B, ΔF), bảng đầu vào, đồ thị chi phí F(q), đồ thị mức dự trữ răng cưa, bảng lời giải mọi NCC |
-| | **Tổng** | **4 loại** | | | **58** | |
+| 4a | Vận hành › Nhận hàng | Vận hành | Bộ phận mua hàng | 6 | 12 | 6 KPI, cột nhận và bán theo tháng, chu trình PO, histogram lead time P50/P90, lead time P90/TB/lô đầu theo tháng đặt, bong bóng quy mô đơn × lead time, bảng giao hàng theo NCC (sắp xếp được) |
+| 4b | Vận hành › Tồn kho | Vận hành | Bộ phận mua hàng | 4 | 10 | 6 KPI, waterfall cân đối tồn (cột tối đa 44 px), cột tồn theo phân khúc giá, thanh ngang số ngày cung ứng, đường bán trên nhận |
+| 4c | Vận hành › Cảnh báo NCC | Vận hành | Bộ phận mua hàng | 2 | 7 | 5 KPI, bảng cảnh báo (threshold grid), cột số NCC theo tiêu chí |
+| 5a | Tối ưu › Wilson cơ bản | Tối ưu (prescriptive) | Bộ phận mua hàng | 5 | 9 | 5 thẻ lời giải (q*, n*, t*, B, ΔF), bảng đầu vào, đồ thị F(q), răng cưa, bảng lời giải |
+| 5b | Tối ưu › Chiết khấu theo lượng | Tối ưu | Bộ phận mua hàng | 3 | 8 | 5 KPI, đường chi phí 3 mức giá, bảng mức giá, bảng lời giải |
+| 5c | Tối ưu › Giới hạn vốn, kho | Tối ưu | Bộ phận mua hàng | 3 | 7 | 4 KPI (có λ), đường đánh đổi giới hạn – chi phí, cột q* trước và sau, bảng lời giải |
+| 5d | Tối ưu › Nhu cầu ngẫu nhiên | Tối ưu | Bộ phận mua hàng | 4 | 9 | 5 KPI, cột dự trữ bảo hiểm cũ và mới, đường chi phí theo mức phục vụ, thanh 100% nguồn phương sai, bảng lời giải |
+| 5e | Tối ưu › Nhu cầu theo mùa | Tối ưu | Bộ phận mua hàng | 3 | 7 | 4 KPI, đường nhu cầu ngày và lượng đặt, bảng so sánh 3 chính sách, bảng lời giải |
+| | **Tổng** | **4 loại** | | | **134** | |
+
+**Tiêu đề và readme.** Tiêu đề thẻ là cụm danh từ mô tả loại visual (*Biểu đồ …*, *Bảng …*), kèm một icon theo loại biểu đồ. Câu kết luận (ví dụ NCC cần xử lý, mức tăng tồn kho) không đặt ở tiêu đề mà ở **readme** của thẻ: bấm ⓘ ở góc thẻ để xem *Nhận xét* (tính lại theo bộ lọc), *Cách tính* và, với thẻ phân tích, *Phương pháp, sai số và giới hạn*. Nhãn tên NCC trên biểu đồ bong bóng có viền nền và tự chọn 1 trong 8 vị trí ít bị che nhất, kèm đường dẫn khi nhãn đặt xa bong bóng.
 
 **Bản đồ.** Dữ liệu chỉ có tên thành phố (nhiều tên là địa danh hư cấu), không có tọa độ.
 Vì vậy bản đồ là *tile map* lục giác: mỗi ô là một cửa hàng, cửa hàng lớn nhất ở tâm, xếp xoắn ốc ra ngoài.
@@ -144,9 +154,41 @@ Dùng **mô hình Wilson** (tiêu thụ đều, bổ sung tức thời) cho từ
 
 **Vì sao A là tham số.** Phí vận chuyển trong dữ liệu xấp xỉ 0,5% giá trị PO ở mọi NCC, tức tỷ lệ với lượng mua, nên không đổi theo q và không thuộc A.
 
-**Phạm vi.** Cả năm 2024, mọi cửa hàng; trang chỉ theo bộ lọc Nhóm NCC. Mô hình gộp ở cấp NCC, chưa xét chiết khấu theo lượng (mô hình nhiều mức giá) và hàng trưng bày ở 80 cửa hàng.
+**Phạm vi.** Cả năm 2024, mọi cửa hàng; trang chỉ theo bộ lọc Nhóm NCC. Mô hình gộp ở cấp NCC, chưa xét hàng trưng bày ở 80 cửa hàng. Bốn giả định của Wilson được nới lỏng ở mục 3.3.
+
+### 3.3 Mở rộng: nới lỏng giả định của mô hình Wilson
+
+| Dashboard con | Giả định bị nới lỏng | Mô hình | Lời giải |
+|---|---|---|---|
+| Chiết khấu theo lượng | Đơn giá C không đổi | Nhiều mức giá (giáo trình): C_j = C(1 − d_j) khi q ≥ b_j | Với mỗi mức tính q_j* = √(2AQ / IC_j); nếu q_j* < b_j thì q_j = b_j; loại mức nếu q_j* vượt mức kế tiếp; chọn F_j(q_j) nhỏ nhất. Mức giảm (2/4%, 3/6%, 5/8%) và ngưỡng b₁ = 1,5 / 2 / 3 × q*, b₂ = 2b₁ là tham số giả định vì dữ liệu không có bảng giá NCC |
+| Giới hạn vốn, kho | Các NCC độc lập, kho và vốn không giới hạn | Nhiều mặt hàng có ràng buộc, nhân tử Lagrange | Vốn: Σ C_i q_i / 2 ≤ V cho q_i = √(2AQ_i / ((I + λ)C_i)), I + λ = (Σ√(AQ_iC_i/2) / V)². Kho: Σ q_i / 2 ≤ W cho q_i = √(2AQ_i / (IC_i + λ)), λ tìm bằng chia đôi. Giới hạn 100 / 80 / 60 / 40% mức không ràng buộc |
+| Nhu cầu ngẫu nhiên | Nhu cầu đều, thời gian chờ cố định, z cho trước | (q, B) Hadley–Whitin có chi phí thiếu hàng π | σ_d đo trên phần dư sau khi khử mùa vụ tháng × thứ; σ_DL = √(L̄σ_d² + d̄²σ_L²); lặp z* = Φ⁻¹(1 − ICq / (πQ)) và q = √(2Q[A + πσ_DL G(z)] / IC), G(z) = φ(z) − z[1 − Φ(z)]; tỷ lệ đáp ứng β = 1 − σ_DL G(z) / q. π = 25 / 50 / 100 / 200% giá mua |
+| Nhu cầu theo mùa | Nhu cầu đều trong năm | Lô hàng động Wagner–Whitin trên 366 ngày | f(j) = min_i [f(i − 1) + A + h Σ_{k=i..j}(k − i)D_k], h = IC/366; so với EOQ mô phỏng theo ngày và quy tắc Silver–Meal. Giả định hồ sơ nhu cầu 2025 giống 2024 |
+
+Mỗi dashboard con dùng chung thanh tham số (NCC, A, I; z chỉ hiện khi cần) và có bảng lời giải cho mọi NCC (bấm dòng để chọn NCC).
 
 ### 3.2 Phân tích chuỗi thời gian
+
+**Danh sách kỹ thuật đã xét và lựa chọn theo EDA.** EDA cho thấy chuỗi doanh thu ngày 2024 có 366 điểm, mùa vụ tuần rất mạnh (ACF tại độ trễ 7 bằng 0,71; F_S = 0,78), xu hướng vừa (F_T = 0,56), đuôi phải dày do ngày lễ và chỉ có một năm (không ước lượng được mùa vụ năm).
+
+| Nhóm | Kỹ thuật | Dùng | Lý do |
+|---|---|---|---|
+| Phát hiện mùa vụ | STL (LOESS, có trọng số bền vững) | Có | Tách T, S, R mà không bị ngày lễ kéo lệch |
+| | ACF và Ljung–Box | Có | Kiểm định chu kỳ 7 ngày và tính không phải nhiễu trắng |
+| | Periodogram (phổ Fourier) | Có | Tìm chu kỳ trội không cần giả định trước |
+| | Kruskal–Wallis theo thứ | Có | Kiểm định khác biệt giữa các thứ, không cần phân phối chuẩn |
+| | Độ mạnh F_S, F_T (Wang–Smith–Hyndman) | Có | Một con số 0–1 cho mùa vụ và xu hướng |
+| | Mùa vụ năm, X-13 | Không | Cần ít nhất 2–3 năm |
+| Bất thường | z bền vững (median, MAD) | Có, mặc định | Đơn giản, đã có |
+| | S-H-ESD (Generalized ESD trên phần dư STL) | Có | Chuẩn của Twitter cho chuỗi có mùa vụ, kiểm soát số điểm bất thường |
+| | Isolation Forest, autoencoder | Không | Một chuỗi đơn biến 366 điểm, khó giải thích hơn mà không thêm thông tin |
+| Dự báo | Naive mùa vụ, Holt, Holt-Winters | Có (đã có) | Đường cơ sở và mô hình cổ điển |
+| | Ridge với đặc trưng lịch và độ trễ 7–28 | Có | ML tuyến tính, ổn định với ít dữ liệu |
+| | Gradient Boosting trên phần dư Ridge | Có | Bắt tương tác phi tuyến (thứ × ngày lễ); cây không ngoại suy được nên khởi đầu từ Ridge |
+| | NNAR (mạng 1 lớp ẩn, như `nnetar`) | Có | DL nhỏ nhất hợp lý cho 366 điểm |
+| | ARIMA/SARIMA, Prophet, LSTM, Transformer | Không | SARIMA gần với HW đã có; Prophet cần mùa vụ năm; LSTM/Transformer quá nhiều tham số cho 366 điểm |
+
+**Kết quả kiểm định cuốn chiếu (WAPE, doanh thu toàn chuỗi).** Holt-Winters 22,2% (tốt nhất), naive mùa vụ 23,8%, NNAR 24,2%, Ridge 32,0%, Boosting 35,6%, Holt 38,0%. Với một năm dữ liệu, mô hình cổ điển vẫn tốt nhất; ba mô hình ML/DL được giữ để so sánh và chọn trong ô *Mô hình*. Khoảng 95% của mô hình ML dùng bootstrap phần dư, nhân với tỷ lệ RMSE kiểm định / σ huấn luyện để không quá hẹp. Mã: `outputs/dashboard/olap/tsml.js`.
 
 - **Xu hướng, mùa vụ** cho phép chọn quý, tháng, tuần hoặc ngày. Hồi quy và trung bình trượt (MA) có thể bật riêng. Nút **Tham số** cho phép chọn số kỳ MA (mặc định 3) và số lần biến động cùng chiều tối thiểu (mặc định 2). Khi không đủ kỳ liên tiếp, MA tạm ẩn. Cột theo thứ dùng bình quân ngày trong kỳ chọn. Bản đồ nhiệt giữ cả năm để so sánh các tháng.
 - **Dự báo** dùng toàn bộ năm 2024 cho từng nhóm hàng, NCC hoặc cửa hàng. Bộ lọc thời gian đánh dấu đoạn lịch sử cần đối chiếu. Đường dự báo nối liền từ điểm thực tế cuối cùng, phân biệt bằng màu và chú giải. Trong **Tham số**, có thể cố định riêng từng hệ số $\alpha$ (mức), $\beta$ (xu hướng), $\gamma$ (mùa vụ tuần, riêng Holt-Winters) và $\phi$ (hệ số tắt dần). Yêu cầu $\beta\le\alpha$ và $\alpha+\gamma\le1$. Mỗi lần kiểm định, hệ số tự động được chọn lại theo sai số bình phương trên tập huấn luyện. Dùng **Mặc định → Áp dụng** để trở lại chế độ tự động. Mô hình mặc định có WAPE thấp nhất qua 5 lần kiểm định cuốn chiếu. Biểu đồ kiểm định chỉ thể hiện lần cuối. Khoảng 95% dựa trên mô phỏng. Một năm quan sát chưa đủ để suy ra mùa vụ năm.
