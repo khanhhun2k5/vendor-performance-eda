@@ -1,0 +1,32 @@
+table 'Kịch bản aCrit'
+	lineageTag: e08a2470-dbce-4f06-9032-ecc307461922
+
+	column STT
+		dataType: int64
+		lineageTag: 33f6655a-29ec-4492-be72-4ad7205c5c5e
+		summarizeBy: none
+		sourceColumn: STT
+
+	column Trục
+		dataType: string
+		lineageTag: 68576268-f400-4032-95a6-b067c61e6c81
+		summarizeBy: none
+		sourceColumn: Trục
+		sortByColumn: STT
+
+	column 'Giá trị 1'
+		dataType: double
+		lineageTag: c109f24e-f50b-4228-b146-20d35d541fa8
+		summarizeBy: none
+		sourceColumn: Giá trị 1
+
+	column 'Giá trị 2'
+		dataType: double
+		lineageTag: 5343fde4-8ac8-4b2f-abad-f6d523502ee8
+		summarizeBy: none
+		sourceColumn: Giá trị 2
+
+	partition 'Kịch bản aCrit' = m
+		mode: import
+		source = Table.FromRows(Json.Document(Binary.FromText("W1sxLCAiQmnDqm4iLCA0LCAwXSwgWzIsICJOZ8OgeSBjdW5nIOG7qW5nIiwgNCwgMl0sIFszLCAiTGVhZCBQOTAiLCAwLCAwXV0=",BinaryEncoding.Base64)),{"STT","Trục","Giá trị 1","Giá trị 2"})
+

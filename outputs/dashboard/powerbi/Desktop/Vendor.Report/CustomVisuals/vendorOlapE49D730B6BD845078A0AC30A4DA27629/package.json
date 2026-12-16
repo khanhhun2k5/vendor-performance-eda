@@ -1,0 +1,29 @@
+{
+  "version": "1.0.1.0",
+  "author": {
+    "name": "Vendor Performance",
+    "email": "vendor@example.invalid"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/vendorOlapE49D730B6BD845078A0AC30A4DA27629.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "name": "vendorOlap",
+    "displayName": "Vendor Performance 2024",
+    "guid": "vendorOlapE49D730B6BD845078A0AC30A4DA27629",
+    "visualClassName": "Visual",
+    "version": "1.0.1.0",
+    "description": "Interactive local OLAP dashboard",
+    "supportUrl": "https://github.com/khanhhun2k5/vendor-performance-eda",
+    "gitHubUrl": ""
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

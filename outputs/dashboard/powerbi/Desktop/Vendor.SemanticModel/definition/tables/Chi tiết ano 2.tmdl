@@ -1,0 +1,49 @@
+table 'Chi tiết ano 2'
+	lineageTag: e75d1002-4da8-43d4-918d-dde3b6ac3bb8
+
+	column STT
+		dataType: int64
+		lineageTag: a8742613-6721-44a4-af25-31e3d3aea775
+		summarizeBy: none
+		sourceColumn: STT
+
+	column Ngày
+		dataType: string
+		lineageTag: 79c01cdd-9f16-457f-b909-823dd6bfc19c
+		summarizeBy: none
+		sourceColumn: Ngày
+
+	column Thứ
+		dataType: string
+		lineageTag: ebfa4a46-4343-449f-8db7-4f73306dae5a
+		summarizeBy: none
+		sourceColumn: Thứ
+
+	column 'Thực tế (USD)'
+		dataType: string
+		lineageTag: f543f232-d27b-44d8-ae6a-ad2a63eb051c
+		summarizeBy: none
+		sourceColumn: Thực tế (USD)
+
+	column 'Kỳ vọng (USD)'
+		dataType: string
+		lineageTag: f139e12a-7851-4cdd-86c4-dba017c2c3a1
+		summarizeBy: none
+		sourceColumn: Kỳ vọng (USD)
+
+	column 'Chênh lệch (%)'
+		dataType: string
+		lineageTag: 8106d8f5-f130-4c46-80e6-713ec365d6fc
+		summarizeBy: none
+		sourceColumn: Chênh lệch (%)
+
+	column z
+		dataType: string
+		lineageTag: be096d44-2ecc-4e50-b545-7c4fc64ea6e9
+		summarizeBy: none
+		sourceColumn: z
+
+	partition 'Chi tiết ano 2' = m
+		mode: import
+		source = Table.TransformColumnTypes(Table.FromRows(Json.Document(Binary.FromText("W1sxLCAiMjMvMTEiLCAiVDciLCAiMywzNSB0ciIsICIxLDEzIHRyIiwgIisxOTYlIiwgIjIyLDciXSwgWzIsICIyNS8xMiIsICJUNCIsICI2MyBuZ2jDrG4iLCAiMSw5NCB0ciIsICLiiJI5Niw3JSIsICLiiJIxMSwyIl0sIFszLCAiMjkvMDEiLCAiVDIiLCAiMiw3MiB0ciIsICIxLDQyIHRyIiwgIis5MiwxJSIsICIxMCw3Il0sIFs0LCAiMjIvMTEiLCAiVDYiLCAiMSw4NCB0ciIsICIxLDAxIHRyIiwgIis4MywyJSIsICI5LDY4Il0sIFs1LCAiMjUvMDciLCAiVDUiLCAiMSw2NCB0ciIsICI5MjQgbmdow6xuIiwgIis3Nyw3JSIsICI5LDA0Il0sIFs2LCAiMjkvMDkiLCAiQ04iLCAiMiwwMyB0ciIsICIxLDE0IHRyIiwgIis3Nyw2JSIsICI5LDAzIl0sIFs3LCAiMjQvMDciLCAiVDQiLCAiMiwxNiB0ciIsICIxLDQzIHRyIiwgIis1MCw4JSIsICI1LDkyIl0sIFs4LCAiMjAvMDUiLCAiVDIiLCAiMiw0NiB0ciIsICIxLDY1IHRyIiwgIis0OSwzJSIsICI1LDc1Il0sIFs5LCAiMTEvMDciLCAiVDUiLCAiMSwzIHRyIiwgIjg5MSBuZ2jDrG4iLCAiKzQ2LDQlIiwgIjUsNCJdLCBbMTAsICIxMy8xMSIsICJUNCIsICIxLDg4IHRyIiwgIjEsMzIgdHIiLCAiKzQzLDIlIiwgIjUsMDQiXSwgWzExLCAiMDEvMDEiLCAiVDIiLCAiNjg4IG5naMOsbiIsICIxLDE3IHRyIiwgIuKIkjQxLDIlIiwgIuKIkjQsNzYiXSwgWzEyLCAiMTcvMTIiLCAiVDMiLCAiMSw4MSB0ciIsICIyLDk3IHRyIiwgIuKIkjM5LDElIiwgIuKIkjQsNTIiXSwgWzEzLCAiMTIvMTIiLCAiVDUiLCAiNjY1IG5naMOsbiIsICIxLDAxIHRyIiwgIuKIkjM0LDIlIiwgIuKIkjMsOTUiXSwgWzE0LCAiMDgvMDIiLCAiVDUiLCAiNDQxIG5naMOsbiIsICI2Njcgbmdow6xuIiwgIuKIkjMzLDklIiwgIuKIkjMsOTIiXSwgWzE1LCAiMDQvMDQiLCAiVDUiLCAiMzk4IG5naMOsbiIsICI1OTcgbmdow6xuIiwgIuKIkjMzLDMlIiwgIuKIkjMsODQiXV0=", BinaryEncoding.Base64)), {"STT", "Ngày", "Thứ", "Thực tế (USD)", "Kỳ vọng (USD)", "Chênh lệch (%)", "z"}), {{"STT", Int64.Type}, {"Ngày", type text}, {"Thứ", type text}, {"Thực tế (USD)", type text}, {"Kỳ vọng (USD)", type text}, {"Chênh lệch (%)", type text}, {"z", type text}})
+

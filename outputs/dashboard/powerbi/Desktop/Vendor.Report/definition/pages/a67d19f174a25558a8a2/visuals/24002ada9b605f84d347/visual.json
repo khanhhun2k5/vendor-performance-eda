@@ -1,0 +1,251 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "24002ada9b605f84d347",
+  "position": {
+    "x": 14,
+    "y": 578,
+    "width": 1572,
+    "height": 283,
+    "z": 21000,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE4EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bảng lời giải chiết khấu cho từng nhà cung cấp'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Be Vietnam Pro'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0D2B49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "STT"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.STT",
+              "nativeQueryRef": "STT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Nhà cung cấp"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Nhà cung cấp",
+              "nativeQueryRef": "Nhà cung cấp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Nhóm"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Nhóm",
+              "nativeQueryRef": "Nhóm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Q (chai∕năm)"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Q (chai∕năm)",
+              "nativeQueryRef": "Q (chai∕năm)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "q∗ (chai)"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.q∗ (chai)",
+              "nativeQueryRef": "q∗ (chai)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Mức chọn"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Mức chọn",
+              "nativeQueryRef": "Mức chọn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Lượng đặt (chai)"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Lượng đặt (chai)",
+              "nativeQueryRef": "Lượng đặt (chai)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 3"
+                    }
+                  },
+                  "Property": "Tiết kiệm (USD∕năm)"
+                }
+              },
+              "queryRef": "Chi tiết disc 3.Tiết kiệm (USD∕năm)",
+              "nativeQueryRef": "Tiết kiệm (USD∕năm)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

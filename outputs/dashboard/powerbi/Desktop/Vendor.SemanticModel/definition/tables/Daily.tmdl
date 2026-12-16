@@ -1,0 +1,39 @@
+table Daily
+	lineageTag: 3374cb59-cbab-47b7-b84f-9c7e417ca58c
+
+	column DailyKey
+		dataType: int64
+		isHidden
+		lineageTag: c612f432-b205-4577-b5c8-047b587fbdae
+		summarizeBy: none
+		sourceColumn: DailyKey
+
+	column Ngày
+		dataType: string
+		lineageTag: 1181492a-0737-4204-9e45-ceaadb9d3953
+		summarizeBy: none
+		sourceColumn: Ngày
+
+	column Thứ
+		dataType: string
+		lineageTag: 5b0f2a1f-e75c-48cd-b4b5-a7e0870f7fd1
+		summarizeBy: none
+		sourceColumn: Thứ
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 78a4dde3-b8f4-4df0-82d7-a8599503caef
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	partition Daily = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({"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"}),
+				    Source = Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip),
+				    Rows = Csv.Document(Source, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true])
+				in Table.TransformColumnTypes(Headers, {{"DailyKey", Int64.Type}, {"Ngày", type text}, {"Thứ", type text}, {"MonthKey", Int64.Type}}, "en-US")
+

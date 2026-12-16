@@ -1,0 +1,64 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Vendor
+ref table Store
+ref table Month
+ref table Product
+ref table Band
+ref table Sales
+ref table Receipts
+ref table Inventory
+ref table PO
+ref table Daily
+ref table DayVendor
+ref table DayStore
+ref table 'Chi tiết trend 4'
+ref table 'Chi tiết ts 4'
+ref table 'Chi tiết fc 2'
+ref table 'Chi tiết fc 4'
+ref table 'Chi tiết ano 2'
+ref table 'Chi tiết olap 2'
+ref table 'Chi tiết recv 6'
+ref table 'Chi tiết alert 2'
+ref table 'Chi tiết eoq 1'
+ref table 'Chi tiết eoq 4'
+ref table 'Chi tiết disc 2'
+ref table 'Chi tiết disc 3'
+ref table 'Chi tiết cap 3'
+ref table 'Chi tiết risk 4'
+ref table 'Chi tiết dyn 2'
+ref table 'Chi tiết dyn 3'
+ref table 'Kịch bản tsC'
+ref table 'Kịch bản seO'
+ref table 'Kịch bản seS'
+ref table 'Kịch bản seR'
+ref table 'Kịch bản seAcf'
+ref table 'Kịch bản sePg'
+ref table 'Kịch bản seW'
+ref table 'Kịch bản seM'
+ref table 'Kịch bản fcC'
+ref table 'Kịch bản fcV'
+ref table 'Kịch bản anC'
+ref table 'Kịch bản anD_v'
+ref table 'Kịch bản anD_s'
+ref table 'Kịch bản anD_c'
+ref table 'Kịch bản pPipe'
+ref table 'Kịch bản pWf'
+ref table 'Kịch bản aCrit'
+ref table 'Kịch bản oCurve'
+ref table 'Kịch bản oSaw'
+ref table 'Kịch bản dCurve'
+ref table 'Kịch bản cFront'
+ref table 'Kịch bản cBars'
+ref table 'Kịch bản kSS'
+ref table 'Kịch bản kCost'
+ref table 'Kịch bản kVar'
+ref table 'Kịch bản yPlan'
+

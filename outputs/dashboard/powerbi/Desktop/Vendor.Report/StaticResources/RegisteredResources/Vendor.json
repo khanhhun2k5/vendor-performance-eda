@@ -1,0 +1,38 @@
+{
+  "name": "Vendor Performance 2024",
+  "dataColors": [
+    "#0067A5",
+    "#E8710A",
+    "#8ABAD7",
+    "#003A70",
+    "#00815E",
+    "#C93523",
+    "#1F6FAE",
+    "#506477"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0D2B49",
+  "tableAccent": "#0067A5",
+  "textClasses": {
+    "title": {
+      "fontFace": "Be Vietnam Pro",
+      "fontSize": 11,
+      "color": "#0D2B49"
+    },
+    "callout": {
+      "fontFace": "Be Vietnam Pro",
+      "fontSize": 19,
+      "color": "#0D2B49"
+    },
+    "label": {
+      "fontFace": "Be Vietnam Pro",
+      "fontSize": 10,
+      "color": "#0D2B49"
+    },
+    "header": {
+      "fontFace": "Be Vietnam Pro",
+      "fontSize": 11,
+      "color": "#0D2B49"
+    }
+  }
+}

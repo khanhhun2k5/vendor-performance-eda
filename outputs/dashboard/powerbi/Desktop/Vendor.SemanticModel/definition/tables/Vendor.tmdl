@@ -1,0 +1,38 @@
+table Vendor
+	lineageTag: faedf03a-99c0-4d54-afb6-320f54445945
+
+	column VendorKey
+		dataType: int64
+		isHidden
+		lineageTag: 756e257f-bc20-4cc0-94e2-c998b4a3e21f
+		summarizeBy: none
+		sourceColumn: VendorKey
+
+	column 'Mã NCC'
+		dataType: int64
+		lineageTag: b59dc1b9-3495-4540-96a1-ce51e2d96350
+		summarizeBy: none
+		sourceColumn: Mã NCC
+
+	column 'Nhà cung cấp'
+		dataType: string
+		lineageTag: e57fd659-5cd5-4db1-8635-5fed8f993453
+		summarizeBy: none
+		sourceColumn: Nhà cung cấp
+
+	column 'Nhóm NCC'
+		dataType: string
+		lineageTag: 1cc8ec92-e3d7-4535-ad85-d14c123213b1
+		summarizeBy: none
+		sourceColumn: Nhóm NCC
+
+	partition Vendor = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({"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"}),
+				    Source = Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip),
+				    Rows = Csv.Document(Source, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true])
+				in Table.TransformColumnTypes(Headers, {{"VendorKey", Int64.Type}, {"Mã NCC", Int64.Type}, {"Nhà cung cấp", type text}, {"Nhóm NCC", type text}}, "en-US")
+

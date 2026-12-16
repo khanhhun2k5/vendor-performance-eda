@@ -1,0 +1,49 @@
+table 'Chi tiết disc 2'
+	lineageTag: fe137e76-c138-4fc2-8e67-034f72317f06
+
+	column STT
+		dataType: int64
+		lineageTag: 923830a5-4873-446b-8f0d-48da49f94d66
+		summarizeBy: none
+		sourceColumn: STT
+
+	column Mức
+		dataType: string
+		lineageTag: 68f5e59e-bccc-457a-8705-b6ed2e5a6f19
+		summarizeBy: none
+		sourceColumn: Mức
+
+	column 'bj (chai)'
+		dataType: string
+		lineageTag: e6aef745-aae6-48a8-ac5a-71c85cdee9d2
+		summarizeBy: none
+		sourceColumn: bj (chai)
+
+	column 'Cj (USD)'
+		dataType: string
+		lineageTag: 62588c9e-3f78-418b-9aff-23b3c4e63da4
+		summarizeBy: none
+		sourceColumn: Cj (USD)
+
+	column 'qj∗ (chai)'
+		dataType: string
+		lineageTag: 3e56524b-6da5-439f-850c-1efc41842e10
+		summarizeBy: none
+		sourceColumn: qj∗ (chai)
+
+	column 'qj (chai)'
+		dataType: string
+		lineageTag: a894b4df-1eab-477a-9262-3f4c67a89617
+		summarizeBy: none
+		sourceColumn: qj (chai)
+
+	column 'Fj(qj) (USD∕năm)'
+		dataType: string
+		lineageTag: 97e373a6-51dd-4c8f-ab12-67b40f2ee81b
+		summarizeBy: none
+		sourceColumn: Fj(qj) (USD∕năm)
+
+	partition 'Chi tiết disc 2' = m
+		mode: import
+		source = Table.TransformColumnTypes(Table.FromRows(Json.Document(Binary.FromText("W1sxLCAiMSIsICIwIiwgIjksMzMiLCAiMjEuNTU5IiwgIjIxLjU1OSIsICI1MCw3IHRyIl0sIFsyLCAiMiAo4oiSMiUpIiwgIjQzLjExOCIsICI5LDE1IiwgIjIxLjc3OCIsICI0My4xMTgg4oaRIiwgIjQ5LDcgdHIiXSwgWzMsICIzICjiiJI0JSkiLCAiODYuMjM2IiwgIjgsOTYiLCAiMjIuMDAzIiwgIjg2LjIzNiDihpEiLCAiNDgsNyB0ciJdXQ==", BinaryEncoding.Base64)), {"STT", "Mức", "bj (chai)", "Cj (USD)", "qj∗ (chai)", "qj (chai)", "Fj(qj) (USD∕năm)"}), {{"STT", Int64.Type}, {"Mức", type text}, {"bj (chai)", type text}, {"Cj (USD)", type text}, {"qj∗ (chai)", type text}, {"qj (chai)", type text}, {"Fj(qj) (USD∕năm)", type text}})
+

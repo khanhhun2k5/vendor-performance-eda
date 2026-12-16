@@ -1,0 +1,128 @@
+{
+  "tables": {
+    "Vendor": {
+      "VendorKey": "int64",
+      "Mã NCC": "int64",
+      "Nhà cung cấp": "string",
+      "Nhóm NCC": "string"
+    },
+    "Store": {
+      "StoreKey": "int64",
+      "Cửa hàng": "string",
+      "Thành phố": "string"
+    },
+    "Month": {
+      "MonthKey": "int64",
+      "Tháng": "int64",
+      "Quý": "string"
+    },
+    "Product": {
+      "ProductKey": "int64",
+      "Nhóm hàng": "string"
+    },
+    "Band": {
+      "BandKey": "int64",
+      "Phân khúc giá": "string"
+    },
+    "Sales": {
+      "MonthKey": "int64",
+      "StoreKey": "int64",
+      "VendorKey": "int64",
+      "ProductKey": "int64",
+      "BandKey": "int64",
+      "Số chai": "int64",
+      "Cents": "int64",
+      "Thuế": "int64"
+    },
+    "Receipts": {
+      "MonthKey": "int64",
+      "StoreKey": "int64",
+      "VendorKey": "int64",
+      "ProductKey": "int64",
+      "BandKey": "int64",
+      "Số chai": "int64",
+      "Cents": "int64"
+    },
+    "Inventory": {
+      "Ảnh": "int64",
+      "StoreKey": "int64",
+      "VendorKey": "int64",
+      "ProductKey": "int64",
+      "BandKey": "int64",
+      "Số chai": "int64",
+      "Cents": "int64"
+    },
+    "PO": {
+      "Mã PO": "int64",
+      "VendorKey": "int64",
+      "Đặt": "string",
+      "Nhận đầu": "string",
+      "Nhận đủ": "string",
+      "Hóa đơn": "string",
+      "Thanh toán": "string",
+      "Lead time": "double",
+      "Lô đầu": "double",
+      "Trả tiền": "double",
+      "Lập HĐ": "double",
+      "SL": "int64",
+      "USD": "double",
+      "Vận chuyển": "double",
+      "Số CH": "int64",
+      "Số nhãn": "int64",
+      "Ghép lại": "int64",
+      "Duyệt": "int64",
+      "MonthKey": "int64"
+    },
+    "Daily": {
+      "DailyKey": "int64",
+      "Ngày": "string",
+      "Thứ": "string",
+      "MonthKey": "int64"
+    },
+    "DayVendor": {
+      "DailyKey": "int64",
+      "VendorKey": "int64",
+      "ProductKey": "int64",
+      "SL": "int64",
+      "Cents": "int64"
+    },
+    "DayStore": {
+      "DailyKey": "int64",
+      "StoreKey": "int64",
+      "ProductKey": "int64",
+      "SL": "int64",
+      "Cents": "int64"
+    }
+  },
+  "measures": [
+    "Doanh thu",
+    "Top 10",
+    "SL bán",
+    "SL nhận",
+    "Tiền mua",
+    "Chênh lệch",
+    "Biên lợi nhuận",
+    "Tồn đầu",
+    "Tồn cuối",
+    "Vòng quay",
+    "Số ngày cung ứng",
+    "Doanh thu ngày",
+    "Số đơn mua",
+    "Lead time P90",
+    "Lead time TB",
+    "Giá trị PO",
+    "Phí vận chuyển",
+    "Mức cảnh báo",
+    "Ổn",
+    "Theo dõi",
+    "Cần xử lý",
+    "Giá mua TB",
+    "EOQ",
+    "Điểm đặt hàng",
+    "Tồn an toàn",
+    "Số lần đặt",
+    "Lô hiện tại",
+    "Chi phí tối ưu",
+    "Tiết kiệm"
+  ]
+}

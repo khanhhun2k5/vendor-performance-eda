@@ -1,0 +1,26 @@
+table 'Kịch bản kVar'
+	lineageTag: 08ca0e1c-f4a8-4388-97eb-35c5c2e8e249
+
+	column STT
+		dataType: int64
+		lineageTag: dd15dca2-223f-4f34-bdd3-1a910f4be079
+		summarizeBy: none
+		sourceColumn: STT
+
+	column Trục
+		dataType: string
+		lineageTag: ace5d50f-0666-4a8c-a603-3e99ac0df8f4
+		summarizeBy: none
+		sourceColumn: Trục
+		sortByColumn: STT
+
+	column 'Giá trị 1'
+		dataType: double
+		lineageTag: ed2e0cee-44dd-4cb2-acfe-f9e35de149d6
+		summarizeBy: none
+		sourceColumn: Giá trị 1
+
+	partition 'Kịch bản kVar' = m
+		mode: import
+		source = Table.FromRows(Json.Document(Binary.FromText("W1sxLCAiQmnhur9uIMSR4buZbmcgbmh1IGPhuqd1IiwgODY2OTA2MjMuNTQ1NzgyNTddLCBbMiwgIkJp4bq/biDEkeG7mW5nIGxlYWQgdGltZSIsIDY4ODQxMzI5OC41MTU0MDMyXV0=",BinaryEncoding.Base64)),{"STT","Trục","Giá trị 1"})
+

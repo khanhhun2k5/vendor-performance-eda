@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "a42afb0a8b0057bd42e7",
+  "position": {
+    "x": 921,
+    "y": 286,
+    "width": 665,
+    "height": 283,
+    "z": 20000,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE4EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bảng các mức giá'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Be Vietnam Pro'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0D2B49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "STT"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.STT",
+              "nativeQueryRef": "STT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "Mức"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.Mức",
+              "nativeQueryRef": "Mức"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "bj (chai)"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.bj (chai)",
+              "nativeQueryRef": "bj (chai)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "Cj (USD)"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.Cj (USD)",
+              "nativeQueryRef": "Cj (USD)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "qj∗ (chai)"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.qj∗ (chai)",
+              "nativeQueryRef": "qj∗ (chai)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "qj (chai)"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.qj (chai)",
+              "nativeQueryRef": "qj (chai)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chi tiết disc 2"
+                    }
+                  },
+                  "Property": "Fj(qj) (USD∕năm)"
+                }
+              },
+              "queryRef": "Chi tiết disc 2.Fj(qj) (USD∕năm)",
+              "nativeQueryRef": "Fj(qj) (USD∕năm)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

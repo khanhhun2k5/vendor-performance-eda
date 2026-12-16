@@ -1,0 +1,37 @@
+table 'Chi tiết ts 4'
+	lineageTag: 93518ff3-30f0-4d57-9447-5784e1bad26c
+
+	column STT
+		dataType: int64
+		lineageTag: 6e592d87-a636-4965-a0fe-8bb5c47b49bc
+		summarizeBy: none
+		sourceColumn: STT
+
+	column 'Giai đoạn'
+		dataType: string
+		lineageTag: e36ca1f7-b275-4239-bdf4-d1b0dca82171
+		summarizeBy: none
+		sourceColumn: Giai đoạn
+
+	column Hướng
+		dataType: string
+		lineageTag: 92d4ddff-0786-4ce2-96f2-a2536d2a0fc1
+		summarizeBy: none
+		sourceColumn: Hướng
+
+	column 'Số tháng (liên tiếp)'
+		dataType: string
+		lineageTag: e9d11125-3893-49d4-8ee3-e954c20e7c1b
+		summarizeBy: none
+		sourceColumn: Số tháng (liên tiếp)
+
+	column 'Thay đổi (%)'
+		dataType: string
+		lineageTag: 523612f5-0c09-4869-baef-755c0cd38d93
+		summarizeBy: none
+		sourceColumn: Thay đổi (%)
+
+	partition 'Chi tiết ts 4' = m
+		mode: import
+		source = Table.TransformColumnTypes(Table.FromRows(Json.Document(Binary.FromText("W1sxLCAiVDIg4oaSIFQ3IiwgIuKWsiBUxINuZyIsICI1IiwgIis3MiwxJSJdLCBbMiwgIlQ3IOKGkiBUMTAiLCAi4pa8IEdp4bqjbSIsICIzIiwgIuKIkjI2LDclIl0sIFszLCAiVDEwIOKGkiBUMTIiLCAi4payIFTEg25nIiwgIjIiLCAiKzQzLDYlIl1d", BinaryEncoding.Base64)), {"STT", "Giai đoạn", "Hướng", "Số tháng (liên tiếp)", "Thay đổi (%)"}), {{"STT", Int64.Type}, {"Giai đoạn", type text}, {"Hướng", type text}, {"Số tháng (liên tiếp)", type text}, {"Thay đổi (%)", type text}})
+

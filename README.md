@@ -2,6 +2,8 @@
 
 Dự án phân tích khám phá dữ liệu (EDA) bán lẻ rượu năm 2024, từ kiểm tra chất lượng dữ liệu đến đánh giá nhà cung cấp, sản phẩm và tồn kho. Điểm vào là [notebooks/EDA.ipynb](notebooks/EDA.ipynb). Có thể xem ngay [kết quả phân tích](reports/eda_findings.md) và [bộ biểu đồ](reports/figure/) trên repo.
 
+**Dashboard tự động** — [Mở bản công khai](https://vendor-performance-2024.pages.dev/) hoặc mở shortcut **Vendor Performance 2024** trên Desktop. Xem [kiến trúc, DAX và cách vận hành](docs/DASHBOARD_AUTO.md).
+
 ## 1. Đường dẫn dự án
 
 Trên máy hiện tại, thư mục gốc là `D:\2026.1\Kho dữ liệu`. Nếu lưu dự án ở nơi khác, mở PowerShell tại thư mục chứa `README.md`. Các đường dẫn bên dưới đều tính từ thư mục đó.
