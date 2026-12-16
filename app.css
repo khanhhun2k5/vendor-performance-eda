@@ -127,6 +127,8 @@ select.s { height: 28px; border: 1px solid var(--line); border-radius: 4px; back
 .dd::before { content: ''; position: absolute; top: -6px; right: 14px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--hdr); }
 .dd button { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; background: none; color: var(--hdrInk); padding: 8px 16px; font-size: 13px; font-weight: 600; text-align: left; }
 .dd button .ic { width: 16px; height: 16px; color: var(--hdrInk2); }
+.dd button[aria-expanded] .ic:last-child { margin-left: auto; transform: rotate(180deg); }
+.dd button[aria-expanded="true"] .ic:last-child { transform: rotate(-90deg); }
 .dd button.sub { padding-left: 42px; font-weight: 500; color: var(--hdrInk2); font-size: 12.5px; }
 .dd button.on { color: #fff; background: var(--hdrOn); }
 .dd button.on .ic { color: #fff; }
@@ -236,7 +238,11 @@ tr.down td:first-child b { color: var(--crit); }
 .optpar .sym, .inp .sym { color: var(--ink); font-size: 14px; }
 .optpar .sl .sym + span { margin-left: -6px; }
 [data-fx] { cursor: help; }
-#pg-opt .kpi .g { gap: 12px; overflow: visible; padding-top: 2px; }
+#oKpis .kpi { display: flex; flex-direction: column; justify-content: space-between; padding-block: 6px; }
+#oKpis .lb { align-self: stretch; white-space: normal; }
+#oKpis .v { white-space: normal; }
+#oKpis .v small { display: inline-block; }
+#pg-opt .kpi .g { gap: 2px 10px; overflow: visible; padding-top: 2px; flex-wrap: wrap; }
 #pg-opt .kpi .lb .katex, #oTbl th .katex, #pg-opt .kpi .g .katex { font-size: 1.22em; }
 .inp { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .inp td { padding: 5px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
