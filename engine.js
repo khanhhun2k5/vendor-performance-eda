@@ -123,6 +123,16 @@ const VPA = (() => {
     { id: 'dos', both: true, label: 'Số ngày cung ứng', group: 'Drill-across', unit: 'ngày', facts: ['sales', 'inv'], dec: 0, color: 'profit', f: (c, x) => c.sales[0] ? c.inv[1] / (c.sales[0] / x.days) : null },
   ];
   const MEAS_BY = Object.fromEntries(MEAS.map(m => [m.id, m]));
+  // Bản HTML tĩnh giữ công thức gốc. Ứng dụng phải nạp đủ các measure DAX.
+  if (window.VPA_DAX_SOURCE !== undefined || window.VPA_VERSION !== undefined) {
+    const ids = ['sd', 'sq', 'sx', 'sp', 'rd', 'rq', 'rp'];
+    if (window.VPA_DAX?.size !== ids.length) throw new Error('Sai số lượng chỉ số DAX');
+    for (const id of ids) {
+      const measure = window.VPA_DAX.get(id);
+      if (measure?.fact !== MEAS_BY[id].facts[0]) throw new Error('Sai bảng hoặc thiếu chỉ số DAX: ' + id);
+      MEAS_BY[id].f = measure.f;
+    }
+  }
 
   // ------------------------------------------------------------ truy vấn một fact
   const lastStats = [];
