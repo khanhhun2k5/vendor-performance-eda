@@ -1,6 +1,0 @@
-metric,nan,inf
-unit_price=sb.usd/sb.qty,0,0
-margin=(s−p)/s,0,178
-freight_ratio=Freight/Dollars,0,0
-sell_through=sq/pq,0,0
-vss.ProfitMargin,0,178

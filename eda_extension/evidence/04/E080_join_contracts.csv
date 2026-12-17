@@ -1,9 +1,0 @@
-quan_he,khoa,boi_so,so_dong,tong_bao_toan
-purchases → purchase_prices,Brand,N:1,2 372 474,ΣDollars purchases giữ nguyên; 0 dòng mất (E074)
-sales → purchase_prices,Brand,N:1,12 825 363,ΣSalesDollars giữ nguyên
-begin/end_inventory → purchase_prices,Brand,N:1,206 529 / 224 489,ΣonHand giữ nguyên
-purchases ↔ vendor_invoice,"KHÔNG dùng PONumber; ghép theo (VendorNumber, ΣQuantity, Σcent) + PODate gần nhất (nhóm 09)",PO 1:1 hóa đơn sau phân giải,5 543 PO,ΣDollars hóa đơn = ΣDollars PO ghép được; ΣFreight = ghép + treo (E179)
-purchases ↔ sales,InventoryId (chỉ sau khi gộp mỗi phía),1:1 sau gộp,nối dòng sinh 287 908 822 dòng → CẤM,"Σ mỗi phía bảo toàn sau FULL JOIN (E246, E342)"
-inventory begin ↔ end,InventoryId,1:1 (FULL),hợp 276 389 (E241),ΣonHand mỗi ảnh giữ nguyên
-sales → vendor,VendorNo = VendorNumber,N:1,12 825 363,ΣSalesDollars giữ nguyên
-vendor_sales_summary,VendorNumber×Brand,1 dòng/cặp,10 692,so lại nhóm 16

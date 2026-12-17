@@ -1,0 +1,362 @@
+{
+  "data/data_dictionary.md": {
+    "mtime": 1797482266.232533,
+    "seen": 1797491348.4158738,
+    "ast_hash": "2e203b0beeb0ff4b53dcc0c082b5cc4a",
+    "semantic_hash": "2e203b0beeb0ff4b53dcc0c082b5cc4a"
+  },
+  "docs/Checklists/publish-to-web.md": {
+    "mtime": 1797479476.7139716,
+    "seen": 1797491348.4158812,
+    "ast_hash": "1d07550fd0acbf1c064190da369162a7",
+    "semantic_hash": "1d07550fd0acbf1c064190da369162a7"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/03 - Kimball Inventory Models and Architecture.html": {
+    "mtime": 1797489295.2651565,
+    "seen": 1797491348.4158847,
+    "ast_hash": "3b11050a4e1cd1111dce5bc3f3a7ca73",
+    "semantic_hash": "3b11050a4e1cd1111dce5bc3f3a7ca73"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/06 - The Data Warehouse Toolkit, 3rd Edition \u2013 Kimball Group.html": {
+    "mtime": 1797489048.2953134,
+    "seen": 1797491348.4158876,
+    "ast_hash": "e404709ad1a4c3f27ee414090a1a7eb8",
+    "semantic_hash": "e404709ad1a4c3f27ee414090a1a7eb8"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/09 - Drill Down into a More Detailed Bus Matrix.html": {
+    "mtime": 1797489053.7552161,
+    "seen": 1797491348.41589,
+    "ast_hash": "042d51376cf994ee9bb3e4a2e86a0adc",
+    "semantic_hash": "042d51376cf994ee9bb3e4a2e86a0adc"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/10 - Understand Star Schema and the Importance for Power BI.html": {
+    "mtime": 1797489057.4992478,
+    "seen": 1797491348.4158924,
+    "ast_hash": "0135ea967bd146a829b40117f8dc039c",
+    "semantic_hash": "0135ea967bd146a829b40117f8dc039c"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/12 - Exploratory and Explanatory Data Analysis \u2013 UC Berkeley.html": {
+    "mtime": 1797489075.8746753,
+    "seen": 1797491348.4158947,
+    "ast_hash": "dd7bbc835c34d431e61572fdabd5539f",
+    "semantic_hash": "dd7bbc835c34d431e61572fdabd5539f"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/13 - Example- Sale Prices for Houses \u2013 Learning Data Science.html": {
+    "mtime": 1797489051.0383563,
+    "seen": 1797491348.4158967,
+    "ast_hash": "4d3062fb723204736a2eed32c24af15c",
+    "semantic_hash": "4d3062fb723204736a2eed32c24af15c"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/14 - Exploratory Data Analysis \u2013 R for Data Science.html": {
+    "mtime": 1797489054.8779824,
+    "seen": 1797491348.4158988,
+    "ast_hash": "96095275fa6b2794452d525bd437d4a2",
+    "semantic_hash": "96095275fa6b2794452d525bd437d4a2"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/15 - EDA Case Studies \u2013 NIST-SEMATECH.html": {
+    "mtime": 1797489048.607854,
+    "seen": 1797491348.4159007,
+    "ast_hash": "82430f57c4678d803c6ade813e32a8ea",
+    "semantic_hash": "82430f57c4678d803c6ade813e32a8ea"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/16 - Exploring Numerical Data \u2013 OpenIntro.html": {
+    "mtime": 1797489146.2607915,
+    "seen": 1797491348.4159024,
+    "ast_hash": "a5583cccc295c9dee132e3e8983c748c",
+    "semantic_hash": "a5583cccc295c9dee132e3e8983c748c"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/17 - Visualizing Statistical Relationships \u2013 seaborn.html": {
+    "mtime": 1797489064.2531793,
+    "seen": 1797491348.4159048,
+    "ast_hash": "8650d1f6021a1140c6870fb9f227f5fd",
+    "semantic_hash": "8650d1f6021a1140c6870fb9f227f5fd"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/18 - Time Series Graphics \u2013 Forecasting- Principles and Practice.html": {
+    "mtime": 1797489080.4186702,
+    "seen": 1797491348.4159067,
+    "ast_hash": "00942b14792b972585e9eed4a76d5ac6",
+    "semantic_hash": "00942b14792b972585e9eed4a76d5ac6"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/19 - Using the Data Profiling Tools \u2013 Microsoft Learn.html": {
+    "mtime": 1797489063.8228905,
+    "seen": 1797491348.4159086,
+    "ast_hash": "397f5a95d01ff7c8588bb7c408400666",
+    "semantic_hash": "397f5a95d01ff7c8588bb7c408400666"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/21 - Data Cleaning and Preprocessing \u2013 OpenStax.html": {
+    "mtime": 1797489053.3915942,
+    "seen": 1797491348.4159107,
+    "ast_hash": "1320a1427f518353a34d3d67ea465265",
+    "semantic_hash": "1320a1427f518353a34d3d67ea465265"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/23 - Data Cleaning and Preparation \u2013 Wes McKinney.html": {
+    "mtime": 1797489052.1102245,
+    "seen": 1797491348.4159126,
+    "ast_hash": "022e076cca0973f8ab90e59c6fb1a537",
+    "semantic_hash": "022e076cca0973f8ab90e59c6fb1a537"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/24 - Tidying Messy Spreadsheets with OpenRefine \u2013 UC Santa Barbara Library.html": {
+    "mtime": 1797489053.7136931,
+    "seen": 1797491348.4159148,
+    "ast_hash": "838dc630934ff6ee5a1e304cd44d7068",
+    "semantic_hash": "838dc630934ff6ee5a1e304cd44d7068"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/25 - Missing Data Handling \u2013 The Turing Way.html": {
+    "mtime": 1797489055.0384881,
+    "seen": 1797491348.4159167,
+    "ast_hash": "fd5580f29d3566403075f148ed1355f5",
+    "semantic_hash": "fd5580f29d3566403075f148ed1355f5"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/26 - Compare the Effect of Different Scalers on Data with Outliers \u2013 scikit-learn.html": {
+    "mtime": 1797489080.908964,
+    "seen": 1797491348.4159188,
+    "ast_hash": "d3760ba9165a8f3eed8f05bb92355fe6",
+    "semantic_hash": "d3760ba9165a8f3eed8f05bb92355fe6"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/27 - T\u1eeb v\u1ef1ng v\u00e0 m\u00e3 h\u00f3a one-hot \u2013 Google ML Crash Course.html": {
+    "mtime": 1797489066.2020984,
+    "seen": 1797491348.415921,
+    "ast_hash": "f1ac94ae91ef2cf24c8f54d6bb7234dc",
+    "semantic_hash": "f1ac94ae91ef2cf24c8f54d6bb7234dc"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/28 - Column Transformer with Mixed Types \u2013 scikit-learn.html": {
+    "mtime": 1797489062.7650685,
+    "seen": 1797491348.415923,
+    "ast_hash": "de09f8bcca488f2bc1cf5e426508b7b8",
+    "semantic_hash": "de09f8bcca488f2bc1cf5e426508b7b8"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/29 - Common Pitfalls and Recommended Practices \u2013 scikit-learn.html": {
+    "mtime": 1797489055.0324645,
+    "seen": 1797491348.4159255,
+    "ast_hash": "6dbaa34104370fb6aa0e0adbd23130f0",
+    "semantic_hash": "6dbaa34104370fb6aa0e0adbd23130f0"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/30 - Preprocess Your Data with Recipes \u2013 tidymodels.html": {
+    "mtime": 1797489060.9199245,
+    "seen": 1797491348.415928,
+    "ast_hash": "3ba9dda99686e0c731a627343b156fac",
+    "semantic_hash": "3ba9dda99686e0c731a627343b156fac"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/32 - Extract, Transform, Load \u2013 Azure Architecture Center.html": {
+    "mtime": 1797489064.4292707,
+    "seen": 1797491348.4159298,
+    "ast_hash": "7f74946722fe5f9f70a24c249ad4c75f",
+    "semantic_hash": "7f74946722fe5f9f70a24c249ad4c75f"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/33 - ETL Architecture\u2019s 34 Subsystems \u2013 Kimball Group.html": {
+    "mtime": 1797489062.1461315,
+    "seen": 1797491348.415932,
+    "ast_hash": "9ef34c4a4740c35b4a0924ca2ea75c2a",
+    "semantic_hash": "9ef34c4a4740c35b4a0924ca2ea75c2a"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/34 - Workflow Orchestration \u2013 Data Engineering Zoomcamp.html": {
+    "mtime": 1797489297.4765093,
+    "seen": 1797491348.4159336,
+    "ast_hash": "fda0de40decf079d3298eb5250b5ded0",
+    "semantic_hash": "fda0de40decf079d3298eb5250b5ded0"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/35 - Incrementally Copy a Table \u2013 Azure Data Factory.html": {
+    "mtime": 1797489081.66561,
+    "seen": 1797491348.4159358,
+    "ast_hash": "efba6ae476673ba8050996472c3f0dab",
+    "semantic_hash": "efba6ae476673ba8050996472c3f0dab"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/36 - Debezium Architecture.html": {
+    "mtime": 1797489068.7426133,
+    "seen": 1797491348.4159372,
+    "ast_hash": "215a579b220fe0656cf2c35e5a3e9d43",
+    "semantic_hash": "215a579b220fe0656cf2c35e5a3e9d43"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/37 - Incremental Models In-Depth \u2013 dbt.html": {
+    "mtime": 1797489064.3414192,
+    "seen": 1797491348.4159393,
+    "ast_hash": "4e72a3efc05314ab39b821e96ecac345",
+    "semantic_hash": "4e72a3efc05314ab39b821e96ecac345"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/38 - Loading a Data Warehouse Slowly Changing Dimension Type 2 \u2013 Databricks.html": {
+    "mtime": 1797489076.6207905,
+    "seen": 1797491348.4159415,
+    "ast_hash": "0b1ceb40c382b9dace737efe6649d0c3",
+    "semantic_hash": "0b1ceb40c382b9dace737efe6649d0c3"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/39 - Best Practices \u2013 Apache Airflow.html": {
+    "mtime": 1797489069.770327,
+    "seen": 1797491348.4159431,
+    "ast_hash": "30b26088331eaab5a0f29487cb9bf29d",
+    "semantic_hash": "30b26088331eaab5a0f29487cb9bf29d"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/40 - Validate Data Schema with GX \u2013 Great Expectations.html": {
+    "mtime": 1797489068.4828043,
+    "seen": 1797491348.4159453,
+    "ast_hash": "00a05acf735b81ef5f8d6f3da596deb5",
+    "semantic_hash": "00a05acf735b81ef5f8d6f3da596deb5"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/43 - Online Analytical Processing \u2013 Azure Architecture Center.html": {
+    "mtime": 1797489074.2690222,
+    "seen": 1797491348.415947,
+    "ast_hash": "7c1b2a90995df05e2bd20180dd88222d",
+    "semantic_hash": "7c1b2a90995df05e2bd20180dd88222d"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/44 - GROUPING SETS \u2013 DuckDB.html": {
+    "mtime": 1797489295.3744535,
+    "seen": 1797491348.4159489,
+    "ast_hash": "d62f452f5d2263e6ac8440ef06b4287a",
+    "semantic_hash": "d62f452f5d2263e6ac8440ef06b4287a"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/45 - SQL for Aggregation in Data Warehouses \u2013 Oracle.html": {
+    "mtime": 1797489076.845034,
+    "seen": 1797491348.4159508,
+    "ast_hash": "39a1c684ac4b86cba8c85514194f87a7",
+    "semantic_hash": "39a1c684ac4b86cba8c85514194f87a7"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/47 - Multidimensional Modeling \u2013 Microsoft Learn.html": {
+    "mtime": 1797489077.1479194,
+    "seen": 1797491348.415953,
+    "ast_hash": "76eef65d5a5d51a0fabbca227ddaaf9c",
+    "semantic_hash": "76eef65d5a5d51a0fabbca227ddaaf9c"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/48 - Aggregate Data with Rollup \u2013 Apache Druid.html": {
+    "mtime": 1797489072.4043705,
+    "seen": 1797491348.4159548,
+    "ast_hash": "e977bc51c2dbfffb63873fdcd48455ea",
+    "semantic_hash": "e977bc51c2dbfffb63873fdcd48455ea"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/49 - Use Drill Mode to Explore Visuals in Power BI.html": {
+    "mtime": 1797489074.2567616,
+    "seen": 1797491348.4159567,
+    "ast_hash": "a2b0095587fdc84f9b741aa13f2dde55",
+    "semantic_hash": "a2b0095587fdc84f9b741aa13f2dde55"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/50 - Querying OLAP 11g Cubes \u2013 Oracle.html": {
+    "mtime": 1797489079.10002,
+    "seen": 1797491348.4159586,
+    "ast_hash": "673c352a7573872f0693b0fe07927d9b",
+    "semantic_hash": "673c352a7573872f0693b0fe07927d9b"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/M\u1ee5c l\u1ee5c t\u00e0i li\u1ec7u.html": {
+    "mtime": 1797489509.3688939,
+    "seen": 1797491348.4159603,
+    "ast_hash": "565ca8cac8b256b863793ca7b1021487",
+    "semantic_hash": "565ca8cac8b256b863793ca7b1021487"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Applied multivariate statistical analysis, 6th Edition   ( PDFDrive ).pdf": {
+    "mtime": 1758183990.36,
+    "seen": 1797491348.4159622,
+    "ast_hash": "af6f756dd27460ab21bec7c27806a9cb",
+    "semantic_hash": "af6f756dd27460ab21bec7c27806a9cb"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Applied-Statistics-and-Probability-for-Engineers-pdf.pdf": {
+    "mtime": 1762702158.751,
+    "seen": 1797491348.415964,
+    "ast_hash": "57ca3651c10165f7b64ff0dadf4d4f10",
+    "semantic_hash": "57ca3651c10165f7b64ff0dadf4d4f10"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Guide_to_becoming_a_data_storyteller.pdf": {
+    "mtime": 1797349407.6362584,
+    "seen": 1797491348.4159656,
+    "ast_hash": "d06851b6844ce110708b57b2e70846ef",
+    "semantic_hash": "d06851b6844ce110708b57b2e70846ef"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Hair_2019_MultivariateDataAnalysis.pdf": {
+    "mtime": 1762330459.854,
+    "seen": 1797491348.4159677,
+    "ast_hash": "78e4d3b684ba5712cfa0ac6ac927e52c",
+    "semantic_hash": "78e4d3b684ba5712cfa0ac6ac927e52c"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/01 - Chapter 2 \u2013 Retail Sales.pdf": {
+    "mtime": 1797489565.8713148,
+    "seen": 1797491348.4159696,
+    "ast_hash": "b2ed9e02fe06bbb673e5983132c1e3dd",
+    "semantic_hash": "b2ed9e02fe06bbb673e5983132c1e3dd"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/02 - The Kimball Approach.pdf": {
+    "mtime": 1797489573.5317287,
+    "seen": 1797491348.4159715,
+    "ast_hash": "3368d47441811937ef9dafbbb4616133",
+    "semantic_hash": "3368d47441811937ef9dafbbb4616133"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/04 - Data Warehouse Back to Basics \u2013 Dunn Solutions Group.pdf": {
+    "mtime": 1797489580.0975833,
+    "seen": 1797491348.4159734,
+    "ast_hash": "c6fc58510033ef2961d3df91b544cd3b",
+    "semantic_hash": "c6fc58510033ef2961d3df91b544cd3b"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/05 - Slowly Changing Dimensions and Fast Changing Facts \u2013 San Jos\u00e9 State University.pdf": {
+    "mtime": 1797489496.2886019,
+    "seen": 1797491348.4159756,
+    "ast_hash": "48328f7bbce139bc9f136e416cc6ba1b",
+    "semantic_hash": "48328f7bbce139bc9f136e416cc6ba1b"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/07 - The Data Warehouse Toolkit \u2013 Wiley, tr\u00edch ch\u01b0\u01a1ng 1.pdf": {
+    "mtime": 1797489044.2459111,
+    "seen": 1797491348.4159777,
+    "ast_hash": "36b312af410c3cf6c6d3f11d1d7274a1",
+    "semantic_hash": "36b312af410c3cf6c6d3f11d1d7274a1"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/01 - Slides v\u00e0 Kimball/08 - Dimensional Modeling Techniques \u2013 Kimball Group.pdf": {
+    "mtime": 1797489048.8674865,
+    "seen": 1797491348.4159799,
+    "ast_hash": "9ed2da936ea7e9f4450b2b9aefa27e1a",
+    "semantic_hash": "9ed2da936ea7e9f4450b2b9aefa27e1a"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/11 - A Practical Guide to Introduce Exploratory Data Analysis with Python \u2013 datos.gob.es.pdf": {
+    "mtime": 1797489053.4953823,
+    "seen": 1797491348.4159818,
+    "ast_hash": "44b6c4c6740d43e474b89124cee0df6a",
+    "semantic_hash": "44b6c4c6740d43e474b89124cee0df6a"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf": {
+    "mtime": 1797489174.468362,
+    "seen": 1797491348.415984,
+    "ast_hash": "78f99ed167daf656bd1cef21973828e8",
+    "semantic_hash": "78f99ed167daf656bd1cef21973828e8"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/03 - Ti\u1ec1n x\u1eed l\u00fd d\u1eef li\u1ec7u/22 - The Essentials of Data Preparation \u2013 Patrick Boily v\u00e0 Jennifer Schellinck.pdf": {
+    "mtime": 1797489304.4812486,
+    "seen": 1797491348.415986,
+    "ast_hash": "cc3419ef769cef71ebca4bd85fca5a7b",
+    "semantic_hash": "cc3419ef769cef71ebca4bd85fca5a7b"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/04 - ETL/31 - Extract, Transform, Load \u2013 Aalborg University.pdf": {
+    "mtime": 1797489079.4970255,
+    "seen": 1797491348.4159882,
+    "ast_hash": "a654ac61825f4507b6091450496683a5",
+    "semantic_hash": "a654ac61825f4507b6091450496683a5"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/41 - OLAP \u2013 Politecnico di Torino.pdf": {
+    "mtime": 1797489107.019858,
+    "seen": 1797491348.41599,
+    "ast_hash": "3c201b96999795d49764bf53da989da1",
+    "semantic_hash": "3c201b96999795d49764bf53da989da1"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/42 - Data Warehouses \u2013 North Dakota State University.pdf": {
+    "mtime": 1797489296.8139968,
+    "seen": 1797491348.415992,
+    "ast_hash": "9c005ed12e38f8d27b5051f222714ccf",
+    "semantic_hash": "9c005ed12e38f8d27b5051f222714ccf"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/05 - OLAP/46 - Data Cube \u2013 Jim Gray v\u00e0 c\u1ed9ng s\u1ef1.pdf": {
+    "mtime": 1797489175.4029782,
+    "seen": 1797491348.415994,
+    "ast_hash": "a1f0a931c13144f5e2b0b349062dc624",
+    "semantic_hash": "a1f0a931c13144f5e2b0b349062dc624"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/06 - Hai s\u00e1ch trong slide/The Data Warehouse Lifecycle Toolkit - \u1ea4n b\u1ea3n 2 (2008) - Ch\u01b0\u01a1ng 1 Wiley.pdf": {
+    "mtime": 1797489119.8256245,
+    "seen": 1797491348.4159958,
+    "ast_hash": "fb926827fd372bfa6e90f2dd948bc1fd",
+    "semantic_hash": "fb926827fd372bfa6e90f2dd948bc1fd"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/Kho t\u00e0i li\u1ec7u tham kh\u1ea3o - 50 ngu\u1ed3n/06 - Hai s\u00e1ch trong slide/The Microsoft Data Warehouse Toolkit - SQL Server 2005 (2006) - M\u1ee5c l\u1ee5c Wiley.pdf": {
+    "mtime": 1797489134.5751202,
+    "seen": 1797491348.4159982,
+    "ast_hash": "c623b7b65d772bdd8ff2fdd9bb05638d",
+    "semantic_hash": "c623b7b65d772bdd8ff2fdd9bb05638d"
+  },
+  "docs/T\u00e0i li\u1ec7u tham kh\u1ea3o/The Data Warehouse Toolkit, 3rd Edition(2013).pdf": {
+    "mtime": 1789142230.935,
+    "seen": 1797491348.4159997,
+    "ast_hash": "49b4c71db92570ef7c800a436f387162",
+    "semantic_hash": "49b4c71db92570ef7c800a436f387162"
+  }
+}

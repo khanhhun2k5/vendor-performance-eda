@@ -1,27 +1,11 @@
-# Dữ liệu: tải từ Kaggle vào data/raw/ rồi chạy build_marts() để tái tạo
-data/raw/
-data/interim/
-data/processed/
-*.db
-*.db-journal
-*.csv
-!reports/table/*.csv
-!eda_extension/progress.csv
-!eda_extension/evidence/**/*.csv
-!eda_extension/tests/fixtures/*.csv
-
-# Python / Jupyter / pytest
+/data/raw/
+/docs/Tài liệu tham khảo/
+/graphify-out/cache/
+/graphify-out/.graphify_python
+/graphify-out/.graphify_root
 __pycache__/
-*.py[cod]
 .ipynb_checkpoints/
-.pytest_cache/
 .venv/
-venv/
-
-# Môi trường & IDE
 .env
-.vscode/
-.idea/
-.claude/settings.local.json
-.DS_Store
-Thumbs.db
+.env.*
+!.env.example

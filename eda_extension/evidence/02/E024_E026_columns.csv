@@ -1,8 +1,0 @@
-table,dict_n,csv_n,sqlite_n,order_match_dict,case_exact_csv_vs_dict,case_exact_csv_vs_sqlite,case_insensitive_only,csv_header
-begin_inventory,9,9,9,True,True,True,[],InventoryId|Store|City|Brand|Description|Size|onHand|Price|startDate
-end_inventory,9,9,9,True,True,True,[],InventoryId|Store|City|Brand|Description|Size|onHand|Price|endDate
-purchase_prices,9,9,9,True,True,True,[],Brand|Description|Price|Size|Volume|Classification|PurchasePrice|VendorNumber|VendorName
-purchases,16,16,16,True,True,True,[],InventoryId|Store|Brand|Description|Size|VendorNumber|VendorName|PONumber|PODate|ReceivingDate|InvoiceDate|PayDate|PurchasePrice|Quantity|Dollars|Classification
-sales,14,14,14,True,True,True,[],InventoryId|Store|Brand|Description|Size|SalesQuantity|SalesDollars|SalesPrice|SalesDate|Volume|Classification|ExciseTax|VendorNo|VendorName
-vendor_invoice,10,10,10,True,True,True,[],VendorNumber|VendorName|InvoiceDate|PONumber|PODate|PayDate|Quantity|Dollars|Freight|Approval
-vendor_sales_summary,18,18,18,True,True,True,[],VendorNumber|VendorName|Brand|Description|PurchasePrice|ActualPrice|Volume|TotalPurchaseQuantity|TotalPurchaseDollars|TotalSalesQuantity|TotalSalesPrice|TotalSalesDollars|TotalExciseTax|FreightCost|GrossProfit|ProfitMargin|StockTurnover|SalestoPurchaseRatio

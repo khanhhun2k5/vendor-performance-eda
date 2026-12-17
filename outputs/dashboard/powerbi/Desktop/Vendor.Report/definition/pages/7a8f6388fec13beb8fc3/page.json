@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
-  "name": "7a8f6388fec13beb8fc3",
-  "displayName": "HTML · Theo cửa hàng",
-  "displayOption": "FitToPage",
-  "width": 1600,
-  "height": 900
-}

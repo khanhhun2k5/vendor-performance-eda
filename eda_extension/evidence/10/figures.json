@@ -1,9 +1,0 @@
-[
-  {
-    "file": "evidence/10/E182_E195_freight_pay.png",
-    "unit": "%; ngày",
-    "period": "2024",
-    "scope": "5 543 hóa đơn",
-    "source": "vendor_invoice.csv"
-  }
-]

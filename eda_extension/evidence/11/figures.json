@@ -1,9 +1,0 @@
-[
-  {
-    "file": "evidence/11/E212_daily_revenue.png",
-    "unit": "triệu USD",
-    "period": "2024",
-    "scope": "toàn chuỗi; ngày vắng để trống (chấm đỏ dọc)",
-    "source": "sales.csv"
-  }
-]

@@ -1,8 +1,0 @@
-table,dict_rows,loaded_rows,delta,delta_pct
-begin_inventory,206529,206529,0,0.0
-end_inventory,224489,224489,0,0.0
-purchase_prices,12261,12261,0,0.0
-purchases,2372474,2372474,0,0.0
-sales,12825363,12825363,0,0.0
-vendor_invoice,5543,5543,0,0.0
-vendor_sales_summary,10692,10692,0,0.0

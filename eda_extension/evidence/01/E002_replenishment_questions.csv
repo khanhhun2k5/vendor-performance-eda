@@ -1,7 +1,0 @@
-qid,cau_hoi,cot_nguon,muc_thuc_hien
-Q-R1,SKU nào có tồn cuối 0 nhưng bán đều trong năm?,end_inventory.onHand; sales,"E275,E296"
-Q-R2,SKU nào tồn đầu dương mà không bán cả năm (vốn đọng)?,begin_inventory.onHand; sales,"E345,E298"
-Q-R3,Tồn cuối đủ bán bao nhiêu ngày với tốc độ 28/56 ngày cuối?,end_inventory.onHand; sales,"E296,E297"
-Q-R4,Lượng tồn tăng/giảm theo Store giữa hai ảnh là bao nhiêu?,"begin/end_inventory.onHand, Store","E255,E256"
-Q-R5,"Giá trị tồn (giá niêm yết, giá vốn ước tính) thay đổi do lượng hay do giá?","onHand, Price; purchase_prices.PurchasePrice","E283,E284"
-Q-R6,Store mới (chỉ có ở ảnh cuối) đang giữ bao nhiêu SKU/lượng?,end_inventory.Store,"E133,E134"

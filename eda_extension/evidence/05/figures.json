@@ -1,9 +1,0 @@
-[
-  {
-    "file": "evidence/05/E093_stores_active_daily.png",
-    "unit": "số Store",
-    "period": "2024",
-    "scope": "toàn chuỗi, ngày lịch 2024",
-    "source": "sales.csv, purchases.csv"
-  }
-]

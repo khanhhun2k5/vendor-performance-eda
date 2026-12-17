@@ -1,4 +1,0 @@
-cau_hoi,tac_dong_1_5,do_tin_cay_1_5,cong_suc_thap_1_5,bang_ket_qua,dieu_kien_bac_bo,diem
-"Q1 NCC nào cần rà soát (chi tiêu, tốc độ, độ phủ)?",5,4,3,evidence/17/E340_vendor_scorecard.csv,bác bỏ nếu thứ hạng top-10 dịch >3 bậc khi bỏ PO lớn nhất (E339),4.300000000000001
-"Q3 Tin chỉ tiêu chi phí (cước, KPI nguồn) đến đâu?",4,5,4,evidence/16/E320_kpi_field_diff.csv,"bác bỏ nếu tái lập KPI nguồn lệch >0,01 USD ở >1% cặp (E320)",4.3
-Q2 Giữ bao nhiêu tồn: SKU nào vốn đọng / sắp hết?,4,3,3,evidence/15/E300_review_rank.csv,bác bỏ nếu danh sách không ổn định qua ≥2/3 kịch bản giá (E300),3.5
