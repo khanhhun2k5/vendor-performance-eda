@@ -82,6 +82,8 @@ Tiền USD giả định, hiển thị 2 chữ số thập phân, % và bình qu
 | Q3 · K17 Vòng quay lượng ước tính | Lượng bán năm / ((tồn đầu + tồn cuối) / 2). Chỉ áp dụng cho cửa hàng đủ 12 tháng và mặt hàng đủ mốc. Tách 46 và 81 theo khảo sát, vẫn giữ cả hai khi đối soát toàn chuỗi. Hai số dư không phản ánh trung bình từng ngày |
 | Q4 · K18 Biên trước cước, kịch bản | Lãi ước tính = K01 trừ tổng lượng bán × đơn giá vốn tương ứng từng dòng, trừ thuế chỉ khi đã xác nhận doanh thu bao gồm thuế. Biên = lãi / K01. Chỉ tại tổng chuỗi đủ kỳ mới trừ thêm đúng một lần cước hóa đơn cùng phạm vi. Chặn công bố khi chưa xác nhận giá vốn hoặc cơ sở thuế |
 
+![KPI theo mức chi tiết](../assets/kpi.svg)
+
 K11–K18 là định nghĩa thiết kế. Tính lại ở từng cấp, không cộng tỷ lệ. Ngày giao dịch không chứng minh ngày mở hoặc đóng cửa. Mốc 28/07 của cửa hàng 46 và 30/08 của cửa hàng 81 theo khảo sát cần xác minh với hồ sơ hoạt động. Bảng vendor_sales_summary chỉ dùng làm đối chứng vì FreightCost có thể lặp theo SKU. Kết quả mẫu trong PDF không thay thế kết quả đối soát.
 
 ## Quy ước, giả định và giới hạn · NV-063–105

@@ -2,7 +2,7 @@
 
 **Phiên bản 0.2 · Thiết kế cho chuỗi bán lẻ đồ uống, kỳ 2024**
 
-[Đối chiếu và phản biện](doi-chieu.md) · [Báo cáo khảo sát](Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) · [Checklist Excel](Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx) · [Tra cứu theo mã](Checklists/truy-vet.md)
+[Đối chiếu và phản biện](doi-chieu.md) · [Phản biện kiến trúc vòng 3](phan-bien-kien-truc.md) · [Báo cáo khảo sát](Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) · [Checklist Excel](Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx) · [Tra cứu theo mã](Checklists/truy-vet.md)
 
 Bảy CSV đi qua SQLite và DuckDB. Sáu tệp hình thành dữ liệu nghiệp vụ, tệp tổng hợp cũ dùng kiểm tra. Power BI dự kiến đọc 12 Parquet và tổ chức bốn chủ điểm trên năm trang. Các số kiểm nguồn đã được tách khỏi mục tiêu hiệu năng và kết quả nghiệm thu chưa có.
 
@@ -19,14 +19,19 @@ Bảy CSV đi qua SQLite và DuckDB. Sáu tệp hình thành dữ liệu nghiệ
 
 ## Sơ đồ có thể chỉnh sửa
 
-Graphviz dựng SVG từ tệp DOT cùng tên. Bộ icon SVG nét mảnh nằm trong [assets/icons](assets/icons/).
+Mọi hình được dựng từ một nguồn là [ve_hinh.py](assets/ve_hinh.py), chạy bằng `python docs/assets/ve_hinh.py`. Script dùng matplotlib và giữ chữ dạng văn bản trong SVG. Trình bày theo Guide storytelling: một màu chính, một màu nhấn, màu cảnh báo chỉ dành cho trạng thái chặn, tiêu đề là câu thông điệp. Bản DOT cũ lưu tại [assets/ban-cu](assets/ban-cu/). Bộ icon SVG nét mảnh nằm trong [assets/icons](assets/icons/).
 
-| Sơ đồ | Bản xem | Nguồn |
+| Hình | Thông điệp | Dùng tại |
 |---|---|---|
-| Luồng xử lý | [SVG](assets/luong.svg) | [DOT](assets/luong.dot) |
-| Pipeline sáu bước | [SVG](assets/pipeline.svg) | [DOT](assets/pipeline.dot) |
-| Mô hình chiều | [SVG](assets/sao.svg) | [DOT](assets/sao.dot) |
-| Ghép hóa đơn | [SVG](assets/ghep.svg) | [DOT](assets/ghep.dot) |
+| [Luồng năm lớp](assets/luong.svg) | Báo cáo chỉ đọc bộ Parquet đã kiểm định cùng lô | 02 |
+| [Pipeline và cổng kiểm](assets/pipeline.svg) | Mỗi bước chỉ mở khi cổng trước đạt | 05 |
+| [Mô hình sao](assets/sao.svg) | Chiều dùng chung, không nối hai sự kiện | 03 |
+| [Ma trận bus](assets/bus.svg) | Chiều nào áp dụng cho quy trình nào | 03 |
+| [Ghép hóa đơn](assets/ghep.svg) | Chỉ nhận cặp tốt nhất duy nhất hai chiều | 05 |
+| [KPI theo mức chi tiết](assets/kpi.svg) | KPI nào cần ghép nhiều sự kiện, cách tổng hợp | 01 |
+| [Điều hướng trang](assets/dieu-huong.svg) | D1 là điểm vào, mỗi trang một vai trò | 07 |
+| [Khung trang](assets/khung-trang.svg) | Giải phẫu trang theo Guide | 07 |
+| [Phụ thuộc tài liệu](assets/phu-thuoc.svg) | Thứ tự phụ thuộc khác thứ tự đánh số | Phản biện |
 
 ## Căn cứ thiết kế
 

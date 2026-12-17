@@ -20,6 +20,8 @@ Thiết kế theo bốn bước Kimball trong nguồn 08, trang 4–5. Chọn qu
 
 ![Quan hệ mô hình](../assets/sao.svg)
 
+![Ma trận bus](../assets/bus.svg)
+
 | Bảng | Lịch chính | Sản phẩm | Cửa hàng | NCC | Ảnh tồn | Số đo tiêu biểu |
 |---|---|---|---|---|---|---|
 | fact_ban_hang | SalesDate | Có | Có | VendorNo | — | Lượng, tiền bán, thuế |

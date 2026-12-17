@@ -34,6 +34,10 @@ Không cộng phí đã gán trên đơn với phí toàn bộ hóa đơn. Khôn
 
 ## Bố cục dự kiến · GD-001–045
 
+![Điều hướng năm trang](../assets/dieu-huong.svg)
+
+![Khung trang D1](../assets/khung-trang.svg)
+
 Khung chung 16:9, lưới 12 cột, lề 24 px, khoảng cách 16 px. Mỗi dòng dưới đây là sơ đồ vị trí, không chứa kết quả kinh doanh.
 
 ```text
