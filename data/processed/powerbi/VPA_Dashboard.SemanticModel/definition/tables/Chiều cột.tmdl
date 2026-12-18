@@ -1,0 +1,56 @@
+table 'Chiều cột'
+	lineageTag: 1abd0aea-8525-54af-a06e-aacdfd8be066
+
+	column 'Chiều cột'
+		dataType: string
+		lineageTag: b29c7bda-f61f-5c6d-9846-972309457f82
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Chiều cột Thứ tự'
+
+		relatedColumnDetails
+			groupByColumn: 'Chiều cột Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chiều cột Fields'
+		dataType: string
+		isHidden
+		lineageTag: 2cdf5859-e762-5a48-b16e-6b905305d00e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Chiều cột Thứ tự'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chiều cột Thứ tự'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef563e02-a210-551f-bfea-5df85debd37e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Chiều cột' = calculated
+		mode: import
+		source =
+				{
+				    ("Quý", NAMEOF('Lịch'[Quý]), 0),
+				    ("Tháng", NAMEOF('Lịch'[Tháng]), 1),
+				    ("Nhóm hàng", NAMEOF('Sản phẩm'[Nhóm hàng]), 2),
+				    ("Phân khúc giá", NAMEOF('Sản phẩm'[Phân khúc giá]), 3),
+				    ("Sản phẩm", NAMEOF('Sản phẩm'[Sản phẩm]), 4),
+				    ("Thành phố", NAMEOF('Cửa hàng'[Thành phố]), 5),
+				    ("Cửa hàng", NAMEOF('Cửa hàng'[Cửa hàng]), 6),
+				    ("Nhóm NCC", NAMEOF('Nhà cung cấp'[Nhóm NCC]), 7),
+				    ("Nhà cung cấp", NAMEOF('Nhà cung cấp'[Nhà cung cấp]), 8)
+				}
+

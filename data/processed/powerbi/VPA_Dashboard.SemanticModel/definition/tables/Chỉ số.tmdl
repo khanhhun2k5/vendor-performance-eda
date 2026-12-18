@@ -1,0 +1,286 @@
+table 'Chỉ số'
+	lineageTag: 3eef8dc2-7311-5925-85f9-138ff6552149
+
+	measure 'Doanh thu' = SUM('Bán hàng'[Doanh thu (USD)])
+		formatString: #,0
+		displayFolder: 1 Bán hàng
+		lineageTag: b37b794d-6f50-54a1-b5c5-b720bc3d92b7
+
+	measure 'SL bán' = SUM('Bán hàng'[SL bán (chai)])
+		formatString: #,0
+		displayFolder: 1 Bán hàng
+		lineageTag: acdb8761-2a78-593f-b657-a7d3425d0a03
+
+	measure 'Thuế TTĐB' = SUM('Bán hàng'[Thuế TTĐB (USD)])
+		formatString: #,0
+		displayFolder: 1 Bán hàng
+		lineageTag: 5b88a51a-a622-5ce6-a0ee-bb03c55d4a98
+
+	measure 'Giá bán TB / chai' = DIVIDE([Doanh thu], [SL bán])
+		formatString: #,0.00
+		displayFolder: 1 Bán hàng
+		lineageTag: cc5f4128-1e32-53b7-a36a-810614e65fed
+
+	measure 'Tỷ trọng doanh thu' = DIVIDE([Doanh thu], CALCULATE([Doanh thu], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1 Bán hàng
+		lineageTag: 43f2ecd7-b9aa-5c57-bb4f-a553f5c083c1
+
+	measure 'Tiền mua' = SUM('Nhận hàng'[Tiền mua (USD)])
+		formatString: #,0
+		displayFolder: 2 Nhận hàng
+		lineageTag: a988270f-0740-5f03-b5c6-5a9570cbb1e6
+
+	measure 'SL nhận' = SUM('Nhận hàng'[SL nhận (chai)])
+		formatString: #,0
+		displayFolder: 2 Nhận hàng
+		lineageTag: 97950699-2df0-53b3-a04e-9c09b1486035
+
+	measure 'Giá mua TB / chai' = DIVIDE([Tiền mua], [SL nhận])
+		formatString: #,0.00
+		displayFolder: 2 Nhận hàng
+		lineageTag: b22993b5-2135-596a-80cd-59d0ec8ce7ed
+
+	measure 'Tồn đầu kỳ' = IF(NOT(ISINSCOPE('Lịch'[Quý]) || ISINSCOPE('Lịch'[Tháng]) || ISINSCOPE('Lịch'[Ngày])), CALCULATE(SUM('Tồn kho'[Tồn (chai)]), 'Ảnh tồn'[Mã ảnh] = 0))
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: 1121d309-d853-5db1-96c0-ebbb4f45db40
+
+	measure 'Tồn cuối kỳ' = IF(NOT(ISINSCOPE('Lịch'[Quý]) || ISINSCOPE('Lịch'[Tháng]) || ISINSCOPE('Lịch'[Ngày])), CALCULATE(SUM('Tồn kho'[Tồn (chai)]), 'Ảnh tồn'[Mã ảnh] = 1))
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: f1b25ff2-5f71-5aec-a997-f7bf02773a52
+
+	measure 'Tồn kho (theo ảnh)' = IF(NOT(ISINSCOPE('Lịch'[Quý]) || ISINSCOPE('Lịch'[Tháng]) || ISINSCOPE('Lịch'[Ngày])), VAR anh = MAX('Ảnh tồn'[Mã ảnh]) RETURN CALCULATE(SUM('Tồn kho'[Tồn (chai)]), 'Ảnh tồn'[Mã ảnh] = anh))
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: 4710c267-e557-5dbe-a81f-4ed17f8b7741
+
+	measure 'Tồn bình quân' = DIVIDE([Tồn đầu kỳ] + [Tồn cuối kỳ], 2)
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: 68ba5e4b-6f55-5a56-b3e1-dfca7f8f2998
+
+	measure 'Thay đổi tồn' = DIVIDE([Tồn cuối kỳ] - [Tồn đầu kỳ], [Tồn đầu kỳ])
+		formatString: 0.0%
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: 83a17c95-238e-5529-b05c-c713fb925eb1
+
+	measure 'Giá trị tồn cuối' = IF(NOT(ISINSCOPE('Lịch'[Quý]) || ISINSCOPE('Lịch'[Tháng]) || ISINSCOPE('Lịch'[Ngày])), CALCULATE(SUM('Tồn kho'[Giá trị tồn (USD)]), 'Ảnh tồn'[Mã ảnh] = 1))
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: ad71de7c-da28-5cef-98cd-9db4c625115a
+
+	measure 'Giá trị bước cân đối' = SWITCH(SELECTEDVALUE('Bước cân đối tồn'[Thứ tự]), 1, [Tồn đầu kỳ], 2, [SL nhận], 3, -[SL bán], 4, [Tồn cuối kỳ] - [Tồn đầu kỳ] - [SL nhận] + [SL bán])
+		formatString: #,0
+		displayFolder: 3 Tồn kho (semi-additive)
+		lineageTag: 7cdf31ec-cfba-5fe3-91b9-df1b9a924368
+
+	measure 'Chênh lệch bán – mua' = [Doanh thu] - [Tiền mua]
+		formatString: #,0
+		displayFolder: 4 Drill-across
+		lineageTag: bff52636-2328-5d5e-b0da-d5a7db525156
+
+	measure 'Biên bán – mua' = DIVIDE([Doanh thu] - [Tiền mua], [Doanh thu])
+		formatString: 0.0%
+		displayFolder: 4 Drill-across
+		lineageTag: 43c5e31c-baf3-56eb-aa5d-c0b45da9d4d6
+
+	measure 'Tỷ lệ bán / nhận' = DIVIDE([SL bán], [SL nhận])
+		formatString: 0.0%
+		displayFolder: 4 Drill-across
+		lineageTag: 81fbf478-e5f7-5c78-8bf3-2048bb4a1777
+
+	measure 'Số ngày kỳ phân tích' = VAR ms = CALCULATETABLE(VALUES('Lịch'[Khóa tháng]), 'Lịch'[Năm] = 2024) RETURN CALCULATE(COUNTROWS('Lịch'), REMOVEFILTERS('Lịch'), TREATAS(ms, 'Lịch'[Khóa tháng]))
+		formatString: 0
+		displayFolder: 4 Drill-across
+		lineageTag: d17c0002-837f-52dd-9d26-fd14502787e3
+
+	measure 'Vòng quay tồn (quy năm)' = DIVIDE([SL bán] * DIVIDE(366, [Số ngày kỳ phân tích]), [Tồn bình quân])
+		formatString: 0.00
+		displayFolder: 4 Drill-across
+		lineageTag: 30487228-c62c-527a-8df4-c8c9f5f95217
+
+	measure 'Số ngày cung ứng' = DIVIDE([Tồn cuối kỳ], DIVIDE([SL bán], [Số ngày kỳ phân tích]))
+		formatString: #,0
+		displayFolder: 4 Drill-across
+		lineageTag: e464da37-75b4-5781-aef2-2bd15cdf65f6
+
+	measure 'Số PO' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), COUNTROWS('Đơn mua'))
+		formatString: #,0
+		displayFolder: 5 Đơn mua
+		lineageTag: 585fe2ae-cafc-5eb7-a2e4-64d3d00f7fd5
+
+	measure 'Giá trị PO' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), SUM('Đơn mua'[Giá trị (USD)]))
+		formatString: #,0
+		displayFolder: 5 Đơn mua
+		lineageTag: d3472ade-5c45-5c34-aa18-ff5c1479ea37
+
+	measure 'Phí vận chuyển' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), SUM('Đơn mua'[Phí vận chuyển (USD)]))
+		formatString: #,0
+		displayFolder: 5 Đơn mua
+		lineageTag: 0590e1a8-ce2f-5202-8e5a-9e60aa863e8e
+
+	measure 'Phí VC / giá trị PO' = DIVIDE([Phí vận chuyển], [Giá trị PO])
+		formatString: 0.00%
+		displayFolder: 5 Đơn mua
+		lineageTag: 15091722-487f-516c-85f6-9cbac274e6fe
+
+	measure 'Lead time TB' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), AVERAGE('Đơn mua'[Lead (ngày)]))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: 0dba366c-a7c4-58f4-9726-0f5f837d399c
+
+	measure 'Lead time P50' = IF([Số PO] > 0, PERCENTILEX.INC('Đơn mua', 'Đơn mua'[Lead (ngày)], 0.5))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: de147676-3217-5bb3-bd30-0ee538569afe
+
+	measure 'Lead time P90' = IF([Số PO] > 0, PERCENTILEX.INC('Đơn mua', 'Đơn mua'[Lead (ngày)], 0.9))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: 504c5115-8dd6-59d6-9331-4785f43fc4f5
+
+	measure 'Đặt → lô đầu TB' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), AVERAGE('Đơn mua'[Đặt → lô đầu (ngày)]))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: 18aab055-c91d-5256-8f60-07705f3d1723
+
+	measure 'Lô đầu → nhận đủ TB' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), AVERAGE('Đơn mua'[Lô đầu → nhận đủ (ngày)]))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: 19a03400-0815-564e-a341-2e9e9136d880
+
+	measure 'Nhận đủ → hóa đơn TB' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), AVERAGE('Đơn mua'[Nhận đủ → hóa đơn (ngày)]))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: 8b0fb3fd-41f4-59fe-9db4-0a2749cb88a0
+
+	measure 'Hóa đơn → thanh toán TB' = IF(NOT(ISCROSSFILTERED('Sản phẩm') || ISCROSSFILTERED('Cửa hàng')), AVERAGE('Đơn mua'[Hóa đơn → thanh toán (ngày)]))
+		formatString: 0.0
+		displayFolder: 5 Đơn mua
+		lineageTag: a68c1ce2-461a-5d1c-957a-6ffc8943742f
+
+	measure '% PO giao nhiều đợt' = DIVIDE(CALCULATE([Số PO], 'Đơn mua'[Giao hàng] = "Nhiều đợt"), [Số PO])
+		formatString: 0.0%
+		displayFolder: 5 Đơn mua
+		lineageTag: b7d3d0a7-021f-5663-8d40-d91063475ae8
+
+	measure '% hóa đơn ghép lại' = DIVIDE(CALCULATE([Số PO], 'Đơn mua'[Hóa đơn] = "Ghép lại"), [Số PO])
+		formatString: 0.0%
+		displayFolder: 5 Đơn mua
+		lineageTag: fe0dc946-c1a1-5822-8290-3b309846ef14
+
+	measure 'Số PO theo ngày đặt' = [Số PO]
+		formatString: #,0
+		displayFolder: 6 Role-playing date
+		lineageTag: cbd4a97d-5335-5116-808a-37550b44f139
+
+	measure 'Số PO theo ngày nhận đủ' = CALCULATE([Số PO], USERELATIONSHIP('Đơn mua'[Ngày nhận đủ], 'Lịch'[Ngày]))
+		formatString: #,0
+		displayFolder: 6 Role-playing date
+		lineageTag: 9d7b9f87-092c-5ba9-abee-d7ee98542c6b
+
+	measure 'Số PO theo ngày hóa đơn' = CALCULATE([Số PO], USERELATIONSHIP('Đơn mua'[Ngày hóa đơn], 'Lịch'[Ngày]))
+		formatString: #,0
+		displayFolder: 6 Role-playing date
+		lineageTag: 3799356c-b342-573b-a475-914ce6f82afb
+
+	measure 'Số PO theo ngày thanh toán' = CALCULATE([Số PO], USERELATIONSHIP('Đơn mua'[Ngày thanh toán], 'Lịch'[Ngày]))
+		formatString: #,0
+		displayFolder: 6 Role-playing date
+		lineageTag: 80dd5253-3135-5376-95e8-ba5fe79d8fb0
+
+	measure 'Số kiểm tra' = COUNTROWS('Kiểm tra nhất quán')
+		formatString: 0
+		displayFolder: 7 Chất lượng dữ liệu
+		lineageTag: f3b6eda3-7100-5c67-8df7-db3f5e0a02a1
+
+	measure 'Khóa quý neo' = MAXX(FILTER(VALUES('Lịch'[Khóa quý]), NOT ISBLANK([Doanh thu])), 'Lịch'[Khóa quý])
+		formatString: 0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 83dfbfdd-b84f-538e-b69c-8d943a1392f6
+
+	measure 'Doanh thu quý neo' = VAR k = [Khóa quý neo] RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: cbf60d17-5009-5c56-860a-c8893e8f212b
+
+	measure 'Doanh thu quý trước' = VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) RETURN IF(NOT ISBLANK(k), CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 28afb16a-20d3-577a-8286-7aa7ebc1defe
+
+	measure 'Tăng trưởng QoQ' = DIVIDE([Doanh thu quý neo] - [Doanh thu quý trước], [Doanh thu quý trước])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 00f03fe8-a868-5a8d-8034-e760acdb9ea0
+
+	measure 'Doanh thu tháng trước' = CALCULATE([Doanh thu], DATEADD('Lịch'[Ngày], -1, MONTH))
+		formatString: #,0
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 02030635-13a0-56ca-925c-8adf8c648c8a
+
+	measure 'Tăng trưởng MoM' = DIVIDE([Doanh thu] - [Doanh thu tháng trước], [Doanh thu tháng trước])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 81ac14bc-117d-5118-bc8d-713c435191e5
+
+	measure 'Δ Biên so quý trước' = VAR k = [Khóa quý neo] VAR kp = IF(MOD(k, 10) = 1, k - 7, k - 1) VAR a = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = k) VAR b = CALCULATE([Biên bán – mua], REMOVEFILTERS('Lịch'), 'Lịch'[Khóa quý] = kp) RETURN IF(NOT ISBLANK(k) && NOT ISBLANK(b), a - b)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8 Tăng trưởng
+		lineageTag: 72e33eab-204c-520c-b252-f2f1d706c1f4
+
+	measure 'Mức biên' = SWITCH(TRUE(), ISBLANK([Biên bán – mua]), BLANK(), [Biên bán – mua] < 0.20, 2, [Biên bán – mua] < 0.25, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: df33c835-4d76-5560-adc7-a08144e1be38
+
+	measure 'Mức tồn' = SWITCH(TRUE(), ISBLANK([Số ngày cung ứng]), BLANK(), [Số ngày cung ứng] > 100, 2, [Số ngày cung ứng] > 75, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: b52ca01f-61ba-5875-8364-dd398c468925
+
+	measure 'Mức giao hàng' = SWITCH(TRUE(), ISBLANK([Lead time P90]), BLANK(), [Lead time P90] >= 16, 2, [Lead time P90] > 14, 1, 0)
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: 583bba43-97e6-5799-933a-518092e918d6
+
+	measure 'Mức cảnh báo NCC' = MAX(MAX([Mức biên], [Mức tồn]), [Mức giao hàng])
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: 2334355c-fc9f-51a3-bb8e-214c48167d63
+
+	measure 'Số NCC cảnh báo' = COUNTROWS(FILTER(CALCULATETABLE(VALUES('Nhà cung cấp'[Nhà cung cấp]), KEEPFILTERS(LEFT('Nhà cung cấp'[Nhóm NCC], 1) IN {"A", "B"})), [Mức cảnh báo NCC] = 2)) + 0
+		formatString: 0
+		displayFolder: 9 Cảnh báo
+		lineageTag: df10145b-3559-50b2-a65c-8c8903e451fe
+
+	measure 'Màu biên' = SWITCH([Mức biên], 2, "#DC3C3D", 1, "#B77D00", 0, "#0A8A1E")
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 31f3c654-3af2-5ae0-aa46-9c6adff963ce
+
+	measure 'Màu cảnh báo' = SWITCH([Mức cảnh báo NCC], 2, "#DC3C3D", 1, "#FBB315", 0, "#0AAC23")
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 09af89f6-256c-554b-af42-e74b1b7f174f
+
+	measure 'Nhãn tăng trưởng' = VAR g = [Tăng trưởng QoQ] RETURN IF(ISBLANK(g), BLANK(), IF(g >= 0, "▲ ", "▼ ") & FORMAT(ABS(g), "0.0%"))
+		formatString: General
+		displayFolder: 10 Định dạng có điều kiện
+		lineageTag: 7637c1d3-8545-5ef0-9217-a76d789d84bc
+
+	column 'Cột ẩn'
+		dataType: string
+		isHidden
+		lineageTag: 9a886bbe-fa36-5e1e-90f1-f1a347f32353
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Chỉ số' = calculated
+		mode: import
+		source = {""}
+

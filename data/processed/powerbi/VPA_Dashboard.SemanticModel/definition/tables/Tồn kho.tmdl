@@ -1,0 +1,71 @@
+table 'Tồn kho'
+	lineageTag: c5b80768-6440-5104-846e-d5162c841388
+
+	column 'Mã ảnh'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b930d172-941a-5b2f-a035-da87a2cf609a
+		summarizeBy: none
+		sourceColumn: Mã ảnh
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã cửa hàng'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1790c7e5-c793-57a0-9ea7-ae2f53327b41
+		summarizeBy: none
+		sourceColumn: Mã cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã SP'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5906218d-dee7-58be-ba52-695f7fa51d53
+		summarizeBy: none
+		sourceColumn: Mã SP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mã NCC'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 238b40a9-d571-575b-a4b9-d40ef0f0287b
+		summarizeBy: none
+		sourceColumn: Mã NCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tồn (chai)'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ee113fe8-505a-538a-9a39-923318c986b8
+		summarizeBy: none
+		sourceColumn: Tồn (chai)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Giá trị tồn (USD)'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 5cffc885-2f50-5aa4-8e98-0e87ac0371ec
+		summarizeBy: none
+		sourceColumn: Giá trị tồn (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tồn kho' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_ton_kho.parquet"))
+				in
+				    Source
+

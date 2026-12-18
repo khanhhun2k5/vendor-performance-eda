@@ -1,0 +1,23 @@
+Số dòng: Lịch 456, Nhà cung cấp 133, Cửa hàng 80, Sản phẩm 12,261, Bán hàng 2,117,636, Nhận hàng 1,177,294, Tồn kho 431,018, Ảnh tồn 2, Đơn mua 5,543, Kiểm tra nhất quán 39, Ma trận bus 4, Bước cân đối tồn 4 · doanh thu 452,062,952.02 USD
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+  File "/Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/outputs/dashboard/powerbi/build_powerbi.py", line 753, in main
+    build_report(build_pages())
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/outputs/dashboard/powerbi/build_powerbi.py", line 703, in build_report
+    light, dark = themes()
+                  ~~~~~~^^
+  File "/Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/outputs/dashboard/powerbi/build_powerbi.py", line 689, in themes
+    light = json.loads((OUT.parent / "vpa_powerbi_theme.json").read_text(encoding="utf-8"))
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/data/processed/vpa_powerbi_theme.json'
+Đã sinh /Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/data/processed/powerbi/VPA_Dashboard.pbip

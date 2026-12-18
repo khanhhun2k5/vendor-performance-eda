@@ -1,0 +1,100 @@
+table 'Ma trận bus'
+	lineageTag: 380bd82f-3e4e-5be4-938b-a7516f4c59c5
+
+	column Fact
+		dataType: string
+		lineageTag: b04d5e8a-55ef-50db-9296-0b2adb527160
+		summarizeBy: none
+		sourceColumn: Fact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loại fact (Kimball)'
+		dataType: string
+		lineageTag: 6b7dfdab-7248-5e73-89e9-a5fec9054357
+		summarizeBy: none
+		sourceColumn: Loại fact (Kimball)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grain
+		dataType: string
+		lineageTag: 296d4815-a7c5-5300-84d0-d82aa3e56db7
+		summarizeBy: none
+		sourceColumn: Grain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Số dòng'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f308dd28-7539-592a-956c-f4a7b545d8c8
+		summarizeBy: none
+		sourceColumn: Số dòng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lịch'
+		dataType: string
+		lineageTag: b1059301-fef1-5574-8b00-5ecdc83b2b0d
+		summarizeBy: none
+		sourceColumn: Lịch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cửa hàng'
+		dataType: string
+		lineageTag: 51e3c7cf-f877-5957-8fa2-d0a6cc6bf57b
+		summarizeBy: none
+		sourceColumn: Cửa hàng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nhà cung cấp'
+		dataType: string
+		lineageTag: d1aa9d17-b8e9-5181-9f09-e3c135ce878e
+		summarizeBy: none
+		sourceColumn: Nhà cung cấp
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sản phẩm'
+		dataType: string
+		lineageTag: 656d2b53-d9c1-5b67-9a40-e6131398883b
+		summarizeBy: none
+		sourceColumn: Sản phẩm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ảnh tồn'
+		dataType: string
+		lineageTag: 49495fe4-884a-5660-ae5a-0a1b1d36a0b4
+		summarizeBy: none
+		sourceColumn: Ảnh tồn
+
+		annotation SummarizationSetBy = Automatic
+
+	column '4 mốc ngày PO'
+		dataType: string
+		lineageTag: da2d9887-e5d3-5bad-b75e-cc23e4db101a
+		summarizeBy: none
+		sourceColumn: 4 mốc ngày PO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Đặc điểm PO (junk)'
+		dataType: string
+		lineageTag: 703a1eca-6e3c-5dfd-8cb6-bb7c46ec52d8
+		summarizeBy: none
+		sourceColumn: Đặc điểm PO (junk)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ma trận bus' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\bus_matrix.parquet"))
+				in
+				    Source
+

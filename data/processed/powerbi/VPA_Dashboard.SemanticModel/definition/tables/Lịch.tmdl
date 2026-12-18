@@ -1,0 +1,90 @@
+table 'Lịch'
+	dataCategory: Time
+	lineageTag: 9692e853-363f-54ad-93d4-e70494fb28dc
+
+	column 'Ngày'
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 10b57185-e0fa-5c6a-9f48-dd92a81cf72a
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Năm'
+		dataType: int64
+		formatString: 0
+		lineageTag: d260d279-de4d-5791-8471-ef3aee626ec2
+		summarizeBy: none
+		sourceColumn: Năm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Số tháng'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: edee690c-5f10-5ec0-8502-67caaa515cbe
+		summarizeBy: none
+		sourceColumn: Số tháng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Khóa tháng'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4965c54-73f6-5182-8a9d-f29842d754d9
+		summarizeBy: none
+		sourceColumn: Khóa tháng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tháng'
+		dataType: string
+		lineageTag: 5cd0d1a9-f25e-509a-9035-289df19baa9e
+		summarizeBy: none
+		sourceColumn: Tháng
+		sortByColumn: 'Khóa tháng'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Khóa quý'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51035a58-5378-5d79-9e0b-5310b34260d3
+		summarizeBy: none
+		sourceColumn: Khóa quý
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quý'
+		dataType: string
+		lineageTag: 6048683e-d93c-5c29-aa81-ff09d944a2f0
+		summarizeBy: none
+		sourceColumn: Quý
+		sortByColumn: 'Khóa quý'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Quý › Tháng'
+		lineageTag: 672a5adc-8aee-5217-90b4-9fe4bb65a39b
+
+		level 'Quý'
+			lineageTag: 8068ac97-a93c-5e6d-b899-c64609069bb8
+			column: 'Quý'
+
+		level 'Tháng'
+			lineageTag: e97af948-0791-5d49-a18a-1006fa6c1bfb
+			column: 'Tháng'
+
+	partition 'Lịch' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_lich.parquet"))
+				in
+				    Source
+

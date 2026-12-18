@@ -1,0 +1,58 @@
+table 'Nhà cung cấp'
+	lineageTag: 84369a72-8a14-501c-83ea-e122bada4d77
+
+	column 'Mã NCC'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0444f66a-fefe-5970-90d1-0161e7146dc4
+		summarizeBy: none
+		sourceColumn: Mã NCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nhà cung cấp'
+		dataType: string
+		lineageTag: fec93312-6a94-5513-94eb-51df54c67b2e
+		summarizeBy: none
+		sourceColumn: Nhà cung cấp
+		sortByColumn: 'Hạng doanh thu'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nhóm NCC'
+		dataType: string
+		lineageTag: a66ac257-c007-584c-b6b5-acb2eda55d2b
+		summarizeBy: none
+		sourceColumn: Nhóm NCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hạng doanh thu'
+		dataType: int64
+		formatString: 0
+		lineageTag: 986d6ff7-7063-563d-a735-e4c74e689f3b
+		summarizeBy: none
+		sourceColumn: Hạng doanh thu
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Nhóm NCC › NCC'
+		lineageTag: 513ffc11-9980-5410-9a3a-95b2cce07c2d
+
+		level 'Nhóm NCC'
+			lineageTag: 152978fd-4e54-5766-b80a-1cc642bec789
+			column: 'Nhóm NCC'
+
+		level 'Nhà cung cấp'
+			lineageTag: fd06c31d-c517-5fb9-916d-3e4cdd2aed3d
+			column: 'Nhà cung cấp'
+
+	partition 'Nhà cung cấp' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_ncc.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,51 @@
+table 'Vai trò ngày PO'
+	lineageTag: 1c97f6c2-2ce5-5c96-a499-ed34092d7bc4
+
+	column 'Vai trò ngày PO'
+		dataType: string
+		lineageTag: 669b2d1b-1d91-5bc1-84d2-b562995480ef
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Vai trò ngày PO Thứ tự'
+
+		relatedColumnDetails
+			groupByColumn: 'Vai trò ngày PO Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vai trò ngày PO Fields'
+		dataType: string
+		isHidden
+		lineageTag: a9e92db6-8c31-57dd-a1dc-ebddcd7580e1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Vai trò ngày PO Thứ tự'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vai trò ngày PO Thứ tự'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c665f93d-2196-5138-aa8d-5b43fa084b24
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Vai trò ngày PO' = calculated
+		mode: import
+		source =
+				{
+				    ("Ngày đặt", NAMEOF('Chỉ số'[Số PO theo ngày đặt]), 0),
+				    ("Ngày nhận đủ", NAMEOF('Chỉ số'[Số PO theo ngày nhận đủ]), 1),
+				    ("Ngày hóa đơn", NAMEOF('Chỉ số'[Số PO theo ngày hóa đơn]), 2),
+				    ("Ngày thanh toán", NAMEOF('Chỉ số'[Số PO theo ngày thanh toán]), 3)
+				}
+

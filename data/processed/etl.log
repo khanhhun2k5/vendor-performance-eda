@@ -1,0 +1,23 @@
+  nạp begin_inventory.csv               206,529 dòng     0.5 s
+  nạp end_inventory.csv                 224,489 dòng     0.6 s
+  nạp purchase_prices.csv                12,261 dòng     0.0 s
+  nạp purchases.csv                   2,372,474 dòng    12.3 s
+  nạp sales.csv                      12,825,363 dòng    61.7 s
+  nạp vendor_invoice.csv                  5,543 dòng     0.0 s
+  nạp vendor_sales_summary.csv           10,692 dòng     0.1 s
+Xong staging.db (2177 MB) trong 75 s
+  01_dimensions.sql               0.2 s
+  02_sales_marts.sql             45.8 s
+  03_purchase_marts.sql          10.0 s
+  04_inventory_marts.sql          0.7 s
+  05_vendor_marts.sql             0.1 s
+  06_quality_checks.sql           0.0 s
+  07_validation.sql               0.0 s
+  08_consistency_checks.sql      55.4 s
+  profile begin_inventory             206,529 dòng     1.1 s
+  profile end_inventory               224,489 dòng     1.4 s
+  profile purchase_prices              12,261 dòng     0.1 s
+  profile purchases                 2,372,474 dòng    23.6 s
+  profile sales                    12,825,363 dòng   105.8 s
+  profile vendor_invoice                5,543 dòng     0.0 s
+Xong: /Users/nguyenduchung/Documents/Study/2026.1/Kho dữ liệu/BTL/vendor-performance-eda/data/processed/analytics.db (88.6 MB) trong 245 s
