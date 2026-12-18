@@ -2,7 +2,15 @@
 
 # Đặc tả trích xuất, biến đổi và nạp dữ liệu
 
-![Luồng dữ liệu](../assets/pipeline.svg)
+[Minh chứng trước ETL](Before_Img/Minh_chung.html) · [Minh chứng sau ETL](After_Img/Minh_chung.html) · [Tạo lại báo cáo sau khi chạy SQLite](After_Img/tao_minh_chung.py)
+
+[Thực hành SQLite từng bước DQ01–DQ08](Thuc_hanh_SQLite.md)
+
+[Hướng dẫn triển khai từng bước và công cụ](Thuc_hien_ETL.md) · [SQL đối soát nguồn](doi_soat_nguon.sql)
+
+![Sáu bước ETL](Tong_quan/Quy_trinh_ETL.png)
+
+[Kiến trúc năm tầng](Tong_quan/Kien_truc_ETL.png) · [Tổng quan và kiểm tra DQ01–DQ08](Tong_quan/README.md) · [PDF](Tong_quan/Quy_trinh_ETL.pdf) · [SVG](Tong_quan/Quy_trinh_ETL.svg) · [Sơ đồ kiến trúc](../assets/pipeline.svg)
 
 Thiết kế theo trang 4 của [bộ tiêu chí](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx). Đây là trình tự dự kiến, chưa có tác vụ ETL chạy sản xuất.
 

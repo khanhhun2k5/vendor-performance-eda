@@ -1,0 +1,8 @@
+tep_csv,tep_sqlite,so_dong,so_cot_csv,dung_luong_byte,nap_utc,sha256,kiem_tra
+purchase_prices.csv,purchase_prices.db,12261,9,1150976,2026-12-18 04:04:49,15abfc6d80320b3a002da611a3fad7d44fffda50598a60268799a47cb4d7d0d6,DAT
+vendor_invoice.csv,vendor_invoice.db,5543,10,565248,2026-12-18 04:04:49,82aa656f87270a9902e64529a19e8c90664ffc2d260053751602ddcbab734caa,DAT
+vendor_sales_summary.csv,vendor_sales_summary.db,10692,18,2293760,2026-12-18 04:04:49,af16e8ff6a4914e9f618f65f6d1b2485e9b886fcd1d1bed63469a2fdb8502906,DAT
+begin_inventory.csv,begin_inventory.db,206529,9,19247104,2026-12-18 04:04:50,4491c859b1e5f23bc8cd976a9a4b00f7f844de8ac222a662174814d728b7a67f,DAT
+end_inventory.csv,end_inventory.db,224489,9,20942848,2026-12-18 04:04:50,28c842e5b7a89b2d5a853a7f35a659ff01867913f159035ff7982ed6eedd383d,DAT
+purchases.csv,purchases.db,2372474,16,391622656,2026-12-18 04:05:00,d5be47b59eaaa577a64d5fb7f848c333ecf27f13cffe16c1244bc8c731345145,DAT
+sales.csv,sales.db,12825363,14,1743572992,2026-12-18 04:05:46,bff8a8d22fa322463c7fca9ec5fde1bc976f17a936e12d9a629cbb80909b5808,DAT

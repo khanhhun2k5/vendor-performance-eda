@@ -1,0 +1,323 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh chứng sau ETL · DQ01–DQ08</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#183246;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:32px auto}header,section{border-radius:16px;padding:clamp(16px,3vw,32px)}
+header{background:#103247;color:white}h1,h2,h3{line-height:1.25;margin:10px 0}h1{font-size:clamp(26px,4vw,38px)}
+h2{font-size:23px}header p{color:#d6e6ed;max-width:800px}p{margin:10px 0}
+.stats{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid #527082;padding-top:16px;margin-top:22px}
+.stats div{flex:1;min-width:160px;font-size:14px}strong{display:block;font-size:24px;color:#8eead8}
+nav,.line,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+nav{margin:20px 0}a,b{color:#006b68;font-weight:650}nav a{text-decoration:none;background:white;padding:6px 10px;border-radius:6px}
+a:hover{text-decoration:underline}section{background:white;margin:16px 0;border:1px solid #dbe6ea;scroll-margin:12px}
+.line{font-size:14px}.line b{margin-right:auto;letter-spacing:.05em}.warn{color:#934900;background:#fff0d1;padding:3px 10px;border-radius:5px}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+td,th{padding:9px 12px;border-bottom:1px solid #dfebef;text-align:left;white-space:nowrap}th{background:#edf4f7;color:#405969;font-size:14px}
+td.hit{background:#e3f7f1;color:#005e55;font-weight:650}td.empty{color:#94521f;background:#fff6e5}
+small,footer{color:#526978;font-size:14px}summary{cursor:pointer;color:#006b68}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f8;padding:12px}
+footer{margin:12px 0}section:target{border-color:#007d74}
+@media print{body{background:white;font-size:10pt}main{width:100%;margin:0}header,section{padding:12px;break-inside:avoid}
+header,header p,strong{color:#103247;background:white}nav,details,.line a,footer{display:none}td,th{padding:4px;white-space:normal;font-size:9pt}.wrap{overflow:visible}}
+</style></head><body><main id="top"><header>QUẢN TRỊ TỒN KHO　 /　 2024
+<h1>Minh chứng dữ liệu sau ETL</h1>
+<p>Kết quả làm sạch và đối soát trong SQLite. Mỗi mục dẫn về mẫu CSV trước xử lý và câu lệnh SQL tương ứng. Phạm vi kết thúc ở staging.db, trước khi nạp kho dữ liệu.</p>
+<div class="stats"><div><strong>18/18</strong>Phép kiểm đạt</div>
+<div><strong>4.404</strong>Đơn ghép thành công</div>
+<div><strong>1.139</strong>Hóa đơn chờ xác minh</div>
+<div><strong>4.885.776</strong>Đơn vị tồn cuối kỳ</div></div></header>
+<nav><a href="#DQ01">DQ01</a><a href="#DQ02a">DQ02a</a><a href="#DQ02b">DQ02b</a><a href="#DQ03">DQ03</a><a href="#DQ04">DQ04</a><a href="#DQ05a">DQ05a</a><a href="#DQ05b">DQ05b</a><a href="#DQ06">DQ06</a><a href="#DQ07">DQ07</a><a href="#DQ08">DQ08</a><a href="#test">Kiểm thử</a></nav>
+<small>∅ là giá trị trống hoặc NULL. Số dòng CSV tính cả dòng tiêu đề. Các cột tiền hiển thị bằng USD trừ khi ghi cent. NCC là nhà cung cấp.</small>
+<section id="DQ01"><div class="line"><b>DQ01</b>
+<a href="../Before_Img/Minh_chung.html#DQ01">Xem trước ETL</a><a href="../../../sql/sqlite_dq/01.sql">SQL 01</a></div><h2>Bổ sung thành phố cho cửa hàng 46</h2><p>Giữ InventoryId gốc và dùng Store, Brand để đối chiếu hai kỳ. City được bổ sung từ tên duy nhất quan sát được, với giả định cửa hàng giữ nguyên địa điểm.</p>
+<div class="wrap"><table><thead><tr><th>Kỳ</th><th>InventoryId</th><th>City gốc</th><th>City sau xử lý</th><th>Đã bổ sung</th><th>Tồn</th></tr></thead><tbody>
+<tr>
+<td class="">DAU</td>
+<td class="">46_TYWARDREATH_58</td>
+<td class="">TYWARDREATH</td>
+<td class="hit">TYWARDREATH</td>
+<td class="hit">0</td>
+<td class="">8</td>
+</tr>
+<tr>
+<td class="">CUOI</td>
+<td class="">46__58</td>
+<td class="empty">∅</td>
+<td class="hit">TYWARDREATH</td>
+<td class="hit">1</td>
+<td class="">0</td>
+</tr>
+<tr>
+<td class="">DAU</td>
+<td class="">46_TYWARDREATH_62</td>
+<td class="">TYWARDREATH</td>
+<td class="hit">TYWARDREATH</td>
+<td class="hit">0</td>
+<td class="">2</td>
+</tr>
+<tr>
+<td class="">CUOI</td>
+<td class="">46__62</td>
+<td class="empty">∅</td>
+<td class="hit">TYWARDREATH</td>
+<td class="hit">1</td>
+<td class="">0</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT moc,InventoryId,city_goc,city_sach,da_bo_sung,so_du
+FROM ton_sach WHERE Store=&#x27;46&#x27; AND Brand IN (&#x27;58&#x27;,&#x27;62&#x27;)
+ORDER BY Brand,ngay;</pre></details>
+<div class="wrap"><table><thead><tr><th>Dòng bổ sung</th><th>Cặp khớp theo Store, Brand</th><th>Cặp đổi InventoryId</th></tr></thead><tbody>
+<tr>
+<td class="hit">1.284</td>
+<td class="">176.183</td>
+<td class="hit">1.207</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT (SELECT count(*) FROM ton_sach WHERE da_bo_sung),count(*),sum(b.InventoryId&lt;&gt;e.InventoryId)
+FROM begin_inventory b JOIN end_inventory e USING(Store,Brand);</pre></details>
+<footer>Nguồn · ton_sach, begin_inventory, end_inventory <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ02a"><div class="line"><b>DQ02a</b>
+<a href="../Before_Img/Minh_chung.html#DQ02a">Xem trước ETL</a><a href="../../../sql/sqlite_dq/02.sql">SQL 02</a></div><h2>Giữ hóa đơn có ô Approval trống</h2><p>Cờ 0 cho biết ô tên người duyệt trống. Cờ 1 cho biết có tên. Cả hai nhóm đều được giữ để tính công nợ.</p>
+<div class="wrap"><table><thead><tr><th>PO</th><th>Giá trị USD</th><th>Có tên duyệt</th><th>Số hóa đơn cùng nhóm</th></tr></thead><tbody>
+<tr>
+<td class="">8124</td>
+<td class="">214,26</td>
+<td class="hit">0</td>
+<td class="hit">5.169</td>
+</tr>
+<tr>
+<td class="">8288</td>
+<td class="">396.606,13</td>
+<td class="hit">1</td>
+<td class="hit">374</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>WITH x AS (SELECT *,count(*) OVER (PARTITION BY co_ten_duyet) n FROM hoa_don)
+SELECT PONumber,tien,co_ten_duyet,n FROM x WHERE PONumber IN (&#x27;8124&#x27;,&#x27;8288&#x27;) ORDER BY 1;</pre></details>
+<footer>Nguồn · hoa_don <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ02b"><div class="line"><b>DQ02b</b>
+<span class="warn">Chờ xác minh</span>
+<a href="../Before_Img/Minh_chung.html#DQ02b">Xem trước ETL</a><a href="../../../sql/sqlite_dq/02.sql">SQL 02</a></div><h2>Giữ riêng giá mua của Brand 4202</h2><p>Giá bán gốc bằng 0 được chuyển thành NULL ở view. Chưa có dữ liệu để bổ sung tên, quy cách, dung tích và giá bán.</p>
+<div class="wrap"><table><thead><tr><th>Brand</th><th>Tên</th><th>Quy cách</th><th>Dung tích</th><th>Giá bán gốc</th><th>Giá bán sau</th><th>Giá mua USD</th><th>Cờ xác minh</th></tr></thead><tbody>
+<tr>
+<td class="">4202</td>
+<td class="empty">∅</td>
+<td class="empty">∅</td>
+<td class="empty">∅</td>
+<td class="">0</td>
+<td class="empty">∅</td>
+<td class="hit">11,19</td>
+<td class="hit">1</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT Brand,ten,quy_cach,dung_tich,Price,gia_ban,replace(gia_mua,&#x27;.&#x27;,&#x27;,&#x27;),can_xac_minh
+FROM san_pham JOIN purchase_prices USING(Brand) WHERE Brand=&#x27;4202&#x27;;</pre></details>
+<footer>Nguồn · san_pham, purchase_prices <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ03"><div class="line"><b>DQ03</b>
+<span class="warn">Còn đơn chờ xác minh</span>
+<a href="../Before_Img/Minh_chung.html#DQ03">Xem trước ETL</a><a href="../../../sql/sqlite_dq/03.sql">SQL 03</a></div><h2>Đối soát đơn nhập và hóa đơn</h2><p>Chỉ ghép khi cùng NCC, lượng, tiền và ngày đặt. Ưu tiên trùng mã PO, sau đó ghép ứng viên duy nhất hai chiều. Cước chưa ghép vẫn nằm trong tổng hóa đơn.</p>
+<div class="wrap"><table><thead><tr><th>Trạng thái</th><th>Số hóa đơn</th><th>Cước USD</th></tr></thead><tbody>
+<tr>
+<td class="">TRUC_TIEP</td>
+<td class="hit">4.207</td>
+<td class="">1.189.000,26</td>
+</tr>
+<tr>
+<td class="">CHO_XAC_MINH</td>
+<td class="hit">1.139</td>
+<td class="">390.104,90</td>
+</tr>
+<tr>
+<td class="">BO_SUNG</td>
+<td class="hit">197</td>
+<td class="">61.369,53</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT trang_thai,count(*),sum(cuoc) FROM ap GROUP BY trang_thai ORDER BY count(*) DESC;</pre></details>
+<p>PO nhập 12311 và hóa đơn 12342 cùng NCC 60, khớp lượng và tiền nhưng lệch ngày đặt hai ngày.</p>
+<div class="wrap"><table><thead><tr><th>PO nhập</th><th>PO hóa đơn</th><th>Ngày đặt bên nhập</th><th>Ngày đặt bên AP</th><th>Trạng thái</th></tr></thead><tbody>
+<tr>
+<td class="">12311</td>
+<td class="">12342</td>
+<td class="hit">2024-09-25</td>
+<td class="hit">2024-09-27</td>
+<td class="">CHO_XAC_MINH</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT u.po,u.hd,u.ngay_dat,u.ngay_ap,a.trang_thai
+FROM ung_vien u JOIN ap a ON a.PONumber=u.hd WHERE u.po=&#x27;12311&#x27;;</pre></details>
+<footer>Nguồn · ap, ung_vien <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ04"><div class="line"><b>DQ04</b>
+<a href="../Before_Img/Minh_chung.html#DQ04">Xem trước ETL</a><a href="../../../sql/sqlite_dq/04.sql">SQL 04</a></div><h2>Giữ nhà cung cấp thực tế trên dòng giao dịch</h2><p>Tra sản phẩm bằng Brand. Hai dòng dưới đây giữ mã 10754 của giao dịch và ghi cờ lệch so với mã 9744 trong danh mục.</p>
+<div class="wrap"><table><thead><tr><th>Nguồn</th><th>Dòng CSV</th><th>Brand</th><th>NCC giao dịch</th><th>NCC danh mục</th><th>Cờ lệch</th></tr></thead><tbody>
+<tr>
+<td class="">Nhập</td>
+<td class="">1081684</td>
+<td class="">11089</td>
+<td class="hit">10754</td>
+<td class="">9744</td>
+<td class="hit">1</td>
+</tr>
+<tr>
+<td class="">Bán</td>
+<td class="">5817928</td>
+<td class="">11089</td>
+<td class="hit">10754</td>
+<td class="">9744</td>
+<td class="hit">1</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT &#x27;Nhập&#x27;,row_no+1,Brand,VendorNumber,ncc_danh_muc,lech_ncc FROM nhap_sach WHERE row_no=1081683
+UNION ALL
+SELECT &#x27;Bán&#x27;,row_no+1,Brand,VendorNumber,ncc_danh_muc,lech_ncc FROM ban_sach WHERE row_no=5817927;</pre></details>
+<div class="wrap"><table><thead><tr><th>Nguồn</th><th>Dòng sau nối</th><th>Khác NCC</th><th>Thiếu mã danh mục</th></tr></thead><tbody>
+<tr>
+<td class="">Bán</td>
+<td class="">12.825.363</td>
+<td class="hit">39.933</td>
+<td class="">0</td>
+</tr>
+<tr>
+<td class="">Nhập</td>
+<td class="">2.372.474</td>
+<td class="hit">5.880</td>
+<td class="">0</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT CASE nguon WHEN &#x27;ban&#x27; THEN &#x27;Bán&#x27; ELSE &#x27;Nhập&#x27; END,dong,lech,thieu FROM kq04;</pre></details>
+<footer>Nguồn · nhap_sach, ban_sach, kq04 <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ05a"><div class="line"><b>DQ05a</b>
+<span class="warn">Chờ xác nhận tên</span>
+<a href="../Before_Img/Minh_chung.html#DQ05a">Xem trước ETL</a><a href="../../../sql/sqlite_dq/05.sql">SQL 05</a></div><h2>Gom biến thể tên theo mã NCC</h2><p>Mỗi mã có một dòng trong danh mục hợp nhất. Tạm hiển thị theo mã và giữ các tên gốc để kiểm tra.</p>
+<div class="wrap"><table><thead><tr><th>Mã</th><th>Tên quan sát</th><th>Hiển thị sau xử lý</th></tr></thead><tbody>
+<tr>
+<td class="">1587</td>
+<td class="">VINEYARD BRANDS INC</td>
+<td class="hit">NCC 1587</td>
+</tr>
+<tr>
+<td class="">1587</td>
+<td class="">VINEYARD BRANDS LLC</td>
+<td class="hit">NCC 1587</td>
+</tr>
+<tr>
+<td class="">2000</td>
+<td class="">SOUTHERN GLAZERS W&amp;S OF NE</td>
+<td class="hit">NCC 2000</td>
+</tr>
+<tr>
+<td class="">2000</td>
+<td class="">SOUTHERN WINE &amp; SPIRITS NE</td>
+<td class="hit">NCC 2000</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT ma,ten,hien_thi FROM ten_ncc JOIN ncc USING(ma) WHERE so_ten&gt;1 ORDER BY ma,ten;</pre></details>
+<footer>Nguồn · ten_ncc, ncc <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ05b"><div class="line"><b>DQ05b</b>
+<a href="../Before_Img/Minh_chung.html#DQ05b">Xem trước ETL</a><a href="../../../sql/sqlite_dq/05.sql">SQL 05</a></div><h2>Bổ sung nhà cung cấp 201359</h2><p>Hợp nhất mã từ danh mục, hóa đơn, giao dịch nhập và bán.</p>
+<div class="wrap"><table><thead><tr><th>Mã bổ sung</th><th>Tên hiển thị</th><th>Số NCC gốc</th><th>Số NCC hợp nhất</th></tr></thead><tbody>
+<tr>
+<td class="">201359</td>
+<td class="hit">FLAVOR ESSENCE INC</td>
+<td class="">131</td>
+<td class="hit">132</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT ma,hien_thi,(SELECT count(DISTINCT VendorNumber) FROM purchase_prices),
+(SELECT count(*) FROM ncc) FROM ncc WHERE ma=&#x27;201359&#x27;;</pre></details>
+<footer>Nguồn · ncc, purchase_prices <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ06"><div class="line"><b>DQ06</b>
+<a href="../Before_Img/Minh_chung.html#DQ06">Xem trước ETL</a><a href="../../../sql/sqlite_dq/06.sql">SQL 06</a></div><h2>Tách phạm vi so sánh vòng quay năm</h2><p>Giữ 80 cửa hàng trong tổng toàn chuỗi. Cờ 0 tách hai cửa hàng khỏi nhóm 78 cửa hàng dùng để so vòng quay. Các ngày dưới đây là ngày quan sát giao dịch.</p>
+<div class="wrap"><table><thead><tr><th>Cửa hàng</th><th>Bán đầu</th><th>Bán cuối</th><th>Lượng bán</th><th>So sánh năm</th></tr></thead><tbody>
+<tr>
+<td class="">46</td>
+<td class="">2024-01-01</td>
+<td class="">2024-07-28</td>
+<td class="">89.704</td>
+<td class="hit">0</td>
+</tr>
+<tr>
+<td class="">81</td>
+<td class="">2024-08-30</td>
+<td class="">2024-12-31</td>
+<td class="">73.129</td>
+<td class="hit">0</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT Store,ban_dau,ban_cuoi,luong_ban,so_sanh_nam FROM cua_hang WHERE so_sanh_nam=0 ORDER BY Store;</pre></details>
+<footer>Nguồn · cua_hang <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ07"><div class="line"><b>DQ07</b>
+<span class="warn">Chưa rõ nguyên nhân</span>
+<a href="../Before_Img/Minh_chung.html#DQ07">Xem trước ETL</a><a href="../../../sql/sqlite_dq/07.sql">SQL 07</a></div><h2>Bảo toàn lượng bán khi doanh thu bằng 0</h2><p>Giữ nguyên giao dịch và gắn cờ ban_0. Bảng dq07 dùng để tra cứu nguyên nhân.</p>
+<div class="wrap"><table><thead><tr><th>Dòng CSV</th><th>Store</th><th>Brand</th><th>Ngày</th><th>Lượng</th><th>USD</th><th>Cờ ban_0</th></tr></thead><tbody>
+<tr>
+<td class="">1572294</td>
+<td class="">66</td>
+<td class="">25340</td>
+<td class="">2024-02-12</td>
+<td class="hit">3</td>
+<td class="">0</td>
+<td class="hit">1</td>
+</tr>
+<tr>
+<td class="">1572295</td>
+<td class="">66</td>
+<td class="">25340</td>
+<td class="">2024-02-16</td>
+<td class="hit">1</td>
+<td class="">0</td>
+<td class="hit">1</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT row_no+1,Store,Brand,SalesDate,SalesQuantity,SalesDollars,ban_0
+FROM ban_sach WHERE row_no IN (1572293,1572294);</pre></details>
+<div class="wrap"><table><thead><tr><th>Số dòng gắn cờ</th><th>Sản lượng được giữ</th></tr></thead><tbody>
+<tr>
+<td class="">55</td>
+<td class="hit">123</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT count(*),sum(cast(SalesQuantity AS INTEGER)) FROM dq07;</pre></details>
+<footer>Nguồn · ban_sach, dq07 <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="DQ08"><div class="line"><b>DQ08</b>
+<a href="../Before_Img/Minh_chung.html#DQ08">Xem trước ETL</a><a href="../../../sql/sqlite_dq/08.sql">SQL 08</a></div><h2>Tính cước một lần trên mỗi hóa đơn</h2><p>Bảng tổng hợp cũ lặp toàn bộ cước NCC 1128 ở cả Brand 1233 và 1232. Sau xử lý, cước được cộng theo hóa đơn và tổng hợp theo NCC.</p>
+<div class="wrap"><table><thead><tr><th>NCC</th><th>Số hóa đơn</th><th>Cước USD</th></tr></thead><tbody>
+<tr>
+<td class="">1128</td>
+<td class="">55</td>
+<td class="hit">68.601,68</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>SELECT VendorNumber,so_hd,cuoc_cent FROM cuoc_ncc WHERE VendorNumber=&#x27;1128&#x27;;</pre></details>
+<div class="wrap"><table><thead><tr><th>Cước bảng cũ USD</th><th>Cước hóa đơn USD</th><th>Hệ số cộng lặp</th></tr></thead><tbody>
+<tr>
+<td class="">656.849.796,28</td>
+<td class="hit">1.640.474,69</td>
+<td class="">400,40 ×</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>WITH x AS (SELECT sum(cuoc_cent) goc FROM cuoc_ncc),
+y AS (SELECT sum(cast(round(FreightCost*100) AS INTEGER)) lap FROM vendor_sales_summary)
+SELECT lap,goc,replace(printf(&#x27;%.2f&#x27;,lap*1.0/goc),&#x27;.&#x27;,&#x27;,&#x27;)||&#x27; ×&#x27; FROM x,y;</pre></details>
+<footer>Nguồn · cuoc_ncc, vendor_sales_summary <a href="#top">↑ Đầu trang</a></footer></section>
+<section id="test"><b>NGHIỆM THU　 /　 18 PHÉP KIỂM</b><h2>Cân đối nhập, bán và tồn toàn chuỗi</h2>
+<div class="wrap"><table><thead><tr><th>Tồn đầu</th><th>Nhập</th><th>Bán</th><th>Tồn cuối tính được</th><th>Tồn cuối ghi nhận</th></tr></thead><tbody>
+<tr>
+<td class="">4.219.275</td>
+<td class="">33.584.377</td>
+<td class="">32.917.876</td>
+<td class="hit">4.885.776</td>
+<td class="hit">4.885.776</td>
+</tr>
+</tbody></table></div><details><summary>Xem truy vấn minh chứng</summary><pre>WITH t AS (SELECT sum(so_du) FILTER(WHERE moc=&#x27;DAU&#x27;) d,sum(so_du) FILTER(WHERE moc=&#x27;CUOI&#x27;) c FROM ton_sach),
+n AS (SELECT sum(sl) nhap FROM don), b AS (SELECT sum(luong_ban) ban FROM cua_hang)
+SELECT d,nhap,ban,d+nhap-ban,c FROM t,n,b;</pre></details>
+<p>Các phép kiểm đạt mốc 2024. Những trường hợp chờ xác minh ở trên vẫn được giữ trong dữ liệu.</p>
+<div class="wrap"><table><thead><tr><th>Phép kiểm trong test.sql</th><th>Thực tế</th><th>Mốc</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>DQ01 city</td><td>1.284</td><td>1.284</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ01 ma</td><td>4.785</td><td>4.785</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ02 approval</td><td>5.169</td><td>5.169</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ02 4202</td><td>1</td><td>1</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ03 truc tiep</td><td>4.207</td><td>4.207</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ03 bo sung</td><td>197</td><td>197</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ03 cho</td><td>1.139</td><td>1.139</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ03 cent</td><td>32.190.076.553</td><td>32.190.076.553</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ03 HD</td><td>32.190.076.553</td><td>32.190.076.553</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ04 lech</td><td>45.813</td><td>45.813</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ04 dong</td><td>15.197.837</td><td>15.197.837</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ05 NCC</td><td>132</td><td>132</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ06 CH</td><td>78</td><td>78</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ07 dong</td><td>55</td><td>55</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ07 luong</td><td>123</td><td>123</td><td class="hit">Đạt</td></tr>
+<tr><td>DQ08 cent</td><td>164.047.469</td><td>164.047.469</td><td class="hit">Đạt</td></tr>
+<tr><td>Ton cuoi</td><td>4.885.776</td><td>4.885.776</td><td class="hit">Đạt</td></tr>
+<tr><td>Can doi</td><td>4.885.776</td><td>4.885.776</td><td class="hit">Đạt</td></tr>
+</tbody></table></div>
+<footer><a href="../../../sql/sqlite_dq/test.sql">Mở test.sql</a> · Hai phép kiểm tiền DQ03 và cước DQ08 dùng cent. <a href="#top">↑ Đầu trang</a></footer></section>
+<footer>Bản tĩnh từ outputs/sqlite_dq/staging.db · <a href="tao_minh_chung.py">Mã tạo báo cáo</a></footer></main></body></html>

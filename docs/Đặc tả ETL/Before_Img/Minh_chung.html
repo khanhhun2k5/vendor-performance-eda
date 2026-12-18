@@ -1,0 +1,196 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minh chứng trước ETL</title><style>
+body{font:16px/1.5 system-ui;background:#edf2f6;color:#152f46;margin:3% auto;width:min(1100px,94%)}section{background:white;border-radius:14px;padding:26px;margin:24px 0;break-inside:avoid}h2{margin:5px 0 12px;line-height:1.3}b,a{color:#016e70}a{padding-right:15px}table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px;border-bottom:1px solid #dae6ee;white-space:nowrap}th{color:#456076;background:#f2f6fa;font-size:14px}td.hot{background:#fff1cf;color:#873e00;font-weight:650}div{overflow:auto}small{color:#476679}p{margin:6px 0 12px}</style><h1>Minh chứng dữ liệu trước ETL</h1><p>Trích cột từ CSV gốc. Dòng 1 là tiêu đề. Ký hiệu ∅ biểu thị ô trống. Các tổng và cực trị được tính trên toàn tệp.</p>
+<a href="#DQ01">DQ01</a><a href="#DQ02a">DQ02a</a><a href="#DQ02b">DQ02b</a><a href="#DQ03">DQ03</a><a href="#DQ04">DQ04</a><a href="#DQ05a">DQ05a</a><a href="#DQ05b">DQ05b</a><a href="#DQ06">DQ06</a><a href="#DQ07">DQ07</a><a href="#DQ08">DQ08</a>
+<section id="DQ01"><b>DQ01.png</b><h2>Khóa tồn kho phụ thuộc tên thành phố</h2>
+<small>begin_inventory.csv</small><div><table><tr><th>Dòng</th><th>InventoryId</th><th>Store</th><th>City</th><th>Brand</th><th>startDate</th></tr>
+<tr><td>108345</td>
+<td class="hot">46_TYWARDREATH_58</td>
+<td class="">46</td>
+<td class="hot">TYWARDREATH</td>
+<td class="">58</td>
+<td class="">2024-01-01</td>
+</tr>
+<tr><td>108346</td>
+<td class="hot">46_TYWARDREATH_62</td>
+<td class="">46</td>
+<td class="hot">TYWARDREATH</td>
+<td class="">62</td>
+<td class="">2024-01-01</td>
+</tr>
+</table></div>
+<small>end_inventory.csv</small><div><table><tr><th>Dòng</th><th>InventoryId</th><th>Store</th><th>City</th><th>Brand</th><th>endDate</th></tr>
+<tr><td>113897</td>
+<td class="hot">46__58</td>
+<td class="">46</td>
+<td class="hot">∅</td>
+<td class="">58</td>
+<td class="">2024-12-31</td>
+</tr>
+<tr><td>113898</td>
+<td class="hot">46__62</td>
+<td class="">46</td>
+<td class="hot">∅</td>
+<td class="">62</td>
+<td class="">2024-12-31</td>
+</tr>
+</table></div>
+<p>Cùng Store 46 và Brand 58, 62. City cuối kỳ trống nên InventoryId thay đổi.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ02a"><b>DQ02a.png</b><h2>Giá trị trống có ý nghĩa khác nhau</h2>
+<small>vendor_invoice.csv</small><div><table><tr><th>Dòng</th><th>PONumber</th><th>Dollars</th><th>Approval</th></tr>
+<tr><td>2</td>
+<td class="">8124</td>
+<td class="">214.26</td>
+<td class="hot">∅</td>
+</tr>
+<tr><td>95</td>
+<td class="">8288</td>
+<td class="">396606.13</td>
+<td class="hot">Frank Delahunt</td>
+</tr>
+</table></div>
+<p>Đối chiếu Approval trống ở PO 8124 với ô có tên người duyệt ở PO 8288.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ02b"><b>DQ02b.png</b><h2>Giá trị trống có ý nghĩa khác nhau</h2>
+<small>purchase_prices.csv</small><div><table><tr><th>Dòng</th><th>Brand</th><th>Description</th><th>Price</th><th>Size</th><th>Volume</th><th>PurchasePrice</th></tr>
+<tr><td>7917</td>
+<td class="">4202</td>
+<td class="hot">∅</td>
+<td class="hot">0.0</td>
+<td class="hot">∅</td>
+<td class="hot">∅</td>
+<td class="">11.19</td>
+</tr>
+</table></div>
+<p>Brand 4202 thiếu Description, Size và Volume. Price bằng 0, còn PurchasePrice bằng 11,19 USD.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ03"><b>DQ03.png</b><h2>Mã đơn mua lệch giữa phiếu nhập và hóa đơn</h2>
+<small>purchases.csv</small><div><table><tr><th>Dòng</th><th>PONumber</th><th>VendorNumber</th><th>PODate</th><th>Quantity</th><th>Dollars</th></tr>
+<tr><td>1740403</td>
+<td class="hot">12311</td>
+<td class="hot">60</td>
+<td class="">2024-09-25</td>
+<td class="">12</td>
+<td class="">195.24</td>
+</tr>
+</table></div>
+<small>vendor_invoice.csv</small><div><table><tr><th>Dòng</th><th>PONumber</th><th>VendorNumber</th><th>PODate</th><th>Quantity</th><th>Dollars</th></tr>
+<tr><td>4202</td>
+<td class="hot">12311</td>
+<td class="hot">1128</td>
+<td class="">2024-09-25</td>
+<td class="">21757</td>
+<td class="">286441.4</td>
+</tr>
+<tr><td>4194</td>
+<td class="hot">12342</td>
+<td class="hot">60</td>
+<td class="">2024-09-27</td>
+<td class="">249</td>
+<td class="">4051.23</td>
+</tr>
+</table></div>
+<p>PO nhập 12311 thuộc NCC 60. Cộng tất cả dòng nhập của PO này được 249 đơn vị và 4.051,23 USD. Hóa đơn 12311 thuộc NCC 1128. Hóa đơn 12342 là ứng viên khớp ba tiêu chí, nhưng ngày đặt khác.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ04"><b>DQ04.png</b><h2>Nhà cung cấp giao dịch khác danh mục</h2>
+<small>purchase_prices.csv</small><div><table><tr><th>Dòng</th><th>Brand</th><th>VendorNumber</th><th>VendorName</th></tr>
+<tr><td>1881</td>
+<td class="">11089</td>
+<td class="hot">9744</td>
+<td class="">FREDERICK WILDMAN &amp; SONS   </td>
+</tr>
+</table></div>
+<small>purchases.csv</small><div><table><tr><th>Dòng</th><th>Brand</th><th>VendorNumber</th><th>VendorName</th></tr>
+<tr><td>1081684</td>
+<td class="">11089</td>
+<td class="hot">10754</td>
+<td class="">PERFECTA WINES             </td>
+</tr>
+</table></div>
+<small>sales.csv</small><div><table><tr><th>Dòng</th><th>Brand</th><th>VendorNo</th><th>VendorName</th></tr>
+<tr><td>5817928</td>
+<td class="">11089</td>
+<td class="hot">10754</td>
+<td class="">PERFECTA WINES             </td>
+</tr>
+</table></div>
+<p>Cùng Brand 11089, danh mục ghi NCC 9744, hai giao dịch ghi 10754. Bảng bán dùng VendorNo.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ05a"><b>DQ05a.png</b><h2>Danh mục nhà cung cấp chưa đầy đủ và tên thiếu nhất quán</h2>
+<small>purchase_prices.csv</small><div><table><tr><th>Dòng</th><th>VendorNumber</th><th>VendorName</th><th>Brand</th></tr>
+<tr><td>1522</td>
+<td class="">1587</td>
+<td class="hot">VINEYARD BRANDS INC        </td>
+<td class="">7302</td>
+</tr>
+<tr><td>12186</td>
+<td class="">1587</td>
+<td class="hot">VINEYARD BRANDS LLC        </td>
+<td class="">27763</td>
+</tr>
+<tr><td>543</td>
+<td class="">2000</td>
+<td class="hot">SOUTHERN WINE &amp; SPIRITS NE </td>
+<td class="">2991</td>
+</tr>
+<tr><td>11701</td>
+<td class="">2000</td>
+<td class="hot">SOUTHERN GLAZERS W&amp;S OF NE </td>
+<td class="">27276</td>
+</tr>
+</table></div>
+<p>Mỗi mã NCC có hai tên khác nhau trong cùng danh mục.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ05b"><b>DQ05b.png</b><h2>Danh mục nhà cung cấp chưa đầy đủ và tên thiếu nhất quán</h2>
+<small>vendor_invoice.csv</small><div><table><tr><th>Dòng</th><th>PONumber</th><th>VendorNumber</th><th>VendorName</th></tr>
+<tr><td>3953</td>
+<td class="">12061</td>
+<td class="hot">201359</td>
+<td class="">FLAVOR ESSENCE INC         </td>
+</tr>
+</table></div>
+<p>Mã 201359 xuất hiện trong hóa đơn. Lọc VendorNumber = 201359 trên toàn bộ purchase_prices.csv cho 0 dòng.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ06"><b>DQ06.png</b><h2>Cửa hàng hoạt động khác thời lượng</h2>
+<small>sales.csv</small><div><table><tr><th>Dòng</th><th>Store</th><th>Brand</th><th>SalesDate</th><th>SalesQuantity</th></tr>
+<tr><td>6356060</td>
+<td class="hot">46</td>
+<td class="">24846</td>
+<td class="hot">2024-07-28</td>
+<td class="">14</td>
+</tr>
+<tr><td>8169947</td>
+<td class="hot">81</td>
+<td class="">11321</td>
+<td class="hot">2024-08-30</td>
+<td class="">3</td>
+</tr>
+</table></div>
+<p>Theo toàn bộ sales.csv, ngày bán cuối của Store 46 là 28/07 và ngày bán đầu của Store 81 là 30/08/2024. Đây là mốc quan sát giao dịch.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ07"><b>DQ07.png</b><h2>Có lượng bán nhưng doanh thu bằng 0</h2>
+<small>sales.csv</small><div><table><tr><th>Dòng</th><th>Store</th><th>Brand</th><th>SalesDate</th><th>SalesQuantity</th><th>SalesDollars</th></tr>
+<tr><td>1572294</td>
+<td class="">66</td>
+<td class="">25340</td>
+<td class="">2024-02-12</td>
+<td class="hot">3</td>
+<td class="hot">0.0</td>
+</tr>
+<tr><td>1572295</td>
+<td class="">66</td>
+<td class="">25340</td>
+<td class="">2024-02-16</td>
+<td class="hot">1</td>
+<td class="hot">0.0</td>
+</tr>
+</table></div>
+<p>Hai trong 55 dòng có SalesQuantity dương và SalesDollars bằng 0. Chưa xác định nguyên nhân.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section>
+<section id="DQ08"><b>DQ08.png</b><h2>Cước bị cộng lặp</h2>
+<small>vendor_sales_summary.csv</small><div><table><tr><th>Dòng</th><th>VendorNumber</th><th>Brand</th><th>Description</th><th>FreightCost</th></tr>
+<tr><td>2</td>
+<td class="">1128</td>
+<td class="">1233</td>
+<td class="">Jack Daniels No 7 Black</td>
+<td class="hot">68601.68</td>
+</tr>
+<tr><td>40</td>
+<td class="">1128</td>
+<td class="">1232</td>
+<td class="">Jack Daniels No 7 Black</td>
+<td class="hot">68601.68</td>
+</tr>
+</table></div>
+<p>Tổng Freight của NCC 1128 trên vendor_invoice.csv là 68.601,68 USD. Cả hai Brand đều ghi lại toàn bộ khoản này. Toàn bộ bảng tổng hợp ghi 656.849.796,28 USD so với 1.640.474,69 USD trên hóa đơn, gấp 400,40 lần.</p><small>CSV gốc · Dòng 1 là tiêu đề · ∅ là ô trống</small></section></html>
