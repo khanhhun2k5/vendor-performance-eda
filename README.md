@@ -1,8 +1,23 @@
 # Quản trị tồn kho chuỗi bán lẻ đồ uống
 
-[Tài liệu thiết kế](docs/README.md) · [Phản biện](docs/doi-chieu.md) · [Tra cứu checklist](docs/Checklists/truy-vet.md)
+[Kiến trúc kho dữ liệu](docs/data-warehouse.html)
 
-Thư mục data chứa nguồn và từ điển. docs chứa đặc tả. notebooks dành cho khám phá, src cho xử lý, test cho kiểm thử, dashboard cho Power BI, report cho bằng chứng. graphify-out lưu đồ thị tri thức. Đây là giai đoạn thiết kế.
+Thư mục data chứa nguồn và từ điển. docs chứa đặc tả. notebooks dành cho khám phá, src cho xử lý, test cho kiểm thử, dashboard cho Power BI, report cho bằng chứng. graphify-out lưu đồ thị tri thức.
+
+## Dựng kho dữ liệu
+
+Cần Python 3.12 trở lên, bảy tệp CSV trong `data/raw/` và khoảng 6 GB trống. Gói `src/warehouse` chỉ dùng thư viện chuẩn.
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m warehouse
+```
+
+Lệnh nạp CSV vào `data/interim/staging.db`, ghép đơn mua với hóa đơn, rồi dựng `data/processed/warehouse.db` gồm 5 bảng chiều, 4 bảng sự kiện và 4 mart. Nếu một kiểm tra chặn không đạt, bản cũ được giữ nguyên. Chạy riêng từng bước bằng `--steps staging` hoặc `--steps warehouse`. Khi dùng bộ CSV khác bộ 2024, thêm `--no-reference`.
+
+Trong Power BI, nhập `v_fact_*`, `v_dim_product`, bốn bảng `dim_*` còn lại và `mart_*` từ `warehouse.db` qua SQLite ODBC driver.
+
+Kiểm thử bằng `pytest test/warehouse`. Thêm `-m real_data` để chạy trên dữ liệu thật.
 
 ## Trạng thái bản công bố
 

@@ -1,0 +1,327 @@
+﻿% !TeX program = xelatex
+% Biên dịch hai lần trong Slides/Templates để cập nhật liên kết điều hướng.
+% guide-backgrounds.pdf chứa họa tiết vector từ Guide to becoming a Data
+% Storyteller (InfoCepts), trang 1 và 7. Màu chuyển phần theo trang 7, 17, 24, 51.
+\documentclass[10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\graphicspath{{./}{Slides/Templates/}}
+\geometry{paperwidth=210.42mm,paperheight=148.68mm}
+\usefonttheme{default}
+\definecolor{coal}{HTML}{1A1A1A}
+\definecolor{cyanrail}{HTML}{00D5FF}
+\definecolor{gold}{HTML}{F7931E}
+\definecolor{wine}{HTML}{82143D}
+\definecolor{navy}{HTML}{262A47}
+\definecolor{orangeink}{HTML}{D06128}
+\definecolor{plum}{HTML}{74428D}
+\definecolor{mist}{HTML}{809FB9}
+\definecolor{rulegray}{HTML}{D5DCE2}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=20mm,text margin right=6mm}
+\title{Quản trị tồn kho chuỗi bán lẻ đồ uống}
+\author{}
+\institute{Đại học Bách khoa Hà Nội\\Khoa Toán -- Tin}
+\newcommand{\covercourse}{MI4214 -- Kho dữ liệu và kinh doanh thông minh}
+\newcommand{\coverdataset}{Vendor Performance 2024}
+\newcommand{\coverroster}{%
+  \renewcommand{\arraystretch}{1.18}%
+  \begin{tabular}{@{}r@{\hspace{.65em}}l@{}}
+    1. & Phạm Khánh Hưởng\\
+    2. & Nguyễn Đức Hùng\\
+    3. & Nguyễn Hữu Nhật Anh\\
+    4. & Nguyễn Ngô Khải\\
+    5. & Đỗ Duy Hoàng
+  \end{tabular}%
+}
+\date{}
+\newcommand{\sizept}[1]{\fontsize{#1}{\fpeval{1.22*#1}}\selectfont}
+\newcommand{\brand}{\bfseries\sizept{10}KHO DỮ LIỆU}
+\newcommand{\activeitem}{0}
+\newcommand{\backpage}{1}
+\newcommand{\accentink}{wine}
+\newcommand{\pageicon}{home}
+\newcommand{\subsectiontocicon}{circle}
+% Ghi biểu tượng vào mục lục ngay trước dòng tương ứng của Beamer.
+\newcommand{\topicsubsection}[2]{%
+  \addtocontents{toc}{\protect\renewcommand{\protect\subsectiontocicon}{#1}}%
+  \subsection{#2}%
+}
+% Tọa độ tính từ góc trên trái, theo đơn vị của trang PDF mẫu.
+\newcommand{\rail}{%
+  \fill[coal] (0,0) rectangle (66,595);
+  \foreach \symbolname/\target [count=\idx] in {
+    home/bia,project-diagram/khaosat,database/nguon,
+    chart-bar/khampha,layer-group/mohinh,desktop/dashboard,
+    lightbulb/baihoc,puzzle-piece/morong,list/mucluc}{
+    \pgfmathsetmacro{\cy}{41+64*(\idx-1)}
+    \ifnum\idx=\activeitem
+      \fill[white] (0,\cy-28) rectangle (4,\cy+28);
+      \def\iconink{white}
+    \else
+      \def\iconink{cyanrail}
+    \fi
+    \node[text=\iconink] at (34,\cy)
+      {\hyperlink{\target}{\sizept{19}\faIcon{\symbolname}}};
+  }%
+}
+\newcommand{\artwork}{%
+  \node[anchor=north west] at (0,0)
+    {\includegraphics[page=\backpage,width=\paperwidth,height=\paperheight]{guide-backgrounds.pdf}};
+}
+\newcommand{\coverlayout}{%
+  \artwork
+  \fill[coal,opacity=.64] (0,0) rectangle (507,595);
+  \begin{scope}
+    \clip (507,0) rectangle (842,595);
+    \node at (674.5,297.36) {\includegraphics[height=\paperheight]{inventory-cover.png}};
+    \shade[left color=coal,right color=coal,opacity=.14] (507,0) rectangle (842,595);
+  \end{scope}
+  \draw[gold,line width=.6pt] (507,0) -- (507,595);
+  \node[anchor=north west,white,text width=100mm,align=left] at (64,49)
+    {\bfseries\sizept{14}\insertinstitute};
+  \node[anchor=west,text=white!82] at (64,123) {\sizept{12}\covercourse};
+  \node[anchor=west,white] at (64,177) {\sizept{25}Quản trị tồn kho};
+  \node[anchor=north west,gold,text width=102mm,align=left] at (62,209)
+    {\bfseries\sizept{35}CHUỖI BÁN LẺ\\ĐỒ UỐNG};
+  \node[anchor=west,white] at (64,353)
+    {\sizept{13}\textcolor{gold}{\faIcon{database}}\enspace Bộ dữ liệu \coverdataset};
+  \node[anchor=west,white] at (64,397)
+    {\bfseries\sizept{13}Nhóm 12:};
+  \node[anchor=north west,text=white!90] at (64,413)
+    {\sizept{12}\coverroster};
+}
+\newcommand{\sectionlayout}{%
+  \artwork\rail
+  \node[anchor=west,white] at (95,49) {\brand};
+  \node[anchor=west,white,text width=170mm,align=left] at (93,205)
+    {\sizept{42}\insertsectionhead};
+  \node[anchor=north west,text width=181mm,white] at (92,313) {%
+    \setbeamercolor{subsection in toc}{fg=white}%
+    \setbeamertemplate{subsection in toc}{%
+      \par\nointerlineskip{\color{white!26!coal}\hrule height .24pt}%
+      \vskip3pt\nobreak
+      \noindent\makebox[1.8em][l]{\faIcon{\subsectiontocicon}}%
+      \inserttocsubsection\par\vskip3pt
+    }%
+    \sizept{16}%
+    \tableofcontents[sections={\insertsectionnumber},hideothersubsections,sectionstyle=hide/hide]%
+  };
+  \node[anchor=east,white] at (818,574) {\sizept{10}\insertframenumber};
+}
+\newcommand{\bodylayout}{%
+  \rail
+  \node[anchor=west,text=navy!70] at (79,34) {\sizept{12}\insertsectionhead};
+  \node[anchor=east,mist] at (820,34) {\brand};
+  \draw[rulegray,line width=.4pt] (77,51) -- (821,51);
+  \fill[\accentink] (79,70) rectangle (109,100);
+  \node[white] at (94,85) {\sizept{12}\faIcon{\pageicon}};
+  \node[anchor=east,text=black!65] at (820,575)
+    {\sizept{10}\insertsubsectionhead\quad\textbar\quad\insertframenumber};
+}
+\let\layoutcode\coverlayout
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}[x=.25mm,y=-.25mm,inner sep=0pt,outer sep=0pt]
+    \path[use as bounding box] (0,0) rectangle (841.68,594.72);
+    \clip (0,0) rectangle (841.68,594.72);
+    \layoutcode
+  \end{tikzpicture}%
+}
+\setbeamertemplate{frametitle}{%
+  \vspace*{17.6mm}%
+  \noindent\hspace*{9.5mm}%
+  \makebox[0pt][l]{\color{\accentink}\bfseries\sizept{13}\MakeUppercase{\insertframetitle}}%
+  \par\vspace{4mm}%
+}
+% Section, màu chữ, trang nền, vị trí trên thanh bên và đích liên kết.
+\newcommand{\chapterpage}[5]{%
+  \section{#1}
+  \renewcommand{\accentink}{#2}
+  \renewcommand{\backpage}{#3}
+  \renewcommand{\activeitem}{#4}
+  \let\layoutcode\sectionlayout
+  \begin{frame}[plain,label=#5]
+  \end{frame}
+  \let\layoutcode\bodylayout
+}
+% Mỗi khung trống nhận tên icon và tiêu đề. Điền nội dung sau \topic.
+\newcommand{\topic}[2]{\gdef\pageicon{#1}\frametitle{#2}}
+% Các bản PDF sơ đồ được xuất từ SVG nhúng trong docs/<tên sơ đồ>.html.
+\newcommand{\diagramfromdocs}[1]{%
+  \begin{center}
+    \includegraphics[width=\linewidth,height=.70\paperheight,keepaspectratio]{#1.pdf}\par
+    \smallskip
+    {\footnotesize\color{navy}%
+      \href{run:../../docs/#1.html}{\faIcon{external-link-alt}\enspace Mở sơ đồ HTML}}%
+  \end{center}%
+}
+\begin{document}
+% Bìa và mục lục 1 phút + khảo sát 9 + phân tích 15 + xây dựng 11 + mở rộng 4 = 40 phút.
+\begin{frame}[plain,label=bia]
+\end{frame}
+
+{
+\let\layoutcode\bodylayout
+\renewcommand{\activeitem}{9}
+\setbeamercolor{section in toc}{fg=wine}
+\setbeamercolor{subsection in toc}{fg=coal}
+\setbeamertemplate{section in toc}{%
+  \par\medskip
+  \noindent
+  \makebox[1.4em][l]{%
+    \ifcase\inserttocsectionnumber\relax
+    \or\faIcon{project-diagram}%
+    \or\faIcon{chart-bar}%
+    \or\faIcon{desktop}%
+    \or\faIcon{puzzle-piece}%
+    \fi
+  }%
+  {\bfseries\inserttocsection\par}%
+  \smallskip
+}
+\setbeamertemplate{subsection in toc}{%
+  \noindent\hspace*{1.4em}%
+  \makebox[1.6em][l]{\textcolor{wine}{\faIcon{\subsectiontocicon}}}%
+  \inserttocsubsection\par\smallskip
+}
+\begin{frame}[t,label=mucluc]
+  \topic{list}{Mục lục}
+  \sizept{14}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.54\textwidth}
+      \tableofcontents[sections={1-2}]
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \tableofcontents[sections={3-4}]
+    \end{column}
+  \end{columns}
+\end{frame}
+}
+
+% 01 — Khảo sát, 9 phút
+\chapterpage{Khảo sát}{wine}{2}{2}{khaosat}
+\topicsubsection{route}{Quy trình nghiệp vụ}
+\begin{frame}[t]
+  \topic{route}{Quy trình nghiệp vụ và các điểm phân tích}
+\end{frame}
+\begin{frame}[t]
+  \topic{sitemap}{Cây nghiệp vụ}
+\end{frame}
+\begin{frame}[t]
+  \topic{th-large}{Mô hình kinh doanh (Business Model Canvas)}
+\end{frame}
+\topicsubsection{bullseye}{Yêu cầu phân tích}
+\begin{frame}[t]
+  \topic{bullseye}{Chủ điểm và khía cạnh phân tích}
+\end{frame}
+\begin{frame}[t]
+  \topic{project-diagram}{Cây yêu cầu phân tích}
+\end{frame}
+\renewcommand{\activeitem}{3}
+\topicsubsection{database}{Hệ thống dữ liệu}
+\begin{frame}[t,label=nguon]
+  \topic{database}{Quy mô và tần suất cập nhật dữ liệu}
+\end{frame}
+\begin{frame}[t]
+  \topic{tags}{Phân loại dữ liệu (Data Taxonomy)}
+\end{frame}
+\topicsubsection{network-wired}{ERD hệ thống OLTP và luồng dữ liệu}
+\begin{frame}[t]
+  \topic{exchange-alt}{Luồng dữ liệu giữa các hệ thống}
+\end{frame}
+\begin{frame}[t]
+  \topic{network-wired}{ERD nguồn và ánh xạ từ OLTP sang OLAP}
+\end{frame}
+
+% 02 — Phân tích và thiết kế, 15 phút
+\chapterpage{Phân tích \& thiết kế}{navy}{3}{4}{khampha}
+\topicsubsection{search}{Khám phá dữ liệu}
+\begin{frame}[t]
+  \topic{search}{Chất lượng dữ liệu và nhu cầu tiền xử lý}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-bar}{Đặc trưng trường dữ liệu, phân bố và Pareto}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-line}{Tương quan giữa các chiều và số đo}
+\end{frame}
+\renewcommand{\activeitem}{5}
+\topicsubsection{server}{Kiến trúc kho dữ liệu}
+\begin{frame}[t,label=mohinh]
+  \topic{server}{Kiến trúc kho dữ liệu và công nghệ sử dụng}
+  \diagramfromdocs{data-warehouse}
+\end{frame}
+\topicsubsection{cogs}{Quy trình ETL}
+\begin{frame}[t]
+  \topic{cogs}{Các tác vụ và công cụ ETL}
+  \diagramfromdocs{data-pipeline}
+\end{frame}
+\begin{frame}[t]
+  \topic{exchange-alt}{Dữ liệu trước và sau ETL}
+\end{frame}
+\topicsubsection{cubes}{Các chiều dữ liệu}
+\begin{frame}[t]
+  \topic{cubes}{Phân cấp và số bản ghi của từng chiều}
+\end{frame}
+\topicsubsection{layer-group}{Mô hình dữ liệu logic và vật lý}
+\begin{frame}[t]
+  \topic{layer-group}{Mô hình logic của staging, kho dữ liệu và data mart}
+\end{frame}
+\begin{frame}[t]
+  \topic{table}{Mô hình vật lý của staging, kho dữ liệu và data mart}
+\end{frame}
+\topicsubsection{tachometer-alt}{Chỉ số chính và cây phân tích dashboard}
+\begin{frame}[t]
+  \topic{tachometer-alt}{Bảng chỉ số chính (KPI)}
+\end{frame}
+\begin{frame}[t]
+  \topic{sitemap}{Cây phân tích dashboard}
+\end{frame}
+
+% 03 — Xây dựng hệ thống, 11 phút
+\chapterpage{Xây dựng hệ thống}{orangeink}{4}{6}{dashboard}
+\topicsubsection{desktop}{Dashboard}
+\begin{frame}[t]
+  \topic{desktop}{Danh mục và phân loại dashboard}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-pie}{D1 – Cây phân tích tổng quan}
+\end{frame}
+\begin{frame}[t]
+  \topic{cube}{D2 – Cây phân tích đa chiều (OLAP)}
+\end{frame}
+\begin{frame}[t]
+  \topic{truck}{D3 – Cây phân tích đơn mua và giao nhận}
+\end{frame}
+\begin{frame}[t]
+  \topic{warehouse}{D4 – Cây phân tích tồn kho}
+\end{frame}
+\begin{frame}[t]
+  \topic{tasks}{D5 – Ma trận bus và cây phân tích chất lượng dữ liệu}
+\end{frame}
+\begin{frame}[t]
+  \topic{filter}{Bộ lọc, DAX và định dạng có điều kiện}
+\end{frame}
+\begin{frame}[t]
+  \topic{globe}{Công bố dashboard lên website}
+\end{frame}
+\renewcommand{\activeitem}{7}
+\topicsubsection{lightbulb}{Bài học của nhóm}
+\begin{frame}[t,label=baihoc]
+  \topic{lightbulb}{Bài học của nhóm}
+\end{frame}
+
+% 04 — Các chủ đề mở rộng, 4 phút.
+\chapterpage{Các chủ đề mở rộng}{plum}{5}{8}{morong}
+\topicsubsection{boxes}{Mô hình quản lý dự trữ}
+\begin{frame}[t]
+  \topic{boxes}{Mô hình quản lý dự trữ}
+\end{frame}
+\topicsubsection{water}{Hồ dữ liệu}
+\begin{frame}[t]
+  \topic{water}{Hồ dữ liệu}
+\end{frame}
+\end{document}

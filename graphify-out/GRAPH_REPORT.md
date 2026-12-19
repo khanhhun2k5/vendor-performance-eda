@@ -1,81 +1,130 @@
-# Graph Report - Dashboard Kho dữ liệu  (2026-12-17)
+# Graph Report - Dashboard Kho dữ liệu  (2026-12-19)
 
 ## Corpus Check
-- 25 files · ~98,739 words
+- 60 files · ~105,024 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: .dot 4, .ipynb 2, (none) 1)
+- Unclassified: 12 file(s) not represented in the graph (top: (none) 1, .aux 1, .log 1)
 
 ## Summary
-- 668 nodes · 935 edges · 41 communities (29 shown, 12 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.86)
+- 1430 nodes · 3189 edges · 103 communities (39 shown, 64 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 249 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `663bf069`
+- Built from commit: `a8825330`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Làm sạch dữ liệu
+- The Essentials of Data Preparation
 - Mô hình sao Power BI
-- Phân tích đa biến
+- Applied Statistics and Probability for Engineers (7th ed.)
 - Đối soát tồn kho
-- Kiến trúc kho dữ liệu
-- Phân tích khám phá
+- test_staging.py
+- marts.sql
 - Tiền xử lý mô hình
 - Tích hợp dữ liệu ETL
-- ve_hinh.py
+- db.py
 - Checklists - Dashboard Kho dữ liệu_19b27a13.md
-- Phân tích đa chiều
-- Tổng hợp SQL OLAP
+- Data warehouse OLAP – Politecnico di Torino
+- SQL for Aggregation in Data Warehouses
 - Mô hình khối OLAP
-- Tài liệu Kimball
+- Mục lục The Microsoft Data Warehouse Toolkit
 - Time series graphics
-- Xử lý ngoại lệ
-- Mô hình bán lẻ
+- quality.py
+- Data cleaning and preprocessing
+- Retail Sales dimensional model
 - Điều phối tác vụ ETL
 - Tải dữ liệu tăng dần
 - Xuất bản Power BI
 - Kể chuyện bằng dữ liệu
 - Phân hệ ETL Kimball
-- Tra cứu theo mã checklist
-- Kết quả quét nguồn · EDA-008–041, 076–093
-- Nghiệp vụ chuỗi bán lẻ đồ uống
-- Phản biện quy trình và kiến trúc · bản thiết kế 0.2
-- Đặc tả trích xuất, biến đổi và nạp dữ liệu
-- Kiến trúc quản trị tồn kho chuỗi bán lẻ đồ uống
-- Mô hình chiều · bản 0.2
-- Phân tích đa chiều và giao diện
+- staging.py
+- warehouse/conftest.py
+- warehouse/__main__.py
+- Data Cube: A Relational Aggregation Operator
+- Adventure Works Multidimensional Modeling
+- Querying OLAP 11g Cubes
+- Power BI drill mode
+- staging.sql
 - Kế hoạch kiểm thử và nghiệm thu · v0.2
-- Kho dữ liệu bán hàng và tồn kho
-- Triển khai và vận hành · bản thiết kế v0.2
-- Đối chiếu yêu cầu và phản biện thiết kế
-- Hợp đồng lưu trữ · bản 0.2
-- Quản trị tồn kho chuỗi bán lẻ đồ uống
+- Online analytical processing
+- Aggregate data with rollup in Apache Druid
+- match.sql
+- trend.py
+- Figure
+- correlation.py
+- q
+- pandas
+- report.py
+- Multivariate Data Analysis (8th ed.)
+- warehouse/config.py
+- diagrams.py
+- linkage.py
+- eda/config.py
+- Check
+- test_publish.py
+- concentration
+- figures.py
+- Data Warehousing, Business Intelligence, and Dimensional Modeling Primer
+- Column distribution
+- Data cleaning and preparation with pandas
+- iqr_fences_sql
+- screens.py
+- Kimball Dimensional Modeling Techniques
+- test_match.py
+- Drill Down into a More Detailed Bus Matrix
+- Goals, Process, and Challenges of Exploratory Data Analysis
+- Data Warehouses – North Dakota State University
+- Exploratory and Explanatory Data Analysis
+- Example: Sale Prices for Houses
+- Exploring numerical data
+- notebook.py
+- Applied Multivariate Statistical Analysis (6th ed.)
+- connect
+- Tidying messy spreadsheets with OpenRefine
+- 01 - Slides và Kimball
+- A Practical Guide to Exploratory Data Analysis with Python
+- Exploratory data analysis in R
+- The Kimball Approach
+- Slowly changing dimensions and fast changing facts
+- Data Warehouse Back to Basics
+- Kind
+- Introducing the Kimball Lifecycle
+- kho-du-lieu-eda
+- Visualizing statistical relationships
+- .trend
+- group_compare
+- preprocess_log
+- Loading a Slowly Changing Dimension Type 2
+- Conformed dimension
+- calendar_heatmap
+- Column
+- save_figure
 
 ## God Nodes (most connected - your core abstractions)
-1. `Từ điển dữ liệu` - 27 edges
-2. `Applied Statistics and Probability for Engineers (7th ed.)` - 23 edges
-3. `Multivariate Data Analysis (8th ed.)` - 17 edges
-4. `Applied Multivariate Statistical Analysis (6th ed.)` - 17 edges
-5. `Power BI semantic model` - 17 edges
-6. `The Kimball Approach` - 14 edges
-7. `Data Warehouse Back to Basics` - 14 edges
-8. `Time series graphics` - 13 edges
-9. `Data cleaning and preparation with pandas` - 12 edges
-10. `Data Warehousing, Business Intelligence, and Dimensional Modeling Primer` - 12 edges
+1. `Run` - 56 edges
+2. `build_staging()` - 48 edges
+3. `q()` - 40 edges
+4. `Source` - 31 edges
+5. `q()` - 30 edges
+6. `build_warehouse()` - 28 edges
+7. `test_notebook_sections_run_end_to_end()` - 28 edges
+8. `_axes()` - 27 edges
+9. `Từ điển dữ liệu` - 26 edges
+10. `_show()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Missing data` --semantically_similar_to--> `Missing data`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/21 - Data Cleaning and Preprocessing – OpenStax.html → docs/Tài liệu tham khảo/Hair_2019_MultivariateDataAnalysis.pdf
-- `Outliers` --semantically_similar_to--> `Outliers`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/21 - Data Cleaning and Preprocessing – OpenStax.html → docs/Tài liệu tham khảo/Hair_2019_MultivariateDataAnalysis.pdf
-- `EDA Case Studies` --semantically_similar_to--> `Goals, Process, and Challenges of Exploratory Data Analysis`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/15 - EDA Case Studies – NIST-SEMATECH.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf
 - `Column distribution` --semantically_similar_to--> `Detecting invalid entries`  [INFERRED] [semantically similar]
   docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/19 - Using the Data Profiling Tools – Microsoft Learn.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/22 - The Essentials of Data Preparation – Patrick Boily và Jennifer Schellinck.pdf
-- `Filling missing data` --semantically_similar_to--> `Imputation methods`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/23 - Data Cleaning and Preparation – Wes McKinney.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/22 - The Essentials of Data Preparation – Patrick Boily và Jennifer Schellinck.pdf
+- `Hierarchical data cubes` --semantically_similar_to--> `Lattice of cubes`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/05 - OLAP/45 - SQL for Aggregation in Data Warehouses – Oracle.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/05 - OLAP/42 - Data Warehouses – North Dakota State University.pdf
+- `Slowly Changing Dimension Type 2` --semantically_similar_to--> `Slowly changing dimension type 2`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/04 - ETL/38 - Loading a Data Warehouse Slowly Changing Dimension Type 2 – Databricks.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/02 - The Kimball Approach.pdf
+- `Missing data` --semantically_similar_to--> `Missing data`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/21 - Data Cleaning and Preprocessing – OpenStax.html → docs/Tài liệu tham khảo/Hair_2019_MultivariateDataAnalysis.pdf
+- `Exploratory Data Analysis` --semantically_similar_to--> `Goals, Process, and Challenges of Exploratory Data Analysis`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/12 - Exploratory and Explanatory Data Analysis – UC Berkeley.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf
 
 ## Import Cycles
 - None detected.
@@ -89,143 +138,183 @@
 - **Ba công cụ profiling trong Power Query** — docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_quality, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_distribution, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_profile [EXTRACTED 1.00]
 - **Preparing data for multivariate analysis** — docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_examining_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_missing_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_outliers, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_testing_assumptions_of_multivariate_analysis [EXTRACTED 1.00]
 
-## Communities (41 total, 12 thin omitted)
-
-### Community 0 - "Làm sạch dữ liệu"
-Cohesion: 0.05
-Nodes (7): Data profiling, A Practical Guide to Exploratory Data Analysis with Python, Power Query data profiling tools, The Essentials of Data Preparation, Data cleaning and preparation with pandas, Tidying messy spreadsheets with OpenRefine, Missing Data Handling
-
-### Community 1 - "Mô hình sao Power BI"
-Cohesion: 0.08
-Nodes (3): Slowly changing dimensions and fast changing facts, Data Warehousing, Business Intelligence, and Dimensional Modeling Primer, Power BI semantic model
-
-### Community 2 - "Phân tích đa biến"
-Cohesion: 0.05
-Nodes (3): Applied Multivariate Statistical Analysis (6th ed.), Applied Statistics and Probability for Engineers (7th ed.), Multivariate Data Analysis (8th ed.)
+## Communities (103 total, 64 thin omitted)
 
 ### Community 3 - "Đối soát tồn kho"
-Cohesion: 0.12
-Nodes (18): begin_inventory.csv, Brand, Chuẩn hóa quy cách, end_inventory.csv, Freight, Đối chiếu biến động tồn kho, Đối soát hóa đơn với đơn mua, InventoryId (+10 more)
-
-### Community 4 - "Kiến trúc kho dữ liệu"
 Cohesion: 0.06
-Nodes (30): BI applications, Business requirements, Conformed dimension, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Kimball bus matrix (+22 more)
+Nodes (35): begin_inventory.csv, Brand, Chuẩn hóa quy cách, end_inventory.csv, Freight, Đối chiếu biến động tồn kho, Đối soát hóa đơn với đơn mua, InventoryId (+27 more)
 
-### Community 5 - "Phân tích khám phá"
+### Community 4 - "test_staging.py"
 Cohesion: 0.15
-Nodes (3): Exploratory and Explanatory Data Analysis, EDA Case Studies, Goals, Process, and Challenges of Exploratory Data Analysis
+Nodes (26): SourceError, build_staging(), write_raw(), test_cli_ma_1_khi_loi_khong_in_traceback(), _dump(), _read_csv(), rows(), _sales_lines() (+18 more)
+
+### Community 5 - "marts.sql"
+Cohesion: 0.14
+Nodes (29): prod_src, ux_receipt, ux_sales, ux_snapshot, vname, agg_po_receipt, agg_sales_month, agg_stock_balance (+21 more)
 
 ### Community 6 - "Tiền xử lý mô hình"
-Cohesion: 0.10
-Nodes (4): Categorical data vocabulary and one-hot encoding, ColumnTransformer with mixed types, Common scikit-learn pitfalls and practices, Preprocessing with tidymodels recipes
+Cohesion: 0.07
+Nodes (5): Comparing scalers with outliers, Categorical data vocabulary and one-hot encoding, ColumnTransformer with mixed types, Common scikit-learn pitfalls and practices, Preprocessing with tidymodels recipes
 
 ### Community 7 - "Tích hợp dữ liệu ETL"
-Cohesion: 0.11
-Nodes (3): Extract, Transform, Load – Aalborg University, Debezium Architecture, Validate data schema with GX
+Cohesion: 0.08
+Nodes (4): Extract, Transform, Load – Aalborg University, Extract, transform, and load (ETL), Debezium Architecture, Validate data schema with GX
 
-### Community 8 - "ve_hinh.py"
-Cohesion: 0.24
-Nodes (15): arrow(), box(), canvas(), diamond(), headline(), save(), ve_bus(), ve_dieu_huong() (+7 more)
+### Community 8 - "db.py"
+Cohesion: 0.13
+Nodes (15): build_warehouse(), _date_range(), date_rows(), attach_readonly(), build_guard(), check_target_writable(), connect(), publish() (+7 more)
 
 ### Community 9 - "Checklists - Dashboard Kho dữ liệu_19b27a13.md"
 Cohesion: 0.15
 Nodes (12): Sheet: 1. Nghiệp vụ & KPI, Sheet: 2. Kiến trúc, Sheet: 3. EDA, Sheet: 4. ETL, Sheet: 5. Mô hình chiều & TK vật lý, Sheet: 6. OLAP, Sheet: 7. Giao diện, Sheet: 8. Kiểm thử & nghiệm thu (+4 more)
 
-### Community 10 - "Phân tích đa chiều"
-Cohesion: 0.07
-Nodes (5): Data warehouse OLAP – Politecnico di Torino, Online analytical processing, Adventure Works Multidimensional Modeling, Power BI drill mode, Querying OLAP 11g Cubes
+### Community 15 - "quality.py"
+Cohesion: 0.14
+Nodes (9): QualityError, WarehouseError, _checks(), _count(), _diff(), load_reference(), _metrics(), run_checks() (+1 more)
 
-### Community 11 - "Tổng hợp SQL OLAP"
-Cohesion: 0.10
-Nodes (4): GROUPING SETS in DuckDB, SQL for Aggregation in Data Warehouses, Data Cube: A Relational Aggregation Operator, Aggregate data with rollup in Apache Druid
-
-### Community 12 - "Mô hình khối OLAP"
-Cohesion: 0.15
-Nodes (3): Star schema, Data Warehouses – North Dakota State University, The Data Warehouse Toolkit, 3rd Edition
-
-### Community 13 - "Tài liệu Kimball"
-Cohesion: 0.07
-Nodes (5): Kimball Group – The Data Warehouse Toolkit, 3rd Edition, Drill Down into a More Detailed Bus Matrix, Introducing the Kimball Lifecycle, Mục lục The Microsoft Data Warehouse Toolkit, Mục lục tài liệu tham khảo kho dữ liệu
-
-### Community 14 - "Time series graphics"
-Cohesion: 0.06
-Nodes (5): Example: Sale Prices for Houses, Exploratory data analysis in R, Exploring numerical data, Visualizing statistical relationships, Time series graphics
-
-### Community 17 - "Mô hình bán lẻ"
-Cohesion: 0.11
+### Community 17 - "Retail Sales dimensional model"
+Cohesion: 0.19
 Nodes (14): Business process selection, Date dimension, Degenerate dimension, Dimension selection, Fact table grain, Four-step dimensional design process, Market basket analysis, POS sales facts (+6 more)
 
-### Community 23 - "Tra cứu theo mã checklist"
-Cohesion: 0.20
-Nodes (10): 1. Nghiệp vụ & KPI, 2. Kiến trúc, 3. EDA, 4. ETL, 5. Mô hình chiều & TK vật lý, 6. OLAP, 7. Giao diện, 8. Kiểm thử & nghiệm thu (+2 more)
+### Community 23 - "staging.py"
+Cohesion: 0.16
+Nodes (9): Source, check_header(), _convert_chunk(), load_source(), match_purchase_orders(), _open(), _records(), table_ddl() (+1 more)
 
-### Community 24 - "Kết quả quét nguồn · EDA-008–041, 076–093"
-Cohesion: 0.29
-Nodes (7): D1–D2 · Ngày trống có đồng nghĩa không bán hàng?, D3–D5 · Đơn và hóa đơn có thể nối trực tiếp?, D4 · Có thể so tồn trên cùng mã hàng qua hai mốc không?, D5 · Quan hệ danh mục và ngưỡng phê duyệt, Khám phá và chất lượng dữ liệu nguồn, Kế hoạch phân tích tiếp · EDA-001–007, 011–016, 022–075, 094–107, Kết quả quét nguồn · EDA-008–041, 076–093
+### Community 24 - "warehouse/conftest.py"
+Cohesion: 0.23
+Nodes (8): built(), cfg(), _inv(), _invoice(), make_frames(), _purchase(), raw_frames(), _sale()
 
-### Community 25 - "Nghiệp vụ chuỗi bán lẻ đồ uống"
-Cohesion: 0.29
-Nodes (7): Bốn nhu cầu theo khảo sát, Bổ sung phép đo từ khảo sát · K11–K18, Nghiệp vụ chuỗi bán lẻ đồ uống, Ngoài phạm vi · NV-104, Quy trình và quyết định · NV-001–028, Quy ước, giả định và giới hạn · NV-063–105, Từ điển KPI · NV-029–062, 097–098
+### Community 25 - "warehouse/__main__.py"
+Cohesion: 0.16
+Nodes (5): RunConfig, main(), _print_dq(), test_chay_toan_bo_tren_du_lieu_that(), test_runconfig_chan_duong_dan_nguy_hiem()
 
-### Community 26 - "Phản biện quy trình và kiến trúc · bản thiết kế 0.2"
-Cohesion: 0.29
-Nodes (6): Cảnh báo · sửa trong lần thiết kế tới, Gợi ý, Phản biện quy trình và kiến trúc · bản thiết kế 0.2, Phản biện trình bày theo Guide to becoming a Data Storyteller, Thứ tự xử lý đề xuất, Điểm chặn · phải sửa trước khi code
-
-### Community 27 - "Đặc tả trích xuất, biến đổi và nạp dữ liệu"
-Cohesion: 0.29
-Nodes (7): Ghép đơn và kiểm tồn · ETL-050–054, Hợp đồng biến đổi · ETL-024–046, Kiểm soát, chạy lại và giới hạn · ETL-075–107, Trình tự chạy · ETL-001–023, Trường dẫn xuất phục vụ K08, K12 và K15, Ánh xạ nghiệp vụ · ETL-039–074, Đặc tả trích xuất, biến đổi và nạp dữ liệu
-
-### Community 28 - "Kiến trúc quản trị tồn kho chuỗi bán lẻ đồ uống"
+### Community 30 - "staging.sql"
 Cohesion: 0.33
-Nodes (6): Bốn mart logic và đường đi của số liệu, Hồ sơ quyết định kiến trúc (ADR), Kiến trúc quản trị tồn kho chuỗi bán lẻ đồ uống, Mục tiêu phi chức năng và rủi ro, Phạm vi thư mục và phân loại trường, Đối chiếu Bài 4, slide 16, 24–25
-
-### Community 29 - "Mô hình chiều · bản 0.2"
-Cohesion: 0.33
-Nodes (6): Ma trận quy trình và chiều dùng chung · MC-016–035, Mô hình chiều · bản 0.2, Phản biện ánh xạ của báo cáo khảo sát, Quan hệ và câu hỏi nghiệm thu · MC-049–056, 087–096, 104, Quy trình và mức chi tiết · MC-001–015, Số đo và truy nguyên · MC-036–048, 097–099
-
-### Community 30 - "Phân tích đa chiều và giao diện"
-Cohesion: 0.33
-Nodes (6): Bố cục dự kiến · GD-001–045, Bốn chủ điểm phân tích · OLAP-001–035, Hành vi và khả năng tiếp cận · GD-046–107, Kịch bản tương tác · OLAP-036–102, Phân tích đa chiều và giao diện, Ánh xạ khảo sát vào giao diện
+Nodes (5): audit_po_match, dq_result, etl_run, load_audit, rejected_row
 
 ### Community 31 - "Kế hoạch kiểm thử và nghiệm thu · v0.2"
 Cohesion: 0.40
 Nodes (4): Kế hoạch kiểm thử và nghiệm thu · v0.2, Ma trận yêu cầu và ca thử, UAT và báo cáo · KTNT-094–106, Điều kiện và trách nhiệm · KTNT-001–009
 
-### Community 32 - "Kho dữ liệu bán hàng và tồn kho"
-Cohesion: 0.40
-Nodes (5): Căn cứ thiết kế, Kho dữ liệu bán hàng và tồn kho, Skill đã dùng, Sơ đồ có thể chỉnh sửa, Đọc theo mục đích
-
-### Community 33 - "Triển khai và vận hành · bản thiết kế v0.2"
-Cohesion: 0.40
-Nodes (5): Bàn giao và mở rộng · TKVH-070–105, Làm mới và giám sát · TKVH-034–046, Sự cố và bảo vệ · TKVH-047–069, Triển khai và vận hành · bản thiết kế v0.2, Điều kiện phát hành · TKVH-001–033
-
-### Community 34 - "Đối chiếu yêu cầu và phản biện thiết kế"
+### Community 34 - "match.sql"
 Cohesion: 0.50
-Nodes (4): Giữ câu hỏi nghiệp vụ khi thay bố cục, Những điểm đã thay đổi qua phản biện, Áp dụng slide giảng viên, Đối chiếu yêu cầu và phản biện thiết kế
+Nodes (4): inv_left, po_left, po_sum, temp
 
-### Community 35 - "Hợp đồng lưu trữ · bản 0.2"
-Cohesion: 0.50
-Nodes (4): Dung lượng và truy cập · MC-065–071, 079–084, 102–103, ERD vật lý rút gọn, Hợp đồng lưu trữ · bản 0.2, Phân lớp · MC-057–064, 072–078
+### Community 36 - "trend.py"
+Cohesion: 0.10
+Nodes (14): autocorrelation(), change_points(), daily_store_frame(), decompose(), monthly_profile(), periodogram(), seasonal_columns(), stationarity() (+6 more)
+
+### Community 37 - "Figure"
+Cohesion: 0.13
+Nodes (22): acf_plot(), _axes(), box_by_group(), daily_trend(), _finish(), finish_grid(), lead_lag_plot(), missing_bar() (+14 more)
+
+### Community 38 - "correlation.py"
+Cohesion: 0.10
+Nodes (15): correlation_matrices(), correlation_table(), distance_correlation_matrix(), granger(), item_month_frame(), lead_lag(), nonlinearity_table(), _num() (+7 more)
+
+### Community 41 - "q"
+Cohesion: 0.10
+Nodes (19): Source, raw_view(), date_conventions(), format_schema(), format_sql(), normalize_sql(), text_variants(), variant_examples() (+11 more)
+
+### Community 42 - "pandas"
+Cohesion: 0.05
+Nodes (39): assess_normality(), describe(), normality(), frame_con(), make_raw(), raw_dir(), raw_frames(), reg() (+31 more)
+
+### Community 43 - "report.py"
+Cohesion: 0.07
+Nodes (15): RunConfig, main(), run(), build_pdf(), footer(), FigureItem, _fmt(), _image() (+7 more)
+
+### Community 45 - "warehouse/config.py"
+Cohesion: 0.22
+Nodes (8): _cols(), Column, Kind, convert(), test_chunk_rows_ngoai_khoang_bi_tu_choi(), test_convert_hop_le(), test_convert_loi(), test_rong_nullable_thanh_null_bat_buoc_thi_loi()
+
+### Community 46 - "diagrams.py"
+Cohesion: 0.15
+Nodes (12): _box(), _canvas(), _caption(), chain(), _line(), Node, render(), render_all() (+4 more)
+
+### Community 47 - "linkage.py"
+Cohesion: 0.17
+Nodes (13): q(), linkage_checks(), calendar_gaps(), _cols(), duplicate_rows(), inventory_balance(), join_fanout(), key_profile() (+5 more)
+
+### Community 48 - "eda/config.py"
+Cohesion: 0.10
+Nodes (9): Thresholds, connect(), decide_missing(), mcar_t_tests(), MissingDecision, mahalanobis_flags(), outlier_summary(), univariate_flags() (+1 more)
+
+### Community 49 - "Check"
+Cohesion: 0.38
+Nodes (4): amount_matches(), date_order(), _ok(), inventory_id_parts()
+
+### Community 50 - "test_publish.py"
+Cohesion: 0.06
+Nodes (50): Check, build_all(), build_with(), q(), test_agg_stock_balance_va_tong_agg(), test_brand_ngoai_danh_muc_duoc_them_voi_gia_null(), test_brand_ngoai_danh_muc_lay_volume_tu_sales(), test_city_chi_co_o_mot_moc_thi_lay_moc_do() (+42 more)
+
+### Community 51 - "concentration"
+Cohesion: 0.29
+Nodes (3): concentration(), concentration_indices(), frequency()
+
+### Community 52 - "figures.py"
+Cohesion: 0.11
+Nodes (14): transforms(), corr_clustermap(), corr_heatmap(), decomposition_panels(), headline(), _heat_ticks(), _hist(), hist_qq() (+6 more)
+
+### Community 58 - "screens.py"
+Cohesion: 0.15
+Nodes (4): iter_batches(), register_frame(), sample(), run_schema()
+
+### Community 62 - "test_match.py"
+Cohesion: 0.32
+Nodes (18): inv(), pairs(), po(), run(), test_bo_nho_hai_exact_mot_unique_hai_date_order(), test_date_order_ghep_theo_thu_tu_ngay_khong_theo_so(), test_hai_hoa_don_tranh_mot_po_khong_gan_kep(), test_hoa_don_ghi_so_cua_po_khac_theo_audit_khong_theo_so_ghi() (+10 more)
+
+### Community 71 - "notebook.py"
+Cohesion: 0.11
+Nodes (37): build_series(), choose_series(), coefficients(), concentration(), confounding(), consistency(), data_types(), decomposition() (+29 more)
+
+### Community 73 - "connect"
+Cohesion: 0.26
+Nodes (7): con(), test_decide_missing_follows_figure_1_1(), failed_codes(), test_kiem_tra_staging_bat_duoc_du_lieu_hong(), test_kiem_tra_warehouse_bat_duoc_du_lieu_hong(), test_moi_khoa_va_ngay_cua_fact_khop_staging(), test_tham_chieu_khong_hop_le_bi_chan_truoc_khi_nap()
+
+### Community 78 - "The Kimball Approach"
+Cohesion: 0.19
+Nodes (13): BI applications, Business requirements, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Slowly changing dimension, Slowly changing dimension type 2 (+5 more)
+
+### Community 81 - "Data Warehouse Back to Basics"
+Cohesion: 0.24
+Nodes (10): Data warehouse, Data Warehouse Back to Basics, Date dimension, Dimension table, Dimensional modeling, Fact table, Fact table types, Mini-dimensions (+2 more)
+
+### Community 82 - "Kind"
+Cohesion: 0.12
+Nodes (10): Kind, cast_expr(), lit(), register_source(), clean_expr(), _lit(), _note(), sniffed_types() (+2 more)
+
+### Community 92 - "group_compare"
+Cohesion: 0.22
+Nodes (3): group_compare(), NormalityAssessment, summarize_sql()
+
+### Community 93 - "preprocess_log"
+Cohesion: 0.33
+Nodes (3): preprocess_log(), _q(), test_preprocess_keeps_raw_and_cleans_view()
+
+### Community 97 - "Conformed dimension"
+Cohesion: 0.67
+Nodes (4): Conformed dimension, Kimball bus matrix, Conformed dimension, Kimball bus matrix
 
 ## Knowledge Gaps
-- **20 isolated node(s):** `Date dimension`, `Degenerate dimension`, `Market basket analysis`, `Product dimension`, `Promotion dimension` (+15 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 276 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **21 isolated node(s):** `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension`, `Market basket analysis`, `Product dimension` (+16 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 501 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `The Kimball Approach` connect `Kiến trúc kho dữ liệu` to `Làm sạch dữ liệu`, `Mô hình khối OLAP`?**
-  _High betweenness centrality (0.464) - this node is a cross-community bridge._
-- **What connects `Date dimension`, `Degenerate dimension`, `Market basket analysis` to the rest of the system?**
-  _20 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Làm sạch dữ liệu` be split into smaller, more focused modules?**
-  _Cohesion score 0.05370101596516691 - nodes in this community are weakly interconnected._
-- **Why does `Star schema` connect `Mô hình khối OLAP` to `Kiến trúc kho dữ liệu`?**
-  _High betweenness centrality (0.395) - this node is a cross-community bridge._
-- **Should `Mô hình sao Power BI` be split into smaller, more focused modules?**
-  _Cohesion score 0.08067226890756303 - nodes in this community are weakly interconnected._
-- **Should `Phân tích đa biến` be split into smaller, more focused modules?**
-  _Cohesion score 0.05084745762711865 - nodes in this community are weakly interconnected._
+- **Why does `The Kimball Approach` connect `The Kimball Approach` to `Conformed dimension`, `Data Warehouses – North Dakota State University`, `Column distribution`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Are the 32 inferred relationships involving `Run` (e.g. with `build_series()` and `choose_series()`) actually correct?**
+  _`Run` has 32 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension` to the rest of the system?**
+  _21 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Applied Statistics and Probability for Engineers (7th ed.)` be split into smaller, more focused modules?**
+  _Cohesion score 0.14619883040935672 - nodes in this community are weakly interconnected._
+- **Why does `Data profiling` connect `Column distribution` to `Goals, Process, and Challenges of Exploratory Data Analysis`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Are the 10 inferred relationships involving `build_staging()` (e.g. with `RunConfig` and `con()`) actually correct?**
+  _`build_staging()` has 10 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Đối soát tồn kho` be split into smaller, more focused modules?**
-  _Cohesion score 0.12121212121212122 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06095791001451379 - nodes in this community are weakly interconnected._

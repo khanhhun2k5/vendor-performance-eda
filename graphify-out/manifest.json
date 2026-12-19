@@ -17,16 +17,10 @@
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
-  "docs/assets/ve_hinh.py": {
-    "mtime": 1797496044.2083728,
-    "seen": 1797496243.9631824,
-    "ast_hash": "38055ba73b74d3f3496584caf48f3fd8",
-    "semantic_hash": ""
-  },
   "README.md": {
-    "mtime": 1797494236.2358868,
-    "seen": 1797496243.9632053,
-    "ast_hash": "6f4120ec180676de582a1dbb74ab6194",
+    "mtime": 1797677778.932827,
+    "seen": 1797678068.4501946,
+    "ast_hash": "57f646fbf6998607bb91c620dabdd290",
     "semantic_hash": ""
   },
   "dashboard/README.md": {
@@ -47,94 +41,34 @@
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
-  "docs/Checklists/truy-vet.md": {
-    "mtime": 1797493909.3190658,
-    "seen": 1797496243.9632366,
-    "ast_hash": "80accfb819f7f0429323f7e28724c6c2",
+  "docs/Ch\u1ea5t l\u01b0\u1ee3ng d\u1eef li\u1ec7u/README.md": {
+    "mtime": 1797673414.9133978,
+    "seen": 1797674004.2136137,
+    "ast_hash": "a37357f46ab2b1c87fe5dc83e47ccdf6",
     "semantic_hash": ""
   },
-  "docs/Chất lượng dữ liệu/README.md": {
-    "mtime": 1797493751.181782,
-    "seen": 1797496243.9632397,
-    "ast_hash": "4b5a7b8ac223a3ec35c7f85df065b3c6",
+  "docs/Kh\u1ea3o s\u00e1t nghi\u1ec7p v\u1ee5/README.md": {
+    "mtime": 1797673566.481431,
+    "seen": 1797674004.2136164,
+    "ast_hash": "41b69f6063483d9001ab419c80edf6ce",
     "semantic_hash": ""
   },
-  "docs/Khảo sát nghiệp vụ/README.md": {
-    "mtime": 1797496201.364185,
-    "seen": 1797496243.9632432,
-    "ast_hash": "724342c873999130910b64389292d486",
+  "docs/Ki\u1ec3m th\u1eed v\u00e0 nghi\u1ec7m thu/README.md": {
+    "mtime": 1797673414.9189255,
+    "seen": 1797674004.2136188,
+    "ast_hash": "01fc8500f39d52648330c7aee6a9e3e0",
     "semantic_hash": ""
   },
-  "docs/Kiến trúc dữ liệu/README.md": {
-    "mtime": 1797493961.845419,
-    "seen": 1797496243.9632468,
-    "ast_hash": "081a5dc88667f5fd4cb25b445ec6e902",
-    "semantic_hash": ""
-  },
-  "docs/Kiểm thử và nghiệm thu/README.md": {
-    "mtime": 1797493827.5876958,
-    "seen": 1797496243.9632502,
-    "ast_hash": "c4e9b978f6a39a2b2d0652e506b51b04",
-    "semantic_hash": ""
-  },
-  "docs/Mô hình chiều/README.md": {
-    "mtime": 1797496199.8017042,
-    "seen": 1797496243.963254,
-    "ast_hash": "f0e7cfa87d3a75887dbb83608ad98dfb",
-    "semantic_hash": ""
-  },
-  "docs/README.md": {
-    "mtime": 1797496198.6716483,
-    "seen": 1797496243.963257,
-    "ast_hash": "dfa7ddc7db9cbcd1b7bb3027b7c41f16",
-    "semantic_hash": ""
-  },
-  "docs/Thiết kế vật lý/README.md": {
-    "mtime": 1797493961.8610587,
-    "seen": 1797496243.9632604,
-    "ast_hash": "2b4b2b67a5e1579f544156cf52b3349b",
-    "semantic_hash": ""
-  },
-  "docs/Triển khai và vận hành/README.md": {
-    "mtime": 1797493827.5876958,
-    "seen": 1797496243.9632638,
-    "ast_hash": "23b6fa5651d51046f56c70b09bbffafd",
-    "semantic_hash": ""
-  },
-  "docs/doi-chieu.md": {
-    "mtime": 1797493861.9979794,
-    "seen": 1797496243.9632668,
-    "ast_hash": "1a152653b3ad80bac1e993fb06519bea",
-    "semantic_hash": ""
-  },
-  "docs/phan-bien-kien-truc.md": {
-    "mtime": 1797496178.9645932,
-    "seen": 1797496243.9632711,
-    "ast_hash": "4ffab79ca705e0b5cbc97f6316a8071b",
-    "semantic_hash": ""
-  },
-  "docs/Đặc tả BI, OLAP và Dashboard/README.md": {
-    "mtime": 1797496203.3177495,
-    "seen": 1797496243.9632745,
-    "ast_hash": "ff99c39aa44ab60931683d8f77173b4a",
-    "semantic_hash": ""
-  },
-  "docs/Đặc tả ETL/README.md": {
-    "mtime": 1797493961.8610587,
-    "seen": 1797496243.963278,
-    "ast_hash": "b67a4555107b9537266e501d5e4753ac",
-    "semantic_hash": ""
-  },
-  "graphify-out/converted/Checklists - Dashboard Kho dữ liệu_19b27a13.md": {
+  "graphify-out/converted/Checklists - Dashboard Kho d\u1eef li\u1ec7u_19b27a13.md": {
     "mtime": 1797496240.7334244,
     "seen": 1797496243.9632816,
     "ast_hash": "28a675bce1a7521d4003c5cb85167058",
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1797476147.6208174,
-    "seen": 1797496243.9632847,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1797609488.6034517,
+    "seen": 1797609769.6787949,
+    "ast_hash": "9fc050054503fede4668369aecd4a4be",
     "semantic_hash": ""
   },
   "docs/Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf": {
@@ -149,106 +83,406 @@
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
-  "docs/assets/ban-cu/ghep.svg": {
-    "mtime": 1797492979.042346,
-    "seen": 1797496243.9632952,
-    "ast_hash": "63474dfc11305836177a1cb0c5e4894c",
+  "pyproject.toml": {
+    "mtime": 1797674324.5967581,
+    "seen": 1797674516.9454834,
+    "ast_hash": "e79a2193b8fe988fea357a59441040dc",
     "semantic_hash": ""
   },
-  "docs/assets/ban-cu/luong.svg": {
-    "mtime": 1797493829.1482463,
-    "seen": 1797496243.9632986,
-    "ast_hash": "855d1364436094efdbcba6034dc2ed6c",
+  "src/eda/__init__.py": {
+    "mtime": 1797606257.4687243,
+    "seen": 1797609769.6786792,
+    "ast_hash": "ab870333518438d652b5cb9d3ca05abf",
     "semantic_hash": ""
   },
-  "docs/assets/ban-cu/pipeline.svg": {
-    "mtime": 1797493829.1638706,
-    "seen": 1797496243.9633021,
-    "ast_hash": "c7ea084dff7d54b45f563f6c2d5c1849",
+  "src/eda/__main__.py": {
+    "mtime": 1797607512.085443,
+    "seen": 1797609769.678682,
+    "ast_hash": "fd895fecd62ebe2e8f0f29d7a47076f7",
     "semantic_hash": ""
   },
-  "docs/assets/ban-cu/sao.svg": {
-    "mtime": 1797493829.1638706,
-    "seen": 1797496243.9633052,
-    "ast_hash": "ee4053e9d4ea15ffd6ccf88d82dffbc2",
+  "src/eda/config.py": {
+    "mtime": 1797607416.425105,
+    "seen": 1797609769.6786845,
+    "ast_hash": "a429af82bf787bd8bf2bdca0d95e43f6",
     "semantic_hash": ""
   },
-  "docs/assets/bus.svg": {
-    "mtime": 1797496059.1546013,
-    "seen": 1797496243.9633083,
-    "ast_hash": "ffebac654162f93ac3a1960578943eb2",
+  "src/eda/correlation.py": {
+    "mtime": 1797616841.6716974,
+    "seen": 1797618985.67308,
+    "ast_hash": "433394dd41ce6eaa2915b6b7774e7dff",
     "semantic_hash": ""
   },
-  "docs/assets/dieu-huong.svg": {
-    "mtime": 1797496060.5984206,
-    "seen": 1797496243.9633114,
-    "ast_hash": "1692b146b4144c5b8333dcf40e6fd681",
+  "src/eda/diagrams.py": {
+    "mtime": 1797608828.8739717,
+    "seen": 1797609769.678689,
+    "ast_hash": "a26ab42cc0ab1a7fd68cb92d7dd66f6f",
     "semantic_hash": ""
   },
-  "docs/assets/ghep.svg": {
-    "mtime": 1797496058.5573454,
-    "seen": 1797496243.9633143,
-    "ast_hash": "21698e3f219ba4627c025921f9e17015",
+  "src/eda/distribution.py": {
+    "mtime": 1797608239.761624,
+    "seen": 1797609769.6786911,
+    "ast_hash": "e77f80ae8fc43eeff0b16f2470a10d40",
     "semantic_hash": ""
   },
-  "docs/assets/icons/ban.svg": {
-    "mtime": 1797492977.5606077,
-    "seen": 1797496243.9633179,
-    "ast_hash": "fecaa30e37778fa2bb543b2d90b7f159",
+  "src/eda/features.py": {
+    "mtime": 1797606885.559023,
+    "seen": 1797609769.6786933,
+    "ast_hash": "6e2d3b295bda6a8a592c6ccf37f95f44",
     "semantic_hash": ""
   },
-  "docs/assets/icons/bien.svg": {
-    "mtime": 1797492746.4165828,
-    "seen": 1797496243.963321,
-    "ast_hash": "7ee4831563df3be4c32ef403d99c01fb",
+  "src/eda/figures.py": {
+    "mtime": 1797615825.0505192,
+    "seen": 1797616292.8014271,
+    "ast_hash": "2b0036bc81c76857ab2febe8aa822fd9",
     "semantic_hash": ""
   },
-  "docs/assets/icons/kho.svg": {
-    "mtime": 1797492745.195515,
-    "seen": 1797496243.963324,
-    "ast_hash": "a0df6c383b3a5758b19f71849f7ca9f5",
+  "src/eda/io.py": {
+    "mtime": 1797615582.1492856,
+    "seen": 1797616292.8014302,
+    "ast_hash": "2d37f574939bb6f5c44a1bcfe3478aaf",
     "semantic_hash": ""
   },
-  "docs/assets/icons/luong.svg": {
-    "mtime": 1797492748.7700956,
-    "seen": 1797496243.9633274,
-    "ast_hash": "a374d58c681a7462e169af19561252ba",
+  "src/eda/pipeline.py": {
+    "mtime": 1797612676.239598,
+    "seen": 1797616292.801435,
+    "ast_hash": "9b2dd978bcb2139d49aecfc507081087",
     "semantic_hash": ""
   },
-  "docs/assets/khung-trang.svg": {
-    "mtime": 1797496062.172594,
-    "seen": 1797496243.9633307,
-    "ast_hash": "905a54ab09279f077df9c224f64e1819",
+  "src/eda/preprocess.py": {
+    "mtime": 1797609488.5621593,
+    "seen": 1797609769.678702,
+    "ast_hash": "71253a42a2ae47cc090c16ba7eccd32d",
     "semantic_hash": ""
   },
-  "docs/assets/kpi.svg": {
-    "mtime": 1797496060.0573227,
-    "seen": 1797496243.9633338,
-    "ast_hash": "d033ebfbf97272f7a15b15fce4ea6752",
+  "src/eda/quality/__init__.py": {
+    "mtime": 1797607006.221594,
+    "seen": 1797609769.678704,
+    "ast_hash": "5dc34545c0347e11463fa1bcb26b9858",
     "semantic_hash": ""
   },
-  "docs/assets/luong.svg": {
-    "mtime": 1797496056.9407735,
-    "seen": 1797496243.9633372,
-    "ast_hash": "2460160f54d81085477e5b763225e2e6",
+  "src/eda/quality/formats.py": {
+    "mtime": 1797606672.3551116,
+    "seen": 1797609769.6787062,
+    "ast_hash": "cc763b04b7f723a8b361ab3f2f97c15c",
     "semantic_hash": ""
   },
-  "docs/assets/phu-thuoc.svg": {
-    "mtime": 1797496062.5738122,
-    "seen": 1797496243.9633424,
-    "ast_hash": "bdc02b041a99a33f1ffb82cadd3e1b59",
+  "src/eda/quality/linkage.py": {
+    "mtime": 1797609488.5363748,
+    "seen": 1797609769.6787083,
+    "ast_hash": "0b9d86b2c1fc0a64796ad901e6f4059d",
     "semantic_hash": ""
   },
-  "docs/assets/pipeline.svg": {
-    "mtime": 1797496057.6252635,
-    "seen": 1797496243.9633458,
-    "ast_hash": "334abb2fb66e952701399713553d551d",
+  "src/eda/quality/missing.py": {
+    "mtime": 1797608123.2029884,
+    "seen": 1797609769.6787102,
+    "ast_hash": "e2761da3e1e821dbe9a8afea04b5fc50",
     "semantic_hash": ""
   },
-  "docs/assets/sao.svg": {
-    "mtime": 1797496058.1924078,
-    "seen": 1797496243.9633486,
-    "ast_hash": "2c9a512aee1d268cfbaecfeb3e4b524a",
+  "src/eda/quality/outliers.py": {
+    "mtime": 1797606772.0496035,
+    "seen": 1797609769.6787126,
+    "ast_hash": "dc5534d9707a51846fa04d8dc533500b",
+    "semantic_hash": ""
+  },
+  "src/eda/quality/rules.py": {
+    "mtime": 1797608059.1924174,
+    "seen": 1797609769.6787145,
+    "ast_hash": "11ebe4a30b441672bf19b076bec6d957",
+    "semantic_hash": ""
+  },
+  "src/eda/quality/screens.py": {
+    "mtime": 1797608059.1929326,
+    "seen": 1797609769.6787167,
+    "ast_hash": "5f05e8ecc4c6d4cb93b75aba4702c9ed",
+    "semantic_hash": ""
+  },
+  "src/eda/quality/types.py": {
+    "mtime": 1797607689.733124,
+    "seen": 1797609769.6787188,
+    "ast_hash": "91e4b5fd30fa44b3cd13128d10500168",
+    "semantic_hash": ""
+  },
+  "src/eda/report.py": {
+    "mtime": 1797607407.7252634,
+    "seen": 1797609769.6787207,
+    "ast_hash": "e0f2dcf1705ad579506428f7167ad826",
+    "semantic_hash": ""
+  },
+  "src/eda/trend.py": {
+    "mtime": 1797612658.540665,
+    "seen": 1797616292.801461,
+    "ast_hash": "797cad1fa58781937713cc8497364272",
+    "semantic_hash": ""
+  },
+  "test/__init__.py": {
+    "mtime": 1797607866.3362677,
+    "seen": 1797609769.6787245,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "test/conftest.py": {
+    "mtime": 1797607611.3450277,
+    "seen": 1797609769.678727,
+    "ast_hash": "5450608294a9ef48631677c96eefe463",
+    "semantic_hash": ""
+  },
+  "test/test_analysis.py": {
+    "mtime": 1797612716.5135276,
+    "seen": 1797616292.8014681,
+    "ast_hash": "d0cc032f2b880b80958349f6cd75af30",
+    "semantic_hash": ""
+  },
+  "test/test_diagrams.py": {
+    "mtime": 1797608883.5754955,
+    "seen": 1797609769.6787312,
+    "ast_hash": "6fcf9a4b7aa9bcb384b3932e53f57e5f",
+    "semantic_hash": ""
+  },
+  "test/test_quality.py": {
+    "mtime": 1797609512.6791565,
+    "seen": 1797609769.6787333,
+    "ast_hash": "561f0ff9edddeb1a59a9139481cc721f",
+    "semantic_hash": ""
+  },
+  "src/eda/notebook.py": {
+    "mtime": 1797615825.0515263,
+    "seen": 1797616292.8014326,
+    "ast_hash": "3a3f0522eb1dbe10e7de6cf9a063c770",
+    "semantic_hash": ""
+  },
+  "test/test_notebook.py": {
+    "mtime": 1797611092.4069874,
+    "seen": 1797611402.6665246,
+    "ast_hash": "6ab4585f3502033527a4ef316a622cf2",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_1_chat_luong.pdf": {
+    "mtime": 1797679427.8532822,
+    "seen": 1797679788.0250707,
+    "ast_hash": "8a2e1e03c60f4173bc4007029b3c141c",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_2_phan_phoi_sales.pdf": {
+    "mtime": 1797679432.3112495,
+    "seen": 1797679788.0250728,
+    "ast_hash": "7a58c97403393367465bdb37aba02136",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_3_dac_trung.pdf": {
+    "mtime": 1797679435.0136058,
+    "seen": 1797679788.025075,
+    "ast_hash": "89146baf117e043cb0adbf82e4d3fe14",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_4_tuong_quan.pdf": {
+    "mtime": 1797679440.4746232,
+    "seen": 1797679788.025077,
+    "ast_hash": "c6ca95393a8a1eb910e5be6f6da2090f",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_5_khuynh_huong_sales_SalesDollars.pdf": {
+    "mtime": 1797679444.593486,
+    "seen": 1797679788.025079,
+    "ast_hash": "f38cf29860e2ff56eeed9e0e4b565e67",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_1_chat_luong.png": {
+    "mtime": 1797679426.399602,
+    "seen": 1797679788.0250862,
+    "ast_hash": "1dc7d4205d511a1901d04e93522092bf",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_2_phan_phoi_sales.png": {
+    "mtime": 1797679430.7164724,
+    "seen": 1797679788.0250885,
+    "ast_hash": "761eab58310094183506450ce5d456c6",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_3_dac_trung.png": {
+    "mtime": 1797679434.6153579,
+    "seen": 1797679788.0250905,
+    "ast_hash": "ea49a54f47f84764f2f505d9669f25e4",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_4_tuong_quan.png": {
+    "mtime": 1797679439.4414005,
+    "seen": 1797679788.0250926,
+    "ast_hash": "01dbcb7b4ffb148b3ccc48a7c5e82fda",
+    "semantic_hash": ""
+  },
+  "report/figure/nb_5_khuynh_huong_sales_SalesDollars.png": {
+    "mtime": 1797679443.0417218,
+    "seen": 1797679788.0250947,
+    "ast_hash": "13d7930788035bc75eee3982857cf5ed",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/mau-bao-cao-kho-du-lieu.toc": {
+    "mtime": 1797678443.1940992,
+    "seen": 1797679788.0248919,
+    "ast_hash": "7ed5d4f2a9119e10df1b09afd085e67d",
+    "semantic_hash": ""
+  },
+  "src/warehouse/__init__.py": {
+    "mtime": 1797673599.0852718,
+    "seen": 1797674004.2135448,
+    "ast_hash": "81f08e72ceff32566b8d10cb5ba44106",
+    "semantic_hash": ""
+  },
+  "src/warehouse/build.py": {
+    "mtime": 1797677854.8683894,
+    "seen": 1797678068.450061,
+    "ast_hash": "a10be4ed1b55f3011ce0c42cdabce589",
+    "semantic_hash": ""
+  },
+  "src/warehouse/config.py": {
+    "mtime": 1797677846.5255055,
+    "seen": 1797678068.450067,
+    "ast_hash": "3eb2e7a0747e4d953d4ae88b29cfd2b7",
+    "semantic_hash": ""
+  },
+  "src/warehouse/db.py": {
+    "mtime": 1797677864.7475836,
+    "seen": 1797678068.4500718,
+    "ast_hash": "a1f7afac6fc6cdd0dd3b7587a3a8ed4c",
+    "semantic_hash": ""
+  },
+  "src/warehouse/quality.py": {
+    "mtime": 1797677880.4193788,
+    "seen": 1797678068.4500775,
+    "ast_hash": "565d7c5663423537f9af4a6e6daebc05",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/load.sql": {
+    "mtime": 1797677880.435752,
+    "seen": 1797678068.4500823,
+    "ast_hash": "4c584a50dbdb0ce0131b7b70af522276",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/marts.sql": {
+    "mtime": 1797677880.427646,
+    "seen": 1797678068.450086,
+    "ast_hash": "8ff2c3df085f263eed4cac737f2554f4",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/match.sql": {
+    "mtime": 1797677880.4418154,
+    "seen": 1797678068.4500904,
+    "ast_hash": "9caa586625758044f19523d7837063a8",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/schema.sql": {
+    "mtime": 1797673790.083098,
+    "seen": 1797674004.2135649,
+    "ast_hash": "79002da4f3340e92a6998eeeb243a49a",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/staging.sql": {
+    "mtime": 1797673627.6578276,
+    "seen": 1797674004.213567,
+    "ast_hash": "f1b62cce4252827c8f0f231b646d2b43",
+    "semantic_hash": ""
+  },
+  "src/warehouse/staging.py": {
+    "mtime": 1797677925.0132637,
+    "seen": 1797678068.450109,
+    "ast_hash": "6ebb1114632dbe1639f7c15afce07466",
+    "semantic_hash": ""
+  },
+  "test/warehouse/__init__.py": {
+    "mtime": 1797673728.4545138,
+    "seen": 1797674004.213589,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "test/warehouse/conftest.py": {
+    "mtime": 1797673728.5315907,
+    "seen": 1797674004.2135913,
+    "ast_hash": "8dc117160e7d80a74332a618e90fe2ab",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_staging.py": {
+    "mtime": 1797677936.2686336,
+    "seen": 1797678068.4501896,
+    "ast_hash": "4ab72e610ecb8d0f676ded0ceb204541",
+    "semantic_hash": ""
+  },
+  "docs/data-warehouse.html": {
+    "mtime": 1797672689.073642,
+    "seen": 1797674004.213621,
+    "ast_hash": "d8e95b7d60b4fc26833896f3cfbddc8e",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/guide-backgrounds.pdf": {
+    "mtime": 1797673881.6286838,
+    "seen": 1797674004.2136297,
+    "ast_hash": "87f66e125a88e8251058bd206deded1c",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/mau-bao-cao-kho-du-lieu.pdf": {
+    "mtime": 1797678443.2437937,
+    "seen": 1797679788.0250657,
+    "ast_hash": "2b59c1f8fcab8dd5dc0518728220dfa0",
+    "semantic_hash": ""
+  },
+  "src/warehouse/__main__.py": {
+    "mtime": 1797679384.0877323,
+    "seen": 1797679788.024967,
+    "ast_hash": "60fecdc838e3abd13362a7fe594eea5c",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_build.py": {
+    "mtime": 1797677965.40197,
+    "seen": 1797678068.4501598,
+    "ast_hash": "c27fdc72a7cb3d8029a2f61e903fa472",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_match.py": {
+    "mtime": 1797677914.62524,
+    "seen": 1797678068.4501734,
+    "ast_hash": "86e9c835d457951832232cd1603bf954",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_publish.py": {
+    "mtime": 1797679380.0790713,
+    "seen": 1797679788.0250201,
+    "ast_hash": "39851467cf9b905f8fc9c6ecad567061",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_real_data.py": {
+    "mtime": 1797677889.4294913,
+    "seen": 1797678068.4501839,
+    "ast_hash": "730cdf2c01d87a0cc6f3022b35f5ebb3",
+    "semantic_hash": ""
+  },
+  "docs/data-pipeline.html": {
+    "mtime": 1797674429.9013224,
+    "seen": 1797674516.9456878,
+    "ast_hash": "38f22858d9b03b3a97730b9b7c71aa11",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/data-pipeline.pdf": {
+    "mtime": 1797674490.0369947,
+    "seen": 1797674516.945702,
+    "ast_hash": "e4f0601d044304221d4670ce2da2bf9e",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/data-warehouse.pdf": {
+    "mtime": 1797674488.7766118,
+    "seen": 1797674516.9457052,
+    "ast_hash": "88c1bb892e46abae9ec35674539a4f82",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/inventory-cover.png": {
+    "mtime": 1797676802.5757003,
+    "seen": 1797676854.4246404,
+    "ast_hash": "b2486402af6ad88eb453d9f6f1d65817",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_checks.py": {
+    "mtime": 1797678206.4202762,
+    "seen": 1797678327.3936775,
+    "ast_hash": "93cccd28de3046accdacef2680319c02",
     "semantic_hash": ""
   }
 }

@@ -1,0 +1,17 @@
+duckdb>=1.2
+pandas>=2.2
+numpy>=2.0
+scipy>=1.13
+statsmodels>=0.14
+scikit-learn>=1.5
+pingouin>=0.7
+pandera>=0.24
+pyampute>=0.0.3
+matplotlib>=3.8
+seaborn>=0.13
+missingno>=0.5.2
+pytest>=8
+dcor>=0.6
+pymannkendall>=1.4
+ruptures>=1.1
+reportlab>=4.0

@@ -1,0 +1,30 @@
+# Số kiểm soát của bộ dữ liệu 2024 (tiền tính bằng cent). Không sửa cho khớp: lệch là có vấn đề.
+[expected]
+total_rows_read = 15657351
+rows_begin_inventory = 206529
+rows_end_inventory = 224489
+rows_purchase_prices = 12261
+rows_purchases = 2372474
+rows_sales = 12825363
+rows_vendor_invoice = 5543
+rows_vendor_sales_summary = 10692
+rejected_rows = 0
+sales_quantity = 32917876
+sales_cents = 45206295202
+excise_tax_cents = 1897424074
+purchase_quantity = 33584377
+purchase_cents = 32190076553
+freight_cents = 164047469
+summary_quantity_mismatch = 0
+match_exact = 4207
+match_unique_group = 1282
+match_date_order = 54
+match_unmatched = 0
+products = 12261
+stores = 80
+vendors = 132
+purchase_orders = 5543
+balance_pairs = 274649
+balance_mismatch = 0
+begin_on_hand = 4219275
+end_on_hand = 4885776
