@@ -1,0 +1,3 @@
+﻿H0: mô hình nhỏ là đủ (sai số Student t),LR,p,Kết quả ở mức 5%
+Phương sai hằng so với ARCH(1),34.08486391165479,"<0,001",Bác bỏ
+"ARCH(1) so với GARCH(1,1)",6.784283464489363,"0,005",Bác bỏ

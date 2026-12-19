@@ -14,5 +14,4 @@ p <- ggplot(g, aes(date, v, colour = k, linewidth = k)) + geom_line() + facet_wr
                labels = function(x) as.integer(format(x, "%m")), expand = c(0.01, 0)) +
   scale_y_continuous(n.breaks = 4, labels = function(x) format(x, decimal.mark = ",", trim = TRUE)) + labs(x = "Tháng năm 2024", y = "Triệu USD mỗi ngày") +
   theme(strip.background = element_blank(), strip.text = element_text(face = "bold", hjust = 0, size = 16))
-t <- sprintf("Xu hướng doanh thu cao nhất vào tháng %s và tăng lại cuối năm", as.integer(format(d$date[which.max(s[, "trend"])], "%m")))
-save_both(arrangeGrob(p, top = headline(t)), 13, 9)
+save_both(arrangeGrob(p, top = headline("Biểu đồ phân rã STL: doanh thu ngày năm 2024")), 13, 9)

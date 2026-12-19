@@ -27,4 +27,4 @@ top <- max(p4$data$p)
 p4 <- p4 + annotate("segment", x = 180, xend = 180, y = 0, yend = top * 0.98, colour = ACCENT, linewidth = 1.3) +
   annotate("text", x = 205, y = top * 0.94, label = paste0("Từ 180 ngày: ", vn(mean(cv$cover >= 180) * 100), "%"),
            hjust = 0, size = 5.4, colour = ACCENT, fontface = "bold")
-save_both(arrangeGrob(p1, p2, p3, p4, ncol = 2, top = headline("Mọi đại lượng đều lệch phải: số ít giá trị lớn kéo dài đuôi")), 14, 8.6)
+save_both(arrangeGrob(p1, p2, p3, p4, ncol = 2, top = headline("Biểu đồ tần suất: giá bán, lượng bán, doanh thu và số ngày tồn")), 14, 8.6)

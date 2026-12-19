@@ -1,0 +1,7 @@
+﻿Kiểm định,Thống kê,p
+"Kruskal-Wallis theo thứ, sau khi khử xu hướng",301.82885517158775,"<0,001"
+Friedman: 7 thứ trong 52 tuần,256.6565934065934,"<0,001"
+Durbin-Watson của phần dư OLS,1.2811537475808796,
+Breusch-Godfrey bậc 7 trên phần dư OLS,68.40232819436892,"<0,001"
+Ljung-Box bậc 14 trên phần dư OLS,98.8846781496758,"<0,001"
+R2 của OLS,0.8997541923264951,

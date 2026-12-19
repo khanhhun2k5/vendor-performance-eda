@@ -21,7 +21,7 @@ Kiểm thử bằng `pytest test/warehouse`. Thêm `-m real_data` để chạy t
 
 ## Khám phá dữ liệu
 
-Cần `data/processed/warehouse.db` và `data/interim/staging.db`, R 4.x với ggplot2 và gridExtra, Excel trên Windows có Analysis ToolPak. Chạy lần lượt các ô trong `notebooks/EDA.ipynb`. Mã nằm ở `src/eda/story.py`. Hình PNG lưu ở `report/figure`, bản PDF ở `report/pdf`, bảng ở `report/table`.
+Cần `data/processed/warehouse.db` và `data/interim/staging.db`, R 4.x với ggplot2, gridExtra, showtext và psych, font Latin Modern Sans (gói `lm` của TeX), Excel trên Windows có Analysis ToolPak. Chạy lần lượt các ô trong `notebooks/EDA.ipynb`. Mã nằm ở `src/eda/story.py`; đối soát PO ở `po.py`, kiểm định và hồi quy ở `regression.py`, chuỗi thời gian ở `series.py`, PCA, phân cụm và phân lớp ở `models.py`, font và màu ở `style.py`. Caption trong hình chỉ nêu tên biểu đồ, nhận định viết ở ô markdown. Hình PNG lưu ở `report/figure`, bản PDF ở `report/pdf`, bảng ở `report/table`.
 
 ## Trạng thái bản công bố
 

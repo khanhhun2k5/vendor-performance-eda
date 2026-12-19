@@ -1,0 +1,10 @@
+﻿Chỉ tiêu,Giá trị
+KMO chung,"0,871"
+Bartlett chi bình phương,"53.386 (df 10, p <0,001)"
+Số mặt hàng,11.236
+"Biến bị loại vì MSA dưới 0,5","Giá bán (0,31); Biên đơn vị (0,35)"
+Số nhân tố theo parallel analysis,2
+Số nhân tố dùng (tối thiểu 3 biến mỗi nhân tố),1
+RMSR,"0,030"
+RMSEA,"0,143"
+TLI,"0,957"

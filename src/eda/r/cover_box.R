@@ -15,5 +15,4 @@ p <- ggplot(d, aes(cover, label)) +
   labs(x = "Số ngày tồn, thang log (hộp: P25, trung vị, P75; râu: 1,5 IQR)", y = NULL)
 write.csv(data.frame(hang = names(m), n = as.integer(n), trung_vi = as.numeric(m), kruskal_H = unname(kw$statistic), p = kw$p.value),
           "report/table/3_13_ngay_ton_abc.csv", row.names = FALSE)
-t <- sprintf("Hàng hạng C đủ bán %s ngày, gấp %s lần hạng A", vn(m["C"]), vn(m["C"] / m["A"], 1))
-save_both(arrangeGrob(p, top = headline(t)), 12.5, 6.4)
+save_both(arrangeGrob(p, top = headline("Biểu đồ hộp: số ngày tồn của mặt hàng theo hạng ABC")), 12.5, 6.4)

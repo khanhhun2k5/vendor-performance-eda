@@ -13,6 +13,7 @@ missingno>=0.5.2
 pytest>=8
 dcor>=0.6
 pymannkendall>=1.4
+arch>=7.0
 ruptures>=1.1
 reportlab>=4.0
 pymupdf>=1.24

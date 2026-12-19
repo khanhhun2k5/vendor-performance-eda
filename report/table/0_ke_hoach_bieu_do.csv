@@ -3,7 +3,10 @@
 1. Chất lượng,"Cân đối tồn đầu, nhập, bán, tồn cuối",Thác nước,50,Python
 1. Chất lượng,Hóa đơn sai số PO theo tháng,Cột chồng,26,Python
 1. Chất lượng,Kiểm tra nhãn thứ của dim_date,Cột,23,Python
+1. Chất lượng,Đối soát tiền hàng giữa PO và hóa đơn,Phân tán,35,Python
+1. Chất lượng,Số cặp lệch theo tiêu chí đối soát,Thanh nhóm,23,Python
 2. Phân phối,"Hình dạng giá, lượng, doanh thu, số ngày tồn",Histogram,44,R
+2. Phân phối,Kiểm định phân phối chuẩn,Q-Q,,Python
 2. Phân phối,Mức tập trung theo nhà cung cấp,Pareto,46,Python
 2. Phân phối,Doanh thu và vốn tồn lũy kế theo mặt hàng,Đường,29,Python
 3. Đặc trưng,"Cơ cấu nhóm hàng, quy cách, dải giá",Cột nhóm,23,Python
@@ -12,9 +15,19 @@
 3. Đặc trưng,Tương quan giữa các fact,Bản đồ nhiệt,54,Python
 3. Đặc trưng,"Liên hệ dim với fact, dim với dim",Bản đồ nhiệt,54,Python
 3. Đặc trưng,Tốc độ bán và tồn cuối của mặt hàng,Phân tán,35,Python
-3. Đặc trưng,Tồn cuối so với lượng bán của cửa hàng,"Phân tán, hồi quy",35,Excel
+3. Đặc trưng,Tồn cuối so với lượng bán của cửa hàng,"Phân tán, hồi quy",35,"Excel, Python"
+3. Đặc trưng,Kiểm tra giả thiết hồi quy cửa hàng,"Phần dư, Q-Q, leverage",,Python
+3. Đặc trưng,Hệ số riêng và chung,Điểm và khoảng tin cậy,,Python
 3. Đặc trưng,Tồn tăng giảm theo cửa hàng,Cột lệch,24,Python
+3. Đặc trưng,Giảm chiều chỉ tiêu mặt hàng,"Scree, biplot (PCA)",,Python
+3. Đặc trưng,Nhân tố chung của chỉ tiêu mặt hàng,"Parallel analysis, bản đồ nhiệt (FA)",54,"R, Python"
+3. Đặc trưng,Phân cụm mặt hàng,"Đường, phân tán, cột chồng (K-means)",,Python
+3. Đặc trưng,Phân cụm cửa hàng,"Cây phân cấp, phân tán (Ward)",,Python
+3. Đặc trưng,Phân lớp mặt hàng tồn chậm,"Precision-recall, ma trận nhầm lẫn",,Python
 "4. Khuynh hướng, mùa vụ",Lượng nhập và bán theo tháng,"Đường, cột lệch","29, 24",Python
 "4. Khuynh hướng, mùa vụ",Tách xu hướng và chu kỳ tuần,Đường (STL),29,R
+"4. Khuynh hướng, mùa vụ",Tự tương quan và tính dừng,"ACF, PACF",,Python
+"4. Khuynh hướng, mùa vụ",Kiểm tra phần dư ARIMA,"Phần dư, Q-Q, ACF",,Python
+"4. Khuynh hướng, mùa vụ","Hiệu ứng ARCH, GARCH",Đường,29,Python
 "4. Khuynh hướng, mùa vụ",Doanh thu theo thứ và tháng,Bản đồ nhiệt,54,Python
 "4. Khuynh hướng, mùa vụ",Nhập và bán của cửa hàng 50,Đường,29,Python
