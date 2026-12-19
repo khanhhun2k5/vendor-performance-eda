@@ -19,6 +19,10 @@ Trong Power BI, nhập `v_fact_*`, `v_dim_product`, bốn bảng `dim_*` còn l�
 
 Kiểm thử bằng `pytest test/warehouse`. Thêm `-m real_data` để chạy trên dữ liệu thật.
 
+## Khám phá dữ liệu
+
+Cần `data/processed/warehouse.db` và `data/interim/staging.db`, R 4.x với ggplot2 và gridExtra, Excel trên Windows có Analysis ToolPak. Chạy lần lượt các ô trong `notebooks/EDA.ipynb`. Mã nằm ở `src/eda/story.py`. Hình PNG lưu ở `report/figure`, bản PDF ở `report/pdf`, bảng ở `report/table`.
+
 ## Trạng thái bản công bố
 
 Repo lưu hồ sơ thiết kế, đặc tả nghiệp vụ, mô hình dữ liệu, checklist và đồ thị tri thức. Tệp Power BI `dashboard/KhoDuLieu.pbix` và hai notebook trong `notebooks/` hiện là tệp giữ chỗ. Dữ liệu nguồn trong `data/raw/` và các bản sao tài liệu tham khảo được lưu riêng. Xem [từ điển dữ liệu](data/data_dictionary.md) để tra cấu trúc bộ dữ liệu.

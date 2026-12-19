@@ -1,0 +1,32 @@
+﻿Mã,Vi phạm được kiểm,Số vi phạm
+L01,đọc khác nạp + cách ly ở một nguồn nào đó,0
+L02,nguồn nghiệp vụ không nạp được dòng nào,0
+L03_begin_inventory,"nhóm trùng khóa (store, brand) trong begin_inventory",0
+L03_end_inventory,"nhóm trùng khóa (store, brand) trong end_inventory",0
+L03_purchase_prices,nhóm trùng khóa (brand) trong purchase_prices,0
+L03_purchases,"nhóm trùng khóa (po_number, store, brand, receiving_date) trong purchases",0
+L03_sales,"nhóm trùng khóa (store, brand, sales_date) trong sales",0
+L03_vendor_invoice,nhóm trùng khóa (po_number) trong vendor_invoice,0
+L03_vendor_sales_summary,"nhóm trùng khóa (vendor_number, brand) trong vendor_sales_summary",0
+L04,PO có nhiều NCC hoặc nhiều PODate trong purchases,0
+L05,"tồn có hơn 1 ngày mốc, hoặc ngày đầu không trước ngày cuối",0
+L06,dòng bị cách ly,0
+L07,PO có nhiều InvoiceDate hoặc PayDate trong purchases,0
+L08,ngày bán hoặc nhận ngoài khoảng hai mốc tồn,0
+L09,"thành tiền khác lượng x đơn giá (sales, purchases)",0
+L11,giá mua trên purchases khác purchase_prices cùng Brand,0
+L12,summary lệch lượng mua hoặc bán khi gom NCC x Brand,0
+L13,summary lệch tiền mua hoặc bán trên 1 cent,0
+L15,"ngày sai thứ tự: nhận trước đặt, trả trước hóa đơn",0
+M01,"số dòng audit có hóa đơn hoặc có PO khác số hóa đơn, số PO",0
+M02,hóa đơn hoặc PO chưa ghép,0
+W01,"fact_sales_daily lệch staging (dòng, lượng, cent)",0
+W02,"fact_purchase_receipt lệch staging (dòng, lượng, cent)",0
+W03,"fact_inventory_snapshot lệch staging (dòng, tồn, cent)",0
+W04,"fact_ap_invoice lệch staging (dòng, lượng, cent, cước)",0
+W05,"khóa 0 ở product, store, vendor của fact; po_key 0 ở receipt",0
+W06,vi phạm khóa ngoại,0
+W07,dim_date không liên tục,0
+W08,"tổng agg lệch fact, hoặc số dòng mart khác số PO, số hóa đơn",0
+W09,cặp cửa hàng-SKU lệch cân đối tồn,0
+W11,PRAGMA quick_check,0

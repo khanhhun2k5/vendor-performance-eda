@@ -1,0 +1,20 @@
+﻿Phần,Mục đích phân tích,Loại biểu đồ,Trang guide,Công cụ
+1. Chất lượng,So mức ảnh hưởng của từng vấn đề,Thanh ngang,23,Python
+1. Chất lượng,"Cân đối tồn đầu, nhập, bán, tồn cuối",Thác nước,50,Python
+1. Chất lượng,Hóa đơn sai số PO theo tháng,Cột chồng,26,Python
+1. Chất lượng,Kiểm tra nhãn thứ của dim_date,Cột,23,Python
+2. Phân phối,"Hình dạng giá, lượng, doanh thu, số ngày tồn",Histogram,44,R
+2. Phân phối,Mức tập trung theo nhà cung cấp,Pareto,46,Python
+2. Phân phối,Doanh thu và vốn tồn lũy kế theo mặt hàng,Đường,29,Python
+3. Đặc trưng,"Cơ cấu nhóm hàng, quy cách, dải giá",Cột nhóm,23,Python
+3. Đặc trưng,Cơ cấu hạng ABC trong từng chỉ tiêu,Thanh chồng 100%,26,Python
+3. Đặc trưng,Số ngày tồn theo hạng ABC,Hộp,39,R
+3. Đặc trưng,Tương quan giữa các fact,Bản đồ nhiệt,54,Python
+3. Đặc trưng,"Liên hệ dim với fact, dim với dim",Bản đồ nhiệt,54,Python
+3. Đặc trưng,Tốc độ bán và tồn cuối của mặt hàng,Phân tán,35,Python
+3. Đặc trưng,Tồn cuối so với lượng bán của cửa hàng,"Phân tán, hồi quy",35,Excel
+3. Đặc trưng,Tồn tăng giảm theo cửa hàng,Cột lệch,24,Python
+"4. Khuynh hướng, mùa vụ",Lượng nhập và bán theo tháng,"Đường, cột lệch","29, 24",Python
+"4. Khuynh hướng, mùa vụ",Tách xu hướng và chu kỳ tuần,Đường (STL),29,R
+"4. Khuynh hướng, mùa vụ",Doanh thu theo thứ và tháng,Bản đồ nhiệt,54,Python
+"4. Khuynh hướng, mùa vụ",Nhập và bán của cửa hàng 50,Đường,29,Python

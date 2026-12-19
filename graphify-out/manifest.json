@@ -5,12 +5,6 @@
     "ast_hash": "2e203b0beeb0ff4b53dcc0c082b5cc4a",
     "semantic_hash": "2e203b0beeb0ff4b53dcc0c082b5cc4a"
   },
-  "docs/Checklists/publish-to-web.md": {
-    "mtime": 1797479476.7139716,
-    "seen": 1797491348.4158812,
-    "ast_hash": "1d07550fd0acbf1c064190da369162a7",
-    "semantic_hash": "1d07550fd0acbf1c064190da369162a7"
-  },
   "dashboard/assets/theme.json": {
     "mtime": 1797478980.3432603,
     "seen": 1797496243.9631712,
@@ -18,9 +12,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797677778.932827,
-    "seen": 1797678068.4501946,
-    "ast_hash": "57f646fbf6998607bb91c620dabdd290",
+    "mtime": 1797681492.7183013,
+    "seen": 1797682133.5603428,
+    "ast_hash": "b0bc66577842a3bffe3cdde69386caf5",
     "semantic_hash": ""
   },
   "dashboard/README.md": {
@@ -59,16 +53,10 @@
     "ast_hash": "01fc8500f39d52648330c7aee6a9e3e0",
     "semantic_hash": ""
   },
-  "graphify-out/converted/Checklists - Dashboard Kho d\u1eef li\u1ec7u_19b27a13.md": {
-    "mtime": 1797496240.7334244,
-    "seen": 1797496243.9632816,
-    "ast_hash": "28a675bce1a7521d4003c5cb85167058",
-    "semantic_hash": ""
-  },
   "requirements.txt": {
-    "mtime": 1797609488.6034517,
-    "seen": 1797609769.6787949,
-    "ast_hash": "9fc050054503fede4668369aecd4a4be",
+    "mtime": 1797681604.6449032,
+    "seen": 1797682133.560368,
+    "ast_hash": "b0cde89a56d376da30a5133b50cd8aa5",
     "semantic_hash": ""
   },
   "docs/Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf": {
@@ -84,9 +72,9 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1797674324.5967581,
-    "seen": 1797674516.9454834,
-    "ast_hash": "e79a2193b8fe988fea357a59441040dc",
+    "mtime": 1797681492.7173054,
+    "seen": 1797682133.5601904,
+    "ast_hash": "5c7dd25b4ec11d29ad1d02584fa7542a",
     "semantic_hash": ""
   },
   "src/eda/__init__.py": {
@@ -234,9 +222,9 @@
     "semantic_hash": ""
   },
   "test/test_diagrams.py": {
-    "mtime": 1797608883.5754955,
-    "seen": 1797609769.6787312,
-    "ast_hash": "6fcf9a4b7aa9bcb384b3932e53f57e5f",
+    "mtime": 1797679991.6272137,
+    "seen": 1797680410.9034476,
+    "ast_hash": "f137c9af9bf93a97844172d3a5daf331",
     "semantic_hash": ""
   },
   "test/test_quality.py": {
@@ -483,6 +471,276 @@
     "mtime": 1797678206.4202762,
     "seen": 1797678327.3936775,
     "ast_hash": "93cccd28de3046accdacef2680319c02",
+    "semantic_hash": ""
+  },
+  "src/eda/excel_tool.py": {
+    "mtime": 1797682011.1209137,
+    "seen": 1797682133.5602114,
+    "ast_hash": "2925991a7771c04bb68c2dd1c1f59e95",
+    "semantic_hash": ""
+  },
+  "src/eda/r/cover_box.R": {
+    "mtime": 1797681397.889398,
+    "seen": 1797682133.560251,
+    "ast_hash": "135bb781c76b1c3388ab5595ddcb1230",
+    "semantic_hash": ""
+  },
+  "src/eda/r/histograms.R": {
+    "mtime": 1797681397.8903995,
+    "seen": 1797682133.5602534,
+    "ast_hash": "c16fe4c3b556455100c440a2703d7f6a",
+    "semantic_hash": ""
+  },
+  "src/eda/r/stl.R": {
+    "mtime": 1797682011.1209137,
+    "seen": 1797682133.560256,
+    "ast_hash": "a464f08739e69f880b8689eeaf15b76a",
+    "semantic_hash": ""
+  },
+  "src/eda/r/theme.R": {
+    "mtime": 1797681227.0212116,
+    "seen": 1797682133.5602577,
+    "ast_hash": "a666c244274cb7e6dccb685874bbec9f",
+    "semantic_hash": ""
+  },
+  "src/eda/story.py": {
+    "mtime": 1797682011.1199155,
+    "seen": 1797682133.5602624,
+    "ast_hash": "295ecd542c64e54db40c2fc0db37e03e",
+    "semantic_hash": ""
+  },
+  "test/test_story.py": {
+    "mtime": 1797682011.1219113,
+    "seen": 1797682133.5603163,
+    "ast_hash": "adf29208db4a2b92fdc1878e6374c4e3",
+    "semantic_hash": ""
+  },
+  "report/pdf/1_1_van_de_chat_luong.pdf": {
+    "mtime": 1797682046.1982963,
+    "seen": 1797682133.5603974,
+    "ast_hash": "5774864f252bd44dd8e245a75e4b30bf",
+    "semantic_hash": ""
+  },
+  "report/pdf/1_2_can_doi_ton_kho.pdf": {
+    "mtime": 1797682047.7901084,
+    "seen": 1797682133.5603993,
+    "ast_hash": "c5564803adb038034b98abebaae68879",
+    "semantic_hash": ""
+  },
+  "report/pdf/1_3_hoa_don_sai_po.pdf": {
+    "mtime": 1797682049.3269448,
+    "seen": 1797682133.5604017,
+    "ast_hash": "e41bdeb73846eb29523a95cb68644d2e",
+    "semantic_hash": ""
+  },
+  "report/pdf/1_4_nhan_thu.pdf": {
+    "mtime": 1797682051.2337427,
+    "seen": 1797682133.5604038,
+    "ast_hash": "ac523c0bd73db6df5a913c59124465fa",
+    "semantic_hash": ""
+  },
+  "report/pdf/2_1_phan_phoi.pdf": {
+    "mtime": 1797682054.788239,
+    "seen": 1797682133.5604055,
+    "ast_hash": "b6ce2dda81674259c5a5f7bb609ce755",
+    "semantic_hash": ""
+  },
+  "report/pdf/2_2_pareto_nha_cung_cap.pdf": {
+    "mtime": 1797682057.3670528,
+    "seen": 1797682133.5604076,
+    "ast_hash": "20415d7c86e8c24666385deb6230b6cf",
+    "semantic_hash": ""
+  },
+  "report/pdf/2_3_pareto_mat_hang.pdf": {
+    "mtime": 1797682059.1728964,
+    "seen": 1797682133.5604095,
+    "ast_hash": "614358c881a5e87b30d6d43c39ff9a09",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_1_dac_trung_phan_loai.pdf": {
+    "mtime": 1797682061.310717,
+    "seen": 1797682133.5604117,
+    "ast_hash": "3629a4c44e894f7892791114d395cd41",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_2_co_cau_abc.pdf": {
+    "mtime": 1797682062.9836886,
+    "seen": 1797682133.5604136,
+    "ast_hash": "e03d4ecc1e3ae43f9a927d2f0b2aca5a",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_3_ngay_ton_theo_abc.pdf": {
+    "mtime": 1797682065.435727,
+    "seen": 1797682133.5604157,
+    "ast_hash": "c925d8a18deb2102795c60556c706c3d",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_4_tuong_quan_fact.pdf": {
+    "mtime": 1797682067.327808,
+    "seen": 1797682133.560418,
+    "ast_hash": "731cb5bdf0eccb563ba03b12c0c172c6",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_5_lien_he_dim.pdf": {
+    "mtime": 1797682071.982518,
+    "seen": 1797682133.5604198,
+    "ast_hash": "3779327bdc5144fa3cd8a85a2011da53",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_6_toc_do_ban_va_ton.pdf": {
+    "mtime": 1797682074.6570742,
+    "seen": 1797682133.560422,
+    "ast_hash": "57e73686e014f8618c0f09c8849bd117",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_7_hoi_quy_cua_hang_excel.pdf": {
+    "mtime": 1797682082.7006812,
+    "seen": 1797682133.5604239,
+    "ast_hash": "76addaee522c70cc58d95e376a32dbfd",
+    "semantic_hash": ""
+  },
+  "report/pdf/3_8_ton_tang_theo_cua_hang.pdf": {
+    "mtime": 1797682086.8895378,
+    "seen": 1797682133.560426,
+    "ast_hash": "9c86a5e195d3eb2d955589076bb73483",
+    "semantic_hash": ""
+  },
+  "report/pdf/4_1_nhap_ban_theo_thang.pdf": {
+    "mtime": 1797682088.817845,
+    "seen": 1797682133.5604281,
+    "ast_hash": "2dae62d8e536c5e524f99c0260896d5e",
+    "semantic_hash": ""
+  },
+  "report/pdf/4_2_xu_huong_chu_ky_tuan.pdf": {
+    "mtime": 1797682091.7044318,
+    "seen": 1797682133.56043,
+    "ast_hash": "3b1e59508eb2f2e23cb98a7642cdd1e7",
+    "semantic_hash": ""
+  },
+  "report/pdf/4_3_thu_va_thang.pdf": {
+    "mtime": 1797682093.7166824,
+    "seen": 1797682133.5604322,
+    "ast_hash": "3ae66cf5e62a5d925078fe6827af634b",
+    "semantic_hash": ""
+  },
+  "report/pdf/4_4_cua_hang_50.pdf": {
+    "mtime": 1797682095.6756341,
+    "seen": 1797682133.5604339,
+    "ast_hash": "9245262ae7033fc68f5c6cf1aa19b3e4",
+    "semantic_hash": ""
+  },
+  "report/figure/1_1_van_de_chat_luong.png": {
+    "mtime": 1797682045.109504,
+    "seen": 1797682133.5604413,
+    "ast_hash": "eec8bb9b6c43026b2365559fa4c461dd",
+    "semantic_hash": ""
+  },
+  "report/figure/1_2_can_doi_ton_kho.png": {
+    "mtime": 1797682047.1047597,
+    "seen": 1797682133.5604436,
+    "ast_hash": "5e81db5f13228032c58b326fba1eec42",
+    "semantic_hash": ""
+  },
+  "report/figure/1_3_hoa_don_sai_po.png": {
+    "mtime": 1797682048.499142,
+    "seen": 1797682133.5604458,
+    "ast_hash": "b52168b0d08040103b0a8603e518b882",
+    "semantic_hash": ""
+  },
+  "report/figure/1_4_nhan_thu.png": {
+    "mtime": 1797682050.2458465,
+    "seen": 1797682133.5604475,
+    "ast_hash": "0c7c25c565d008b72f3558c36f0d0c4b",
+    "semantic_hash": ""
+  },
+  "report/figure/2_1_phan_phoi.png": {
+    "mtime": 1797682054.6492834,
+    "seen": 1797682133.5604496,
+    "ast_hash": "b77d16914dc26645f0bbead25874d6e5",
+    "semantic_hash": ""
+  },
+  "report/figure/2_2_pareto_nha_cung_cap.png": {
+    "mtime": 1797682056.5214329,
+    "seen": 1797682133.5604515,
+    "ast_hash": "7cf639d397fa0d4dbb01ee6aea86eaa3",
+    "semantic_hash": ""
+  },
+  "report/figure/2_3_pareto_mat_hang.png": {
+    "mtime": 1797682058.3483303,
+    "seen": 1797682133.5604537,
+    "ast_hash": "ff8c9b0d448246abd6df7172d12e227c",
+    "semantic_hash": ""
+  },
+  "report/figure/3_1_dac_trung_phan_loai.png": {
+    "mtime": 1797682060.2197678,
+    "seen": 1797682133.5604558,
+    "ast_hash": "4dad173217fb2d6c5c8ff714f1bf03ff",
+    "semantic_hash": ""
+  },
+  "report/figure/3_2_co_cau_abc.png": {
+    "mtime": 1797682062.2338166,
+    "seen": 1797682133.5604577,
+    "ast_hash": "2a4bd623978bdc8f474d1ab8ac022e6f",
+    "semantic_hash": ""
+  },
+  "report/figure/3_3_ngay_ton_theo_abc.png": {
+    "mtime": 1797682065.3616328,
+    "seen": 1797682133.5604599,
+    "ast_hash": "77129d6bd5b63399f98c4859e18b5a50",
+    "semantic_hash": ""
+  },
+  "report/figure/3_4_tuong_quan_fact.png": {
+    "mtime": 1797682066.3456218,
+    "seen": 1797682133.560462,
+    "ast_hash": "1bd5fdbc1a11bf90edf5541f6112cfaf",
+    "semantic_hash": ""
+  },
+  "report/figure/3_5_lien_he_dim.png": {
+    "mtime": 1797682070.8303356,
+    "seen": 1797682133.5604641,
+    "ast_hash": "93019c7543963948a38b1ba88a05f97a",
+    "semantic_hash": ""
+  },
+  "report/figure/3_6_toc_do_ban_va_ton.png": {
+    "mtime": 1797682073.389294,
+    "seen": 1797682133.5604663,
+    "ast_hash": "e4ecd63ee28869f7c5ff888edd36a9ba",
+    "semantic_hash": ""
+  },
+  "report/figure/3_7_hoi_quy_cua_hang_excel.png": {
+    "mtime": 1797682082.6931605,
+    "seen": 1797682133.5604682,
+    "ast_hash": "ec3401756f9bbcf1d4929cf1c792c753",
+    "semantic_hash": ""
+  },
+  "report/figure/3_8_ton_tang_theo_cua_hang.png": {
+    "mtime": 1797682086.0172513,
+    "seen": 1797682133.5604703,
+    "ast_hash": "042260405da4f924a903799f277729ac",
+    "semantic_hash": ""
+  },
+  "report/figure/4_1_nhap_ban_theo_thang.png": {
+    "mtime": 1797682087.8671198,
+    "seen": 1797682133.5604722,
+    "ast_hash": "4fb14be37ebaf27dc203c0a3b52ed2e2",
+    "semantic_hash": ""
+  },
+  "report/figure/4_2_xu_huong_chu_ky_tuan.png": {
+    "mtime": 1797682091.6199055,
+    "seen": 1797682133.5604744,
+    "ast_hash": "53c55dd700bef5c5504e95652eb24e2f",
+    "semantic_hash": ""
+  },
+  "report/figure/4_3_thu_va_thang.png": {
+    "mtime": 1797682092.7121491,
+    "seen": 1797682133.5604763,
+    "ast_hash": "8377cdaaba777e4a603e6dcfce8429f0",
+    "semantic_hash": ""
+  },
+  "report/figure/4_4_cua_hang_50.png": {
+    "mtime": 1797682094.8199482,
+    "seen": 1797682133.5604784,
+    "ast_hash": "46adc822693977cfc73fe79ef6c4a885",
     "semantic_hash": ""
   }
 }

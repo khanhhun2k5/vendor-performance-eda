@@ -1,0 +1,68 @@
+﻿table,column_name,column_type,count,null_percentage,approx_unique,min,max
+begin_inventory,inventory_id,VARCHAR,206529,0.0,197555,10_HORNSEY_1000,9_BLACKPOOL_999
+begin_inventory,store,BIGINT,206529,0.0,79,1,79
+begin_inventory,city,VARCHAR,206529,0.0,66,ABERDEEN,WOLFORD
+begin_inventory,brand,BIGINT,206529,0.0,7879,58,90090
+begin_inventory,description,VARCHAR,206529,0.0,7027,(RI) 1,von Buhl Jazz Rsl
+begin_inventory,size,VARCHAR,206529,0.0,42,1.5L,Liter
+begin_inventory,on_hand,BIGINT,206529,0.0,478,0,1251
+begin_inventory,price_cents,BIGINT,206529,0.0,341,0,1399990
+begin_inventory,snapshot_date,DATE,206529,0.0,1,2024-01-01,2024-01-01
+end_inventory,inventory_id,VARCHAR,224489,0.0,223955,10_HORNSEY_1001,9_BLACKPOOL_984
+end_inventory,store,BIGINT,224489,0.0,80,1,81
+end_inventory,city,VARCHAR,224489,0.57,66,ABERDEEN,WOLFORD
+end_inventory,brand,BIGINT,224489,0.0,9446,58,90631
+end_inventory,description,VARCHAR,224489,0.0,8735,(RI) 1,von Buhl Jazz Rsl
+end_inventory,size,VARCHAR,224489,0.0,48,1.5L,Liter
+end_inventory,on_hand,BIGINT,224489,0.0,554,0,3676
+end_inventory,price_cents,BIGINT,224489,0.0,361,49,1399990
+end_inventory,snapshot_date,DATE,224489,0.0,1,2024-12-31,2024-12-31
+purchase_prices,brand,BIGINT,12261,0.0,11751,58,90631
+purchase_prices,description,VARCHAR,12261,0.01,10961,(RI) 1,von Buhl Jazz Rsl
+purchase_prices,price_cents,BIGINT,12261,0.0,387,0,1399990
+purchase_prices,size,VARCHAR,12261,0.01,55,1000mL,Unknown
+purchase_prices,volume,VARCHAR,12261,0.01,34,100,Unknown
+purchase_prices,classification,VARCHAR,12261,0.0,2,1,2
+purchase_prices,purchase_price_cents,BIGINT,12261,0.0,2340,0,1111103
+purchase_prices,vendor_number,BIGINT,12261,0.0,130,2,173357
+purchase_prices,vendor_name,VARCHAR,12261,0.0,138,AAPER ALCOHOL & CHEMICAL CO,ZORVINO VINEYARDS          
+purchases,inventory_id,VARCHAR,2372474,0.0,244210,10_HORNSEY_1001,9_BLACKPOOL_999
+purchases,store,BIGINT,2372474,0.0,80,1,81
+purchases,brand,BIGINT,2372474,0.0,10551,58,90631
+purchases,description,VARCHAR,2372474,0.0,9576,(RI) 1,von Buhl Jazz Rsl
+purchases,size,VARCHAR,2372474,0.0,52,1.5L,Liter
+purchases,vendor_number,BIGINT,2372474,0.0,123,2,201359
+purchases,vendor_name,VARCHAR,2372474,0.0,132,AAPER ALCOHOL & CHEMICAL CO,ZORVINO VINEYARDS          
+purchases,po_number,BIGINT,2372474,0.0,5578,8106,13661
+purchases,po_date,DATE,2372474,0.0,322,2023-12-20,2024-12-23
+purchases,receiving_date,DATE,2372474,0.0,354,2024-01-01,2024-12-31
+purchases,invoice_date,DATE,2372474,0.0,366,2024-01-04,2025-01-10
+purchases,pay_date,DATE,2372474,0.0,381,2024-02-04,2025-02-19
+purchases,purchase_price_cents,BIGINT,2372474,0.0,2178,0,568181
+purchases,quantity,BIGINT,2372474,0.0,678,1,3816
+purchases,dollars_cents,BIGINT,2372474,0.0,34984,0,5017570
+purchases,classification,VARCHAR,2372474,0.0,2,1,2
+sales,inventory_id,VARCHAR,12825363,0.0,260053,10_HORNSEY_1000,9_BLACKPOOL_999
+sales,store,BIGINT,12825363,0.0,80,1,81
+sales,brand,BIGINT,12825363,0.0,10878,58,90631
+sales,description,VARCHAR,12825363,0.0,10244,(RI) 1,von Buhl Jazz Rsl
+sales,size,VARCHAR,12825363,0.0,52,1.5L,Liter
+sales,sales_quantity,BIGINT,12825363,0.0,373,1,1231
+sales,sales_dollars_cents,BIGINT,12825363,0.0,9832,0,2606114
+sales,sales_price_cents,BIGINT,12825363,0.0,423,0,579999
+sales,sales_date,DATE,12825363,0.0,354,2024-01-01,2024-12-31
+sales,volume,VARCHAR,12825363,0.0,30,100.0,9000.0
+sales,classification,VARCHAR,12825363,0.0,2,1,2
+sales,excise_tax_cents,BIGINT,12825363,0.0,1162,1,126052
+sales,vendor_number,BIGINT,12825363,0.0,124,2,201359
+sales,vendor_name,VARCHAR,12825363,0.0,133,ADAMBA IMPORTS INTL INC    ,ZORVINO VINEYARDS          
+vendor_invoice,vendor_number,BIGINT,5543,0.0,123,2,201359
+vendor_invoice,vendor_name,VARCHAR,5543,0.0,132,AAPER ALCOHOL & CHEMICAL CO,ZORVINO VINEYARDS          
+vendor_invoice,invoice_date,DATE,5543,0.0,366,2024-01-04,2025-01-10
+vendor_invoice,po_number,BIGINT,5543,0.0,5578,8106,13661
+vendor_invoice,po_date,DATE,5543,0.0,322,2023-12-20,2024-12-23
+vendor_invoice,pay_date,DATE,5543,0.0,381,2024-02-04,2025-02-19
+vendor_invoice,quantity,BIGINT,5543,0.0,2968,1,141660
+vendor_invoice,dollars_cents,BIGINT,5543,0.0,5125,414,166043588
+vendor_invoice,freight_cents,BIGINT,5543,0.0,3993,2,846822
+vendor_invoice,approval,VARCHAR,5543,93.25,1,Frank Delahunt,Frank Delahunt
