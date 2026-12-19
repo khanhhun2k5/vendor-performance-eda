@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>@NAME@ · Chỉnh sơ đồ</title>
+<style>
+body{margin:0;background:#eff3f8;color:#17223c;font:15px Arial,sans-serif}
+header{padding:14px 2%;background:white;box-shadow:0 2px 8px #20305014}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
+strong{margin-right:auto;font-size:19px}
+button,input{font:inherit;padding:7px;border:1px solid #becadd;border-radius:6px;background:white;color:inherit}
+button{cursor:pointer}button:hover{background:#e3edff}#save{background:#1758b8;color:white}
+#value{flex:1;min-width:170px}#size{width:55px}#color{padding:2px;height:33px}
+main{margin:2%;background:white;box-shadow:0 3px 20px #20305016}
+svg{display:block;width:100%;height:auto;user-select:none;touch-action:none}
+svg>text,svg>use,svg>g,svg>rect{cursor:move}
+.active{outline:2px dashed #196aec;outline-offset:2px}
+@page{size:@SIZE@;margin:0}
+@media print{header{display:none}main{margin:0;box-shadow:none}.active{outline:none}body{print-color-adjust:exact}}
+</style>
+<header>
+<nav><strong>@NAME@</strong>
+<button id="undo">Hoàn tác</button><button id="save">Lưu bản HTML</button>
+<button id="vector">Xuất SVG</button><button id="bitmap">PNG ×3</button><button onclick="window.print()">In / PDF</button></nav>
+<nav><input id="value" placeholder="Chọn dòng chữ trên hình để sửa" disabled>
+<label>Cỡ chữ <input type="number" min="1" id="size" disabled></label>
+<label>Màu <input type="color" id="color" disabled></label>
+<button id="copy">Nhân đôi</button><button id="remove">Xóa</button></nav>
+<small>Kéo để di chuyển chữ, khung hoặc biểu tượng. Dùng phím mũi tên để chỉnh từng điểm. Lưu bản HTML để chỉnh tiếp lần sau.</small>
+</header>
+<main>@DRAWING@</main>
+<script>
+const $ = id => document.getElementById(id)
+const svg = document.querySelector('svg'), historyStack = []
+let item, drag
+function select(node) {
+  item?.classList.remove('active')
+  item = node
+  item?.classList.add('active')
+  const text = item?.tagName === 'text'
+  $('size').disabled = $('value').disabled = !text
+  $('value').value = text ? item.textContent : ''
+  $('size').value = text ? item.getAttribute('font-size') : ''
+  let fill = item?.getAttribute('fill') || ''
+  $('color').disabled = !fill.startsWith('#')
+  if (fill.length === 4) fill = fill.replace(/[^#]/g, c => c+c)
+  $('color').value = $('color').disabled ? '#000000' : fill
+}
+function clean() {
+  const clone = svg.cloneNode(true)
+  clone.querySelector('.active')?.removeAttribute('class')
+  return clone
+}
+function remember() {
+  historyStack.push(clean().innerHTML)
+  if(historyStack.length>60) historyStack.shift()
+}
+$('undo').onclick = () => {
+  if (!historyStack.length) return
+  select(null)
+  svg.innerHTML = historyStack.pop()
+}
+function point(e) {
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+}
+function move(matrix,x,y) {
+  const m = new DOMMatrix().translate(x,y).multiply(matrix)
+  item.setAttribute('transform',m.toString())
+}
+svg.onpointerdown = e => {
+  if(e.button!==0)return
+  let node = e.target
+  while(node && node.parentNode!==svg) node=node.parentNode
+  select(node===svg.querySelector('rect') ? null : node)
+  if(!item)return
+  svg.setPointerCapture(e.pointerId)
+  drag = {start:point(e),moved:false}
+  drag.matrix = svg.getCTM().inverse().multiply(item.getCTM())
+}
+svg.onpointermove = e => {
+  if(!drag)return
+  const p = point(e), dx=Math.round(p.x-drag.start.x), dy=Math.round(p.y-drag.start.y)
+  if(!drag.moved && !dx && !dy)return
+  if(!drag.moved)remember()
+  drag.moved=true
+  move(drag.matrix,dx,dy)
+}
+svg.onlostpointercapture = () => drag=null
+document.onkeydown = e => {
+  if(e.target.tagName==='INPUT')return
+  if(e.key==='Escape')select(null)
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+  if(item && delta){
+    e.preventDefault()
+    remember()
+    move(svg.getCTM().inverse().multiply(item.getCTM()),...delta)
+  }
+}
+for(const id of ['value','size','color']) $(id).onfocus=remember
+$('value').oninput = e => item.textContent=e.target.value
+$('size').oninput = e => {if(+e.target.value>0)item.setAttribute('font-size',e.target.value)}
+$('color').oninput = e => item.setAttribute('fill',e.target.value)
+$('remove').onclick = () => {if(item){remember();item.remove();select(null)}}
+$('copy').onclick = () => {
+  if(!item)return
+  remember()
+  const clone=item.cloneNode(true)
+  item.after(clone)
+  select(clone)
+  move(svg.getCTM().inverse().multiply(item.getCTM()),0,24)
+}
+function download(blob,ext) {
+  const a=document.createElement('a')
+  a.download='@NAME@-edit.'+ext
+  a.href=URL.createObjectURL(blob)
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function vector() {
+  return new Blob([new XMLSerializer().serializeToString(clean())],{type:'image/svg+xml;charset=utf-8'})
+}
+$('save').onclick = () => {
+  select(null)
+  download(new Blob(['<!doctype html>\n',document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),'html')
+}
+$('vector').onclick = () => download(vector(),'svg')
+$('bitmap').onclick = async () => {
+  const img=new Image()
+  img.src=URL.createObjectURL(vector())
+  await img.decode()
+  const canvas=document.createElement('canvas')
+  canvas.width=img.width*3
+  canvas.height=img.height*3
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+  URL.revokeObjectURL(img.src)
+  canvas.toBlob(blob=>download(blob,'png'))
+}
+select(null)
+</script>
+</html>

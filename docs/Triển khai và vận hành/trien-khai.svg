@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-18T21:35:02.683346</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.8 129 
+L 648 129 
+L 648 162.6 
+L 28.8 162.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #18558c"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 678 129 
+L 861 129 
+L 861 162.6 
+L 678 162.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #8a490a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 900 129 
+L 1123.2 129 
+L 1123.2 162.6 
+L 900 162.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #00695d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 28.8 191.4 
+L 217.2 191.4 
+L 217.2 342.6 
+L 28.8 342.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #eef5fa"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 28.8 191.4 
+L 217.2 191.4 
+L 217.2 194.4 
+L 28.8 194.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #18558c"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 244.2 191.4 
+L 432.6 191.4 
+L 432.6 342.6 
+L 244.2 342.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #eef5fa"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 244.2 191.4 
+L 432.6 191.4 
+L 432.6 194.4 
+L 244.2 194.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #18558c"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 459.6 191.4 
+L 648 191.4 
+L 648 342.6 
+L 459.6 342.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #eef5fa"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 459.6 191.4 
+L 648 191.4 
+L 648 194.4 
+L 459.6 194.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #18558c"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 900 191.4 
+L 1123.2 191.4 
+L 1123.2 342.6 
+L 900 342.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #e6f5ef"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 900 191.4 
+L 1123.2 191.4 
+L 1123.2 194.4 
+L 900 194.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #00695d"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 28.8 390 
+L 418.8 390 
+L 418.8 528.6 
+L 28.8 528.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #eef5fa"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 28.8 390 
+L 418.8 390 
+L 418.8 393 
+L 28.8 393 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #18558c"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 445.2 390 
+L 861.6 390 
+L 861.6 528.6 
+L 445.2 528.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #fceeef"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 445.2 390 
+L 861.6 390 
+L 861.6 393 
+L 445.2 393 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #9a343a"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 900 390 
+L 1123.2 390 
+L 1123.2 528.6 
+L 900 528.6 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #e6f5ef"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 900 390 
+L 1123.2 390 
+L 1123.2 393 
+L 900 393 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #00695d"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 0 563.4 
+L 1152 563.4 
+L 1152 648 
+L 0 648 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #102943"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 676.2 267 
+L 769.2 189 
+L 862.2 267 
+L 769.2 345 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #fff3da; stroke: #8a490a; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 217.2 267 
+Q 229.600818 267 240.100978 267 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 233.300978 263.6 
+L 240.100978 267 
+L 233.300978 270.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #415c73; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 432.6 267 
+Q 445.000818 267 455.500978 267 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 448.700978 263.6 
+L 455.500978 267 
+L 448.700978 270.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #415c73; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 648 267 
+Q 660.400818 267 670.900978 267 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 664.100978 263.6 
+L 670.900978 267 
+L 664.100978 270.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #415c73; stroke: #415c73; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 862.2 267 
+Q 880.001843 267 895.903029 267 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #00695d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 889.103029 263.6 
+L 895.903029 267 
+L 889.103029 270.4 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #00695d; stroke: #00695d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 769.2 345 
+Q 769.2 366.398749 769.2 385.89684 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #9a343a; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 772.6 379.09684 
+L 769.2 385.89684 
+L 765.8 379.09684 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #9a343a; stroke: #9a343a; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 1011.6 342.6 
+Q 1011.6 365.199481 1011.6 385.898305 
+" clip-path="url(#pded4b742cf)" style="fill: none; stroke: #00695d; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 1015 379.098305 
+L 1011.6 385.898305 
+L 1008.2 379.098305 
+z
+" clip-path="url(#pded4b742cf)" style="fill: #00695d; stroke: #00695d; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #18558c" x="28.8" y="30.918281" transform="rotate(-0 28.8 30.918281)">TRIỂN KHAI VÀ VẬN HÀNH    /    KHO DỮ LIỆU BÁN LẺ    /    2024</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #8a490a" x="1123.2" y="30.683906" transform="rotate(-0 1123.2 30.683906)">ĐỀ XUẤT v0.2     /     01</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 28.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="27.6" y="71.314945" transform="rotate(-0 27.6 71.314945)">Từ bản dựng thử đến phát hành nội bộ</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #415c73" x="28.8" y="98.491477" transform="rotate(-0 28.8 98.491477)">TKVH-001–033    /    Chỉ thay bản đang phục vụ sau khi nghiệm thu, kiểm quyền và mở lại thành công trên máy khác.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="39" y="151.774195" transform="rotate(-0 39 151.774195)">CHUẨN BỊ BẢN DỰNG</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="688.2" y="151.774195" transform="rotate(-0 688.2 151.774195)">KIỂM ĐỊNH</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="910.2" y="150.728789" transform="rotate(-0 910.2 150.728789)">PHÁT HÀNH</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #18558c" x="39.6" y="217.941937" transform="rotate(-0 39.6 217.941937)">01   Khóa bản</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="244.125539" transform="rotate(-0 39.6 244.125539)">Phụ trách dữ liệu</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="264.220852" transform="rotate(-0 39.6 264.220852)">Ghi phiên bản mã nguồn.</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="283.580836" transform="rotate(-0 39.6 283.580836)">Ghi mã băm SHA-256</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="303.999023" transform="rotate(-0 39.6 303.999023)">của 7 CSV. Kiểm tra chỗ</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="323.617898" transform="rotate(-0 39.6 323.617898)">trống và bản sao lưu.</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #18558c" x="255" y="217.941937" transform="rotate(-0 255 217.941937)">02   Dựng thử</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="255" y="244.125539" transform="rotate(-0 255 244.125539)">Kỹ thuật tạo môi trường</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="255" y="263.925539" transform="rotate(-0 255 263.925539)">Python riêng, khóa phiên</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="255" y="284.118305" transform="rotate(-0 255 284.118305)">bản thư viện. Kiểm tra</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="255" y="303.525539" transform="rotate(-0 255 303.525539)">SQLite, DuckDB và</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="255" y="323.073539" transform="rotate(-0 255 323.073539)">Power BI Desktop.</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #18558c" x="470.4" y="217.629188" transform="rotate(-0 470.4 217.629188)">03   Đóng gói</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="470.4" y="244.599023" transform="rotate(-0 470.4 244.599023)">Mã, tài liệu, đường dẫn</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="470.4" y="264.217898" transform="rotate(-0 470.4 264.217898)">tương đối, bảng kê đủ</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="470.4" y="284.199023" transform="rotate(-0 470.4 284.199023)">12 Parquet, PBIX mẫu</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="470.4" y="304.01182" transform="rotate(-0 470.4 304.01182)">và bằng chứng thử.</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="470.4" y="323.325539" transform="rotate(-0 470.4 323.325539)">Loại thông tin đăng nhập.</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8a490a" x="769.2" y="261.128906" transform="rotate(-0 769.2 261.128906)">04   T01–T11</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8a490a" x="769.2" y="279.993422" transform="rotate(-0 769.2 279.993422)">và UAT đạt?</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00695d" x="880.2" y="253.605469" transform="rotate(-0 880.2 253.605469)">Đạt</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00695d" x="910.8" y="218.433562" transform="rotate(-0 910.8 218.433562)">05   Đổi bản</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="244.189523" transform="rotate(-0 910.8 244.189523)">Mở lại trên máy khác.</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="264.318305" transform="rotate(-0 910.8 264.318305)">Xác minh kỳ, tổng và quyền.</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="283.789523" transform="rotate(-0 910.8 283.789523)">Ghi phiên bản ở tài liệu</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="303.525539" transform="rotate(-0 910.8 303.525539)">và chân trang báo cáo.</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="323.620852" transform="rotate(-0 910.8 323.620852)">Giữ bản tốt liền trước.</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9a343a" x="779.4" y="369.561773" transform="rotate(-0 779.4 369.561773)">Chưa đạt</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #18558c" x="39.6" y="416.229187" transform="rotate(-0 39.6 416.229187)">Phương án Power BI Service</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="442.792477" transform="rotate(-0 39.6 442.792477)">Chỉ dùng khi đã được duyệt. Tách không gian thử</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="462.918305" transform="rotate(-0 39.6 462.918305)">và phát hành, cấp quyền theo vai trò. Kiểm tra</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="39.6" y="482.620852" transform="rotate(-0 39.6 482.620852)">kết nối đến nguồn nội bộ trước khi lập lịch.</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9a343a" x="456" y="416.854687" transform="rotate(-0 456 416.854687)">Chặn phát hành khi còn lỗi S1 hoặc S2</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="456" y="443.118305" transform="rotate(-0 456 443.118305)">S1 · Dừng và cô lập nếu lộ dữ liệu, mất dòng hoặc sai tổng.</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="456" y="462.999023" transform="rotate(-0 456 462.999023)">S2 · Sửa lỗi lọc, sai kỳ hoặc mất truy vết trước nghiệm thu.</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="456" y="482.81182" transform="rotate(-0 456 482.81182)">Khắc phục, kiểm tra lại và xin xác nhận người dùng.</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 14.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00695d" x="910.8" y="416.229187" transform="rotate(-0 910.8 416.229187)">Nội bộ · Mặc định</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="442.789523" transform="rotate(-0 910.8 442.789523)">Mở PBIX cục bộ với bộ dữ liệu</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="462.592477" transform="rotate(-0 910.8 462.592477)">đã duyệt. Người xem chỉ dùng</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102943" x="910.8" y="482.620852" transform="rotate(-0 910.8 482.620852)">bản đã xác nhận quyền.</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #96e6d6" x="28.8" y="592.722656" transform="rotate(-0 28.8 592.722656)">CÔNG KHAI</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="202.8" y="592.420852" transform="rotate(-0 202.8 592.420852)">Publish to web cần mô hình riêng đã lược dữ liệu và được phê duyệt. Bản nội bộ chưa được phép xuất bản.</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #96e6d6" x="28.8" y="626.501719" transform="rotate(-0 28.8 626.501719)">BẰNG CHỨNG</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 12.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="202.8" y="625.518305" transform="rotate(-0 202.8 625.518305)">Lưu bảng kê, phiên bản, kết quả kiểm thử, xác nhận của người dùng (UAT) và biên bản thử khôi phục.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pded4b742cf">
+   <rect x="0" y="0" width="1152" height="648"/>
+  </clipPath>
+ </defs>
+</svg>

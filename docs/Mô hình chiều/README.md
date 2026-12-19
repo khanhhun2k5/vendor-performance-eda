@@ -18,7 +18,15 @@ Thiết kế theo bốn bước Kimball trong nguồn 08, trang 4–5. Chọn qu
 
 ## Ma trận quy trình và chiều dùng chung · MC-016–035
 
-![Quan hệ mô hình](../assets/sao.svg)
+### Sơ đồ mô hình chiều theo kiến trúc v0.2
+
+![Bốn Fact chính, năm chiều và ba bảng hỗ trợ trong thiết kế v0.2](mo-hinh-de-xuat.svg)
+
+[PDF thiết kế](mo-hinh-de-xuat.pdf) · [PNG 300 dpi](mo-hinh-de-xuat.png) · [Sơ đồ tham chiếu ban đầu](../assets/sao.svg) · [PDF so sánh hai phiên bản](mo-hinh-chieu.pdf)
+
+Theo [quyết định A1 và A4](../Kiến%20trúc%20dữ%20liệu/README.md), mỗi quy trình có một mức chi tiết riêng. Các hình sao lặp lại tên chiều để tránh đường nối giao nhau. Trong mô hình chỉ có một bảng cho mỗi tên chiều. Một đường nối tới lịch đại diện cho các vai trò ngày ghi trên cùng hình sao. Các mũi tên biểu diễn quan hệ lọc logic 1 → N.
+
+### Ma trận bus của thiết kế v0.2
 
 ![Ma trận bus](../assets/bus.svg)
 
@@ -81,3 +89,24 @@ Mỗi chiều lọc một chiều sang phía nhiều. Không nối hai fact. Tro
 | vendor_sales_summary · 18 | Đối chứng độc lập. FreightCost có thể bị lặp khi phân rã theo sản phẩm, loại khỏi phép cộng phí |
 
 Tổng 67 trường tác nghiệp và 18 trường đối chứng khớp tiêu đề tệp. Tỷ lệ 47/67 trong báo cáo phản ánh phương án loại cột gốc của nhóm khảo sát. Không dùng con số đó làm tiêu chí đạt của bản thiết kế có lưu giá tại mốc và dấu vết mã nguồn.
+
+## Phụ lục · Mô hình đã dựng trên SQLite
+
+![Bốn view bán, nhận, tồn và hóa đơn cùng năm chiều trong SQLite](mo-hinh-hien-trang.svg)
+
+[PDF hiện trạng](mo-hinh-hien-trang.pdf) · [PNG 300 dpi](mo-hinh-hien-trang.png) · [Mã vẽ hai sơ đồ](ve_mo_hinh_chieu.py)
+
+[SQL dựng mô hình](../Data%20model%20OLAP/Mo_hinh.sql) tạo bốn view tạm từ dữ liệu đã xử lý và [năm chiều](../../sql/dimension/build.py). Quan hệ trên hình thể hiện khóa tra cứu. Power BI chưa được triển khai. Các cột tiền có hậu tố `_cent` lưu số cent nguyên.
+
+| Fact trong SQLite | Vai trò của dim_date | dim_brand_product | dim_store | dim_vendor | dim_po_header |
+|---|---|---|---|---|---|
+| fact_sales_daily | sales_date_key | product_key | store_key | vendor_key | — |
+| fact_purchase_receipt | order_date_key, receipt_date_key | product_key | store_key | vendor_key | po_key |
+| fact_inventory_snapshot | snapshot_date_key | product_key | store_key | catalog_vendor_key | — |
+| fact_ap_invoice | order_date_key, invoice_date_key, pay_date_key | — | — | vendor_key | po_key |
+
+**Đơn mua và cước.** SQLite đưa đầu đơn vào chiều dùng chung cho nhận hàng và hóa đơn. Mỗi dòng hóa đơn giữ mã PO gốc. Thành viên kỹ thuật `po_key = -1` giữ đủ cước của 1.139 hóa đơn chờ xác minh. Loại thành viên này khi đếm đơn mua thực. Tính tổng cước từ Fact hóa đơn để tránh nhân bản theo số dòng nhận. Xem [kết quả đối soát](../Data%20model%20OLAP/Ket_qua_kiem_tra.txt).
+
+**Tồn kho.** Mốc đầu và cuối nằm trên Fact tồn. Nhà cung cấp suy từ danh mục sản phẩm chỉ phục vụ phân tích theo danh mục. Khi so sánh bán, nhận và tồn, tổng hợp riêng theo cửa hàng, sản phẩm và kỳ phù hợp. Chỉ cộng tồn trong một mốc.
+
+**Xuất lại hình.** Chạy `python3 ve_mo_hinh_chieu.py` với Matplotlib trong thư mục này. Nhãn và số liệu trong mã vẽ dùng bộ 2024. Khi thay đổi lược đồ, đối chiếu lại ma trận bus trước khi xuất.

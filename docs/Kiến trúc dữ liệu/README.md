@@ -4,7 +4,12 @@
 
 **Quyết định thiết kế v0.2 · KT-001–102.** Dữ liệu vận hành (OLTP) được tái dựng từ tệp xuất của thu mua, kho, điểm bán và công nợ. Hệ phân tích (OLAP) đọc bản chụp theo lô để so sánh các kỳ, không sửa chứng từ. Tác nhân nhập liệu và hệ thống ERP/POS trong PDF trang 31 là bối cảnh mô phỏng.
 
-![Kiến trúc năm lớp](../assets/luong.svg)
+## Sơ đồ kiến trúc đề xuất v0.2
+
+![Năm khối chức năng trên ba tầng kỹ thuật của thiết kế v0.2](kien-truc-de-xuat.svg)
+
+[PDF vector](kien-truc-de-xuat.pdf) · [PNG cho slide](kien-truc-de-xuat.png) · [SVG](kien-truc-de-xuat.svg) · [Hình tham chiếu ban đầu](../assets/luong.svg)
+
 
 Các khối màu là trách nhiệm xử lý. Mũi tên chỉ hướng chuyển giao dữ liệu đã kiểm định. DQ là kiểm soát chất lượng. Năm khối chức năng triển khai trên ba tầng kỹ thuật gồm lưu trữ và xử lý, mô hình ngữ nghĩa Power BI, giao diện báo cáo. Việc tách riêng ngữ nghĩa giúp các trang dùng chung định nghĩa chỉ số.
 
@@ -12,6 +17,22 @@ Các khối màu là trách nhiệm xử lý. Mũi tên chỉ hướng chuyển 
 |---|---|---|
 | Ghi nhận | Từng lần bán, nhận và lập hóa đơn | Lô bất biến, có phiên bản |
 | Truy vấn | Tra cứu chứng từ, cập nhật giao dịch | Tổng hợp nhiều kỳ theo cửa hàng, SKU và nhà cung cấp |
+
+## Đối chiếu với bản đã chạy trên SQLite
+
+![Luồng đã chạy đến kiểm tra OLAP và phương án nhập CSV vào Power BI](kien-truc-hien-trang.svg)
+
+[PDF vector](kien-truc-hien-trang.pdf) · [PNG cho slide](kien-truc-hien-trang.png) · [SVG](kien-truc-hien-trang.svg)
+
+[Luồng chạy lại từ CSV](../Chay_lai_tu_Raw.md) [tạo năm chiều](../../sql/dimension/build.py) trong `dimension.db`. [Mã OLAP](../Data%20model%20OLAP/Mo_hinh.sql) tra khóa từ hai cơ sở dữ liệu SQLite và tạo bốn view tạm. Khóa PO kỹ thuật −1 giữ 1.139 hóa đơn chờ xác minh trong tổng cước. [Kết quả kiểm tra](../Data%20model%20OLAP/Ket_qua_kiem_tra.txt) ghi số dòng, tổng tiền và lỗi khóa.
+
+| Điểm phân biệt | Thiết kế v0.2 theo A1–A7 | Hiện trạng và phương án bàn giao |
+|---|---|---|
+| Đầu đơn và tồn | Chiều mốc tồn, Fact đơn mua, bảng kiểm toán hóa đơn | Chiều đầu đơn, Fact hóa đơn, mốc tồn nằm trong Fact tồn |
+| Lưu trữ | 12 Parquet có phiên bản, cần lưu và kiểm định cả bộ | View tạm tiết kiệm dung lượng nhưng phải xuất trong phiên đang mở |
+| BI | Bốn mart logic và năm trang theo [đặc tả BI](../Đặc%20tả%20BI,%20OLAP%20và%20Dashboard/README.md) | Chín CSV tùy chọn và bốn chủ đề theo [khảo sát Phần I](../Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf). Chưa phát hành Power BI |
+
+Hai hình dùng số liệu cố định của bộ 2024. Để xuất lại PDF, SVG và PNG 300 dpi, chạy `python3 ve_kien_truc.py` với Matplotlib trong thư mục này. [Mã vẽ](ve_kien_truc.py) không đọc dữ liệu cấp dòng.
 
 ## Đối chiếu Bài 4, slide 16, 24–25
 

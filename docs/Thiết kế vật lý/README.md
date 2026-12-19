@@ -2,6 +2,22 @@
 
 # Hợp đồng lưu trữ · bản 0.2
 
+## Bản vẽ thiết kế vật lý
+
+[Mở bộ bản vẽ PDF 3 trang](thiet-ke-vat-ly.pdf) · [Mã nguồn Matplotlib](ve_thiet_ke_vat_ly.py)
+
+| Trang | Phạm vi | Bản vẽ |
+|---|---|---|
+| 1 | Quan hệ khóa của 5 chiều, 4 Fact và 3 bảng hỗ trợ trong thiết kế v0.2 | [PDF](erd-vat-ly.pdf) · [SVG](erd-vat-ly.svg) · [PNG](erd-vat-ly.png) |
+| 2 | Tên cột, kiểu dữ liệu, khóa ghép và khả năng nhận NULL | [PDF](luoc-do-cot.pdf) · [SVG](luoc-do-cot.svg) · [PNG](luoc-do-cot.png) |
+| 3 | Hai tệp SQLite, các chỉ mục tiêu biểu và 4 view tạm của bản đã chạy | [PDF](luu-tru-sqlite.pdf) · [SVG](luu-tru-sqlite.svg) · [PNG](luu-tru-sqlite.png) |
+
+![Sơ đồ quan hệ khóa theo đề xuất v0.2](erd-vat-ly.svg)
+
+**Cách đọc.** Mỗi chấm là một quan hệ từ chiều ở đầu cột đến bảng trên hàng. Cột L gộp các vai trò ngày. Theo quy ước khóa ngày phụ, bản vẽ tính `ngay_lap_khop_key` của `fact_nhan_hang` là khóa tham chiếu `dim_lich`, dù bảng đặc tả dưới đây liệt kê trường này trong cột lưu trữ. Đây là cách diễn giải cho thiết kế v0.2, cần xác nhận khi viết DDL.
+
+![Lược đồ cột và kiểu dữ liệu của 12 bảng](luoc-do-cot.svg)
+
 ## Phân lớp · MC-057–064, 072–078
 
 SQLite staging.db chứa bảy bảng cùng tên CSV. Mỗi dòng có mã tệp và số thứ tự bản ghi, giữ tệp gốc UTF-8 kèm mã băm. SQLite analytics.db giữ kết quả xử lý và đối soát theo lô. DuckDB dựng bảng kiểu chặt, kiểm ràng buộc rồi đóng gói 12 tệp Parquet, mỗi bảng một tệp cùng tên. Nếu đọc lại CSV để dựng chi tiết, chỉ chấp nhận đúng mã băm đã nạp. Mọi bảng mang run_id VARCHAR và loaded_at TIMESTAMP UTC. Khóa dưới đây có phạm vi một bản dựng. Trong cơ sở lưu nhiều lô, thêm run_id vào khóa.
@@ -103,3 +119,13 @@ SQLite ưu tiên chỉ mục ghép VendorNumber và PONumber cho tra đơn, Stor
 Power BI Import cho cả 12 bảng. Chỉ nhập trường phục vụ lọc, chỉ số và truy vết cần thiết. Loại loaded_at lặp lại, chuỗi băm, dòng kỹ thuật không dùng và lý do dài khỏi mô hình chính. Giữ ngày riêng, tiền kiểu thập phân cố định. Ẩn khóa, đặt thư mục Bán hàng, Mua hàng, Tồn kho, Nhà cung cấp và Kiểm soát, kèm mô tả đơn vị và ngày lọc. Đo MB sau nén trên mô hình thực, chưa có số đo.
 
 Trước khi tạo quan hệ, so COUNT và số khóa phân biệt bên một. Với từng fact so số dòng, tập khóa, lượng và tiền trước và sau tra chiều. Kỳ vọng không tăng, không mất và không sót khóa. Các kiểm tra trên bản dựng, biên bản duyệt và đo sau nén vẫn chờ triển khai.
+
+## Đối chiếu lưu trữ thực tế năm 2024
+
+![Cấu trúc SQLite và bốn view trong phiên OLAP](luu-tru-sqlite.svg)
+
+Theo [quyết định A3 và A4](../Kiến%20trúc%20dữ%20liệu/README.md), phương án Parquet giữ riêng một bộ 12 tệp theo lô để có thể kiểm định và phát hành lại. Bản SQLite hiện tại tiết kiệm dung lượng nhờ view tạm. Đổi lại, cần [tạo lại view](../Data%20model%20OLAP/Mo_hinh.sql) trong mỗi phiên và xuất dữ liệu trước khi đóng phiên. Đầu đơn mua nằm trong `dim_po_header` và hóa đơn nằm trong `fact_ap_invoice`. Xem [ma trận khóa hiện trạng](../Mô%20hình%20chiều/README.md).
+
+Kích thước tệp đo tại lần vẽ là 2.185.142.272 byte cho `staging.db` và 1.425.408 byte cho `dimension.db`. Đây là kích thước SQLite trên đĩa, tách biệt với dự toán trước nén ở trên. Số dòng Fact lấy từ [kiểm tra OLAP](../Data%20model%20OLAP/Ket_qua_kiem_tra.txt). Chỉ dùng số tổng hợp và siêu dữ liệu trên hình. Trước khi chia sẻ đầu ra, kiểm tra khóa, tổng tiền và phạm vi trường được phép công bố.
+
+Chạy `python3 ve_thiet_ke_vat_ly.py` trong thư mục này với Matplotlib để tái tạo PDF vector, SVG và PNG 300 dpi. Các nhãn và số liệu là bản chụp cố định. Khi thay nguồn hoặc đổi DDL, cập nhật mã vẽ sau khi đo lại.

@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1740" height="890" viewBox="0 0 1740 890" font-family="Inter, Arial, sans-serif">
+  <title>Quy trình xử lý dữ liệu Vendor Performance 2024</title>
+  <defs>
+    <image id="SQLite" width="100" height="100" xlink:href="SQLite.png" />
+  </defs>
+  <defs>
+    <image id="Python" width="100" height="100" xlink:href="Python.png" />
+  </defs>
+  <defs>
+    <image id="CSV" width="100" height="100" xlink:href="CSV.png" />
+  </defs>
+  <rect x="0" y="0" width="1740" height="890" fill="#fff" />
+  <rect x="21.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#f3eeff" stroke="#7041ce" stroke-width="2.4" />
+  <rect x="20" y="20" width="260" height="82" rx="20" fill="#7041ce" />
+  <rect x="20" y="61" width="260" height="41" fill="#7041ce" />
+  <rect x="36" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 1 -->
+  <text x="53" y="68" font-size="20" fill="#7041ce" font-weight="700" text-anchor="middle">1</text>
+  <text x="82" y="56" font-size="20" fill="#fff" font-weight="800">DATA</text>
+  <text x="82" y="80" font-size="20" fill="#fff" font-weight="800">SOURCES</text>
+  <text x="294" y="410" font-size="40" fill="#7989a3" font-weight="700" text-anchor="middle">›</text>
+  <rect x="33.5" y="119" width="233" height="335" rx="12" fill="#fff" stroke="#7041ce9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="47" y="149" font-size="17" fill="#7041ce" font-weight="700">Dữ liệu vào · 7 CSV</text>
+  <text x="48" y="191" font-size="16" fill="#17223c">begin_inventory</text>
+  <text x="48" y="230" font-size="16" fill="#17223c">end_inventory</text>
+  <text x="48" y="269" font-size="16" fill="#17223c">purchase_prices</text>
+  <text x="48" y="308" font-size="16" fill="#17223c">purchases</text>
+  <text x="48" y="347" font-size="16" fill="#17223c">sales</text>
+  <text x="48" y="386" font-size="16" fill="#17223c">vendor_invoice</text>
+  <text x="48" y="425" font-size="16" fill="#17223c">vendor_sales_summary *</text>
+  <rect x="33.5" y="470" width="233" height="146" rx="12" fill="#fff" stroke="#7041ce9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="47" y="500" font-size="17" fill="#7041ce" font-weight="700">15.657.351 dòng</text>
+  <text x="48" y="529" font-size="16" fill="#17223c">6 tệp nghiệp vụ</text>
+  <text x="48" y="552" font-size="16" fill="#17223c">15.646.659 dòng</text>
+  <text x="48" y="575" font-size="16" fill="#17223c">1 tệp đối chiếu riêng</text>
+  <text x="48" y="598" font-size="16" fill="#17223c">10.692 dòng</text>
+  <rect x="33" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <use xlink:href="#CSV" transform="translate(128 675) scale(0.44)" />
+  <text x="150" y="742" font-size="13" fill="#7041ce" font-weight="700" text-anchor="middle">* Chỉ dùng để đối chiếu</text>
+  <rect x="309.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#eaf9f2" stroke="#078658" stroke-width="2.4" />
+  <rect x="308" y="20" width="260" height="82" rx="20" fill="#078658" />
+  <rect x="308" y="61" width="260" height="41" fill="#078658" />
+  <rect x="324" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 2 -->
+  <text x="341" y="68" font-size="20" fill="#078658" font-weight="700" text-anchor="middle">2</text>
+  <text x="370" y="56" font-size="20" fill="#fff" font-weight="800">EXTRACT &amp;</text>
+  <text x="370" y="80" font-size="20" fill="#fff" font-weight="800">VALIDATION</text>
+  <text x="582" y="410" font-size="40" fill="#7989a3" font-weight="700" text-anchor="middle">›</text>
+  <rect x="321.5" y="119" width="233" height="143" rx="12" fill="#fff" stroke="#0786589c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="335" y="149" font-size="17" fill="#078658" font-weight="700">A. Xác định nguồn</text>
+  <text x="336" y="178" font-size="16" fill="#17223c">7 tác vụ trích xuất</text>
+  <text x="336" y="202" font-size="16" fill="#17223c">đọc 6 tệp nghiệp vụ</text>
+  <text x="336" y="226" font-size="16" fill="#17223c">và 1 tệp đối chiếu.</text>
+  <rect x="321.5" y="278" width="233" height="169" rx="12" fill="#fff" stroke="#0786589c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="335" y="308" font-size="17" fill="#078658" font-weight="700">B. Kiểm tra cấu trúc</text>
+  <text x="336" y="337" font-size="16" fill="#17223c">Kiểm tra tên cột</text>
+  <text x="336" y="362" font-size="16" fill="#17223c">của từng tệp CSV</text>
+  <text x="336" y="387" font-size="16" fill="#17223c">trước khi nạp vào</text>
+  <text x="336" y="412" font-size="16" fill="#17223c">bảng staging.</text>
+  <rect x="321.5" y="463" width="233" height="153" rx="12" fill="#fff" stroke="#0786589c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="335" y="493" font-size="17" fill="#078658" font-weight="700">C. Đọc theo khối</text>
+  <text x="336" y="522" font-size="16" fill="#17223c">Mỗi khối tối đa</text>
+  <text x="336" y="547" font-size="16" fill="#17223c">200.000 dòng để</text>
+  <text x="336" y="572" font-size="16" fill="#17223c">nạp vào SQLite.</text>
+  <rect x="321" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <use xlink:href="#Python" transform="translate(416 675) scale(0.44)" />
+  <text x="438" y="742" font-size="13" fill="#078658" font-weight="700" text-anchor="middle">Python</text>
+  <rect x="597.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#fff0f6" stroke="#ca256c" stroke-width="2.4" />
+  <rect x="596" y="20" width="260" height="82" rx="20" fill="#ca256c" />
+  <rect x="596" y="61" width="260" height="41" fill="#ca256c" />
+  <rect x="612" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 3 -->
+  <text x="629" y="68" font-size="20" fill="#ca256c" font-weight="700" text-anchor="middle">3</text>
+  <text x="658" y="68" font-size="20" fill="#fff" font-weight="800">STAGING</text>
+  <text x="870" y="410" font-size="40" fill="#7989a3" font-weight="700" text-anchor="middle">›</text>
+  <rect x="609.5" y="119" width="233" height="96" rx="12" fill="#fff" stroke="#ca256c9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="623" y="149" font-size="17" fill="#ca256c" font-weight="700">A. Nạp vào staging.db</text>
+  <text x="624" y="178" font-size="16" fill="#17223c">Nạp từng khối, giữ lại</text>
+  <text x="624" y="200" font-size="16" fill="#17223c">mã gốc để truy vết.</text>
+  <rect x="609.5" y="229" width="233" height="134" rx="12" fill="#fff" stroke="#ca256c9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="623" y="259" font-size="17" fill="#ca256c" font-weight="700">B. Kiểm đếm sau nạp</text>
+  <text x="624" y="288" font-size="16" fill="#17223c">Đối chiếu số dòng</text>
+  <text x="624" y="312" font-size="16" fill="#17223c">của 7 bảng với tổng</text>
+  <text x="624" y="336" font-size="16" fill="#17223c">15.657.351 dòng nguồn.</text>
+  <rect x="609.5" y="377" width="233" height="134" rx="12" fill="#fff" stroke="#ca256c9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="623" y="407" font-size="17" fill="#ca256c" font-weight="700">C. Tách dữ liệu</text>
+  <text x="624" y="436" font-size="16" fill="#17223c">6 bảng nghiệp vụ cho</text>
+  <text x="624" y="460" font-size="16" fill="#17223c">kho. Bảng tổng hợp chỉ</text>
+  <text x="624" y="484" font-size="16" fill="#17223c">dùng để đối chiếu.</text>
+  <rect x="609.5" y="525" width="233" height="106" rx="12" fill="#fff" stroke="#ca256c9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="623" y="555" font-size="17" fill="#ca256c" font-weight="700">D. Tổng hợp theo PO</text>
+  <text x="624" y="584" font-size="16" fill="#17223c">Cộng lượng và tiền</text>
+  <text x="624" y="607" font-size="16" fill="#17223c">nhận hàng theo PO.</text>
+  <rect x="609" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <use xlink:href="#Python" transform="translate(666 675) scale(0.44)" />
+  <text x="688" y="742" font-size="13" fill="#ca256c" font-weight="700" text-anchor="middle">Python</text>
+  <use xlink:href="#SQLite" transform="translate(742 675) scale(0.44)" />
+  <text x="764" y="742" font-size="13" fill="#ca256c" font-weight="700" text-anchor="middle">SQLite</text>
+  <rect x="885.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#fff5e8" stroke="#ca5408" stroke-width="2.4" />
+  <rect x="884" y="20" width="260" height="82" rx="20" fill="#ca5408" />
+  <rect x="884" y="61" width="260" height="41" fill="#ca5408" />
+  <rect x="900" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 4 -->
+  <text x="917" y="68" font-size="20" fill="#ca5408" font-weight="700" text-anchor="middle">4</text>
+  <text x="946" y="56" font-size="20" fill="#fff" font-weight="800">TRANSFORM</text>
+  <text x="946" y="80" font-size="20" fill="#fff" font-weight="800">&amp; MATCH</text>
+  <text x="1158" y="410" font-size="40" fill="#7989a3" font-weight="700" text-anchor="middle">›</text>
+  <rect x="897.5" y="119" width="233" height="149" rx="12" fill="#fff" stroke="#ca54089c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="911" y="149" font-size="17" fill="#ca5408" font-weight="700">A. Chuẩn hóa</text>
+  <text x="912" y="178" font-size="16" fill="#17223c">Hợp nhất 132 NCC,</text>
+  <text x="912" y="203" font-size="16" fill="#17223c">bổ sung City cho 1.284</text>
+  <text x="912" y="228" font-size="16" fill="#17223c">dòng của cửa hàng 46.</text>
+  <rect x="897.5" y="282" width="233" height="334" rx="12" fill="#fff" stroke="#ca54089c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="911" y="312" font-size="17" fill="#ca5408" font-weight="700">B. Đối sánh đơn mua</text>
+  <text x="912" y="341" font-size="16" fill="#17223c">So nhà cung cấp,</text>
+  <text x="912" y="365" font-size="16" fill="#17223c">số lượng và số tiền.</text>
+  <text x="912" y="413" font-size="16" fill="#17223c">Ghép 5.543 cặp PO và</text>
+  <text x="912" y="437" font-size="16" fill="#17223c">hóa đơn, tính cước 1 lần.</text>
+  <text x="912" y="485" font-size="16" fill="#17223c">Lưu kết quả vào</text>
+  <text x="912" y="509" font-size="16" fill="#17223c">audit_po_match.</text>
+  <text x="912" y="533" font-size="16" fill="#17223c">86 PO cần rà soát,</text>
+  <text x="912" y="557" font-size="16" fill="#17223c">trong đó 4 PO còn</text>
+  <text x="912" y="581" font-size="16" fill="#17223c">nhiều cách ghép.</text>
+  <rect x="897" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <use xlink:href="#Python" transform="translate(954 675) scale(0.44)" />
+  <text x="976" y="742" font-size="13" fill="#ca5408" font-weight="700" text-anchor="middle">Python</text>
+  <use xlink:href="#SQLite" transform="translate(1030 675) scale(0.44)" />
+  <text x="1052" y="742" font-size="13" fill="#ca5408" font-weight="700" text-anchor="middle">SQLite</text>
+  <rect x="1173.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#edf4ff" stroke="#2561cd" stroke-width="2.4" />
+  <rect x="1172" y="20" width="260" height="82" rx="20" fill="#2561cd" />
+  <rect x="1172" y="61" width="260" height="41" fill="#2561cd" />
+  <rect x="1188" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 5 -->
+  <text x="1205" y="68" font-size="20" fill="#2561cd" font-weight="700" text-anchor="middle">5</text>
+  <text x="1234" y="56" font-size="20" fill="#fff" font-weight="800">DATA</text>
+  <text x="1234" y="80" font-size="20" fill="#fff" font-weight="800">WAREHOUSE</text>
+  <text x="1446" y="410" font-size="40" fill="#7989a3" font-weight="700" text-anchor="middle">›</text>
+  <rect x="1185.5" y="119" width="233" height="159" rx="12" fill="#fff" stroke="#2561cd9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1199" y="149" font-size="17" fill="#2561cd" font-weight="700">5 Dimension Tables</text>
+  <text x="1200" y="178" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">dim_product</text>
+  <text x="1200" y="199" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">dim_store</text>
+  <text x="1200" y="220" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">dim_vendor</text>
+  <text x="1200" y="241" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">dim_date</text>
+  <text x="1200" y="262" font-family="Menlo, monospace" font-size="15.5" fill="#17223c">dim_po</text>
+  <rect x="1185.5" y="288" width="233" height="182" rx="12" fill="#fff" stroke="#2561cd9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1199" y="318" font-size="17" fill="#2561cd" font-weight="700">4 Fact Tables</text>
+  <text x="1200" y="347" font-family="Menlo, monospace" font-size="14.5" fill="#17223c">fact_sales_daily</text>
+  <text x="1200" y="377" font-family="Menlo, monospace" font-size="14.5" fill="#17223c">fact_purchase_receipt</text>
+  <text x="1200" y="407" font-family="Menlo, monospace" font-size="14.5" fill="#17223c">fact_inventory_snapshot</text>
+  <text x="1200" y="437" font-family="Menlo, monospace" font-size="14.5" fill="#17223c">fact_ap_invoice</text>
+  <rect x="1185.5" y="481" width="233" height="158" rx="12" fill="#fff" stroke="#2561cd9c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1199" y="511" font-size="17" fill="#2561cd" font-weight="700">Nạp kho SQLite</text>
+  <text x="1200" y="540" font-size="16" fill="#17223c">Nạp chiều trước, tra</text>
+  <text x="1200" y="565" font-size="16" fill="#17223c">khóa cho từng fact.</text>
+  <text x="1200" y="590" font-size="16" fill="#17223c">Lưu tiền theo cent.</text>
+  <text x="1200" y="615" font-size="16" fill="#17223c">Tạo 5 chiều mở rộng.</text>
+  <rect x="1185" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <use xlink:href="#SQLite" transform="translate(1242 675) scale(0.44)" />
+  <text x="1264" y="742" font-size="13" fill="#2561cd" font-weight="700" text-anchor="middle">SQLite</text>
+  <use xlink:href="#Python" transform="translate(1318 675) scale(0.44)" />
+  <text x="1340" y="742" font-size="13" fill="#2561cd" font-weight="700" text-anchor="middle">Python</text>
+  <rect x="1461.2" y="21.2" width="257.6" height="757.6" rx="18" fill="#ffefef" stroke="#cf3036" stroke-width="2.4" />
+  <rect x="1460" y="20" width="260" height="82" rx="20" fill="#cf3036" />
+  <rect x="1460" y="61" width="260" height="41" fill="#cf3036" />
+  <rect x="1476" y="44" width="34" height="34" rx="17" fill="#fff" />
+  <!-- Cột 6 -->
+  <text x="1493" y="68" font-size="20" fill="#cf3036" font-weight="700" text-anchor="middle">6</text>
+  <text x="1522" y="56" font-size="20" fill="#fff" font-weight="800">DATA MARTS</text>
+  <text x="1522" y="80" font-size="20" fill="#fff" font-weight="800">&amp; BI OUTPUT</text>
+  <rect x="1473.5" y="119" width="233" height="134" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1487" y="144" font-size="17" font-weight="700" fill="#cf3036">4 Mart · 4 CSV QA</text>
+  <text x="1488" y="168" font-size="16" fill="#17223c">D1, D2 theo đơn mua</text>
+  <text x="1488" y="191" font-size="16" fill="#17223c">D3 theo cửa hàng–SKU</text>
+  <text x="1488" y="214" font-size="16" fill="#17223c">D4 theo cửa hàng,</text>
+  <text x="1488" y="237" font-size="16" fill="#17223c">ngày và ngành hàng</text>
+  <rect x="1473.5" y="264" width="233" height="84" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1487" y="289" font-size="17" font-weight="700" fill="#cf3036">31 phép kiểm</text>
+  <text x="1488" y="313" font-size="16" fill="#17223c">27 PASS · 4 WARN · 0 FAIL</text>
+  <text x="1488" y="334" font-size="16" fill="#17223c">Dừng công bố nếu FAIL.</text>
+  <rect x="1473.5" y="359" width="233" height="84" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1487" y="384" font-size="17" font-weight="700" fill="#cf3036">Power BI Import</text>
+  <text x="1488" y="408" font-size="16" fill="#17223c">Đọc 4 Fact và 5 Dim</text>
+  <text x="1488" y="429" font-size="16" fill="#17223c">trực tiếp từ SQLite.</text>
+  <rect x="1473.5" y="454" width="233" height="188" rx="12" fill="#fff" stroke="#cf30369c" stroke-width="1.2" stroke-dasharray="5 5" />
+  <text x="1487" y="479" font-size="17" font-weight="700" fill="#cf3036">4 dashboard Power BI</text>
+  <rect x="1486" y="496" width="29" height="20" rx="5" fill="#ffebeb" />
+  <text x="1491" y="511" font-size="13" font-weight="700" fill="#b5252d">D1</text>
+  <text x="1522" y="511" font-size="16" fill="#17223c">Thu mua và NCC</text>
+  <rect x="1486" y="528" width="29" height="20" rx="5" fill="#ffebeb" />
+  <text x="1491" y="543" font-size="13" font-weight="700" fill="#b5252d">D2</text>
+  <text x="1522" y="543" font-size="16" fill="#17223c">Cước nhập và AP</text>
+  <rect x="1486" y="560" width="29" height="20" rx="5" fill="#ffebeb" />
+  <text x="1491" y="575" font-size="13" font-weight="700" fill="#b5252d">D3</text>
+  <text x="1522" y="575" font-size="16" fill="#17223c">Quản trị tồn kho</text>
+  <rect x="1486" y="592" width="29" height="20" rx="5" fill="#ffebeb" />
+  <text x="1491" y="607" font-size="13" font-weight="700" fill="#b5252d">D4</text>
+  <text x="1522" y="607" font-size="16" fill="#17223c">Sức bán và biên lãi</text>
+  <rect x="1473" y="661" width="234" height="100" rx="13" fill="#fff" />
+  <!-- https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg -->
+  <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#EBBB14" offset="0%"></stop>
+            <stop stop-color="#B25400" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#F9E583" offset="0%"></stop>
+            <stop stop-color="#DE9800" offset="100%"></stop>
+        </linearGradient>
+        <path d="M346,604 L346,630 L320,630 L153,630 C138.640597,630 127,618.359403 127,604 L127,183 C127,168.640597 138.640597,157 153,157 L320,157 C334.359403,157 346,168.640597 346,183 L346,604 Z" id="path-3"></path>
+        <filter x="-9.1%" y="-6.3%" width="136.5%" height="116.9%" filterUnits="objectBoundingBox" id="filter-4">
+            <feOffset dx="20" dy="10" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="10" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.0530211976 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-5">
+            <stop stop-color="#F9E68B" offset="0%"></stop>
+            <stop stop-color="#F3CD32" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="PBI-Logo" transform="translate(1567.95 675) scale(0.07)" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group" transform="translate(77.500000, 0.000000)">
+            <rect id="Rectangle" fill="url(#linearGradient-1)" x="256" y="0" width="219" height="630" rx="26"></rect>
+            <g id="Combined-Shape">
+                <use fill="black" fill-opacity="1" filter="url(#filter-4)" xlink:href="#path-3"></use>
+                <use fill="url(#linearGradient-2)" fill-rule="evenodd" xlink:href="#path-3"></use>
+            </g>
+            <path d="M219,604 L219,630 L193,630 L26,630 C11.6405965,630 1.75851975e-15,618.359403 0,604 L0,341 C-1.75851975e-15,326.640597 11.6405965,315 26,315 L193,315 C207.359403,315 219,326.640597 219,341 L219,604 Z" id="Combined-Shape" fill="url(#linearGradient-5)"></path>
+        </g>
+    </g>
+  <text x="1590" y="742" font-size="13" fill="#cf3036" font-weight="700" text-anchor="middle">Power BI · DAX</text>
+  <rect x="21" y="799" width="1698" height="70" rx="16" fill="#fff" stroke="#374964" stroke-width="2.5" />
+  <text x="150" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Sources</text>
+  <text x="294" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>
+  <text x="438" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Extract &amp; Validate</text>
+  <text x="582" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>
+  <text x="726" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Load</text>
+  <text x="870" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>
+  <text x="1014" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Transform</text>
+  <text x="1158" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>
+  <text x="1302" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Model</text>
+  <text x="1446" y="842" font-size="24" fill="#009a70" font-weight="700" text-anchor="middle">➜</text>
+  <text x="1590" y="842" font-size="22" fill="#17223c" font-weight="800" text-anchor="middle">Check &amp; Publish</text>
+</svg>
