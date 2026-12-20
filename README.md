@@ -4,6 +4,8 @@ Dự án tích hợp dữ liệu bán lẻ năm 2024 để phân tích thu mua, 
 
 [Mở báo cáo Power BI](dashboard/KhoDuLieu.pbix) · [Xem sơ đồ kho dữ liệu](docs/data-warehouse.html) · [Tra từ điển dữ liệu](data/data_dictionary.md)
 
+Trang chủ Power BI tổng hợp các chỉ số vận hành năm 2024. Từ biểu đồ trên Trang chủ, dùng drill-through (mở trang với bộ lọc từ mục đã chọn) để xem thu mua, cước và công nợ, tồn kho hoặc sức bán. Xem [hướng dẫn Power BI](dashboard/README.md) để tra các đường drill-through và phím tắt.
+
 ```mermaid
 flowchart LR
     CSV["7 CSV nguồn"] --> STG["SQLite staging"]
@@ -34,7 +36,7 @@ Lệnh tạo `data/interim/staging.db` và `data/processed/warehouse.db`. Kho g�
 
 - Chạy riêng từng bước bằng `python -m warehouse --steps staging` hoặc `python -m warehouse --steps warehouse`. Bước dựng kho cần staging đã nạp.
 - Với dữ liệu thử nghiệm cùng cấu trúc CSV, thêm `--no-reference` để bỏ đối chiếu với các mốc năm 2024. Các kiểm tra chất lượng của pipeline vẫn chạy.
-- Với bộ 2024, 1.409 cặp đơn mua (PO) và hóa đơn được đánh dấu tranh chấp do lệch mã hoặc ngày. Kho giữ giá trị ở cả hai nguồn để truy vết. Khi có chứng từ, cập nhật [po_resolution.csv](data/reference/po_resolution.csv) theo [quy trình xác minh PO](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md) rồi chạy lại bước dựng kho.
+- Với bộ 2024, 1.409 cặp đơn mua (PO) và hóa đơn có mã hoặc ngày khác nhau giữa hai nguồn. Báo cáo coi dữ liệu hiện tại là chuẩn và tính mọi PO như nhau. Kho vẫn giữ giá trị ở cả hai nguồn để truy vết. Khi có chứng từ, cập nhật [po_resolution.csv](data/reference/po_resolution.csv) theo [quy trình xác minh PO](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md) rồi chạy lại bước dựng kho.
 
 ```powershell
 python -m pip install "pytest>=8"
@@ -61,7 +63,7 @@ Mở [EDA.ipynb](notebooks/EDA.ipynb) trong JupyterLab và chạy các ô theo t
 |---|---|
 | [data/](data/readme.md) | Nguồn, từ điển, quyết định đối soát và đầu ra dữ liệu |
 | [src/warehouse/](src/warehouse/) | Pipeline dựng kho, quy tắc ghép PO và các phép kiểm chất lượng |
-| [dashboard/](dashboard/README.md) | Báo cáo PBIX, bản dựng PBIP và mã xuất Parquet |
+| [dashboard/](dashboard/README.md) | Báo cáo PBIX bàn giao, bản dựng PBIP ban đầu, mã xuất Parquet và tiện ích phím số |
 | [notebooks/](notebooks/) và [src/eda/](src/eda/) | Notebook và mã phân tích khám phá dữ liệu (EDA) |
 | [test/warehouse/](test/warehouse/) | Kiểm thử pipeline dựng kho |
 | [docs/](docs/README.md) | Hồ sơ nghiệp vụ, thiết kế, nghiệm thu và vận hành |

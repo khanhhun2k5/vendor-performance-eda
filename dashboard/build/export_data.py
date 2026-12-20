@@ -100,7 +100,7 @@ QUERIES = {
                CASE level WHEN 'BLOCK' THEN 'Chặn' ELSE 'Cảnh báo' END AS "Mức", passed, violations, description AS "Nội dung kiểm tra"
         FROM w.dq_result""",
     "dinh_nghia": """
-        SELECT name AS "Chỉ số", replace(formula, '. Luôn hiện cạnh disputed_invoices', '. Xem cùng số hóa đơn tranh chấp') AS "Cách tính", unit AS "Đơn vị"
+        SELECT name AS "Chỉ số", replace(formula, '. Luôn hiện cạnh disputed_invoices', '') AS "Cách tính", unit AS "Đơn vị"
         FROM w.kpi_definition
         WHERE can_publish = 1 AND column_name NOT IN ('selling_months', 'is_full_period', 'disputed_invoices') AND name NOT LIKE '%phê duyệt%'
         UNION ALL VALUES

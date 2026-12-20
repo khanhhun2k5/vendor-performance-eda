@@ -1,6 +1,6 @@
 ﻿# Phím số chuyển trang cho báo cáo KhoDuLieu trong Power BI Desktop.
 # Chạy:  powershell -ExecutionPolicy Bypass -File dashboard\phim-so.ps1        Dừng: Ctrl + C hoặc đóng cửa sổ này.
-# 1 đến 8: chuyển trang theo thứ tự thanh menu.  0: đổi nền sáng, tối.
+# 1 đến 7: chuyển trang theo thứ tự thanh menu.  0: đổi nền sáng, tối.
 # Phím chỉ có tác dụng khi cửa sổ báo cáo đang ở trước và con trỏ không nằm trong ô nhập.
 param([string]$Ten = "KhoDuLieu")
 $ErrorActionPreference = "Stop"
@@ -26,7 +26,7 @@ public static class PhimSo {
   static bool on;
   public static void Set(bool v) {                       // phím ở hàng số và bàn phím số
     if (v == on) return; on = v;
-    for (int i = 0; i <= 8; i++) foreach (int k in new[] { 0x30, 0x60 })
+    for (int i = 0; i <= 7; i++) foreach (int k in new[] { 0x30, 0x60 })
       if (v) RegisterHotKey(IntPtr.Zero, k + i, 0x4000, (uint)(k + i)); else UnregisterHotKey(IntPtr.Zero, k + i); }
   public static int Next() { MSG m; return PeekMessage(out m, IntPtr.Zero, 0x312, 0x312, 1) ? (int)(m.wParam.ToUInt64() & 0x0F) : -1; }
   public static string Title(IntPtr h) { var s = new StringBuilder(300); GetWindowText(h, s, 300); return s.ToString(); }
@@ -34,7 +34,7 @@ public static class PhimSo {
 }
 "@
 $Trang = "Quản trị tồn kho chuỗi bán lẻ đồ uống", "D1. Thu mua và nhà cung cấp", "D2. Cước nhập hàng và công nợ AP", "D3. Quản trị tồn kho",
-         "D4. Sức bán và biên lợi nhuận", "Cảnh báo cần xử lý", "Readme", "Phím tắt"
+         "D4. Sức bán và biên lợi nhuận", "Tóm tắt", "Phím tắt"
 $DuoiToi = ", nền tối"
 $AE = [Windows.Automation.AutomationElement]; $Loai = [Windows.Automation.ControlType]; $Chon = [Windows.Automation.SelectionItemPattern]
 $LaTab = New-Object Windows.Automation.PropertyCondition($AE::ControlTypeProperty, $Loai::TabItem)
@@ -53,7 +53,7 @@ function Select-ReportPage([IntPtr]$h, [int]$so) {
     $toi = [bool]($tabs | Where-Object { $_.Mo -and $_.Ten.EndsWith($DuoiToi) })
     if ($so -eq 0) {
         $goc = $Trang | Where-Object { $t = $_; $tabs | Where-Object { $_.Mo -and ($_.Ten.EndsWith($t) -or $_.Ten.EndsWith($t + $DuoiToi)) } } | Select-Object -First 1
-        if (-not $goc) { return }                          # trang chi tiết: giữ nguyên nền
+        if (-not $goc) { return }                          # trang không có trong menu: giữ nguyên nền
         $toi = -not $toi
     } else { $goc = $Trang[$so - 1] }
     $dich = $goc + $(if ($toi) { $DuoiToi } else { "" })
@@ -61,7 +61,7 @@ function Select-ReportPage([IntPtr]$h, [int]$so) {
     if ($tab) { $tab.Nut.Select(); Write-Host "$so  $dich" } else { Write-Host "Không thấy trang: $dich" }
 }
 
-Write-Host "Phím số cho $Ten đang chạy. 1 đến 8: chuyển trang, 0: đổi nền. Ctrl + C để dừng."
+Write-Host "Phím số cho $Ten đang chạy. 1 đến 7: chuyển trang, 0: đổi nền. Ctrl + C để dừng."
 try {
     while ($true) {
         $h = Get-ReportWindow

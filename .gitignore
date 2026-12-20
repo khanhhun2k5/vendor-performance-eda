@@ -25,3 +25,13 @@ __pycache__/
 
 /outputs/sqlite_dq/
 /data/interim/
+
+/dashboard/KhoDuLieu.Report/.pbi/
+/dashboard/KhoDuLieu.SemanticModel/.pbi/
+/Slides/Templates/mau-bao-cao-kho-du-lieu.aux
+/Slides/Templates/mau-bao-cao-kho-du-lieu.log
+/Slides/Templates/mau-bao-cao-kho-du-lieu.nav
+/Slides/Templates/mau-bao-cao-kho-du-lieu.out
+/Slides/Templates/mau-bao-cao-kho-du-lieu.snm
+/Slides/Templates/mau-bao-cao-kho-du-lieu.synctex.gz
+/Slides/Templates/mau-bao-cao-kho-du-lieu.toc
