@@ -42,12 +42,7 @@ Ai có liên kết cũng xem được, và có thể đọc cả dữ liệu tro
 - Số được làm tròn đến hàng nguyên, nghìn hoặc triệu, phân cách hàng nghìn bằng dấu phẩy (1,000). Riêng số ngày có một chữ số thập phân (9,9 ngày).
 - Thẻ "Tồn cuối kỳ" lấy mốc cuối quý hoặc tháng đang chọn. Không chọn thì lấy 31/12/2024.
 - Bảng "Việc cần xử lý" ở Trang chủ ghi "Cần rà" từ 20%, "Theo dõi" từ 10% số đối tượng.
-
-## Bản đồ ở Trang chủ
-
-Bibitor là doanh nghiệp mô phỏng và dữ liệu không có tọa độ. Vị trí trên bản đồ là địa danh ở Anh cùng tên hoặc gần tên với thành phố của cửa hàng, chỉ để minh họa. Bảng đối chiếu nằm ở [dia_danh.csv](../data/reference/dia_danh.csv), lấy từ GeoNames (CC BY 4.0). Nền bản đồ từ Natural Earth.
-
-Bản đồ có 49 trong 80 cửa hàng: 27 trùng tên, 22 gần tên. 31 cửa hàng còn lại không tìm được vị trí nên chỉ có trong các bảng và biểu đồ khác.
+- Biểu đồ "Doanh thu theo cửa hàng" ở Trang chủ: thanh cam là cửa hàng có tồn tăng so với đầu kỳ, thanh xanh là tồn giảm.
 
 ## Lưu ý về số liệu
 
