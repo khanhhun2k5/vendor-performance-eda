@@ -75,6 +75,11 @@ QUERIES = {
                f.store_key, f.vendor_key, p.segment_key, CAST(SUM(f.quantity) AS BIGINT) AS quantity,
                CAST(SUM(f.amount_cents) / 100 AS DOUBLE) AS amount
         FROM w.fact_purchase_receipt f JOIN pseg p USING (product_key) GROUP BY ALL""",
+    # Chỉ có số lượng: giá trị nhập theo mặt hàng sẽ lộ giá vốn, mục A04 chưa cho công bố.
+    "nhap_mat_hang": """
+        SELECT make_date(CAST(f.receipt_date_key // 10000 AS INT), CAST(f.receipt_date_key // 100 % 100 AS INT), 1) AS "Ngày",
+               f.store_key, f.product_key, f.vendor_key, CAST(SUM(f.quantity) AS BIGINT) AS quantity
+        FROM w.fact_purchase_receipt f GROUP BY ALL""",
     "ton_thang": f"""
         SELECT {MONTH.format('m.year_month')} AS "Ngày", m.store_key, p.segment_key, CAST(SUM(m.end_qty) AS BIGINT) AS quantity
         FROM w.agg_stock_month m JOIN pseg p USING (product_key) GROUP BY ALL""",
@@ -142,6 +147,8 @@ def check(con: duckdb.DuckDBPyConnection) -> None:
     receipt = one("SELECT SUM(quantity), SUM(amount_cents) FROM w.fact_purchase_receipt")
     got = one(f"SELECT SUM(quantity), CAST(ROUND(SUM(amount) * 100) AS HUGEINT) FROM {pq('nhap_thang')}")
     assert got == receipt, ("nhap_thang", got, receipt)
+    got = one(f"SELECT SUM(quantity) FROM {pq('nhap_mat_hang')}")
+    assert got == receipt[:1], ("nhap_mat_hang", got, receipt)
     begin, received, sold, end = one(f"SELECT SUM(begin_qty), SUM(received_qty), SUM(sold_qty), SUM(end_qty) FROM {pq('ton_ky')}")
     assert begin + received - sold == end
     last = one(f"""SELECT SUM(quantity) FROM {pq('ton_thang')} WHERE "Ngày" = DATE '2024-12-01'""")[0]

@@ -7,9 +7,9 @@ Mở [KhoDuLieu.pbix](KhoDuLieu.pbix) bằng Power BI Desktop trên Windows đ�
 | D1. Thu mua và nhà cung cấp | Vận hành | Mua của ai, đơn nào nhận chậm? |
 | D2. Cước nhập hàng và công nợ AP | Vận hành, tài chính | Cước nào bất thường, còn nợ bao nhiêu? |
 | D3. Quản trị tồn kho | Phân tích tồn kho | Hàng dư nằm ở cửa hàng và mặt hàng nào? |
-| D4. Sức bán và biên lợi nhuận | Dòng thời gian, OLAP (phân tích đa chiều) | Mặt hàng nào bán được, ở đâu và vào thời điểm nào? |
+| D4. Sức bán và xu hướng tiêu thụ | Dòng thời gian, OLAP (phân tích đa chiều) | Mặt hàng nào bán được, ở đâu và vào thời điểm nào? |
 
-Trang chủ tổng hợp năm chỉ số chính, doanh thu theo cửa hàng, nhập, bán, tồn theo tháng, kết quả theo quý, cơ cấu theo hạng ABC và nhà cung cấp chủ lực. Hai trang hỗ trợ là Tóm tắt (quy trình dữ liệu, ma trận bus, cách tính chỉ số) và Phím tắt. Báo cáo có bảy trang menu và năm trang tooltip (thông tin khi rê chuột), mỗi trang có một bản nền sáng và một bản nền tối.
+Trang chủ tổng hợp năm chỉ số chính, doanh thu theo cửa hàng, nhập, bán, tồn theo tháng, kết quả theo quý, cơ cấu theo hạng ABC, nhà cung cấp chủ lực và khối "Điểm cần chú ý và việc cần làm" (số liệu đổi theo bộ lọc, biểu tượng mở dashboard chi tiết). Báo cáo có năm trang menu và tám trang tooltip (thông tin khi rê chuột, trong đó ba trang là định nghĩa của thẻ PO cước cao, Đơn nhận chậm, Mặt hàng tồn vượt bán), mỗi trang có một bản nền sáng và một bản nền tối.
 
 ## Thao tác chính
 
@@ -41,7 +41,7 @@ Dùng [tiện ích phím số](phim-so.ps1) khi mở báo cáo bằng Power BI D
 powershell -ExecutionPolicy Bypass -File dashboard\phim-so.ps1
 ```
 
-Phím 1 đến 7 mở trang theo thứ tự trên thanh menu, phím 0 đổi nền. Phím chỉ có tác dụng khi cửa sổ `KhoDuLieu` đang ở trước và con trỏ không nằm trong ô nhập. Nhấn Ctrl + C để dừng. Nếu đổi tên file, thêm `-Ten "tên mới"`.
+Phím 1 đến 5 mở trang theo thứ tự trên thanh menu, phím 0 đổi nền. Phím chỉ có tác dụng khi cửa sổ `KhoDuLieu` đang ở trước và con trỏ không nằm trong ô nhập. Nhấn Ctrl + C để dừng. Nếu đổi tên file, thêm `-Ten "tên mới"`.
 
 ## Cập nhật dữ liệu
 
@@ -57,7 +57,7 @@ try {
 }
 ```
 
-Script xuất 15 tệp Parquet vào `data/processed/public/` và đối chiếu doanh thu, hàng nhận, tồn kho, hóa đơn và cước với kho. Khi lệnh báo đối chiếu đạt, mở PBIX, đặt tham số `ThuMucDuLieu` trỏ đến thư mục Parquet trong **Transform data > Edit parameters** rồi chọn **Refresh**.
+Script xuất 16 tệp Parquet vào `data/processed/public/` và đối chiếu doanh thu, hàng nhận, tồn kho, hóa đơn và cước với kho. Khi lệnh báo đối chiếu đạt, mở PBIX, đặt tham số `ThuMucDuLieu` trỏ đến thư mục Parquet trong **Transform data > Edit parameters** rồi chọn **Refresh**.
 
 ## Chỉnh sửa báo cáo
 
@@ -89,6 +89,8 @@ Công bố qua **Publish to web** cần tài khoản Power BI có quyền tạo 
 ## Quy ước số liệu
 
 - Số được làm tròn đến hàng nguyên, nghìn hoặc triệu, phân cách hàng nghìn bằng dấu phẩy (1,000). Riêng số ngày có một chữ số thập phân (9,9 ngày).
+- Đơn vị của biểu đồ (triệu, nghìn hoặc để nguyên) đổi theo phạm vi lọc và ghi ở tiêu đề.
+- Trong bảng theo địa điểm và thời gian ở D4, "Tăng trưởng so với kỳ trước" so tháng với tháng liền trước, quý với quý liền trước. Cột Tổng để trống vì không có dữ liệu năm 2023.
 - Thẻ "Tồn cuối kỳ" lấy mốc cuối quý hoặc tháng đang chọn. Không chọn thì lấy 31/12/2024.
 - Bảng "Tồn vượt lượng bán cả năm" ở D3 chỉ cộng các mặt hàng có tồn cuối lớn hơn lượng bán cả năm, ở mọi cấp của bảng.
 - Chỉ số mùa vụ là doanh thu bình quân ngày của một tháng so với mức chung của phạm vi đang xem (100). Cột "Đã trừ khuynh hướng" so với đường hồi quy tuyến tính theo ngày.
@@ -99,4 +101,7 @@ Công bố qua **Publish to web** cần tài khoản Power BI có quyền tạo 
 - Biên lợi nhuận, vòng quay và số ngày đủ bán chưa được công bố, theo quy tắc A04 trong [khảo sát nghiệp vụ](../docs/Kh%E1%BA%A3o%20s%C3%A1t%20nghi%E1%BB%87p%20v%E1%BB%A5/README.md). Giá vốn cũng không có trong dữ liệu xuất ra.
 - Báo cáo coi dữ liệu hiện tại trong kho là chuẩn, nên mọi PO và hóa đơn đều được tính như nhau. Không xếp hạng nhà cung cấp theo số ngày trả tiền.
 - Dữ liệu chỉ có năm 2024, nên chỉ số theo tháng chưa tách được mùa vụ lặp lại hằng năm với biến động riêng của năm đó.
+- Tồn kho không ghi theo nhà cung cấp. Khi lọc nhà cung cấp, thẻ "Tồn cuối kỳ" giữ số của mọi nhà cung cấp và ghi rõ "gồm mọi NCC".
+- Bán và tồn kho dừng ở 31/12/2024, còn hóa đơn mua có đến 10/01/2025 vì hóa đơn được lập sau ngày nhận hàng.
+- Báo cáo không có dự báo doanh thu. Thử trên T7 đến T12 năm 2024 bằng ba cách đơn giản, tổng tháng lệch bình quân 13 đến 16%, có tháng lệch 28%.
 - Công nợ không gồm nợ mang sang từ năm 2023, vì dữ liệu nguồn không có.
