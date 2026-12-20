@@ -1,0 +1,26 @@
+\noindent\begin{minipage}[t]{118mm}\vspace{0pt}
+\muc{Truy vấn trên qa.inventory\_qty}
+\begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,text=coal]
+\path[nen] (0,0) rectangle (116,64);
+\node[anchor=north west,text width=110mm,align=left,font=\ttfamily\sizept{10.5}] at (3,3) {%
+SELECT\\
+~~COUNT(*) AS store\_sku\_pairs,\\
+~~SUM(COALESCE(closing\_qty, 0)) AS closing\_units,\\
+~~SUM(\\
+~~~~CASE\\
+~~~~~~WHEN COALESCE(opening\_qty, 0)\\
+~~~~~~~~+ received\_qty - sold\_qty\\
+~~~~~~~~- COALESCE(closing\_qty, 0) <> 0\\
+~~~~~~THEN 1\\
+~~~~~~ELSE 0\\
+~~~~END\\
+~~) AS mismatched\_pairs\\
+FROM qa.inventory\_qty;};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[t]{60mm}\vspace{0pt}
+\muc{Kết quả}
+\vspace{2mm}
+\so{60mm}{274.649}{cặp cửa hàng, mã hàng trong kỳ}\par\vspace{7mm}
+\so{60mm}{4.885.776}{chai tồn cuối kỳ}\par\vspace{7mm}
+\so{60mm}{\textcolor{accent}{0}}{cặp có tồn tính lại lệch tồn ghi nhận}
+\end{minipage}

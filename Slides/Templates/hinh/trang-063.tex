@@ -1,0 +1,17 @@
+\begin{bang}[11]{L{80.0mm} L{66.0mm} L{30.0mm}}
+\thd{Tồn đầu kỳ và cuối kỳ} & \thd{fact\_\allowbreak{}inventory\_\allowbreak{}snapshot} & \thd{Kiểu SQLite}\\\midrule
+Store tra dim\_store & \textbf{store\_key} (PK, FK) & INTEGER\\
+Brand tra dim\_product & \textbf{product\_key} (PK, FK) & INTEGER\\
+startDate hoặc endDate & \textbf{snapshot\_date\_key} (PK, FK) & INTEGER\\
+Theo tệp đầu kỳ hoặc cuối kỳ & snapshot\_role & TEXT\\
+onHand & on\_hand & INTEGER\\
+Price tại ngày chốt × 100 & snapshot\_price\_cents & INTEGER\\
+Tồn × đơn giá tại ngày chốt & retail\_value\_cents & INTEGER\\
+InventoryId gốc & source\_inventory\_id & TEXT\\
+Đã tra được thành phố bị thiếu & city\_resolved & INTEGER\\
+\end{bang}
+\begin{quytac}[Quy tắc nạp dữ liệu]
+\di{Gộp hai tệp tồn, ghi vai trò opening hoặc closing theo nguồn.}
+\di{Giá trị tồn bằng on\_hand nhân snapshot\_price\_cents, tính theo cent.}
+\di{city\_resolved bằng 1 ở 1.284 dòng được bổ sung thành phố qua mã cửa hàng 46.}
+\end{quytac}

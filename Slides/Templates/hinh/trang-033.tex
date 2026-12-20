@@ -1,0 +1,11 @@
+\begin{bang}[10]{L{36.0mm} L{67.8mm} L{23.0mm} L{46.5mm}}
+\thd{Vấn đề} & \thd{Mô tả trên dữ liệu năm 2024} & \thd{Quy mô} & \thd{Hướng xử lý}\\\midrule
+\textbf{1.} Khóa ghép chuỗi, NULL & InventoryId có lỗi “\_\_”, cửa hàng 46 thiếu City ở tồn cuối & 4.785 và 1.284 dòng & Nối bằng Store, Brand. Điền City = TYWARDREATH\\\gr
+\textbf{2.} NULL và giá nhập 0 & Approval trống, mã 4202 thiếu ba ô giá 0, purchases có giá 0 hoặc thiếu Size & 5.169, 1 và 156 dòng & Giữ và đánh dấu trạng thái\\\gr
+\textbf{3.} Lệch mã đơn mua & Từ 25/09, mã đơn giữa phiếu nhập và hóa đơn không khớp trực tiếp & \hl{1.336/1.351} đơn & Khớp theo nhà cung cấp, lượng, tiền. Rà soát 86 đơn\\\gr
+\textbf{4.} Đổi nhà cung cấp & 44 mã nhập và 47 mã bán đổi nhà cung cấp. sales dùng cột VendorNo & 5,9 và 39,9 nghìn dòng & Nối sản phẩm trực tiếp theo Brand\\\gr
+\textbf{5.} Thiếu, trùng tên & 201359 thiếu ở bảng giá. 1587 và 2000 có biến thể tên & 1 và 2 nhà cung cấp & Gộp đủ 132 mã từ 4 bảng\\\gr
+\textbf{6.} Đóng, mở giữa kỳ & Không có mã 80. Cửa hàng 46 ngừng sau 28/07, 81 mở từ 30/08 & 78/80 cửa hàng đủ năm & Tách 46 và 81 khi tính vòng quay\\\gr
+\textbf{7.} Giao dịch giá 0 & Lượng dương, doanh thu 0: hàng khuyến mãi hoặc thử nghiệm & 55 dòng & Giữ nguyên, đánh dấu khi nạp\\\gr
+\textbf{8.} Cộng lặp cước & Tổng 656,85 triệu USD, gấp 400,4 lần thực tế 1,64 triệu USD & 10.692 dòng & Chỉ dùng để đối chiếu\\
+\end{bang}

@@ -1,0 +1,33 @@
+﻿% Phối cảnh một điểm tụ của lối đi trong kho.
+\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0,outer sep=0]
+\path[use as bounding box] (0,0) rectangle (84,149);
+\clip (0,0) rectangle (84,149);
+\fill[guideDark] (0,0) rectangle (84,149);
+\shade[top color=guideDark,bottom color=guideBlue] (0,149)--(42,63)--(84,149)--cycle;
+\shade[top color=guideBlue,bottom color=guideLight!70!guideDark] (0,0)--(42,63)--(84,0)--cycle;
+\foreach \x in {5,21,32,52,63,79}{\draw[white!20!guideBlue] (\x,149)--(42,63);}
+\foreach \a in {1,.74,.545,.40,.295,.22,.16,.12,.089,.066,.049}{
+  \begin{scope}[shift={(42,63)},scale=\a]
+  \draw[guideLight!40!guideDark,line width=.65pt] (-39,80)--(39,80);
+  \fill[white!85!gold] (-8,77)--(8,77)--(7,73)--(-7,73)--cycle;
+  \draw[white!35,opacity=.25] (-34,-61)--(34,-61);
+  \end{scope}}
+\foreach \side in {1,-1}{
+\begin{scope}[shift={(42,63)},xscale=\side]
+\foreach \a in {.049,.066,.089,.12,.16,.22,.295,.40,.545,.74,1,1.35,1.825}{
+\begin{scope}[scale=\a]
+\fill[guideDark] (21,-39)--(29,-53)--(29,75)--(21,55)--cycle;
+\foreach \y/\tone in {-52/65,-26/85,0/55,26/70,52/90}{
+\begin{scope}[shift={(0,\y)}]
+\fill[gold!\tone!guideDark] (22,{-0.24*\y+1})--(28,1)--(28,21)--(22,{-0.24*\y+16})--cycle;
+\fill[guideDark!25!gold] (22,{-0.24*\y+16})--(28,21)--(31,21)--(25,{-0.24*\y+16})--cycle;
+\draw[guideDark!55!gold,line width=.35pt] (25,{-0.12*\y+1})--(25,{-0.12*\y+18.5});
+\fill[white!85!gold] (25.6,{-0.09*\y+8})--(27.2,{-0.03*\y+8})--(27.2,{-0.03*\y+13})--(25.6,{-0.09*\y+13})--cycle;
+\fill[guideLight!70!guideDark] (21,{-0.26*\y})--(29,0)--(29,-2.1)--(21,{-0.26*\y-1.5})--cycle;
+\end{scope}}
+\fill[guideBlue] (28,-54) rectangle (29.6,76);
+\fill[guideLight] (28,-54) rectangle (28.32,76);
+\end{scope}}
+\draw[gold,thick] (13,-63)--(0,0);
+\end{scope}}
+\end{tikzpicture}%

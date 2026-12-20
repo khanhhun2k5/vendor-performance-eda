@@ -1,0 +1,22 @@
+\muc{Vùng trung gian: purchases}
+\begin{bang}[10.5]{L{28.0mm} L{28.0mm} L{43.0mm} R{33.0mm} R{37.0mm}}
+\thd{Store} & \thd{Brand} & \thd{ReceivingDate} & \thd{Quantity} & \thd{Dollars (USD)}\\\midrule
+59 & 3979 & 2024-10-05 & 5 & 81,35\\
+59 & 3979 & 2024-10-07 & 12 & 195,24\\
+50 & 3979 & 2024-10-05 & 5 & 81,35\\
+50 & 3979 & 2024-10-08 & 60 & 976,20\\
+\end{bang}
+\vspace{3mm}
+\muc[(các cột đều là INTEGER)]{Kho dữ liệu: fact\_purchase\_receipt}
+\begin{bang}[10.5]{L{28.0mm} L{28.0mm} L{43.0mm} R{33.0mm} R{37.0mm}}
+\thd{store\_key} & \thd{product\_key} & \thd{receiving\_date\_key} & \thd{amount\_cents} & \thd{line\_lead\_days}\\\midrule
+59 & \hl{2269} & 20241005 & \hl{8.135} & 10\\
+59 & \hl{2269} & 20241007 & \hl{19.524} & 12\\
+50 & \hl{2269} & 20241005 & \hl{8.135} & 10\\
+50 & \hl{2269} & 20241008 & \hl{97.620} & 13\\
+\end{bang}
+\begin{quytac}
+\di{Tra khóa cửa hàng, mã hàng, ngày nhận, đơn mua và nhà cung cấp. Mã 3979 có product\_key 2269.}
+\di{Đổi tiền sang cent: 195,24 USD thành 19.524 cent.}
+\di{Bốn dòng thuộc đơn 12311, đặt ngày 25/09/2024. Số ngày giao bằng ngày nhận trừ ngày đặt.}
+\end{quytac}

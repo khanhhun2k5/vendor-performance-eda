@@ -1,0 +1,23 @@
+\muc{Cửa hàng 46, mã hàng 58}
+\begin{bang}[10.5]{L{29.0mm} L{57.0mm} L{32.0mm} L{55.0mm}}
+\thd{Thông tin} & \thd{Trước ETL} & \thd{Sau ETL} & \thd{Kiểm soát}\\\midrule
+Định danh & 46\_TYWARDREATH\_58, 46\_\_58 & (46, 58) & Khớp bằng Store, Brand\\
+City ngày 31/12 & NULL & \hl{TYWARDREATH} & Tra thành phố từ kỳ đầu năm\\
+Nhập, xuất, tồn & Số liệu nằm ở 4 bảng & 8 + 6 − 14 = 0 & Chênh lệch đối soát bằng 0\\
+\end{bang}
+\vspace{3mm}
+\muc{Đơn mua 12311 khớp hóa đơn 12342}
+\begin{bang}[10.5]{L{29.0mm} L{57.0mm} L{32.0mm} L{55.0mm}}
+\thd{Thông tin} & \thd{Trước ETL} & \thd{Sau ETL} & \thd{Kiểm soát}\\\midrule
+Mã trên hóa đơn & 12311 & \hl{12342} & Ghép theo đối tác, lượng, tiền\\
+Nhà cung cấp & 1128 & 60 & Cước 19,04 USD ở cấp đơn mua\\
+Số lượng & 21.757 & 249 & \\
+\end{bang}
+\vspace{3mm}
+\muc{Tồn cuối kỳ: end\_inventory.csv sang fact\_\allowbreak{}inventory\_\allowbreak{}snapshot}
+\begin{bang}[10.5]{L{38.0mm} L{52.0mm} L{86.0mm}}
+\thd{Trường nguồn} & \thd{Cột đích} & \thd{Quy tắc}\\\midrule
+Store, Brand & store\_key, product\_key & Tra khóa bằng mã trong dim\_store và dim\_product\\
+endDate, onHand & snapshot\_date\_key, on\_hand & Tra dim\_date, giữ nguyên số lượng\\
+onHand × Price × 100 & retail\_value\_cents & Đổi giá trị tồn sang cent\\
+\end{bang}

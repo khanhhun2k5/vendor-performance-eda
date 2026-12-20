@@ -1,0 +1,13 @@
+\begin{bang}[11.5]{L{80.0mm} L{66.0mm} L{30.0mm}}
+\thd{sales và dim\_product} & \thd{fact\_sales\_daily} & \thd{Kiểu SQLite}\\\midrule
+Store tra dim\_store & \textbf{store\_key} (PK, FK) & INTEGER\\
+Brand tra dim\_product & \textbf{product\_key} (PK, FK) & INTEGER\\
+SalesDate tra dim\_date & \textbf{sales\_date\_key} (PK, FK) & INTEGER\\
+VendorNo tra dim\_vendor & vendor\_key (FK) & INTEGER\\
+SalesQuantity & quantity & INTEGER\\
+SalesDollars đổi sang cent & sales\_cents & INTEGER\\
+SalesPrice đổi sang cent & unit\_\allowbreak{}sales\_\allowbreak{}price\_\allowbreak{}cents & INTEGER\\
+ExciseTax đổi sang cent & excise\_tax\_cents & INTEGER\\
+Lượng bán × giá nhập danh mục & catalog\_\allowbreak{}cost\_\allowbreak{}estimate\_\allowbreak{}cents & INTEGER\\
+Lượng bán > 0 và doanh thu = 0 & zero\_\allowbreak{}revenue\_\allowbreak{}with\_\allowbreak{}sales & INTEGER\\
+\end{bang}

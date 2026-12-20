@@ -1,0 +1,21 @@
+\muc{Tệp gốc}
+\begin{bang}[10.5]{L{16.0mm} L{55.8mm} L{42.0mm} R{22.0mm} L{34.0mm}}
+\thd{Kỳ} & \thd{InventoryId} & \thd{City} & \thd{onHand} & \thd{Ngày chốt}\\\midrule
+Đầu & 46\_TYWARDREATH\_58 & TYWARDREATH & 8 & 2024-01-01\\
+Cuối & 46\_\_58 & \hl{(trống)} & 0 & 2024-12-31\\
+Đầu & 46\_TYWARDREATH\_62 & TYWARDREATH & 2 & 2024-01-01\\
+Cuối & 46\_\_62 & \hl{(trống)} & 0 & 2024-12-31\\
+\end{bang}
+\vspace{3mm}
+\muc{Vùng trung gian}
+\begin{bang}[10.5]{L{16.0mm} L{55.8mm} L{42.0mm} R{22.0mm} L{34.0mm}}
+\thd{Kỳ} & \thd{InventoryId} \phu{TEXT} & \thd{City} \phu{TEXT} & \thd{onHand} \phu{INT} & \thd{Ngày chốt} \phu{TEXT}\\\midrule
+Đầu & 46\_TYWARDREATH\_58 & TYWARDREATH & 8 & 2024-01-01\\
+Cuối & 46\_\_58 & \hl{NULL} & 0 & 2024-12-31\\
+Đầu & 46\_TYWARDREATH\_62 & TYWARDREATH & 2 & 2024-01-01\\
+Cuối & 46\_\_62 & \hl{NULL} & 0 & 2024-12-31\\
+\end{bang}
+\begin{quytac}
+\di{Giữ InventoryId gốc của từng kỳ để truy vết. Store, Brand, onHand là số nguyên, giữ tồn bằng 0.}
+\di{Ô City trống chuyển thành NULL. Tên thành phố được tra ở bước dựng dim\_store.}
+\end{quytac}

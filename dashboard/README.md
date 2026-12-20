@@ -17,10 +17,12 @@ Trong Power BI Desktop, giữ Ctrl khi bấm nút. Trên web chỉ cần bấm.
 
 | Việc cần làm | Cách làm |
 |---|---|
-| Drill-through sang dashboard khác | Chọn một ô hoặc một thanh rồi bấm biểu tượng vừa sáng lên ở dải trái, hoặc bấm chuột phải và chọn **Drill through**. Trang đích chỉ hiện số liệu của ô vừa chọn |
-| Quay lại, bỏ ô vừa chọn | Mũi tên ở dải trái quay về trang trước. Biểu tượng phễu gạch chéo xóa mọi bộ lọc, kể cả ô vừa drill-through |
+| Drill-through sang dashboard khác | Bấm chuột phải vào một ô hoặc một thanh rồi chọn **Drill through**. Trang đích chỉ hiện số liệu của ô vừa chọn |
+| Lọc dữ liệu | Biểu tượng phễu ở dải trái mở menu bộ lọc |
+| Quay lại, bỏ ô vừa chọn | Nút **Quay lại** trên thanh menu quay về trang trước. Biểu tượng phễu gạch chéo ở dải trái xóa mọi bộ lọc, kể cả ô vừa drill-through |
 | Kiểm tra phạm vi đang xem | Dòng "Phạm vi" ở chân trang |
 | Đổi nền sáng, tối | Biểu tượng mặt trăng, mặt trời ở góc phải trên. Bộ lọc ở menu trái được giữ nguyên |
+| Bảng pivot (D4) | Ô **Hàng** chọn một hoặc nhiều chiều (giữ Ctrl để chọn thêm), ô **Cột** chọn một chiều, ô **Chỉ số** chọn số liệu. Dấu + mở cấp tiếp theo của hàng |
 | Cây phân rã (D4) | Dấu + thêm cấp, mũi tên ở đầu và cuối mỗi cột cuộn lên, xuống, kéo nền để cuộn ngang |
 
 Drill-through chỉ nối Trang chủ và bốn dashboard.
@@ -90,7 +92,8 @@ Công bố qua **Publish to web** cần tài khoản Power BI có quyền tạo 
 
 - Số được làm tròn đến hàng nguyên, nghìn hoặc triệu, phân cách hàng nghìn bằng dấu phẩy (1,000). Riêng số ngày có một chữ số thập phân (9,9 ngày).
 - Đơn vị của biểu đồ (triệu, nghìn hoặc để nguyên) đổi theo phạm vi lọc và ghi ở tiêu đề.
-- Trong bảng theo địa điểm và thời gian ở D4, "Tăng trưởng so với kỳ trước" so tháng với tháng liền trước, quý với quý liền trước. Cột Tổng để trống vì không có dữ liệu năm 2023.
+- Cột thời gian của bảng pivot ở D4 và bảng kết quả theo kỳ ở Trang chủ hiện quý khi chưa lọc thời gian, hiện tháng khi đã chọn quý hoặc tháng.
+- Trong bảng pivot ở D4, "Tăng trưởng so với kỳ trước" so tháng với tháng liền trước, quý với quý liền trước. Cột Tổng để trống vì không có dữ liệu năm 2023.
 - Thẻ "Tồn cuối kỳ" lấy mốc cuối quý hoặc tháng đang chọn. Không chọn thì lấy 31/12/2024.
 - Bảng "Tồn vượt lượng bán cả năm" ở D3 chỉ cộng các mặt hàng có tồn cuối lớn hơn lượng bán cả năm, ở mọi cấp của bảng.
 - Chỉ số mùa vụ là doanh thu bình quân ngày của một tháng so với mức chung của phạm vi đang xem (100). Cột "Đã trừ khuynh hướng" so với đường hồi quy tuyến tính theo ngày.
@@ -103,5 +106,6 @@ Công bố qua **Publish to web** cần tài khoản Power BI có quyền tạo 
 - Dữ liệu chỉ có năm 2024, nên chỉ số theo tháng chưa tách được mùa vụ lặp lại hằng năm với biến động riêng của năm đó.
 - Tồn kho không ghi theo nhà cung cấp. Khi lọc nhà cung cấp, thẻ "Tồn cuối kỳ" giữ số của mọi nhà cung cấp và ghi rõ "gồm mọi NCC".
 - Bán và tồn kho dừng ở 31/12/2024, còn hóa đơn mua có đến 10/01/2025 vì hóa đơn được lập sau ngày nhận hàng.
-- Báo cáo không có dự báo doanh thu. Thử trên T7 đến T12 năm 2024 bằng ba cách đơn giản, tổng tháng lệch bình quân 13 đến 16%, có tháng lệch 28%.
+- Dự báo 31 ngày tới ở D4 bằng doanh thu bình quân 28 ngày cuối nhân hệ số của từng thứ trong tuần. Biểu đồ vẽ đường bình quân 7 ngày, dải màu nhạt là khoảng 80%. Dự báo tính lại theo cửa hàng đang lọc, và ẩn khi lọc nhà cung cấp, mặt hàng hoặc khi kỳ đang chọn không chứa ngày bán cuối.
+- Thử lại dự báo trên T5 đến T12 năm 2024, tổng tháng lệch từ -14% đến +24%. Dữ liệu chỉ có một năm nên dự báo không biết mức giảm sau Tết Dương lịch. Dự báo T1/2025 xuất phát từ mức cao của T12 nên có thể cao hơn thực tế.
 - Công nợ không gồm nợ mang sang từ năm 2023, vì dữ liệu nguồn không có.

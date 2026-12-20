@@ -1,0 +1,22 @@
+\muc{Vùng trung gian: begin\_inventory và end\_inventory}
+\begin{bang}[10.5]{L{16.0mm} L{57.0mm} L{38.0mm} R{26.0mm} R{32.0mm}}
+\thd{Kỳ} & \thd{InventoryId} & \thd{Ngày chốt} & \thd{onHand} & \thd{Price (USD)}\\\midrule
+Đầu & 46\_TYWARDREATH\_58 & 2024-01-01 & 8 & 12,99\\
+Cuối & 46\_\_58 & 2024-12-31 & 0 & 12,99\\
+Đầu & 46\_TYWARDREATH\_62 & 2024-01-01 & 2 & 36,99\\
+Cuối & 46\_\_62 & 2024-12-31 & 0 & 36,99\\
+\end{bang}
+\vspace{3mm}
+\muc[(snapshot\_role là TEXT, các cột khác là INTEGER)]{Kho dữ liệu: fact\_\allowbreak{}inventory\_\allowbreak{}snapshot}
+\begin{bang}[10.5]{L{21.0mm} L{25.0mm} L{33.0mm} L{29.0mm} R{23.0mm} R{34.0mm}}
+\thd{store\_key} & \thd{product\_key} & \thd{snapshot\_date\_key} & \thd{snapshot\_role} & \thd{on\_hand} & \thd{retail\_value\_cents}\\\midrule
+46 & 1 & 20240101 & opening & 8 & \hl{10.392}\\
+46 & 1 & 20241231 & closing & 0 & 0\\
+46 & 4 & 20240101 & opening & 2 & \hl{7.398}\\
+46 & 4 & 20241231 & closing & 0 & 0\\
+\end{bang}
+\begin{quytac}
+\di{Tra khóa cửa hàng, mã hàng và ngày. Mã 58 và 62 có product\_key là 1 và 4.}
+\di{Giữ InventoryId gốc và ghi vai trò opening hoặc closing cho từng bản ghi.}
+\di{Giá trị tồn dùng giá tại ngày chốt: 8 × 1.299 = 10.392 cent.}
+\end{quytac}

@@ -312,7 +312,7 @@ class Story:
 
     # ------------------------------------------------------------ 2. phân phối
     def describe(self) -> None:
-        """Thống kê mô tả trên toàn bộ dòng bán và mặt hàng, kèm ngoại lệ theo IQR trên log10."""
+        """Thống kê mô tả trên dòng bán và mặt hàng, với độ nhọn dư (chuẩn = 0)."""
         line = self.q("SELECT *, price * qty AS amount FROM sales_line WHERE price > 0")
         k = self.sku
         fields = [("Giá bán (USD)", line["price"], line["n"]), ("Lượng mỗi dòng bán", line["qty"], line["n"]),
@@ -333,12 +333,16 @@ class Story:
             cum, n = np.cumsum(w), w.sum()
             p25, med, p75, p99 = (x[np.searchsorted(cum, p * n)] for p in (0.25, 0.5, 0.75, 0.99))
             mean = (x * w).sum() / n
-            sd = np.sqrt((w * (x - mean) ** 2).sum() / (n - 1))
+            centered = x - mean
+            m2 = (w * centered ** 2).sum() / n
+            sd = np.sqrt(m2 * n / (n - 1))
+            skew = (w * centered ** 3).sum() / n / m2 ** 1.5
+            excess = (w * centered ** 4).sum() / n / m2 ** 2 - 3
             lx, lo, hi = np.log10(x), np.log10(p25), np.log10(p75)
             out = w[(lx < lo - 1.5 * (hi - lo)) | (lx > hi + 1.5 * (hi - lo))].sum()
-            rows.append((name, int(n), mean, sd, p25, med, p75, p99, x[-1], (w * (x - mean) ** 3).sum() / n / sd ** 3, out / n * 100))
+            rows.append((name, int(n), mean, sd, p25, med, p75, p99, x[-1], skew, excess, out / n * 100))
         table(pd.DataFrame(rows, columns=["Trường", "n", "Trung bình", "Độ lệch chuẩn", "P25", "Trung vị", "P75", "P99",
-                                           "Lớn nhất", "Skew", "% ngoại lệ (IQR, log)"]), "2_1_thong_ke_mo_ta")
+                                           "Lớn nhất", "Skew", "Kurtosis dư", "% ngoại lệ (IQR, log)"]), "2_1_thong_ke_mo_ta")
 
     def histograms(self) -> None:
         self.q("SELECT * FROM sales_line WHERE price > 0").to_csv(TMP / "sales_line.csv", index=False)

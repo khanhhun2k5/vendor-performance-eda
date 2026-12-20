@@ -1,0 +1,20 @@
+\muc{Trước khi tổng hợp: số lượng theo bốn nguồn}
+\begin{bang}[11]{L{30.8mm} L{32.0mm} R{24.0mm} R{24.0mm} R{24.0mm} R{31.5mm}}
+\thd{Cửa hàng} & \thd{Mã hàng} & \thd{Tồn đầu} & \thd{Nhập} & \thd{Bán} & \thd{Tồn cuối ghi nhận}\\\midrule
+46 & 58 & 8 & 6 & 14 & 0\\
+46 & 62 & 2 & 7 & 9 & 0\\
+1 & 58 & 8 & 105 & 102 & 11\\
+\end{bang}
+\vspace{4mm}
+\muc{Sau khi gộp và tra mã từ các bảng chiều}
+\begin{bang}[11]{L{32.0mm} L{39.3mm} R{48.0mm} R{27.0mm} R{23.5mm}}
+\thd{Cửa hàng, mã} & \thd{Thành phố} & \thd{Tồn cuối tính lại} & \thd{Tồn thực tế} & \thd{Sai lệch}\\\midrule
+46, 58 & TYWARDREATH & 8 + 6 − 14 = 0 & 0 & \hl{0}\\
+46, 62 & TYWARDREATH & 2 + 7 − 9 = 0 & 0 & \hl{0}\\
+1, 58 & HARDERSFIELD & 8 + 105 − 102 = 11 & 11 & \hl{0}\\
+\end{bang}
+\begin{quytac}
+\di{Gộp số lượng nhập và bán theo từng cặp cửa hàng, mã hàng.}
+\di{Tra TYWARDREATH từ kỳ chốt đầu năm theo mã cửa hàng 46.}
+\di{Tồn đầu cộng nhập trừ bán bằng tồn cuối ghi nhận ở cả ba cặp.}
+\end{quytac}

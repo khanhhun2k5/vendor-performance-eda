@@ -1,0 +1,16 @@
+\begin{bang}[11]{L{42.0mm} L{32.0mm} L{57.8mm} R{19.0mm} R{19.0mm}}
+\thd{Nhóm chiều} & \thd{Bảng} & \thd{Khóa chính, khóa tự nhiên} & \thd{Số dòng} & \thd{Tỷ trọng}\\\midrule
+Thời gian & dim\_date & date\_key, calendar\_date & 428 & 2,32\%\\
+Sản phẩm & dim\_product & product\_key, sku & \hl{12.261} & \hl{66,48\%}\\
+Không gian & dim\_store & store\_key, store\_code & 80 & 0,43\%\\
+Đối tác và đơn mua & dim\_vendor & vendor\_key, vendor\_code & 132 & 0,72\%\\
+Đối tác và đơn mua & dim\_po & po\_key, po\_number & 5.543 & 30,05\%\\\midrule
+\textbf{4 nhóm} & \textbf{5 bảng} & Khóa thay thế số nguyên & \textbf{18.444} & \textbf{100\%}\\
+\end{bang}
+\vspace{4mm}
+\muc{Cấu trúc phân cấp}
+\sizept{11}\di{Thời gian: 3 năm, 6 quý, 15 tháng, 428 ngày. Nhánh riêng gồm 62 tuần ISO, 2 loại thứ và 4 mùa vụ.}
+\di{Sản phẩm: 2 ngành hàng, 6 nhóm dung tích với 32 mức, 5 bậc giá, 5 trạng thái.}
+\di{Cửa hàng: 2 cụm với 68 thành phố, 4 bậc doanh thu, 3 trạng thái.}
+\di{Nhà cung cấp: 3 nhóm ABC với 5 bậc Pareto, 2 trạng thái giao dịch.}
+\di{Đơn mua: 2 trạng thái duyệt, 5 bậc quy mô, 3 mức đợt giao, 3 bậc thời gian giao, 3 bậc kỳ hạn.}

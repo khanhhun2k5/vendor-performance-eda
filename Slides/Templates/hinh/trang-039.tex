@@ -1,0 +1,17 @@
+\begin{sodo}[10]
+\dau{0}{0}{33}{12}{1. Nguồn\\\mdseries 7 tệp CSV}
+\dau{36}{0}{36}{12}{2. ETL\\\mdseries Python, SQLite}
+\dau{75}{0}{43}{12}{3. Kho dữ liệu\\\mdseries Chòm sao, SQLite}
+\dau{121}{0}{32}{12}{4. Chủ điểm\\\mdseries 4 nhóm}
+\dau{156}{0}{28}{12}{5. Power BI\\\mdseries 4 dashboard}
+\mt{33}{6}{36}\mt{72}{6}{75}\mt{118}{6}{121}\mt{153}{6}{156}
+\hop{0}{15}{33}{48}{\td{6 tệp nghiệp vụ}begin\_inventory\\end\_inventory\\purchase\_prices\\purchases\\sales\\vendor\_invoice\par\vspace{2mm}Tổng 7 tệp có 15.657.351 dòng}
+\hop[nen]{0}{66}{33}{28}{\td{Chỉ đối chiếu}vendor\_sales\_\\summary\\Không dùng để tính KPI}
+\hop{36}{15}{36}{25}{\td{Trích xuất}Kiểm 7 dòng tiêu đề, đọc tối đa 200.000 dòng mỗi khối}
+\hop{36}{43}{36}{24}{\td{Biến đổi}Chuẩn hóa mã, ghép 5.543 cặp, ghi audit\_po\_match}
+\hop{36}{70}{36}{24}{\td{Nạp kho}5 bảng chiều, tra khóa, 4 bảng sự kiện, kiểm khóa ngoại}
+\hop{75}{15}{43}{38}{\td{5 bảng chiều}dim\_product\\dim\_store\\dim\_vendor\\dim\_date\\dim\_po}
+\hop{75}{56}{43}{38}{\td{4 bảng sự kiện}fact\_sales\_daily\\fact\_purchase\_receipt\\fact\_inventory\_\\snapshot\\fact\_ap\_invoice}
+\foreach \y/\t/\n in {15/{D1. Thu mua}/{Giá trị đơn, duyệt, ngày nhận đủ},35.333/{D2. Cước, nợ}/{Cước theo đơn, số ngày trả},55.666/{D3. Tồn kho}/{274.649 cặp, 0 cặp lệch},76/{D4. Bán lẻ}/{Biên gộp trước cước}}{\hop{121}{\y}{32}{18}{\td{\t}\n}}
+\hop{156}{15}{28}{79}{\td{Chế độ Import}Power BI đọc trực tiếp 4 bảng sự kiện và 5 bảng chiều từ SQLite\par\vspace{3mm}\td{Công cụ}Power Query, DAX}
+\end{sodo}

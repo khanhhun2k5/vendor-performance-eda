@@ -1,0 +1,11 @@
+\begin{bang}[10.5]{L{39.0mm} L{55.0mm} R{14.0mm} L{65.3mm}}
+\thd{Bảng nguồn} & \thd{Bảng đích} & \thd{Số cột} & \thd{Cột bỏ bớt và lý do}\\\midrule
+purchase\_prices & dim\_product, dim\_vendor & 9/9 & Giữ đủ, làm chuẩn danh mục, giá và nhà cung cấp\\\gr
+vendor\_invoice & fact\_ap\_invoice, dim\_po, dim\_vendor, dim\_date & 10/10 & Giữ đủ, bổ sung nhà cung cấp 201359, khớp lại 1.336 đơn\\\gr
+begin\_inventory & fact\_\allowbreak{}inventory\_\allowbreak{}snapshot, dim\_store, dim\_date & 7/9 & Bỏ Description, Size. Giữ InventoryId và giá đầu kỳ\\\gr
+end\_inventory & fact\_\allowbreak{}inventory\_\allowbreak{}snapshot, dim\_store, dim\_date & 7/9 & Bỏ Description, Size. Điền City cho cửa hàng 46\\\gr
+purchases & fact\_purchase\_receipt, dim\_po, dim\_vendor, dim\_date & 9/16 & Bỏ InventoryId, VendorName, 3 cột mã hàng, 2 ngày của hóa đơn\\\gr
+sales & fact\_sales\_daily, dim\_vendor, dim\_date & 8/14 & Bỏ InventoryId, VendorName và 4 cột mã hàng\\\midrule
+\textbf{6 bảng gốc} & \textbf{5 bảng chiều, 4 bảng sự kiện} & \hl{50/67} & Bỏ 17 cột lặp\\\gr
+vendor\_sales\_summary & Không đưa vào kho & 0/18 & Cước lặp 400,4 lần, chỉ đối chiếu 10.692 cặp\\
+\end{bang}

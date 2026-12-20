@@ -1,0 +1,31 @@
+\begin{sodo}[10.5]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Thay đổi lãi gộp theo mức giảm giá (nghìn USD)};\node[anchor=north west,font=\bfseries\sizept{12}] at (104,0) {Vốn tồn của 1.280 mã (triệu USD)};
+\begin{scope}[shift={(9,10)}]
+\draw[rulegray,line width=.4pt] (0,0.0)--(66,0.0);\node[anchor=east] at (-1.5,0.0) {0};
+\draw[rulegray,line width=.4pt] (0,7.5)--(66,7.5);\node[anchor=east] at (-1.5,7.5) {−5};
+\draw[rulegray,line width=.4pt] (0,15.0)--(66,15.0);\node[anchor=east] at (-1.5,15.0) {−10};
+\draw[rulegray,line width=.4pt] (0,22.5)--(66,22.5);\node[anchor=east] at (-1.5,22.5) {−15};
+\draw[rulegray,line width=.4pt] (0,30.0)--(66,30.0);\node[anchor=east] at (-1.5,30.0) {−20};
+\draw[rulegray,line width=.4pt] (0,37.5)--(66,37.5);\node[anchor=east] at (-1.5,37.5) {−25};
+\node[anchor=north] at (0.0,44) {0\%};
+\node[anchor=north] at (22.0,44) {5\%};
+\node[anchor=north] at (44.0,44) {10\%};
+\node[anchor=north] at (66.0,44) {15\%};
+\draw[khungxam,line width=0.9pt] (0.00,0.00) -- (22.00,12.15) -- (35.20,19.95) -- (44.00,25.35) -- (52.80,30.75) -- (66.00,39.45);
+\node[anchor=west] at (67.5,40.85) {$\varepsilon$ = −0,7};
+\draw[guideBlue,line width=1.4pt] (0.00,0.00) -- (22.00,11.25) -- (35.20,18.60) -- (44.00,23.50) -- (52.80,28.80) -- (66.00,37.20);
+\node[anchor=west] at (67.5,36.80) {$\varepsilon$ = −0,9};
+\draw[guideLight,line width=0.9pt] (0.00,0.00) -- (22.00,9.75) -- (35.20,16.20) -- (44.00,20.79) -- (52.80,25.65) -- (66.00,33.60);
+\node[anchor=west] at (67.5,32.40) {$\varepsilon$ = −1,2};
+\end{scope}
+\node[anchor=mid west] at (104,12) {\textbf{Tồn từ 5.000 USD}: 179 mã, 61,4\%, xả kho trước};\fill[accent] (104,14) rectangle ++(67.3,5.4);\node[anchor=mid west] at (172.8,17.1) {2,04};
+\node[anchor=mid west] at (104,27) {\textbf{Tồn dưới 5.000 USD}: 923 mã, 30,1\%, bán gói};\fill[guideBlue] (104,29) rectangle ++(32.9,5.4);\node[anchor=mid west] at (138.4,32.1) {1,00};
+\node[anchor=mid west] at (104,42) {\textbf{Không bán được}: 178 mã, 8,5\%, ngừng nhập};\fill[guideBlue] (104,44) rectangle ++(9.3,5.4);\node[anchor=mid west] at (114.8,47.1) {0,28};
+\end{sodo}
+\vspace{3mm}
+\muc[(giảm giá 10\%, 524 cặp)]{Kết quả mô phỏng}
+\begin{bang}[10.5]{L{44.0mm} R{34.0mm} R{32.0mm} L{62.0mm}}
+\thd{Độ co giãn} & \thd{Doanh thu (USD)} & \thd{Lãi gộp (USD)} & \thd{Nhận xét}\\\midrule
+$\varepsilon$ = −0,9, mốc cơ sở & −2.170,13 & \hl{−15.667,23} & 195/524 cặp đủ tồn, 0 cặp có lãi\\
+$\varepsilon$ = −1,2, nhạy giá & +4.418,24 & \hl{−13.862,75} & Lãi gộp vẫn âm\\
+\end{bang}

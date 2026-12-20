@@ -1,0 +1,19 @@
+\muc{Tệp gốc}
+\begin{bang}[11]{L{29.0mm} L{30.0mm} R{28.0mm} R{36.0mm} L{46.8mm}}
+\thd{PONumber} & \thd{VendorNumber} & \thd{Quantity} & \thd{Dollars (USD)} & \thd{Approval}\\\midrule
+12311 & 1128 & 21757 & 286441.40 & Frank Delahunt\\
+12342 & 60 & 249 & 4051.23 & \hl{(trống)}\\
+12343 & 2396 & 12 & 52.08 & \hl{(trống)}\\
+\end{bang}
+\vspace{4mm}
+\muc[(mã và lượng là BIGINT, tiền là FLOAT, Approval là TEXT)]{Vùng trung gian}
+\begin{bang}[11]{L{29.0mm} L{30.0mm} R{28.0mm} R{36.0mm} L{46.8mm}}
+\thd{PONumber} & \thd{VendorNumber} & \thd{Quantity} & \thd{Dollars (USD)} & \thd{Approval}\\\midrule
+12311 & 1128 & 21.757 & 286.441,40 & Frank Delahunt\\
+12342 & 60 & 249 & 4.051,23 & \hl{NULL}\\
+12343 & 2396 & 12 & 52,08 & \hl{NULL}\\
+\end{bang}
+\begin{quytac}
+\di{Giữ PONumber theo mã ghi trên hóa đơn nguồn. Approval trống chuyển thành NULL.}
+\di{Bước nạp kho ghép hóa đơn 12342 với đơn mua 12311 theo nhà cung cấp, số lượng và tiền.}
+\end{quytac}

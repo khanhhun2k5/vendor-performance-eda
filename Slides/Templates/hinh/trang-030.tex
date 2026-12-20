@@ -1,0 +1,8 @@
+\begin{bang}[11.5]{L{39.0mm} L{38.0mm} L{49.8mm} L{46.5mm}}
+\thd{Miền dữ liệu} & \thd{Loại} & \thd{Độ nhạy cảm} & \thd{Biến động, lịch nạp}\\\midrule
+\textbf{Danh mục}\newline\phu{purchase\_prices} & Dữ liệu danh mục & Cao ở giá vốn nhập, ẩn với quản lý cửa hàng & Chậm, theo kỳ đổi giá hoặc theo tuần\\\gr
+\textbf{Kiểm kê tồn kho}\newline\phu{begin\_inventory, end\_inventory} & Ảnh chụp kiểm kê & Trung bình, giới hạn cấp cửa hàng và chuỗi & Định kỳ ngày 01/01 và 31/12\\\gr
+\textbf{Thu mua, công nợ}\newline\phu{purchases, vendor\_invoice} & Dữ liệu giao dịch & Cao: đơn giá nhập, kỳ hạn trả và cước & Nhanh, cộng thêm theo lô ngày\\\gr
+\textbf{Bán lẻ POS}\newline\phu{sales} & Dữ liệu giao dịch & Thấp: doanh thu, giá bán và thuế & Rất nhanh, khoảng \hl{35,2 nghìn} dòng mỗi ngày\\\gr
+\textbf{Bảng tổng hợp cũ}\newline\phu{vendor\_sales\_summary} & Tổng hợp sẵn, có lỗi & Nội bộ, không cấp quyền BI do lặp cước & Tĩnh, không nạp vào kho\\
+\end{bang}

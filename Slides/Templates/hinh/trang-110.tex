@@ -1,0 +1,17 @@
+\begin{sodo}[10.5]
+\foreach \x/\t/\u/\m/\a/\b/\c/\ta/\tb/\tc in {0/{Tiền mua}/{triệu USD}/320.5/320.5/.067/1.3/{320,53}/{0,07}/{1,30},47.3/{Thời gian giao}/{ngày}/10.38/10.38/8.5/8.74/{10,38}/{8,50}/{8,74},94.6/{Biên gộp}/{\%}/69.02/27.84/69.02/12.57/{27,84}/{69,02}/{12,57},142/{Bán trên mua}/{lần}/2.42/.98/2.42/.81/{0,98}/{2,42}/{0,81}}{
+\node[anchor=north west,font=\bfseries\sizept{12}] at (\x,0) {\t};
+\node[anchor=north west,text=notegray] at (\x,5.5) {\u};
+\foreach \k/\v/\w/\n in {0/\a/\ta/A,1/\b/\tb/B,2/\c/\tc/C}{
+\fill[guideBlue] ({\x+14*\k},46) rectangle ++(11,{-28*\v/\m});
+\node[anchor=south] at ({\x+14*\k+5.5},{45-28*\v/\m}) {\w};
+\node[anchor=north] at ({\x+14*\k+5.5},47.5) {\n};}
+\draw[noi] (\x,46)--++(40,0);}
+\end{sodo}
+\vspace{3mm}
+\begin{bang}[10.5]{L{68.0mm} R{26.0mm} L{80.0mm}}
+\thd{Cụm nhà cung cấp} & \thd{Số lượng} & \thd{Định hướng quản trị}\\\midrule
+\textbf{A.} Chiến lược, quy mô lớn & 77 & Cam kết mức phục vụ và chiết khấu\\
+\textbf{B.} Ngách, biên cao, quay nhanh & 9 & Mở rộng trưng bày\\
+\textbf{C.} Cần cải thiện & 40 & Đàm phán giá hoặc thu hẹp\\
+\end{bang}

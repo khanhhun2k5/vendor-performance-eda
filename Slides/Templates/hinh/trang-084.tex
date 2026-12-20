@@ -1,0 +1,14 @@
+\begin{bang}[10]{L{43.0mm} L{51.8mm} L{22.0mm} L{22.0mm} L{31.0mm}}
+\thd{Đối tượng} & \thd{Thay đổi} & \thd{Hiệu lực từ} & \thd{Đến} & \thd{Cơ chế}\\\midrule
+Mã 1233, phiên bản 1 & Giá niêm yết 36,99 USD & 2024-01-01 & 2024-12-31 & Loại 2, lịch sử\\
+Mã 1233, phiên bản 2 & Giá niêm yết \hl{39,99 USD} (minh họa) & 2025-01-01 & 9999-12-31 & Loại 2, hiện hành\\\gr
+Nhà cung cấp 1587 & Gộp hai biến thể tên & & & Loại 1, ghi đè\\
+Đơn mua 8271 & Cập nhật đợt giao, kỳ hạn & & & Loại 1, theo vòng đời\\\gr
+Cửa hàng 46 & Ngừng bán 28/07, giữ cho tồn 31/12 & 2024-01-01 & 9999-12-31 & Loại 2, is\_full\_12m = 0\\
+Cửa hàng 81 & Mở mới 30/08, chỉ có mặt cuối kỳ & 2024-08-30 & 9999-12-31 & Loại 2, hiện hành\\
+\end{bang}
+\begin{quytac}[Ba loại SCD]
+\di{\textbf{Loại 0, cố định:} 428 ngày của dim\_date và các khóa tự nhiên sku, store\_code, vendor\_code, po\_number.}
+\di{\textbf{Loại 1, ghi đè:} tên nhà cung cấp 1587 và 2000, dung tích, tiến độ của dim\_po tới khi đóng hóa đơn.}
+\di{\textbf{Loại 2, giữ lịch sử, áp dụng từ 2025:} giá và quy cách của dim\_product, vòng đời của dim\_store.}
+\end{quytac}

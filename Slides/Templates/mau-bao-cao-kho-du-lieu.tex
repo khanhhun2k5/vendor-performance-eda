@@ -1,12 +1,25 @@
-﻿% !TeX program = xelatex
+% !TeX program = xelatex
 % Biên dịch hai lần trong Slides/Templates để cập nhật liên kết điều hướng.
 % guide-backgrounds.pdf chứa họa tiết vector từ Guide to becoming a Data
 % Storyteller (InfoCepts), trang 1 và 7. Màu chuyển phần theo trang 7, 17, 24, 51.
 \documentclass[10pt]{beamer}
+\usepackage{lmodern}
 \usepackage{fontspec}
-\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{booktabs,array,colortbl}
+% Icon nét mảnh: UIcons by Flaticon, https://www.flaticon.com/uicons
+% Tên icon dùng được nằm trong icon/flaticon-thin.tex; thêm icon bằng icon/tao_font_icon.py.
+\IfFileExists{icon/flaticon-thin.ttf}{\newcommand{\iconpath}{icon/}}{\newcommand{\iconpath}{Slides/Templates/icon/}}
+\newfontfamily\flaticonfont{flaticon-thin.ttf}[Path=\iconpath,BoldFont=flaticon-thin.ttf]
+\input{\iconpath flaticon-thin.tex}
+\newcommand{\icon}[1]{{\flaticonfont
+  \ifcsname fi@#1\endcsname\csname fi@#1\endcsname%
+  \else\GenericWarning{}{Thieu icon #1 trong icon/flaticon-thin.tex}\fi}}
 \usepackage{tikz}
-\graphicspath{{./}{Slides/Templates/}}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+% Icon đứng cùng dòng chữ: hạ xuống cho ngang thân chữ.
+\newcommand{\texticon}[1]{\raisebox{-.14em}{\icon{#1}}}
+\graphicspath{{./}{bieu-do/}{Slides/Templates/}{Slides/Templates/bieu-do/}}
 \geometry{paperwidth=210.42mm,paperheight=148.68mm}
 \usefonttheme{default}
 \definecolor{coal}{HTML}{1A1A1A}
@@ -18,6 +31,9 @@
 \definecolor{plum}{HTML}{74428D}
 \definecolor{mist}{HTML}{809FB9}
 \definecolor{rulegray}{HTML}{D5DCE2}
+\definecolor{notegray}{HTML}{4A525A}
+\definecolor{chartblue}{HTML}{27517C}
+\definecolor{accent}{HTML}{CC4702}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}{}
 \setbeamertemplate{headline}{}
@@ -43,8 +59,8 @@
 \newcommand{\activeitem}{0}
 \newcommand{\backpage}{1}
 \newcommand{\accentink}{wine}
-\newcommand{\pageicon}{home}
-\newcommand{\subsectiontocicon}{circle}
+\newcommand{\pageicon}{house-chimney}
+\newcommand{\subsectiontocicon}{rectangle-list}
 % Ghi biểu tượng vào mục lục ngay trước dòng tương ứng của Beamer.
 \newcommand{\topicsubsection}[2]{%
   \addtocontents{toc}{\protect\renewcommand{\protect\subsectiontocicon}{#1}}%
@@ -54,9 +70,9 @@
 \newcommand{\rail}{%
   \fill[coal] (0,0) rectangle (66,595);
   \foreach \symbolname/\target [count=\idx] in {
-    home/bia,project-diagram/khaosat,database/nguon,
-    chart-bar/khampha,layer-group/mohinh,desktop/dashboard,
-    lightbulb/baihoc,puzzle-piece/morong,list/mucluc}{
+    house-chimney/bia,diagram-project/khaosat,database/nguon,
+    chart-histogram/khampha,land-layers/mohinh,computer/dashboard,
+    bulb/baihoc,puzzle-piece/morong,rectangle-list/mucluc}{
     \pgfmathsetmacro{\cy}{41+64*(\idx-1)}
     \ifnum\idx=\activeitem
       \fill[white] (0,\cy-28) rectangle (4,\cy+28);
@@ -65,37 +81,42 @@
       \def\iconink{cyanrail}
     \fi
     \node[text=\iconink] at (34,\cy)
-      {\hyperlink{\target}{\sizept{19}\faIcon{\symbolname}}};
+      {\hyperlink{\target}{\sizept{21}\icon{\symbolname}}};
   }%
 }
 \newcommand{\artwork}{%
   \node[anchor=north west] at (0,0)
-    {\includegraphics[page=\backpage,width=\paperwidth,height=\paperheight]{guide-backgrounds.pdf}};
+    {\resizebox{\paperwidth}{\paperheight}{\input{\hinhPath nen-\backpage.tex}\unskip}};
 }
 \newcommand{\coverlayout}{%
   \artwork
   \fill[coal,opacity=.64] (0,0) rectangle (507,595);
   \begin{scope}
     \clip (507,0) rectangle (842,595);
-    \node at (674.5,297.36) {\includegraphics[height=\paperheight]{inventory-cover.png}};
+    \node at (674.5,297.36) {\input{\hinhPath kho-hang.tex}};
     \shade[left color=coal,right color=coal,opacity=.14] (507,0) rectangle (842,595);
   \end{scope}
   \draw[gold,line width=.6pt] (507,0) -- (507,595);
   \node[anchor=north west,white,text width=100mm,align=left] at (64,49)
     {\bfseries\sizept{14}\insertinstitute};
   \node[anchor=west,text=white!82] at (64,123) {\sizept{12}\covercourse};
-  \node[anchor=west,white] at (64,177) {\sizept{25}Quản trị tồn kho};
+  \node[anchor=west,white] at (64,177) {\sizept{15}Quản trị tồn kho và hiệu suất nhà cung cấp};
   \node[anchor=north west,gold,text width=102mm,align=left] at (62,209)
     {\bfseries\sizept{35}CHUỖI BÁN LẺ\\ĐỒ UỐNG};
   \node[anchor=west,white] at (64,353)
-    {\sizept{13}\textcolor{gold}{\faIcon{database}}\enspace Bộ dữ liệu \coverdataset};
-  \node[anchor=west,white] at (64,397)
+    {\sizept{13}\textcolor{gold}{\texticon{database}}\enspace Bộ dữ liệu \coverdataset};
+  \node[anchor=west,white] at (64,380) {\sizept{11}GVHD: ThS. Nguyễn Danh Tú \quad Học kỳ 2025.2};
+  \node[anchor=west,white] at (64,407)
     {\bfseries\sizept{13}Nhóm 12:};
-  \node[anchor=north west,text=white!90] at (64,413)
+  \node[anchor=north west,text=white!90] at (64,423)
     {\sizept{12}\coverroster};
 }
 \newcommand{\sectionlayout}{%
-  \artwork\rail
+  \artwork
+  % Giảm tương phản họa tiết dưới tiêu đề và danh sách mục.
+  \ifcase\backpage\or\or\definecolor{sectionwash}{HTML}{5B243A}\or\definecolor{sectionwash}{HTML}{262A47}\or\definecolor{sectionwash}{HTML}{A54B20}\or\definecolor{sectionwash}{HTML}{422D54}\fi
+  \fill[sectionwash,opacity=.84] (0,0) rectangle (842,595);
+  \rail
   \node[anchor=west,white] at (95,49) {\brand};
   \node[anchor=west,white,text width=170mm,align=left] at (93,205)
     {\sizept{42}\insertsectionhead};
@@ -104,7 +125,7 @@
     \setbeamertemplate{subsection in toc}{%
       \par\nointerlineskip{\color{white!26!coal}\hrule height .24pt}%
       \vskip3pt\nobreak
-      \noindent\makebox[1.8em][l]{\faIcon{\subsectiontocicon}}%
+      \noindent\makebox[1.8em][l]{\texticon{\subsectiontocicon}}%
       \inserttocsubsection\par\vskip3pt
     }%
     \sizept{16}%
@@ -112,13 +133,32 @@
   };
   \node[anchor=east,white] at (818,574) {\sizept{10}\insertframenumber};
 }
+% Dải bước ở đầu trang, bước đang trình bày được tô đậm: \step cho EDA, \story cho câu chuyện dữ liệu.
+\newcommand{\pagestep}{0}
+\newcommand{\edatrail}{1. Chất lượng/79,2. Phân phối/190,3. Đặc trưng/295,4. Tương quan/400,5. Mô hình/515,6. Mùa vụ/612}
+\newcommand{\storytrail}{Bối cảnh/79,Khi nào/176,Ở đâu/262,Hàng gì/337,Mua hàng/422,Chi phí/518,Hành động/602}
+\let\trail\edatrail
+\newcommand{\steptrail}{%
+  \foreach \stepname/\stepx [count=\stepno] in \trail{
+    \ifnum\stepno=\pagestep\relax
+      \node[anchor=base west,text=navy] (here) at (\stepx,38) {\bfseries\sizept{11}\stepname};
+      \fill[accent] (here.west |- 0,49.5) rectangle (here.east |- 0,52.5);
+    \else
+      \node[anchor=base west,text=notegray!75] at (\stepx,38) {\sizept{11}\stepname};
+    \fi
+  }}
 \newcommand{\bodylayout}{%
   \rail
-  \node[anchor=west,text=navy!70] at (79,34) {\sizept{12}\insertsectionhead};
+  \ifnum\pagestep>0 \steptrail\else
+    \node[anchor=west,text=navy!70] at (79,34) {\sizept{12}\insertsectionhead};
+  \fi
   \node[anchor=east,mist] at (820,34) {\brand};
   \draw[rulegray,line width=.4pt] (77,51) -- (821,51);
   \fill[\accentink] (79,70) rectangle (109,100);
-  \node[white] at (94,85) {\sizept{12}\faIcon{\pageicon}};
+  \node[white] at (94,85) {\sizept{15}\icon{\pageicon}};
+  \ifx\pagesource\empty\else
+    \node[anchor=west,fill=black!7,text=notegray,inner xsep=8pt,inner ysep=3.5pt] at (79,575) {\sizept{9}\pagesource};
+  \fi
   \node[anchor=east,text=black!65] at (820,575)
     {\sizept{10}\insertsubsectionhead\quad\textbar\quad\insertframenumber};
 }
@@ -131,7 +171,7 @@
   \end{tikzpicture}%
 }
 \setbeamertemplate{frametitle}{%
-  \vspace*{17.6mm}%
+  \vspace*{16.4mm}%
   \noindent\hspace*{9.5mm}%
   \makebox[0pt][l]{\color{\accentink}\bfseries\sizept{13}\MakeUppercase{\insertframetitle}}%
   \par\vspace{4mm}%
@@ -147,17 +187,68 @@
   \end{frame}
   \let\layoutcode\bodylayout
 }
-% Mỗi khung trống nhận tên icon và tiêu đề. Điền nội dung sau \topic.
-\newcommand{\topic}[2]{\gdef\pageicon{#1}\frametitle{#2}}
-% Các bản PDF sơ đồ được xuất từ SVG nhúng trong docs/<tên sơ đồ>.html.
-\newcommand{\diagramfromdocs}[1]{%
-  \begin{center}
-    \includegraphics[width=\linewidth,height=.70\paperheight,keepaspectratio]{#1.pdf}\par
-    \smallskip
-    {\footnotesize\color{navy}%
-      \href{run:../../docs/#1.html}{\faIcon{external-link-alt}\enspace Mở sơ đồ HTML}}%
-  \end{center}%
-}
+% Mỗi khung nhận tên icon và tiêu đề. Điền nội dung sau \topic.
+\newcommand{\topic}[2]{%
+  \gdef\pageicon{#1}\gdef\pagesource{}\gdef\pagestep{0}\frametitle{#2}}
+% Thành phần trang theo Guide to becoming a Data Storyteller, trang 23--46:
+% chữ bên trái, biểu đồ bên phải.
+\newcommand{\pagesource}{}
+\newcommand{\step}[1]{\global\let\trail\edatrail\gdef\pagestep{#1}}
+\newcommand{\story}[1]{\global\let\trail\storytrail\gdef\pagestep{#1}}
+\newcommand{\blockhead}[1]{{\bfseries\sizept{13}\color{coal}#1\par}\vspace{1.2mm}}
+\newcommand{\hl}[1]{\leavevmode{\bfseries\color{accent}#1}}
+\newenvironment{remarks}[1][Nhận xét]{%
+  {\bfseries\sizept{13}\color{coal}\makebox[1.5em][l]{\color{accent}\sizept{15}\raisebox{-.12em}{\icon{comment-dots}}}#1\par}%
+  \vspace{.6mm}\sizept{12}\color{notegray}%
+  \begin{list}{\color{accent}\rule[.22em]{.28em}{.28em}}{%
+    \setlength{\leftmargin}{1em}\setlength{\labelwidth}{.5em}\setlength{\labelsep}{.5em}%
+    \setlength{\topsep}{0pt}\setlength{\itemsep}{1.3mm}\setlength{\parsep}{0pt}\raggedright}%
+}{\end{list}}
+% Trang một biểu đồ: {chữ bên trái}{tiêu đề biểu đồ}{đơn vị hoặc chú thích}{tệp}
+\newcommand{\chartpage}[4]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{63mm}\raggedright #1\end{column}
+    \begin{column}{114mm}
+      {\bfseries\sizept{13}\color{coal}#2\enspace\mdseries\sizept{11}\color{notegray}#3\par}\vspace{2mm}
+      \chartDW{114mm}{#4}
+    \end{column}
+  \end{columns}}
+% Ô biểu đồ đánh số: [rộng hình]{số}{tiêu đề}{đơn vị}{tệp}{các \item nhận xét}
+\newcommand{\chartcell}[6][84mm]{%
+  \begin{tikzpicture}[inner sep=0pt]
+    \node[draw=rulegray,line width=.5pt,minimum width=7mm,minimum height=7mm,text=notegray] at (3.5mm,0) {\sizept{12}#2};
+    \node[anchor=west,text=coal] at (9.5mm,0) {\bfseries\sizept{12}#3\enspace\mdseries\sizept{10.5}\color{notegray}#4};
+    \node[anchor=north west,draw=rulegray,line width=.5pt,inner sep=1.5mm] at (0,-5.5mm) {\chartDW{#1}{#5}};
+  \end{tikzpicture}\par\vspace{2.5mm}
+  {\sizept{12}\color{notegray}%
+  \begin{list}{\color{accent}\rule[.22em]{.28em}{.28em}}{%
+    \setlength{\leftmargin}{1em}\setlength{\labelwidth}{.5em}\setlength{\labelsep}{.5em}%
+    \setlength{\topsep}{0pt}\setlength{\itemsep}{1mm}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}\raggedright}#6\end{list}}}
+\newcommand{\chartpair}[2]{%
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}#1\end{column}
+    \begin{column}{88mm}#2\end{column}
+  \end{columns}}
+% Bảng: không kẻ dọc, chữ canh trái, số canh phải (Guide, trang 20).
+\newcommand{\tablestyle}{\sizept{11.5}\color{coal}\renewcommand{\arraystretch}{1.28}%
+  \setlength{\tabcolsep}{5pt}\arrayrulecolor{rulegray}\setlength{\heavyrulewidth}{.8pt}\setlength{\lightrulewidth}{.6pt}}
+\newcommand{\thd}[1]{\leavevmode{\bfseries\color{navy}#1}}
+% Guide to becoming a Data Storyteller, trang PDF 14 (trang in 12).
+\definecolor{guideBlue}{HTML}{27517C}
+\definecolor{guideOrange}{HTML}{CC4702}
+\definecolor{guideGray}{HTML}{DFDEDC}
+\definecolor{guideLight}{HTML}{91C8ED}
+\definecolor{guideDark}{HTML}{0D2E52}
+\IfFileExists{bieu-do/canva-tikz.tex}{\def\dwpath{bieu-do/}\def\hinhPath{hinh/}}{\def\dwpath{Slides/Templates/bieu-do/}\def\hinhPath{Slides/Templates/hinh/}}
+\newcommand{\chartDW}[2]{\begingroup\resizebox{#1}{!}{\input{\dwpath#2.tex}\unskip}\endgroup}
+% Hình ngoài phần EDA: mỗi trang một tệp trong hinh/, dùng chung bộ vẽ bo-ve.tex.
+\input{\hinhPath bo-ve.tex}
+\newcommand{\sourceDW}[1]{\input{\hinhPath trang-#1.tex}\par}
+\newcommand{\suppDW}[3]{\begin{frame}[t]\topic{#1}{#2}\sourceDW{#3}\end{frame}}
+
+
+\newcommand{\lineDW}[2]{\par\noindent\begin{minipage}[t]{43mm}\raggedright\bfseries\color{navy}\sizept{13}#1\end{minipage}\hfill\begin{minipage}[t]{135mm}\raggedright\sizept{13}#2\end{minipage}\par\vspace{5mm}}
+\input{\dwpath canva-tikz.tex}
 \begin{document}
 % Bìa và mục lục 1 phút + khảo sát 9 + phân tích 15 + xây dựng 11 + mở rộng 4 = 40 phút.
 \begin{frame}[plain,label=bia]
@@ -173,10 +264,10 @@
   \noindent
   \makebox[1.4em][l]{%
     \ifcase\inserttocsectionnumber\relax
-    \or\faIcon{project-diagram}%
-    \or\faIcon{chart-bar}%
-    \or\faIcon{desktop}%
-    \or\faIcon{puzzle-piece}%
+    \or\texticon{diagram-project}%
+    \or\texticon{chart-mixed}%
+    \or\texticon{computer}%
+    \or\texticon{puzzle-piece}%
     \fi
   }%
   {\bfseries\inserttocsection\par}%
@@ -184,11 +275,12 @@
 }
 \setbeamertemplate{subsection in toc}{%
   \noindent\hspace*{1.4em}%
-  \makebox[1.6em][l]{\textcolor{wine}{\faIcon{\subsectiontocicon}}}%
+  \makebox[1.6em][l]{\textcolor{wine}{\texticon{\subsectiontocicon}}}%
   \inserttocsubsection\par\smallskip
 }
 \begin{frame}[t,label=mucluc]
-  \topic{list}{Mục lục}
+  \topic{rectangle-list}{Mục lục}
+  \gdef\pagesource{Icon: \href{https://www.flaticon.com/uicons}{UIcons by Flaticon}. Bố cục: Guide to becoming a Data Storyteller, InfoCepts}
   \sizept{14}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.54\textwidth}
@@ -204,124 +296,1261 @@
 % 01 — Khảo sát, 9 phút
 \chapterpage{Khảo sát}{wine}{2}{2}{khaosat}
 \topicsubsection{route}{Quy trình nghiệp vụ}
-\begin{frame}[t]
-  \topic{route}{Quy trình nghiệp vụ và các điểm phân tích}
-\end{frame}
-\begin{frame}[t]
-  \topic{sitemap}{Cây nghiệp vụ}
-\end{frame}
-\begin{frame}[t]
-  \topic{th-large}{Mô hình kinh doanh (Business Model Canvas)}
-\end{frame}
+\suppDW{route}{Bài toán quản trị tồn kho}{004}
+\suppDW{route}{Quy trình hoạt động cốt lõi}{005}
+\suppDW{route}{Các bên liên quan và điểm phát sinh trong vận hành}{006}
+\suppDW{route}{Tổng quan quy trình nghiệp vụ}{007}
+\suppDW{route}{Đặt hàng, giao nhận và thanh toán}{008}
+\suppDW{route}{Nhập kho, bán lẻ và kiểm kê tồn}{009}
+\suppDW{route}{Liên kết bước quy trình với chỉ số dashboard}{010}
+
+\suppDW{sitemap}{Cây nghiệp vụ chuỗi bán lẻ đồ uống}{011}
+
+\suppDW{table-layout}{Mô hình kinh doanh}{012}
+\suppDW{table-layout}{Từ mô hình kinh doanh đến dashboard}{013}
+
 \topicsubsection{bullseye}{Yêu cầu phân tích}
-\begin{frame}[t]
-  \topic{bullseye}{Chủ điểm và khía cạnh phân tích}
-\end{frame}
-\begin{frame}[t]
-  \topic{project-diagram}{Cây yêu cầu phân tích}
-\end{frame}
+\suppDW{bullseye}{Mục tiêu và yêu cầu cho hệ thống BI}{014}
+\suppDW{bullseye}{Người dùng chính và phạm vi dữ liệu được xem}{015}
+\suppDW{bullseye}{Chỉ số KPI, công thức và khía cạnh phân tích}{016}
+
+\suppDW{diagram-project}{Tổng quan yêu cầu phân tích theo bốn chủ điểm}{017}
+\suppDW{diagram-project}{D1 – Thu mua và nhà cung cấp}{018}
+\suppDW{diagram-project}{D2 – Chi phí vận tải và công nợ phải trả}{019}
+\suppDW{diagram-project}{D3 – Tồn kho theo hai kỳ chốt}{020}
+\suppDW{diagram-project}{D4 – Bán lẻ POS và hiệu suất tiêu thụ}{021}
+
+
 \renewcommand{\activeitem}{3}
 \topicsubsection{database}{Hệ thống dữ liệu}
+\suppDW{database}{Thông tin chung về bộ dữ liệu}{022}
+\suppDW{database}{Quy mô dữ liệu từng bảng}{023}
 \begin{frame}[t,label=nguon]
   \topic{database}{Quy mô và tần suất cập nhật dữ liệu}
+  {\tablestyle
+  \begin{tabular}{@{}l r r r l@{}}
+    \toprule
+    \thd{Bảng nguồn} & \thd{Số dòng} & \thd{Số cột} & \thd{\% trống cao nhất} & \thd{Mức chi tiết theo thời gian}\\
+    \midrule
+    Bán hàng & 12.825.363 & 14 & 0,00 & Ngày bán\\
+    Nhập hàng & 2.372.474 & 16 & 0,00 & Ngày nhận hàng\\
+    Tồn cuối kỳ & 224.489 & 9 & 0,57 & Ảnh chụp ngày 31/12/2024\\
+    Tồn đầu kỳ & 206.529 & 9 & 0,00 & Ảnh chụp ngày 01/01/2024\\
+    Danh mục giá & 12.261 & 9 & 0,01 & Không ghi ngày hiệu lực\\
+    Hóa đơn nhà cung cấp & 5.543 & 10 & \hl{93,25} & Ngày hóa đơn, mỗi đơn mua một dòng\\
+    \midrule
+    \textbf{Tổng} & \textbf{15.646.659} & & &\\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{6mm}
+  \begin{remarks}
+    \item Bảng bán hàng có 12.825.363 dòng, chiếm \hl{82\%} tổng số dòng nguồn.
+    \item Tồn kho chỉ có hai ảnh chụp đầu và cuối năm. Tồn từng tháng phải tính từ lượng nhập và lượng bán.
+    \item Cột trống nhiều nhất là Approval của hóa đơn. Các bảng khác gần như đủ dữ liệu.
+    \item Nguồn là bản trích của năm 2024, không ghi lịch cập nhật của hệ thống gốc.
+  \end{remarks}
 \end{frame}
-\begin{frame}[t]
-  \topic{tags}{Phân loại dữ liệu (Data Taxonomy)}
-\end{frame}
-\topicsubsection{network-wired}{ERD hệ thống OLTP và luồng dữ liệu}
-\begin{frame}[t]
-  \topic{exchange-alt}{Luồng dữ liệu giữa các hệ thống}
-\end{frame}
-\begin{frame}[t]
-  \topic{network-wired}{ERD nguồn và ánh xạ từ OLTP sang OLAP}
-\end{frame}
+\suppDW{tags}{Luồng dữ liệu giữa các phân hệ hiện tại}{024}
+\suppDW{tags}{Mô tả chi tiết các bảng dữ liệu}{025}
+\suppDW{tags}{Luồng dữ liệu đề xuất cho hệ thống}{026}
+\begin{frame}[t]\topic{tags}{Tần suất phát sinh dữ liệu theo thời gian}\frequencyDW\end{frame}
+\suppDW{tags}{Công nghệ xử lý đề xuất}{028}
+\suppDW{tags}{Phân loại dữ liệu nguồn}{029}
+\suppDW{tags}{Phân loại theo thời gian và tính biến động}{030}
+\suppDW{tags}{Từ điển danh mục và kiểm kê tồn kho}{031}
+\suppDW{tags}{Từ điển nhập hàng, hóa đơn và bán lẻ}{032}
+\suppDW{tags}{Đánh giá chất lượng dữ liệu sơ bộ}{033}
+
+\topicsubsection{network}{ERD hệ thống OLTP và luồng dữ liệu}
+\suppDW{network}{Sơ đồ quan hệ giữa các bảng nguồn}{034}
+\suppDW{network}{Kiểm tra khóa chính và quan hệ giữa các bảng}{035}
+
+\suppDW{exchange}{Phân loại trường dữ liệu trong mô hình OLAP}{036}
+\suppDW{exchange}{Chuyển đổi bảng nguồn sang kho dữ liệu}{037}
+
 
 % 02 — Phân tích và thiết kế, 15 phút
 \chapterpage{Phân tích \& thiết kế}{navy}{3}{4}{khampha}
-\topicsubsection{search}{Khám phá dữ liệu}
+\topicsubsection{search-alt}{Khám phá dữ liệu}
 \begin{frame}[t]
-  \topic{search}{Chất lượng dữ liệu và nhu cầu tiền xử lý}
+  \topic{process}{Câu hỏi và quy trình EDA}
+  {\sizept{14}\color{coal}Năm 2024 chuỗi nhập nhiều hơn bán \hl{666.501 đơn vị}. Hàng dư nằm ở đâu và phát sinh khi nào?\par}
+  \vspace{9mm}
+  \begin{sodo}[11]
+    \dau{0}{0}{28}{13}{1. Chất lượng}
+    \dau{31.2}{0}{28}{13}{2. Phân phối}
+    \dau{62.4}{0}{28}{13}{3. Đặc trưng}
+    \dau{93.6}{0}{28}{13}{4. Tương quan}
+    \dau{124.8}{0}{28}{13}{5. Mô hình}
+    \dau{156}{0}{28}{13}{6. Mùa vụ}
+    \hop{0}{13}{28}{24}{Số liệu có đủ tin cậy để trả lời không?}
+    \hop{31.2}{13}{28}{24}{Doanh thu và vốn tồn tập trung ở đâu?}
+    \hop{62.4}{13}{28}{24}{Hàng dư thuộc mặt hàng và cửa hàng nào?}
+    \hop{93.6}{13}{28}{24}{Tồn kho đi cùng yếu tố nào?}
+    \hop{124.8}{13}{28}{24}{Có nhận ra sớm hàng tồn chậm không?}
+    \hop{156}{13}{28}{24}{Hàng dư phát sinh khi nào?}
+    \hop[nen]{0}{40}{28}{31}{Hồ sơ cột, cân đối tồn, đối soát PO, nhãn thứ}
+    \hop[nen]{31.2}{40}{28}{31}{Tần suất, Q-Q, Lilliefors, Pareto}
+    \hop[nen]{62.4}{40}{28}{31}{Thống kê mô tả, hạng ABC, Kruskal--Wallis}
+    \hop[nen]{93.6}{40}{28}{31}{Spearman, tương quan riêng phần, $\eta^2$, Cramér V}
+    \hop[nen]{124.8}{40}{28}{31}{Hồi quy, PCA, FA, phân cụm, phân lớp}
+    \hop[nen]{156}{40}{28}{31}{STL, kiểm định F, ACF, ARIMA, GARCH}
+  \end{sodo}
+\end{frame}
+% EDA 1. Chất lượng
+\begin{frame}[t]
+  \topic{search-alt}{Chất lượng dữ liệu và nhu cầu tiền xử lý}
+  \step{1}
+  {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{6pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r r l@{}}
+    \toprule
+    \thd{Vấn đề} & \thd{Bảng} & \thd{Số dòng} & \thd{Tỷ lệ (\%)} & \thd{Tiền xử lý}\\
+    \midrule
+    Volume ghi dạng 750.0 & Bán hàng & 12.825.292 & 100,0 & Ép về kiểu số\\
+    Approval để trống & Hóa đơn & 5.169 & 93,3 & Giữ giá trị NULL\\
+    Tên NCC thừa khoảng trắng & Bán hàng & 11.719.199 & 91,4 & Cắt khoảng trắng, nối bằng mã\\
+    Số PO hai phía khác nhau & Hóa đơn & 1.336 & \hl{24,1} & Nối qua bảng ghép PO\\
+    Nhà cung cấp có hai tên & Nhà cung cấp & 2 & 1,5 & Gộp theo mã\\
+    Thiếu City & Tồn cuối kỳ & 1.284 & 0,6 & Lấy từ tồn đầu kỳ\\
+    Ngày không có doanh thu & Bán hàng & 2 ngày & 0,5 & Loại khi tính bình quân ngày\\
+    Không rõ Size hoặc Volume & Danh mục giá & 5 & 0,04 & Gán nhóm Không rõ\\
+    Giá mua bằng 0 & Nhập hàng & 153 & 0,006 & Loại khi tính biên\\
+    Giá bán bằng 0 & Bán hàng & 55 & < 0,001 & Loại khi tính giá\\
+    \bottomrule
+  \end{tabular*}\par}
+  \vspace{4mm}
+  \begin{remarks}
+    \item Ba vấn đề có tỷ lệ trên 90\% chỉ là cách ghi hoặc ô trống. Một quy tắc chung xử lý được, không mất dòng nào.
+    \item Vấn đề ảnh hưởng nhiều nhất là \hl{1.336} hóa đơn khác số PO: nối sai sẽ gán nhầm nhà cung cấp và tiền.
+    \item 31 phép kiểm còn lại về khóa trùng, ngày và quan hệ giữa các bảng đều không có vi phạm.
+  \end{remarks}
 \end{frame}
 \begin{frame}[t]
-  \topic{chart-bar}{Đặc trưng trường dữ liệu, phân bố và Pareto}
+  \topic{balance-scale-left}{Cân đối tồn kho và số PO trên hóa đơn}
+  \step{1}
+  \chartpair
+    {\chartcell{1}{Cân đối tồn kho}{(triệu đơn vị)}{can-doi-ton}{%
+      \item Tồn kho tăng từ 4,22 lên 4,89 triệu đơn vị, tức \hl{15,8\%}.
+      \item Tồn đầu cộng nhập trừ bán khớp tồn cuối ở cả 274.649 cặp cửa hàng và mặt hàng.
+      \item Lượng hàng đủ tin cậy để truy tìm phần dư.}}
+    {\chartcell{2}{Hóa đơn theo số PO}{(hóa đơn)}{po-theo-thang}{%
+      \item \hl{1.336} hóa đơn khác số PO, đều đặt từ 25/09 trở đi.
+      \item Từ tháng 10 gần như mọi hóa đơn đều lệch, nên đây là lỗi có hệ thống, không phải lỗi gõ rải rác.
+      \item Số liệu mua hàng quý IV phải nối qua bảng ghép.}}
 \end{frame}
 \begin{frame}[t]
-  \topic{chart-line}{Tương quan giữa các chiều và số đo}
+  \topic{balance-scale-left}{Đối soát nhận hàng và hóa đơn theo từng PO}
+  \step{1}
+  \chartpair
+    {\chartcell{1}{Tiền hàng khi nối theo số PO}{(USD)}{po-tien-hang}{%
+      \item Tổng hai phía bằng nhau, nhưng từng cặp lệch tổng cộng \hl{144,5 triệu USD} theo giá trị tuyệt đối.
+      \item Điểm cam rải khắp hình: tiền trên hóa đơn không liên quan đến PO mang cùng số.}}
+    {\chartcell{2}{Số cặp lệch theo tiêu chí}{(cặp)}{po-tieu-chi}{%
+      \item Nối qua bảng ghép, cả 5.543 cặp khớp mã nhà cung cấp, lượng và tiền.
+      \item Ngày đặt lại lệch nhiều hơn, \hl{1.139} so với 351 cặp, vì số PO ở cả hai bảng đều đánh theo thứ tự ngày.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{table}{Tổng kiểm soát và độ tin cậy của bảng ghép PO}
+  \step{1}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{80mm}
+      \blockhead{Tổng kiểm soát}
+      {\tablestyle\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r@{}}
+        \toprule
+        \thd{Chỉ tiêu} & \thd{Nhận hàng} & \thd{Hóa đơn}\\
+        \midrule
+        Số PO, số hóa đơn & 5.543 & 5.543\\
+        Lượng & 33.584.377 & 33.584.377\\
+        Tiền hàng (USD) & 321.900.766 & 321.900.766\\
+        Số nhà cung cấp & 126 & 126\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+    \begin{column}{96mm}
+      \blockhead{Cách ghép}
+      {\tablestyle\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r@{}}
+        \toprule
+        \thd{Căn cứ} & \thd{Số cặp} & \thd{\% tiền}\\
+        \midrule
+        Trùng cả số PO & 4.207 & 71,946\\
+        NCC, lượng, tiền là duy nhất & \hl{1.282} & 28,049\\
+        Nhóm trùng, ghép theo thứ tự ngày & 54 & 0,005\\
+        \midrule
+        Tổng & 5.543 & 100,000\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+  \end{columns}
+  \vspace{7mm}
+  \begin{remarks}
+    \item Tổng kiểm soát khớp tuyệt đối nhưng không phát hiện được lỗi, vì tập số PO hai phía giống nhau, chỉ bị hoán đổi.
+    \item Căn cứ để tin bảng ghép là \hl{1.282} cặp chỉ có đúng một ứng viên. Ba tiêu chí còn lại khớp là đương nhiên vì chúng là điều kiện ghép.
+    \item 54 cặp ghép theo thứ tự ngày chỉ chiếm 0,005\% tiền hàng, nên sai sót nếu có không ảnh hưởng đến kết quả.
+    \item Cần rà đủ 1.336 cặp: cột cần rà mới đánh dấu 1.150 cặp, còn 186 cặp trùng ngày đặt chưa được đánh dấu.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{search-alt}{Nguồn gốc của lỗi số PO}
+  \step{1}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{Tỷ lệ hóa đơn khác số PO}{(\%)}{po-diem-gay}{%
+        \item Hai bảng trùng hoàn toàn đến PO 12.251. Ngày lệch từ PO 12.252, số PO lệch từ \hl{PO 12.311}.
+        \item Ranh giới rõ như vậy cho thấy một đợt đổi số có hệ thống vào cuối tháng 9.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{Kiểm tra phía ghi sai}
+      {\tablestyle\sizept{11}\setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm} >{\raggedleft\arraybackslash}p{16mm} >{\raggedleft\arraybackslash}p{24mm}@{}}
+        \toprule
+        \thd{Sau điểm gãy} & \thd{Quan sát} & \thd{Nếu ngẫu nhiên}\\
+        \midrule
+        Cặp vẫn trùng số PO & 15 & 13,1 (7--20)\\
+        Cặp vẫn trùng ngày đặt & 212 & 239 (212--267)\\
+        Số PO tăng, ngày đặt giảm & 0 và 0 & \\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{5mm}
+      \begin{remarks}
+        \item Cách đổi số giống hoán vị ngẫu nhiên trong từng đợt đặt.
+        \item Cả hai bảng vẫn đánh số đúng thứ tự ngày, nên thứ tự không chỉ ra bên nào sai.
+        \item Mô hình học từ giai đoạn trước không dự báo được ngày đặt (lợi ích kiểm định chéo âm).
+        \item \hl{Chưa xác định được phía ghi sai.} Cần chứng từ gốc.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{calendar-days}{Kiểm tra nhãn thứ trong tuần}
+  \step{1}
+  \chartpair
+    {\chartcell{1}{Doanh thu bình quân ngày}{(triệu USD)}{nhan-thu-ban}{%
+      \item Theo nhãn gốc, doanh thu cao nhất rơi vào Thứ Hai và Thứ Ba, trái với thói quen mua đồ uống.
+      \item Sau hiệu chỉnh, đỉnh là \hl{Thứ Sáu và Thứ Bảy}, gấp khoảng 2,3 lần Thứ Hai.}}
+    {\chartcell{2}{Lượng nhập bình quân ngày}{(nghìn đơn vị)}{nhan-thu-nhap}{%
+      \item Lượng nhập gần như dừng vào \hl{Thứ Bảy và Chủ Nhật} theo nhãn mới, đúng nhịp giao hàng.
+      \item Hai ngày không bán, 27/03 và 24/11, trùng Phục Sinh và Lễ Tạ ơn 2016. Các phân tích sau dùng nhãn thứ theo lịch 2016.}}
+\end{frame}
+% EDA 2. Phân phối
+\begin{frame}[t]
+  \topic{chart-histogram}{Phân bố giá, lượng, doanh thu và ngày tồn}
+  \step{2}
+  \chartpage{%
+    \begin{remarks}
+      \item \hl{55\%} dòng bán chỉ có một đơn vị: khách mua lẻ là chính.
+      \item Một nửa số dòng bán có doanh thu không quá 19 USD. Doanh thu đến từ số lượt mua, không từ giỏ hàng lớn.
+      \item Một nửa số mặt hàng có tồn đủ bán trên 90 ngày, \hl{26\%} đủ bán từ 180 ngày.
+      \item Cả bốn phân bố lệch phải, nên trung vị đại diện tốt hơn trung bình.
+    \end{remarks}}
+    {Tần suất}{(\%, trục ngang thang log, trừ lượng)}{phan-bo}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-line-up}{Đồ thị Q-Q của lượng bán}
+  \step{2}
+  \chartpair
+    {\chartcell{1}{Lượng bán, thang gốc}{}{qq-goc}{%
+      \item Đuôi phải vượt xa đường chuẩn, độ lệch \hl{11,86} trên 11.237 mặt hàng có bán.
+      \item Một số ít mặt hàng bán hàng trăm nghìn đơn vị kéo trung bình lên gấp 15 lần trung vị.}}
+    {\chartcell{2}{Lượng bán, thang log}{}{qq-log}{%
+      \item Sau $\log_{10}$, độ lệch còn \hl{0,04} và phần giữa bám đường chuẩn.
+      \item Hai đuôi vẫn lệch. Mô hình vì vậy dùng thang log, so sánh nhóm dùng kiểm định phi tham số.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{table}{Kiểm định phân phối chuẩn}
+  \step{2}
+  {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.2}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r r r r r l@{}}
+    \toprule
+    \thd{Chỉ tiêu} & \thd{Thang} & \thd{Số mặt hàng} & \thd{Độ lệch} & \thd{Độ nhọn dư} & \thd{Lilliefors D} & \thd{p} & \thd{Phân phối chuẩn}\\
+    \midrule
+    Giá bán & Gốc & 11.502 & 36,98 & 1.932,93 & 0,428 & < 0,001 & Bác bỏ\\
+            & log & 11.502 & 0,65 & 3,35 & 0,105 & < 0,001 & Bác bỏ\\
+    \midrule
+    Lượng bán & Gốc & 11.237 & 11,86 & 220,11 & 0,392 & < 0,001 & Bác bỏ\\
+            & log & 11.237 & \hl{0,04} & −0,85 & 0,050 & < 0,001 & Bác bỏ\\
+    \midrule
+    Doanh thu & Gốc & 11.237 & 15,49 & 347,97 & 0,403 & < 0,001 & Bác bỏ\\
+            & log & 11.237 & \hl{−0,12} & −0,63 & 0,039 & < 0,001 & Bác bỏ\\
+    \midrule
+    Số ngày tồn & Gốc & 9.298 & 28,92 & 1.488,72 & 0,377 & < 0,001 & Bác bỏ\\
+            & log & 9.298 & −0,57 & 3,49 & 0,074 & < 0,001 & Bác bỏ\\
+    \bottomrule
+  \end{tabular*}\par}
+  \vspace{5mm}
+  \begin{remarks}
+    \item Không chỉ tiêu nào theo phân phối chuẩn, kể cả sau khi lấy log. Jarque--Bera và D'Agostino cho cùng kết luận.
+    \item Với khoảng 10.000 mặt hàng, kiểm định bác bỏ cả độ lệch nhỏ. Cần đọc kèm độ lệch và đồ thị Q-Q.
+    \item Thang log giảm Lilliefors D từ 4 đến 10 lần, đủ gần đối xứng để dùng cho hồi quy và phân cụm.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-mixed}{Pareto theo nhà cung cấp và mặt hàng}
+  \step{2}
+  \chartpair
+    {\chartcell{1}{Doanh thu theo nhà cung cấp}{(\%)}{pareto-ncc}{%
+      \item Mười nhà cung cấp lớn nhất tạo \hl{65\%} doanh thu trong số 128 nhà cung cấp có hàng.
+      \item Riêng Diageo chiếm 15\%. Gián đoạn từ một đối tác này ảnh hưởng ngay đến doanh thu.}}
+    {\chartcell{2}{Doanh thu và vốn tồn lũy kế}{}{pareto-mat-hang}{%
+      \item 20\% mặt hàng đầu tạo \hl{88\%} doanh thu nhưng chỉ giữ 73\% vốn tồn.
+      \item 27\% vốn còn lại nằm ở nhóm chỉ tạo 12\% doanh thu. Đây là nơi cần tìm hàng bán chậm.}}
+\end{frame}
+% EDA 3. Đặc trưng
+\begin{frame}[t]
+  \topic{table}{Đặc trưng của các trường số}
+  \step{3}
+  {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r r r r r r@{}}
+    \toprule
+    \thd{Trường} & \thd{Số quan sát} & \thd{Trung bình} & \thd{Độ lệch chuẩn} & \thd{P25} & \thd{Trung vị} & \thd{P75} & \thd{Độ lệch}\\
+    \midrule
+    Giá bán (USD) & 12.825.308 & 15,69 & 15,13 & 8,99 & 12,99 & 18,99 & 47,02\\
+    Lượng mỗi dòng bán & 12.825.308 & 2,57 & 4,55 & 1 & 1 & 2 & 26,25\\
+    Doanh thu mỗi dòng (USD) & 12.825.308 & 35,25 & 88,36 & 10,99 & 18,99 & 34,99 & 40,92\\
+    \midrule
+    Lượng bán mỗi mặt hàng & 11.237 & \hl{2.929} & 10.711 & 26 & \hl{198} & 1.730 & 11,86\\
+    Tồn cuối mỗi mặt hàng & 9.499 & 514 & 1.177 & 20 & 122 & 469 & 5,60\\
+    Vốn tồn mỗi mặt hàng (USD) & 9.498 & 5.836 & 15.612 & 254 & 1.712 & 5.895 & 10,68\\
+    Số ngày tồn mỗi mặt hàng & 9.298 & 226,7 & 725,7 & 49,7 & 90,3 & 183,0 & 28,92\\
+    \midrule
+    Giá trị đơn mua (USD) & 5.543 & 58.073 & 140.234 & 967 & 4.765 & 44.595 & 4,62\\
+    Số ngày nhận đủ hàng & 5.543 & 9,9 & 2,1 & 8,0 & 10,0 & 12,0 & −0,13\\
+    Cước trên tiền hàng (\%) & 5.543 & 0,55 & 0,48 & 0,47 & 0,50 & 0,53 & 13,20\\
+    \bottomrule
+  \end{tabular*}\par}
+  \vspace{4mm}
+  \begin{remarks}
+    \item Lượng bán bình quân mỗi mặt hàng gấp \hl{15 lần} trung vị: vài mặt hàng chủ lực che mất phần lớn danh mục bán chậm.
+    \item Một phần tư số mặt hàng có tồn đủ bán từ 183 ngày. Trung bình 226,7 ngày bị kéo lên bởi nhóm này.
+    \item Thời gian nhận hàng ổn định, một nửa số đơn nằm trong 8 đến 12 ngày. Giao hàng chậm không phải nguyên nhân gây tồn dư.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{tags}{Đặc trưng của các trường phân loại}
+  \step{3}
+  \chartDW{178mm}{phan-loai}\par
+  \vspace{4mm}
+  \begin{remarks}
+    \item Nhóm 1 chỉ có 29\% số mặt hàng nhưng tạo \hl{64\%} doanh thu và giữ 61\% vốn tồn.
+    \item Chai 1.750 mL chỉ chiếm 4\% danh mục nhưng đóng góp \hl{29\%} doanh thu. Đây là quy cách cần giữ đủ hàng.
+    \item Hàng giá 10 đến 50 USD tạo gần ba phần tư doanh thu, nên là vùng giá chính để theo dõi.
+    \item Quy cách có 52 cách ghi. 1500mL và 1500ml là cùng dung tích, cần chuẩn hóa trước khi nhóm.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-simple}{Đặc trưng theo hạng ABC}
+  \step{3}
+  \chartpair
+    {\chartcell{1}{Cơ cấu từng chỉ tiêu}{(\%)}{co-cau-abc}{%
+      \item Hạng A chiếm 14\% số mặt hàng, tạo 80\% doanh thu và \hl{57\%} lượng tồn tăng ròng.
+      \item Hạng C chỉ tạo 5\% doanh thu nhưng giữ \hl{58\%} vốn tồn chậm.
+      \item Lượng dư và hàng bán chậm là hai vấn đề khác nhau.}}
+    {\chartcell{2}{Số ngày tồn mỗi mặt hàng}{}{ngay-ton-abc}{%
+      \item Trung vị tăng từ 51,8 ngày ở hạng A lên \hl{132,8 ngày} ở hạng C, gấp 2,6 lần.
+      \item \hl{31\%} mặt hàng hạng C vượt mốc 180 ngày.
+      \item Định mức tồn nên đặt riêng cho từng hạng.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{table}{Kiểm định khác biệt số ngày tồn giữa các nhóm}
+  \step{3}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{Mức giải thích số ngày tồn}{($\varepsilon^2$)}{nhom-eps}{%
+        \item Cả năm cách chia nhóm đều có $p<0{,}001$, nên độ lớn mới giúp phân biệt.
+        \item Hạng ABC giải thích nhiều nhất, \hl{15,2\%}. Nhóm hàng chỉ giải thích 3,2\%.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{So từng cặp hạng, Mann--Whitney}
+      {\tablestyle\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        \thd{Cặp} & \thd{Trung vị} & \thd{p (Holm)} & \thd{P(1 > 2)}\\
+        \midrule
+        A và B & 51,8 và 72,9 & < 0,001 & 0,359\\
+        A và C & 51,8 và 132,8 & < 0,001 & \hl{0,234}\\
+        B và C & 72,9 và 132,8 & < 0,001 & 0,312\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{6mm}
+      \begin{remarks}
+        \item Kruskal--Wallis theo hạng: $H(2)=\text{1.416,1}$ trên 9.298 mặt hàng.
+        \item Chọn ngẫu nhiên một mặt hàng A và một mặt hàng C, chỉ \hl{23\%} khả năng hàng A tồn lâu hơn.
+        \item Levene bác bỏ phương sai bằng nhau ở cả năm nhóm, nên không dùng ANOVA.
+        \item Dashboard lấy hạng ABC làm bộ lọc chính của trang tồn kho.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{boxes}{Vốn nằm ở hàng tồn chậm}
+  \step{3}
+  \chartpair
+    {\chartcell{1}{Theo ngưỡng số ngày tồn}{}{ton-cham-nguong}{%
+      \item Với ngưỡng 180 ngày, \hl{2.362} mặt hàng giữ 8,0 triệu USD, bằng 14,5\% vốn tồn.
+      \item Đổi ngưỡng sang 120 hoặc 270 ngày, tỷ trọng thành 26,8\% hoặc 8,9\%. Cần thống nhất ngưỡng trước khi theo dõi.}}
+    {\chartcell{2}{Mặt hàng giữ vốn lớn nhất}{(nghìn USD)}{ton-cham-dau-bang}{%
+      \item Ba dòng tequila Patron giữ \hl{286 nghìn USD}, cùng một nhà cung cấp là Ultra Beverage.
+      \item Cả tám mặt hàng đều thuộc hạng A: doanh thu cao nhưng lượng nhập vượt sức bán.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{store-alt}{Tồn tăng và giảm ở 80 cửa hàng}
+  \step{3}
+  \chartDW{178mm}{cua-hang-80}\par
+  \vspace{5mm}
+  \begin{remarks}
+    \item Cửa hàng 50, 74 và 81 tăng 370.282 đơn vị, bằng \hl{56\%} lượng tăng ròng của cả chuỗi.
+    \item 48 cửa hàng còn lại trong nhóm tăng chỉ tăng ít, phần lớn dưới 10 nghìn đơn vị. Tồn dư là chuyện của vài điểm bán.
+    \item Cửa hàng 46 giảm 23 nghìn đơn vị vì đã ngừng bán trong năm. Cửa hàng 81 mới bán từ 30/08 nên cần hàng ban đầu.
+    \item Cần xem kỹ nhất là cửa hàng 50 và 74: hoạt động cả năm nhưng tồn vẫn tăng mạnh.
+  \end{remarks}
+\end{frame}
+% EDA 4. Tương quan
+\begin{frame}[t]
+  \topic{chart-connected}{Tương quan giữa các số đo}
+  \step{4}
+  \chartpage{%
+    \begin{remarks}
+      \item Nhập, bán, doanh thu và tồn cuối đi cùng nhau, hệ số từ 0,79 đến 0,94. Chúng cùng phản ánh quy mô mặt hàng.
+      \item Hàng bán càng nhiều thì số ngày tồn càng ngắn (\hl{−0,56}).
+      \item Giá càng cao, lượng bán càng thấp và hàng nằm kho càng lâu, nhưng liên hệ chỉ ở mức vừa.
+      \item Vì các số đo cùng đo quy mô, cần giữ cố định lượng bán để thấy liên hệ riêng.
+    \end{remarks}}
+    {Tương quan hạng Spearman}{(từng mặt hàng)}{tuong-quan}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-connected}{Tương quan khi giữ cố định lượng bán}
+  \step{4}
+  \chartpage{%
+    \begin{remarks}
+      \item Nhập và tồn cuối giảm từ 0,89 còn \hl{0,50}: một nửa liên hệ chỉ do mặt hàng bán nhiều.
+      \item Phần 0,50 còn lại là dấu hiệu nhập vượt sức bán.
+      \item Nhập và số ngày tồn đổi dấu, từ −0,48 thành \hl{0,27}: cùng sức bán, nhập nhiều hơn thì tồn lâu hơn.
+      \item Tồn đầu gần như không giải thích tồn cuối (0,14). Hàng dư chủ yếu phát sinh trong năm.
+      \item Mọi hệ số trên hình có $p<0{,}001$ sau hiệu chỉnh Holm, 9.297 mặt hàng.
+    \end{remarks}}
+    {Spearman thường và riêng phần}{(từng mặt hàng)}{tuong-quan-rieng}
+\end{frame}
+\begin{frame}[t]
+  \topic{network-analytic}{Liên hệ giữa chiều và số đo}
+  \step{4}
+  \chartpair
+    {\chartcell{1}{Theo cửa hàng và mặt hàng}{($\eta^2$)}{dim-fact-mat-hang}{%
+      \item Dải giá có liên hệ mạnh nhất với lượng bán, nhưng chỉ ở mức \hl{0,14}.
+      \item Không thuộc tính nào đứng một mình giải thích được tồn cuối. Cần xem đồng thời cửa hàng và mặt hàng.}}
+    {\chartcell{2}{Theo cửa hàng và ngày}{($\eta^2$)}{dim-fact-ngay}{%
+      \item Lượng bán ngày phụ thuộc mạnh vào cửa hàng (\hl{0,66}) và thứ (0,41).
+      \item Tháng gần như không giải thích lượng nhập từng ngày. Hàng về theo lịch giao trong tuần, không theo mùa.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{diagram-project}{Liên hệ giữa các chiều}
+  \step{4}
+  \chartpage{%
+    \begin{remarks}
+      \item Nhà cung cấp gắn chặt với nhóm hàng (\hl{0,78}): phần lớn chỉ chuyên một nhóm. Lọc cả hai cùng lúc ít thêm thông tin.
+      \item Quy cách cũng phụ thuộc nhóm hàng (0,51).
+      \item Hạng ABC hầu như không phụ thuộc dải giá (0,08): hàng bán chạy có ở mọi mức giá.
+      \item Hạng ABC và dải giá vì vậy là hai góc nhìn bổ sung cho nhau, nên giữ cả hai trên dashboard.
+    \end{remarks}}
+    {Cramér V}{(0: độc lập, 1: phụ thuộc hoàn toàn)}{dim-dim}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-scatter}{Lượng bán và tồn cuối của mặt hàng}
+  \step{4}
+  \chartpage{%
+    \begin{remarks}
+      \item Bán nhiều thì tồn nhiều, hệ số Spearman \hl{0,85}.
+      \item Phần lớn mặt hàng nằm giữa hai đường, tức tồn đủ bán từ 30 đến 180 ngày.
+      \item \hl{26\%} mặt hàng có tồn đủ bán từ 180 ngày, tập trung ở vùng bán dưới một đơn vị mỗi ngày.
+      \item Một số điểm cam nằm ở vùng bán nhanh. Số mặt hàng ít nhưng giữ nhiều vốn, cần rà trước.
+    \end{remarks}}
+    {Từng mặt hàng}{(đường kẻ: số ngày tồn)}{phan-tan-mat-hang}
+\end{frame}
+% EDA 5. Mô hình
+\begin{frame}[t]
+  \topic{file-chart-line}{Hồi quy tồn cuối theo lượng bán}
+  \step{5}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{74mm}
+      \blockhead{Kết quả Regression trong Excel}
+      {\tablestyle\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        & \thd{Hệ số} & \thd{t Stat} & \thd{P-value}\\
+        \midrule
+        Intercept & 12.646 & 2,89 & 0,005\\
+        Bán mỗi ngày & \hl{43,14} & 14,23 & < 0,001\\
+        \midrule
+        R Square & 0,72 & &\\
+        F & 202,6 & & < 0,001\\
+        Số cửa hàng & 79 & &\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{4mm}
+      \begin{remarks}
+        \item Lượng bán giải thích \hl{72\%} khác biệt về tồn giữa các cửa hàng.
+        \item Bán thêm 1 đơn vị mỗi ngày đi kèm khoảng 43 đơn vị tồn, tức mức tồn thường là 43 ngày bán.
+        \item Cửa hàng 50 và 74 vượt mức dự báo 121 và 80 nghìn đơn vị, cửa hàng 81 vượt 56 nghìn.
+      \end{remarks}
+    \end{column}
+    \begin{column}{104mm}
+      {\bfseries\sizept{13}\color{coal}Từng cửa hàng\enspace\mdseries\sizept{11}\color{notegray}(đường kẻ: giá trị dự báo)\par}\vspace{2mm}
+      \chartDW{104mm}{hoi-quy-cua-hang}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{table}{So sánh bốn mô hình hồi quy cửa hàng}
+  \step{5}
+  {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.2}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l r r r r@{}}
+    \toprule
+    & \thd{M1} & \thd{M2} & \thd{M3} & \thd{M4}\\
+    Biến giải thích & bán & bán, số mặt hàng & log bán & log bán, log số mặt hàng\\
+    Biến phụ thuộc & tồn cuối & tồn cuối & log tồn cuối & log tồn cuối\\
+    \midrule
+    $R^2$ hiệu chỉnh & 0,721 & 0,839 & 0,779 & \hl{0,892}\\
+    F chung & 202,6 & 204,0 & 275,2 & 322,3\\
+    AICc (so M1 với M2, M3 với M4) & 1.820,5 & 1.778,4 & 38,4 & \hl{−17,0}\\
+    \midrule
+    p Shapiro--Wilk, phần dư chuẩn & < 0,001 & < 0,001 & < 0,001 & \hl{0,173}\\
+    p Breusch--Pagan, phương sai đều & 0,001 & 0,002 & 0,418 & 0,304\\
+    p White, phương sai đều & 0,005 & < 0,001 & 0,453 & 0,026\\
+    p RESET, đúng dạng hàm & < 0,001 & < 0,001 & 0,060 & 0,009\\
+    Durbin--Watson & 2,04 & 1,87 & 2,06 & 1,76\\
+    \bottomrule
+  \end{tabular*}\par}
+  \vspace{4mm}
+  \begin{remarks}
+    \item Thêm số mặt hàng có bán giúp $R^2$ hiệu chỉnh tăng từ 0,78 lên \hl{0,89}: cửa hàng có danh mục rộng thì tồn nhiều.
+    \item M1 và M2 vi phạm phân phối chuẩn và phương sai đều. Thang log sửa được phần lớn vi phạm này.
+    \item M4 tốt nhất nhưng White và RESET vẫn bác bỏ, nên khoảng tin cậy dùng sai số chuẩn HC3 và dạng hàm chưa hoàn toàn đúng.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-scatter}{Phần dư của mô hình gốc và mô hình log}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{M1: tồn theo lượng bán}{}{phan-du-m1}{%
+      \item Phần dư tỏa rộng khi tồn ước lượng tăng, tức phương sai không đều.
+      \item \hl{Cửa hàng 50} (Cook 0,97, p Bonferroni < 0,001) và 74 (p = 0,035) là ngoại lệ.}}
+    {\chartcell{2}{M4: log, thêm số mặt hàng}{}{phan-du-m4}{%
+      \item Phần dư trải đều quanh 0, không còn hình phễu.
+      \item Không cửa hàng nào là ngoại lệ sau hiệu chỉnh Bonferroni. Một phần mức tồn cao của cửa hàng 50 đi cùng \hl{danh mục rộng}.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-connected}{Hệ số hồi quy riêng, chung và theo nhóm hàng}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{79 cửa hàng}{(thang log)}{he-so}{%
+      \item Khi có thêm số mặt hàng, hệ số của lượng bán giảm từ 0,75 còn \hl{0,09} và mất ý nghĩa ($p=0{,}35$).
+      \item Hệ số của số mặt hàng ổn định từ 1,04 đến 1,10 qua ba cách ước lượng. Hai biến tương quan cao (VIF 6,4).}}
+    {\chartcell{2}{Từng nhóm hàng}{(log tồn theo log bán)}{he-so-nhom}{%
+      \item Độ co giãn đều dưới 1: bán chậm đi một nửa thì tồn giảm ít hơn một nửa, nên số ngày tồn dài ra.
+      \item Chow bác bỏ gộp hai nhóm (\hl{$F=20{,}7$}, $p<0{,}001$). Cần quy tắc tồn riêng cho từng nhóm.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{cube}{Phân tích thành phần chính (PCA)}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{Phương sai giải thích}{(\%)}{pca-phuong-sai}{%
+      \item Thành phần đầu giữ \hl{60,4\%} phương sai của tám chỉ tiêu, ba thành phần giữ 85,6\%.
+      \item Phần lớn khác biệt giữa các mặt hàng gom về một trục.}}
+    {\chartcell{2}{Hệ số tải}{}{pca-he-so}{%
+      \item PC1 là \hl{quy mô}: sáu chỉ tiêu lượng và độ phủ đều tải từ 0,80 trở lên.
+      \item PC2 là biên đơn vị (0,93), PC3 là giá bán (0,87). Giá và biên mang thông tin riêng, không suy ra được từ lượng bán.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{cube}{Phân tích nhân tố (FA)}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{Phân tích song song}{(trị riêng nhân tố)}{fa-song-song}{%
+      \item KMO 0,87 và Bartlett $p<0{,}001$: dữ liệu phù hợp để phân tích nhân tố.
+      \item Phân tích song song gợi ý 2 nhân tố. Nhóm giữ \hl{1 nhân tố} vì chỉ còn 5 biến.}}
+    {\chartcell{2}{Hệ số tải của nhân tố quy mô}{}{fa-he-so}{%
+      \item Số cửa hàng bán và lượng bán gần như trùng nhân tố. Mặt hàng lớn là mặt hàng \hl{phủ nhiều cửa hàng}.
+      \item RMSEA 0,14 cho thấy độ phù hợp chưa tốt, nên kết quả chỉ dùng để mô tả.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{boxes}{Phân cụm mặt hàng bằng K-means}
+  \step{5}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{Cơ cấu bốn cụm}{(\%)}{cum-ho-so}{%
+        \item Cụm 4 chỉ tạo 4\% doanh thu nhưng giữ \hl{15\%} vốn tồn và 39\% hàng tồn chậm.
+        \item Cụm 2 là hàng bán đều, 91\% doanh thu. Nhóm này cần giữ đủ hàng.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{Hồ sơ cụm, theo trung vị}
+      {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r r r@{}}
+        \toprule
+        \thd{Cụm} & \thd{Số mã} & \thd{Giá} & \thd{Bán/ngày} & \thd{Ngày tồn}\\
+        \midrule
+        1. Sắp hết & 872 & 13,99 & 1,04 & 13\\
+        2. Bán đều & 4.053 & 13,99 & 8,04 & 67\\
+        3. Bán chậm & 2.780 & 14,99 & 0,18 & 171\\
+        4. Giá cao & 1.592 & \hl{59,99} & 0,12 & \hl{244}\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{4mm}
+      \begin{remarks}
+        \item Silhouette cao nhất ở 2 cụm (0,35), nhưng chỉ tách bán nhanh với bán chậm. Dùng \hl{4 cụm} (0,31) để tách thêm theo giá và mức tồn.
+        \item ARI so với GMM là 0,55, so với Ward là 0,35: ranh giới cụm không rõ.
+        \item Bốn cụm là cách chia để quản lý, không phải nhóm tự nhiên.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{store-alt}{Phân cụm cửa hàng bằng Ward}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{Vị trí cụm}{}{cum-cua-hang}{%
+      \item \hl{Cửa hàng 44, 50 và 74} tách hẳn: tồn tăng từ 15\% lượng bán trở lên, trong khi trung vị cụm 1 chỉ 0,2\%.
+      \item Cửa hàng 44 chỉ đứng thứ năm về lượng tăng, nhưng có cùng kiểu tồn với 50 và 74.}}
+    {\chartcell{2}{Tồn tăng ròng}{(nghìn đơn vị)}{cum-ton-tang}{%
+      \item Ba cửa hàng cụm 3 tăng \hl{321.843} đơn vị, nhiều hơn cả 61 cửa hàng cụm 1 cộng lại.
+      \item Mức tăng tồn là biến đầu vào và cách chia kém ổn định (ARI 0,54), nên cụm chỉ mô tả, không chứng minh.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{bullseye}{Dự báo sớm mặt hàng tồn chậm cuối năm}
+  \step{5}
+  \chartpair
+    {\chartcell{1}{PR-AUC trên tập kiểm tra}{}{phan-lop-pr}{%
+      \item Tập kiểm tra có 2.432 mặt hàng. Chỉ dùng số liệu đến 30/06, rừng ngẫu nhiên đạt \hl{0,74}, khoảng tin cậy 95\% từ 0,71 đến 0,78.
+      \item Đoán theo tỷ lệ lớp chỉ đạt 0,19. Gradient boosting gần ngang (McNemar $p=0{,}17$).}}
+    {\chartcell{2}{Độ quan trọng}{(giảm PR-AUC khi xáo trộn)}{phan-lop-dac-trung}{%
+      \item \hl{Số ngày tồn cuối tháng 6} quan trọng nhất, gấp gần 5 lần đặc trưng đứng thứ hai.
+      \item Quy cách và nhà cung cấp gần như không thêm thông tin.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{bullseye}{Mô hình phân lớp và quy tắc 180 ngày}
+  \step{5}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \blockhead{Trên tập kiểm tra}
+      {\tablestyle\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        \thd{Cách báo} & \thd{Precision} & \thd{Recall} & \thd{F1}\\
+        \midrule
+        Rừng ngẫu nhiên & \hl{0,661} & 0,674 & 0,667\\
+        Gradient boosting & 0,641 & 0,672 & 0,656\\
+        Cây quyết định & 0,591 & 0,770 & 0,669\\
+        Hồi quy logistic & 0,556 & 0,760 & 0,642\\
+        Quy tắc 180 ngày & 0,603 & \hl{0,736} & 0,663\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+    \begin{column}{84mm}
+      \blockhead{Ma trận nhầm lẫn, rừng ngẫu nhiên}
+      {\tablestyle\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r@{}}
+        \toprule
+        \thd{Thực tế} & \thd{Báo không chậm} & \thd{Báo tồn chậm}\\
+        \midrule
+        Không chậm & 1.805 & 161\\
+        Tồn chậm & 152 & \hl{314}\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+  \end{columns}
+  \vspace{7mm}
+  \begin{remarks}
+    \item Quy tắc: báo mặt hàng có tồn cuối tháng 6 đủ bán từ 180 ngày. F1 là \hl{0,66}, gần ngang rừng ngẫu nhiên 0,67.
+    \item Mô hình báo nhầm ít hơn, quy tắc bỏ sót ít hơn. Để có một danh sách rà soát, quy tắc là đủ và dễ giải thích hơn.
+    \item Trên cả chuỗi, quy tắc báo 2.353 mặt hàng và bắt được 1.431 trong 2.362 mặt hàng tồn chậm cuối năm (61\%).
+    \item 497 mặt hàng tồn chậm chỉ xuất hiện sau 01/07, nên cần chạy lại quy tắc mỗi tháng.
+  \end{remarks}
+\end{frame}
+% EDA 6. Khuynh hướng và mùa vụ
+\begin{frame}[t]
+  \topic{chart-line-up}{Xu hướng và chu kỳ tuần của doanh thu}
+  \step{6}
+  \chartpage{%
+    \begin{remarks}
+      \item Chu kỳ tuần rõ hơn xu hướng: độ mạnh \hl{0,68} so với 0,36, trên thang từ 0 đến 1.
+      \item Xu hướng tăng dần đến tháng 7, giảm từ tháng 8 rồi tăng lại vào cuối năm.
+      \item Mann--Kendall xác nhận doanh thu tuần tăng, khoảng 84 nghìn USD mỗi tuần.
+      \item Phần dư lớn nhất rơi vào cuối tháng 11 và tháng 12, quanh các ngày lễ.
+    \end{remarks}}
+    {Doanh thu ngày}{(triệu USD)}{stl}
+\end{frame}
+\begin{frame}[t]
+  \topic{calendar-days}{Doanh thu theo thứ và tháng}
+  \step{6}
+  \chartpage{%
+    \begin{remarks}
+      \item Thứ Sáu và Thứ Bảy cao nhất ở \hl{cả 12 tháng}. Hàng cần có trên kệ trước chiều Thứ Sáu.
+      \item Tháng 7 và tháng 12 bán mạnh nhất năm, trùng dịp Quốc khánh Mỹ và cuối năm.
+      \item Chủ Nhật giữ mức bán khá nhưng gần như không nhập hàng, nên lượng dự trữ cuối tuần phải nhập từ Thứ Năm, Thứ Sáu.
+    \end{remarks}}
+    {Doanh thu bình quân ngày}{(triệu USD)}{thu-va-thang}
+\end{frame}
+\begin{frame}[t]
+  \topic{calendar-days}{Kiểm định khuynh hướng và mùa vụ}
+  \step{6}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{92mm}
+      \blockhead{Hồi quy log doanh thu ngày, mọi $p<0{,}001$}
+      {\tablestyle\setlength{\tabcolsep}{6pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        \thd{Yếu tố} & \thd{Số hệ số} & \thd{F (OLS)} & \thd{F (HAC)}\\
+        \midrule
+        Thứ trong tuần & 6 & 321,0 & \hl{309,0}\\
+        Xu hướng cả năm & 1 & 185,1 & 55,0\\
+        Tháng & 11 & 15,7 & 13,7\\
+        Ngày lễ & 9 & 65,4 &\\
+        Toàn mô hình & 27 & 112,4 &\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+    \begin{column}{84mm}
+      \blockhead{Kiểm định bổ sung}
+      {\tablestyle\setlength{\tabcolsep}{6pt}
+      \begin{tabular}{@{}l r@{}}
+        \toprule
+        \thd{Kiểm định} & \thd{Thống kê}\\
+        \midrule
+        Kruskal--Wallis theo thứ & 301,8\\
+        Friedman, 7 thứ, 52 tuần & 256,7\\
+        Breusch--Godfrey bậc 7 & 68,4\\
+        Ljung--Box bậc 14 & 98,9\\
+        Durbin--Watson & 1,28\\
+        \bottomrule
+      \end{tabular}\par}
+    \end{column}
+  \end{columns}
+  \vspace{7mm}
+  \begin{remarks}
+    \item Mô hình giải thích 90\% biến thiên. Thứ trong tuần mạnh nhất, F cao hơn tháng hơn \hl{20 lần}.
+    \item Kruskal--Wallis và Friedman không cần phân phối chuẩn và cho cùng kết luận về thứ.
+    \item Phần dư còn tự tương quan, nên F phải dùng sai số HAC. F của xu hướng giảm từ 185 còn 55 nhưng vẫn có ý nghĩa.
+    \item Một năm dữ liệu chưa đủ để gọi khác biệt giữa các tháng là mùa vụ năm.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-histogram}{Tự tương quan và tính dừng}
+  \step{6}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{ACF của log doanh thu ngày}{}{acf-goc}{%
+        \item Đỉnh ở độ trễ \hl{7, 14, 21, 28, 35 ngày}: doanh thu hôm nay giống cùng thứ tuần trước.
+        \item Cột vượt dải xanh là tự tương quan có ý nghĩa ở mức 5\%.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{Kiểm định tính dừng}
+      {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r l@{}}
+        \toprule
+        \thd{Chuỗi} & \thd{p ADF} & \thd{p KPSS} & \thd{Nhận định}\\
+        \midrule
+        log doanh thu & 0,155 & $\leq$ 0,01 & Không dừng\\
+        Có xu hướng & 0,098 & $\leq$ 0,01 & Không dừng\\
+        Khử thứ, ngày lễ & < 0,001 & $\leq$ 0,01 & Trái nhau\\
+        Sai phân bậc 1 & < 0,001 & $\geq$ 0,1 & \hl{Dừng}\\
+        Sai phân 7 ngày & < 0,001 & $\geq$ 0,1 & Dừng\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{4mm}
+      \begin{remarks}
+        \item ADF và KPSS có giả thuyết gốc ngược nhau, nên chuỗi chỉ được coi là dừng khi cả hai cùng ủng hộ.
+        \item Lấy sai phân bậc 1 trước khi lập ARIMA. Đây là một lựa chọn, vì chuỗi đã khử thứ cho kết quả trái nhau.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-line-up}{Mô hình ARIMA và kiểm tra phần dư}
+  \step{6}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{Phần dư của ARIMA(2,1,1)}{}{arima-phan-du}{%
+        \item Tám ngày có phần dư vượt 3 độ lệch chuẩn, lớn nhất vào 29/01, 25/11 và 29/09.
+        \item Những ngày này cần tra sự kiện bán hàng, vì mô hình chỉ biết thứ và ngày lễ.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{Chọn bậc và kiểm định phần dư}
+      {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        \thd{Mô hình} & \thd{AIC} & \thd{BIC} & \thd{p Ljung--Box}\\
+        \midrule
+        (2,1,1) & \hl{−363,2} & −289,1 & 0,727\\
+        (1,1,2) & −362,4 & −288,3 & 0,661\\
+        (1,1,1) & −361,1 & \hl{−290,9} & 0,549\\
+        (0,1,1) & −338,6 & −272,3 & 0,006\\
+        (0,1,0) & −286,9 & −224,5 & < 0,001\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{4mm}
+      \begin{remarks}
+        \item AIC chọn (2,1,1), BIC chọn (1,1,1). Ba mô hình đầu gần ngang nhau.
+        \item Ljung--Box bậc 14 cho \hl{$p=0{,}73$}: phần dư không còn tự tương quan.
+        \item Jarque--Bera bác bỏ phân phối chuẩn. Đuôi dày nên khoảng dự báo chuẩn sẽ hẹp hơn thực tế.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-line-up}{Biến động doanh thu theo GARCH(1,1)}
+  \step{6}
+  \chartpage{%
+    \begin{remarks}
+      \item ARCH-LM bác bỏ phương sai hằng ở bậc 1 và 7 ($p=0{,}001$ và 0,026): ngày biến động lớn kéo theo ngày biến động lớn.
+      \item Độ lệch chuẩn dao động từ 9 đến \hl{50 điểm}, so với mức hằng 14.
+      \item GARCH(1,1) với sai số Student t tốt hơn ARCH(1) (LR = 6,8, $p=0{,}005$).
+      \item Hệ số $\beta$ chưa có ý nghĩa ($p=0{,}15$). Một năm dữ liệu chưa đủ để biết biến động kéo dài bao lâu.
+      \item Tồn an toàn nên cao hơn quanh tháng 7, tháng 11 và tháng 12.
+    \end{remarks}}
+    {Độ lệch chuẩn có điều kiện}{(phần dư ARIMA)}{garch}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-waterfall}{Nhập và bán theo tháng}
+  \step{6}
+  \chartpair
+    {\chartcell{1}{Lượng nhập và lượng bán}{}{nhap-va-ban}{%
+      \item Nhập bám sát bán ở phần lớn các tháng.
+      \item Tháng 8 bán giảm 16\% so với tháng 7 nhưng lượng nhập \hl{vẫn giữ nguyên} 3,33 triệu đơn vị.}}
+    {\chartcell{2}{Nhập trừ bán}{(nghìn đơn vị)}{nhap-tru-ban}{%
+      \item Tháng 8 dư \hl{436 nghìn} đơn vị, bằng 65\% lượng dư cả năm.
+      \item Tháng 12 bán vượt nhập 375 nghìn, chỉ bù được một phần. Chín trong 12 tháng nhập nhiều hơn bán.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{store-alt}{Đợt nhập tháng 8 của cửa hàng 50}
+  \step{6}
+  \chartpair
+    {\chartcell{1}{Tồn cuối trừ tồn đầu}{(nghìn đơn vị)}{ton-tang-cua-hang}{%
+      \item Cửa hàng 50 đứng đầu, gấp \hl{1,5 lần} cửa hàng thứ hai.
+      \item Bốn cửa hàng đầu đều tăng trên 60 nghìn đơn vị, các cửa hàng sau giảm nhanh.}}
+    {\chartcell{2}{Nhập và bán của cửa hàng 50}{}{cua-hang-50}{%
+      \item Mười một tháng còn lại, nhập và bán gần bằng nhau.
+      \item Riêng ngày \hl{17/08} nhập 289 nghìn đơn vị. Tháng 8 dư 234 nghìn, bằng 35\% lượng dư cả năm của chuỗi.
+      \item Cần xác minh chứng từ đợt này.}}
+\end{frame}
+% EDA: tổng hợp
+\begin{frame}[t]
+  \topic{badge-check}{Trả lời câu hỏi của EDA}
+  {\tablestyle\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{33mm} >{\raggedright\arraybackslash}p{142mm}@{}}
+    \toprule
+    \thd{Câu hỏi} & \thd{Trả lời}\\
+    \midrule
+    \textbf{Khi nào} & \hl{Tháng 8} dư 435.852 đơn vị, riêng cửa hàng 50 dư 233.574. Phần lớn đến từ một ngày, 17/08.\\
+    \addlinespace[1.2mm]
+    \textbf{Ở đâu} & \hl{Cửa hàng 50, 74, 81} chiếm 56\% lượng tồn tăng ròng. Cửa hàng 81 mới mở. Cửa hàng 44 có kiểu tăng tồn giống 50 và 74.\\
+    \addlinespace[1.2mm]
+    \textbf{Hàng gì} & Hạng A chiếm 57\% lượng dư. Riêng hàng tồn chậm có 2.362 mặt hàng, giữ 8,0 triệu USD, \hl{58\%} thuộc hạng C.\\
+    \addlinespace[1.2mm]
+    \textbf{Vì sao khác nhau giữa các cửa hàng} & Tồn gắn với số mặt hàng kinh doanh nhiều hơn với tốc độ bán. Đây là liên hệ thống kê, chưa phải nhân quả.\\
+    \addlinespace[1.2mm]
+    \textbf{Nhận ra sớm} & Quy tắc tồn cuối tháng 6 đủ bán từ 180 ngày bắt được \hl{61\%} mặt hàng tồn chậm cuối năm, và 61\% số báo là đúng.\\
+    \addlinespace[1.2mm]
+    \textbf{Việc cần làm} & Xác minh đợt nhập 17/08, rà lượng đặt hạng C, luôn nối hóa đơn qua bảng ghép PO, kiểm tra lịch gốc của dữ liệu.\\
+    \addlinespace[1.2mm]
+    \textbf{Giới hạn} & Chỉ có một năm dữ liệu nên chưa tách được xu hướng dài hạn khỏi mùa vụ năm.\\
+    \bottomrule
+  \end{tabular}\par}
+\end{frame}
+\begin{frame}[t]
+  \topic{badge-check}{Kết quả EDA và yêu cầu cho kho dữ liệu}
+  {\tablestyle\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{33mm} >{\raggedright\arraybackslash}p{77mm} >{\raggedright\arraybackslash}p{61mm}@{}}
+    \toprule
+    \thd{Bước} & \thd{Kết quả} & \thd{Yêu cầu thiết kế}\\
+    \midrule
+    \textbf{1. Chất lượng} & Lượng hàng cân khớp, \hl{1.336} hóa đơn khác số PO, nhãn thứ lệch lịch gốc & Bảng ghép PO, giữ giá trị của cả hai nguồn\\
+    \addlinespace[1.6mm]
+    \textbf{2. Phân phối} & 20\% mặt hàng tạo \hl{88\%} doanh thu, mọi chỉ tiêu lệch phải & Xếp hạng mặt hàng theo doanh thu\\
+    \addlinespace[1.6mm]
+    \textbf{3. Đặc trưng} & Hạng C giữ \hl{58\%} vốn tồn chậm, trung vị 132,8 ngày & Lọc theo hạng ABC và số ngày tồn\\
+    \addlinespace[1.6mm]
+    \textbf{4. Tương quan} & Cùng sức bán, nhập nhiều hơn thì tồn lâu hơn (\hl{0,27}) & Nhập, bán, tồn dùng chung khóa cửa hàng và mặt hàng\\
+    \addlinespace[1.6mm]
+    \textbf{5. Mô hình} & Số ngày tồn cuối tháng 6 báo sớm được \hl{61\%} hàng tồn chậm & Tính tồn cuối từng tháng, không chỉ hai mốc kiểm kê\\
+    \addlinespace[1.6mm]
+    \textbf{6. Khuynh hướng, mùa vụ} & Tháng 8 dư \hl{435.852} đơn vị, hơn một nửa ở cửa hàng 50 & Chiều ngày có cấp tháng và thứ, bảng tồn theo tháng\\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{4mm}
+  \begin{remarks}
+    \item Mỗi kết quả EDA dẫn đến một yêu cầu cụ thể của mô hình dữ liệu hoặc của bộ lọc trên dashboard.
+  \end{remarks}
 \end{frame}
 \renewcommand{\activeitem}{5}
-\topicsubsection{server}{Kiến trúc kho dữ liệu}
+\topicsubsection{warehouse-alt}{Kiến trúc kho dữ liệu}
 \begin{frame}[t,label=mohinh]
-  \topic{server}{Kiến trúc kho dữ liệu và công nghệ sử dụng}
-  \diagramfromdocs{data-warehouse}
+  \topic{warehouse-alt}{Kiến trúc kho dữ liệu và công nghệ sử dụng}
+  \sourceDW{039}
 \end{frame}
-\topicsubsection{cogs}{Quy trình ETL}
+\topicsubsection{gears}{Quy trình ETL}
 \begin{frame}[t]
-  \topic{cogs}{Các tác vụ và công cụ ETL}
-  \diagramfromdocs{data-pipeline}
+  \topic{gears}{Các tác vụ và công cụ ETL}
+  \sourceDW{040}
 \end{frame}
 \begin{frame}[t]
-  \topic{exchange-alt}{Dữ liệu trước và sau ETL}
+  \topic{exchange}{Dữ liệu trước và sau ETL}
+  {\tablestyle\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{29mm} >{\raggedright\arraybackslash}p{53mm} >{\raggedright\arraybackslash}p{48mm} >{\raggedright\arraybackslash}p{40mm}@{}}
+    \toprule
+    \thd{Trường} & \thd{Trước ETL} & \thd{Sau ETL} & \thd{Quy tắc}\\
+    \midrule
+    Volume & Chuỗi “750.0” & Số 750 & Ép kiểu số\\
+    \addlinespace[1.5mm]
+    Tên nhà cung cấp & “BACARDI USA INC\textvisiblespace\textvisiblespace\textvisiblespace\textvisiblespace” & “BACARDI USA INC” & Cắt khoảng trắng\\
+    \addlinespace[1.5mm]
+    Nhà cung cấp 1587 & VINEYARD BRANDS INC và VINEYARD BRANDS LLC & VINEYARD BRANDS INC & Mỗi mã giữ một tên\\
+    \addlinespace[1.5mm]
+    City, cửa hàng 46 & Trống ở 1.284 dòng tồn cuối kỳ & TYWARDREATH & Lấy từ tồn đầu kỳ\\
+    \addlinespace[1.5mm]
+    Nối PO và hóa đơn & \hl{1.336} cặp sai nhà cung cấp và tiền khi nối theo số PO & \hl{0} cặp sai trên 5.543 cặp & Ghép theo nhà cung cấp, lượng và tiền\\
+    \addlinespace[1.5mm]
+    Approval & Trống ở 5.169 hóa đơn & NULL & Giữ nguyên, không suy đoán\\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{5mm}
+  \begin{remarks}
+    \item ETL chuẩn hóa cách ghi và bổ sung City từ nguồn khác, không sửa lượng hay số tiền.
+    \item Ghép lại PO là thay đổi ảnh hưởng nhiều nhất: 144,5 triệu USD chênh lệch tuyệt đối giữa hai phía về 0.
+  \end{remarks}
 \end{frame}
+\suppDW{gears}{Tổng quan quy trình ETL chuỗi cung ứng năm 2024}{041}
+\suppDW{gears}{Luồng ETL và cổng kiểm soát trong thiết kế ban đầu}{042}
+\suppDW{gears}{Tiền xử lý bảy nguồn CSV}{043}
+\suppDW{gears}{Kiểm tra đầu vào và xử lý ngoại lệ}{044}
+\suppDW{gears}{Tồn đầu kỳ và cuối kỳ tại vùng trung gian}{045}
+\suppDW{gears}{Danh mục giá tại vùng trung gian}{046}
+\suppDW{gears}{Dòng nhập hàng tại vùng trung gian}{047}
+\suppDW{gears}{Giao dịch bán tại vùng trung gian}{048}
+\suppDW{gears}{Hóa đơn nhà cung cấp tại vùng trung gian}{049}
+\suppDW{gears}{Đối chiếu 10.692 cặp nhà cung cấp và SKU}{050}
+\suppDW{gears}{Từ giao dịch đến chiều thời gian trong thiết kế ban đầu}{051}
+\suppDW{gears}{Từ tồn kho đến chiều cửa hàng}{052}
+\suppDW{gears}{Từ danh mục giá đến chiều sản phẩm}{053}
+\suppDW{gears}{Nhà cung cấp và đơn mua trong mô hình sao}{054}
+\suppDW{gears}{Thuộc tính mở rộng và bảng kiểm toán ban đầu}{055}
+\suppDW{gears}{Quy tắc nạp từng dòng vào bốn bảng sự kiện}{056}
+\suppDW{gears}{Ánh xạ dữ liệu nhận hàng}{057}
+\suppDW{gears}{Từ phiếu nhập đến bảng sự kiện nhận hàng}{058}
+\suppDW{gears}{Ánh xạ hóa đơn phải trả}{059}
+\suppDW{gears}{Đối sánh hóa đơn cho phiếu nhập PO 12311}{060}
+\suppDW{gears}{Ánh xạ dữ liệu bán theo ngày}{061}
+\suppDW{gears}{Từ giao dịch bán đến bảng sự kiện bán hàng}{062}
+\suppDW{gears}{Ánh xạ dữ liệu kiểm kê}{063}
+\suppDW{gears}{Nạp tồn đầu kỳ và cuối kỳ vào kho}{064}
+\suppDW{gears}{Từ bốn nguồn đến số tồn cuối kỳ}{065}
+\suppDW{gears}{Bốn tệp tổng hợp để kiểm chứng}{066}
+\suppDW{gears}{Cảnh báo sau khi nạp kho trong thiết kế ban đầu}{067}
+\suppDW{gears}{Kết quả nạp SQLite trong thiết kế ban đầu}{068}
+\suppDW{gears}{Kiểm chứng phương trình tồn kho bằng MySQL}{069}
+\suppDW{gears}{Kiểm chứng phương trình tồn kho bằng Power Query}{070}
+\suppDW{gears}{Truy vết từ kết quả về bản ghi nguồn}{071}
 \topicsubsection{cubes}{Các chiều dữ liệu}
+\suppDW{cubes}{Bốn nhóm chiều khái niệm trong thiết kế ban đầu}{072}
 \begin{frame}[t]
   \topic{cubes}{Phân cấp và số bản ghi của từng chiều}
+\lineDW{Thời gian}{1.096 ngày liên tục trong ba năm 2023–2025. Có thể phân tích từ năm đến quý, tháng rồi ngày.}
+\lineDW{Sản phẩm}{12.261 mã hàng, phân theo nhóm hàng, quy cách, dung tích và khoảng giá.}
+\lineDW{Cửa hàng}{80 cửa hàng tại 68 thành phố, có thể nhóm theo thành phố trước khi xem từng điểm bán.}
+\lineDW{Đối tác và đơn mua}{132 nhà cung cấp và 5.543 đơn mua. Mỗi đơn lưu cả thông tin từ phía nhận hàng và phía hóa đơn.}
+\lineDW{Tổng số dòng}{Năm bảng chiều có 19.116 dòng, bao gồm bốn dòng dự phòng có khóa 0 ngoài chiều thời gian.}
 \end{frame}
-\topicsubsection{layer-group}{Mô hình dữ liệu logic và vật lý}
+\suppDW{cubes}{Phân nhóm và quy mô hệ thống chiều ban đầu}{073}
+\suppDW{cubes}{Tổng quan hệ thống chiều trong thiết kế ban đầu}{074}
+\suppDW{cubes}{Cây phân cấp bốn nhóm chiều trong thiết kế ban đầu}{075}
+\suppDW{cubes}{Chiều thời gian trong thiết kế ban đầu}{076}
+\begin{frame}[t]\topic{cubes}{Sáu vai trò thời gian của bảng ngày}\dateRolesDW\end{frame}
+\suppDW{cubes}{Chiều sản phẩm và các thuộc tính phân tích}{078}
+\begin{frame}[t]\topic{cubes}{Phân khúc giá và nhóm dung tích sản phẩm}\priceDW\end{frame}
+\suppDW{cubes}{Chiều cửa hàng và trạng thái hoạt động}{080}
+\begin{frame}[t]\topic{cubes}{Phân bậc doanh thu và dữ liệu chiều cửa hàng}\storeDW\end{frame}
+\begin{frame}[t]\topic{cubes}{Chiều nhà cung cấp và phân hạng ABC}\vendorDW\end{frame}
+\suppDW{cubes}{Chiều đơn mua hàng}{083}
+\suppDW{cubes}{Quản lý thay đổi thuộc tính chiều theo SCD}{084}
+\topicsubsection{land-layers}{Mô hình dữ liệu logic và vật lý}
+\suppDW{land-layers}{Mô hình dữ liệu OLAP}{085}
+\suppDW{land-layers}{Mỗi dòng trong bảng sự kiện đại diện cho điều gì?}{086}
+\suppDW{land-layers}{Ma trận liên kết giữa nghiệp vụ và chiều}{087}
+\suppDW{land-layers}{Mô hình logic DFM – Bán hàng}{088}
+\suppDW{land-layers}{Mô hình logic DFM – Nhận hàng}{089}
+\suppDW{land-layers}{Mô hình logic DFM – Tồn kho}{090}
+\suppDW{land-layers}{Mô hình logic DFM – Hóa đơn}{091}
+
+\suppDW{table}{Năm bảng chiều trong thiết kế ban đầu}{092}
+\suppDW{table}{Mô hình vật lý – Bán hàng}{093}
+\suppDW{table}{Mô hình vật lý – Nhận hàng}{094}
+\suppDW{table}{Mô hình vật lý – Tồn kho}{095}
+\suppDW{table}{Mô hình vật lý – Hóa đơn}{096}
+\suppDW{table}{Chuyển đổi OLTP sang OLAP}{097}
+\suppDW{table}{Bốn tệp CSV tổng hợp phục vụ đối soát}{098}
+\suppDW{table}{Đối soát nhập, bán và tồn kho}{099}
+\suppDW{table}{Doanh thu quý I theo tháng}{100}
+\suppDW{table}{Doanh thu theo cửa hàng, nhà cung cấp và tháng}{101}
+\suppDW{table}{Mô hình chòm sao}{102}
+
+\topicsubsection{speedometer-kpi}{Chỉ số chính và cây phân tích dashboard}
 \begin{frame}[t]
-  \topic{layer-group}{Mô hình logic của staging, kho dữ liệu và data mart}
-\end{frame}
-\begin{frame}[t]
-  \topic{table}{Mô hình vật lý của staging, kho dữ liệu và data mart}
-\end{frame}
-\topicsubsection{tachometer-alt}{Chỉ số chính và cây phân tích dashboard}
-\begin{frame}[t]
-  \topic{tachometer-alt}{Bảng chỉ số chính (KPI)}
+  \topic{speedometer-kpi}{Bảng chỉ số chính (KPI)}
+  {\tablestyle\renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}l l l r@{}}
+    \toprule
+    \thd{Nghiệp vụ} & \thd{Chỉ số} & \thd{Cách tính} & \thd{Năm 2024}\\
+    \midrule
+    Bán hàng & Doanh thu & Tổng thành tiền bán & \hl{452 triệu USD}\\
+     & Lượng bán & Tổng số lượng bán & 33 triệu đơn vị\\
+     & Giá bán bình quân & Doanh thu / lượng bán & 14 USD\\
+    \midrule
+    Mua hàng & Tiền hàng hóa đơn & Tổng thành tiền hóa đơn & \hl{322 triệu USD}\\
+     & Thời gian nhận đủ hàng & Ngày nhận cuối − ngày đặt & 9,9 ngày\\
+    \midrule
+    Cước, công nợ & Cước nhập & Tổng cước, mỗi hóa đơn một lần & 1.640 nghìn USD\\
+     & Cước trên 1.000 USD hàng & 1.000 $\times$ cước / tiền hàng & 5 USD\\
+     & Số ngày trả tiền & Ngày trả − ngày hóa đơn & 35,5 ngày\\
+    \midrule
+    Tồn kho & Tồn cuối kỳ & Tổng lượng tồn ngày 31/12 & \hl{4.886 nghìn đơn vị}\\
+     & Tỷ lệ cặp hết tồn & Cặp hết tồn / cặp có mốc cuối & 3\%\\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{5mm}
+  \begin{remarks}
+    \item Mỗi 1.000 USD tiền hàng hóa đơn phát sinh khoảng \hl{5 USD} tiền cước.
+    \item Biên lợi nhuận và vòng quay chưa đưa vào bảng vì giá vốn mới là ước tính từ danh mục giá.
+  \end{remarks}
 \end{frame}
 \begin{frame}[t]
   \topic{sitemap}{Cây phân tích dashboard}
+\lineDW{Thu mua}{Nhà cung cấp → đơn mua → lần nhận hàng. So sánh thời gian từ lúc đặt đến khi nhận đủ hàng.}
+\lineDW{Cước và công nợ}{Nhà cung cấp → hóa đơn → ngày trả tiền. Xem tỷ lệ cước và khoảng cách giữa ngày lập và ngày trả.}
+\lineDW{Tồn kho}{Cửa hàng → nhóm hàng → mã hàng. Đối chiếu lượng đầu kỳ, nhập, bán và cuối kỳ.}
+\lineDW{Bán hàng}{Năm → quý → tháng → ngày. So sánh sức bán và biên gộp ước tính giữa các nhóm sản phẩm.}
 \end{frame}
 
 % 03 — Xây dựng hệ thống, 11 phút
 \chapterpage{Xây dựng hệ thống}{orangeink}{4}{6}{dashboard}
-\topicsubsection{desktop}{Dashboard}
+\topicsubsection{computer}{Dashboard}
 \begin{frame}[t]
-  \topic{desktop}{Danh mục và phân loại dashboard}
+  \topic{computer}{Danh mục và phân loại dashboard}
+\lineDW{D1. Vận hành}{Thu mua và nhà cung cấp. Đơn nào nhận chậm, nhà cung cấp nào cần đối chiếu chứng từ?}
+\lineDW{D2. Tài chính}{Cước nhập hàng và công nợ phải trả. Đơn nào có cước cao so với giá trị hàng?}
+\lineDW{D3. Tồn kho}{Hàng dư tập trung ở cửa hàng và mặt hàng nào?}
+\lineDW{D4. Bán hàng}{Mặt hàng nào bán tốt, tại đâu và vào thời điểm nào?}
 \end{frame}
 \begin{frame}[t]
-  \topic{chart-pie}{D1 – Cây phân tích tổng quan}
-\end{frame}
-\begin{frame}[t]
-  \topic{cube}{D2 – Cây phân tích đa chiều (OLAP)}
-\end{frame}
-\begin{frame}[t]
-  \topic{truck}{D3 – Cây phân tích đơn mua và giao nhận}
-\end{frame}
-\begin{frame}[t]
-  \topic{warehouse}{D4 – Cây phân tích tồn kho}
-\end{frame}
-\begin{frame}[t]
-  \topic{tasks}{D5 – Ma trận bus và cây phân tích chất lượng dữ liệu}
+  \topic{clipboard-list-check}{Kiểm soát chất lượng dữ liệu cho bốn dashboard}
+\lineDW{Kiểm tra bắt buộc}{Cả 66 phép kiểm bắt buộc đều đạt. Trong 21 phép kiểm cảnh báo, 14 đạt và 7 ghi nhận vấn đề.}
+\lineDW{Dữ liệu nguồn}{210 dòng có giá 0. Hai trường hợp có tên nhà cung cấp hoặc địa danh thiếu nhất quán.}
+\lineDW{Đối sánh}{1.150 cặp cần xác minh. Có 13 tuần với tỷ lệ lệch số đơn trên 5\%.}
+\lineDW{Kho phân tích}{Một mã hàng có bán nhưng thiếu giá vốn hợp lệ. Có 1.409 đơn còn tranh chấp.}
 \end{frame}
 \begin{frame}[t]
   \topic{filter}{Bộ lọc, DAX và định dạng có điều kiện}
+\lineDW{Bộ lọc}{Chọn cửa hàng 50 trên D3 rồi kiểm tra phạm vi thời gian và mặt hàng đang xem.}
+\lineDW{Xem chi tiết}{Dùng Drill-through để mở trang liên quan theo lựa chọn. Trong Power BI Desktop, giữ Ctrl khi bấm nút.}
+\lineDW{DAX}{Tính giá bình quân từ tổng doanh thu chia cho tổng lượng bán trong cùng ngữ cảnh lọc.}
+\lineDW{Định dạng}{Dùng màu nhấn để nhận diện nhóm cần rà soát. Đọc kèm giá trị và đơn vị để xác định mức chênh lệch.}
 \end{frame}
 \begin{frame}[t]
-  \topic{globe}{Công bố dashboard lên website}
+  \topic{globe-alt}{Công bố dashboard lên website}
+\lineDW{Báo cáo gốc}{Mở KhoDuLieu.pbix, kiểm tra nguồn và làm mới dữ liệu trước khi xuất bản.}
+\lineDW{Phân quyền}{Xác định nhóm được xem, phạm vi dữ liệu và quyền truy cập trước khi nhúng báo cáo.}
+\lineDW{Kiểm tra hiển thị}{Đối chiếu bốn trang báo cáo, bộ lọc, nút điều hướng và số liệu trên web với bản Desktop.}
+\end{frame}
+\topicsubsection{bulb}{Câu chuyện dữ liệu}
+\begin{frame}[t]
+  \topic{bulb}{Câu hỏi và mạch câu chuyện}
+  {\sizept{14}\color{coal}Bán 452 triệu USD trong năm, vì sao tồn kho vẫn tăng \hl{666.501 đơn vị}? Nên xử lý từ đâu?\par}
+  \vspace{7mm}
+  \begin{sodo}[11]
+    \dau{0}{0}{28}{12}{Khi nào}
+    \dau{31.2}{0}{28}{12}{Ở đâu}
+    \dau{62.4}{0}{28}{12}{Hàng gì}
+    \dau{93.6}{0}{28}{12}{Mua hàng}
+    \dau{124.8}{0}{28}{12}{Chi phí}
+    \path[fill=accent] (156,0) rectangle ++(28,12);\node[text=white,font=\bfseries\sizept{11}] at (170,6) {Hành động};
+    \hop{0}{12}{28}{34}{Nhập và bán lệch nhau ở tháng nào?}
+    \hop{31.2}{12}{28}{34}{Hàng dư dồn vào cửa hàng nào?}
+    \hop{62.4}{12}{28}{34}{Mặt hàng nào tồn vượt cả năm bán?}
+    \hop{93.6}{12}{28}{34}{Đơn nào quyết định lượng nhập?}
+    \hop{124.8}{12}{28}{34}{Nhập nhiều làm tăng khoản nào?}
+    \hop{156}{12}{28}{34}{Việc gì cần làm trước?}
+    \hop[nen]{0}{49}{28}{37}{\td{D4, D3}Doanh thu, chỉ số mùa vụ, tồn cuối tháng}
+    \hop[nen]{31.2}{49}{28}{37}{\td{D3}Tồn tăng theo cửa hàng, nhập trừ bán}
+    \hop[nen]{62.4}{49}{28}{37}{\td{D3}Tồn vượt bán theo hạng ABC, dải giá}
+    \hop[nen]{93.6}{49}{28}{37}{\td{D1}Nhà cung cấp, cỡ đơn, số ngày nhận}
+    \hop[nen]{124.8}{49}{28}{37}{\td{D2}Công nợ cuối tháng, cước trên tiền hàng}
+    \hop[nen]{156}{49}{28}{37}{\td{Bốn trang}Bằng chứng, việc cần làm, nơi theo dõi}
+  \end{sodo}
+\end{frame}
+\begin{frame}[t]
+  \topic{speedometer-kpi}{Trang chủ: Bức tranh năm 2024}
+  \story{1}
+  \noindent\so{44mm}{452,06}{triệu USD doanh thu}\hfill
+  \so{44mm}{321,90}{triệu USD tiền hàng mua}\hfill
+  \so{40mm}{\textcolor{accent}{+666.501}}{đơn vị tồn tăng (15,8\%)}\hfill
+  \so{44mm}{79,70}{triệu USD tồn cuối, giá bán}\par
+  \vspace{5mm}
+  {\bfseries\sizept{13}\color{coal}Tồn kho cuối tháng\enspace\mdseries\sizept{11}\color{notegray}(triệu đơn vị)\par}\vspace{1mm}
+  \chartDW{174mm}{ks-ton-thang}\par
+  \vspace{2mm}
+  \begin{remarks}
+    \item Tồn kho đi lên gần như cả năm, nhảy mạnh nhất vào \hl{tháng 8} và đạt đỉnh 5,26 triệu đơn vị cuối tháng 11.
+    \item Mùa lễ tháng 12 kéo tồn xuống, nhưng vẫn cao hơn đầu năm 0,67 triệu đơn vị.
+  \end{remarks}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-mixed}{D4: Nhịp bán trong năm}
+  \story{2}
+  \chartpair
+    {\chartcell{1}{Doanh thu theo tháng}{(triệu USD)}{ks-doanh-thu}{%
+      \item Hai đỉnh là \hl{tháng 7 và tháng 12}, 50 và 52 triệu USD.
+      \item Tháng 8 tụt về 39 triệu USD, giảm 21\% chỉ sau một tháng. Đây là lúc cần giảm đơn đặt.}}
+    {\chartcell{2}{Chỉ số mùa vụ}{(bình quân năm = 100)}{ks-mua-vu}{%
+      \item Bốn tháng đầu năm chỉ đạt 78 đến 82, tháng 12 lên \hl{136}.
+      \item Sức bán thay đổi đến 1,75 lần trong năm, nên lượng đặt hàng không thể giữ đều.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{chart-waterfall}{D3: Thời điểm phát sinh hàng dư}
+  \story{2}
+  \chartpage{%
+    \begin{remarks}
+      \item Tháng 8 nhập vượt bán \hl{435.852 đơn vị}, gần 2/3 lượng dư của cả năm.
+      \item Lượng nhập tháng 8 giữ nguyên mức tháng 7 (3,33 triệu) trong khi lượng bán giảm 547 nghìn.
+      \item Sau tháng 8, nhập vẫn vượt bán thêm ba tháng liền, cộng thêm 278 nghìn đơn vị.
+      \item Tháng 12 bán vượt nhập 375 nghìn, chưa đủ bù riêng phần dư của tháng 8.
+    \end{remarks}}
+    {Nhập trừ bán cộng dồn}{(nghìn đơn vị, trục bắt đầu từ 3.900)}{ks-thac-nuoc}
+\end{frame}
+\begin{frame}[t]
+  \topic{store-alt}{D3: Cửa hàng giữ hàng dư}
+  \story{3}
+  \chartpair
+    {\chartcell{1}{Tồn tăng trong năm}{(nghìn đơn vị)}{ks-cua-hang}{%
+      \item Ba cửa hàng đầu chiếm \hl{56\%} lượng tăng ròng. Cửa hàng 81 mới mở nên phải nhập hàng ban đầu.
+      \item Cửa hàng 74 dư 86 nghìn trong tháng 5, cửa hàng 44 dư 55 nghìn trong tháng 4: mỗi nơi do một tháng nhập lớn.}}
+    {\chartcell{2}{Lượng dư tháng 8}{(nghìn đơn vị)}{ks-thang-8}{%
+      \item \hl{Cửa hàng 50} tạo hơn một nửa lượng dư tháng 8, chủ yếu từ đợt nhận hàng ngày 17/08.
+      \item Cửa hàng 50 đứng thứ sáu về doanh thu (16,9 triệu USD), nhưng giữ tồn nhiều nhất chuỗi.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{boxes}{D3: Mặt hàng có tồn vượt lượng bán cả năm}
+  \story{4}
+  \chartpair
+    {\chartcell{1}{Theo hạng ABC}{(triệu USD, giá bán)}{ks-vuot-abc}{%
+      \item 1.789 mặt hàng có tồn cuối năm nhiều hơn lượng bán cả năm, trị giá \hl{8,11 triệu USD}.
+      \item Hạng C chiếm 81\% giá trị. 201 mặt hàng chưa bán được chai nào.}}
+    {\chartcell{2}{Theo dải giá}{(triệu USD, giá bán)}{ks-vuot-gia}{%
+      \item Hàng \hl{từ 50 USD} chỉ chiếm 27\% số mặt hàng nhưng giữ 53\% giá trị.
+      \item Nhóm này bán 15 nghìn đơn vị cả năm mà còn tồn 33 nghìn, đủ bán thêm hơn hai năm.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{truck-moving}{D1: Nhà cung cấp và cỡ đơn}
+  \story{5}
+  \chartpair
+    {\chartcell{1}{Tiền hàng theo nhà cung cấp}{(triệu USD)}{ks-ncc}{%
+      \item Mười nhà cung cấp lớn nhất chiếm \hl{65\%} tiền mua, riêng Diageo 15,8\%.
+      \item Muốn giảm lượng nhập, chỉ cần làm việc với một nhóm nhỏ đối tác.}}
+    {\chartcell{2}{Tỷ trọng theo cỡ đơn}{(cỡ đơn: USD)}{ks-co-don}{%
+      \item 791 đơn từ 100.000 USD chỉ là 14\% số đơn nhưng chiếm \hl{78\%} tiền hàng.
+      \item Duyệt kỹ nhóm đơn này là kiểm soát được phần lớn lượng hàng về kho.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{truck-moving}{D1: Thời gian nhận đủ hàng}
+  \story{5}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{88mm}
+      \chartcell{1}{Số đơn theo số ngày nhận đủ}{}{ks-nhan-hang}{%
+        \item Bình quân 9,93 ngày, không đơn nào quá 14 ngày.
+        \item \hl{688 đơn} (12,4\%) cần hơn 12 ngày, là nhóm nhận chậm trên D1.}
+    \end{column}
+    \begin{column}{88mm}
+      \blockhead{Đơn nhận chậm theo cỡ đơn}
+      {\tablestyle\setlength{\tabcolsep}{5pt}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        \thd{Cỡ đơn (USD)} & \thd{Số đơn} & \thd{Chậm} & \thd{Tỷ lệ}\\
+        \midrule
+        Dưới 1.000 & 1.415 & 26 & 1,8\%\\
+        1.000 đến 10.000 & 1.809 & 121 & 6,7\%\\
+        10.000 đến 100.000 & 1.528 & 300 & 19,6\%\\
+        Từ 100.000 & 791 & 241 & \hl{30,5\%}\\
+        \bottomrule
+      \end{tabular}\par}
+      \vspace{6mm}
+      \begin{remarks}
+        \item Đơn càng lớn càng dễ nhận chậm: \hl{30,5\%} ở nhóm từ 100.000 USD, so với 1,8\% ở nhóm nhỏ nhất.
+        \item Hàng về trong hai tuần, nên có thể đặt sát nhu cầu. Không cần đặt sớm cả tháng để phòng giao chậm.
+        \item Đơn lớn nên chia thành nhiều đợt giao để dừng kịp khi sức bán giảm.
+      \end{remarks}
+    \end{column}
+  \end{columns}
+\end{frame}
+\begin{frame}[t]
+  \topic{cube}{D2: Công nợ và cước nhập hàng}
+  \story{6}
+  \chartpair
+    {\chartcell{1}{Công nợ cuối tháng}{(triệu USD)}{ks-cong-no}{%
+      \item Công nợ đạt đỉnh \hl{38,4 triệu USD} cuối tháng 8, tháng nhập vượt bán nhiều nhất.
+      \item Hóa đơn được trả sau bình quân 35,5 ngày. Nhập vượt sức bán làm tiền hàng đến hạn trước khi bán xong.}}
+    {\chartcell{2}{Cước trên 1.000 USD tiền hàng}{(USD)}{ks-cuoc}{%
+      \item Cước cả năm 1,64 triệu USD, ổn định quanh 5 USD. Riêng tháng 1 lên \hl{6,4 USD}.
+      \item Cả 84 đơn có cước trên 10 USD đều lập hóa đơn trong tháng 1. 59 đơn trong số đó dưới 10.000 USD.}}
+\end{frame}
+\begin{frame}[t]
+  \topic{clipboard-list-check}{Từ phát hiện đến hành động}
+  \story{7}
+  {\tablestyle\sizept{11}\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{8mm} >{\raggedright\arraybackslash}p{68mm} >{\raggedright\arraybackslash}p{68mm} >{\raggedright\arraybackslash}p{28mm}@{}}
+    \toprule
+    & \thd{Bằng chứng} & \thd{Việc cần làm} & \thd{Theo dõi}\\
+    \midrule
+    \hl{1} & Cửa hàng 50 dư 233.574 đơn vị trong tháng 8, phần lớn từ ngày 17/08 & Đối chiếu chứng từ đợt 17/08: mở rộng, chuyển kho hay ghi nhầm & D3, cửa hàng 50\\
+    \addlinespace[1.2mm]
+    \hl{2} & 1.789 mặt hàng có tồn vượt bán cả năm, 8,11 triệu USD & Ngừng đặt thêm, chuyển kho hoặc giảm giá chọn lọc, bắt đầu từ hàng trên 50 USD & D3, hạng C\\
+    \addlinespace[1.2mm]
+    \hl{3} & Tháng 8 doanh thu giảm 21\% nhưng lượng nhập không giảm & Chỉnh lượng đặt theo chỉ số mùa vụ, rà lại ngay sau đỉnh tháng 7 & D4, theo tháng\\
+    \addlinespace[1.2mm]
+    \hl{4} & 791 đơn từ 100.000 USD chiếm 78\% tiền hàng & Thêm bước so tồn hiện có trước khi duyệt, chia đợt giao & D1, cỡ đơn\\
+    \addlinespace[1.2mm]
+    \hl{5} & 84 đơn cước cao, đều trong tháng 1 & Rà cách tính cước tháng 1, gộp đơn nhỏ & D2, PO cước cao\\
+    \bottomrule
+  \end{tabular}\par}
+  \vspace{5mm}
+  \begin{remarks}[Kết luận]
+    \item Tồn kho tăng chủ yếu do \hl{vài đợt nhập lớn ở vài cửa hàng}: ba cửa hàng chiếm 56\% lượng tăng ròng.
+    \item Làm việc 1 và 2 trước: một việc xác minh nguồn gốc lượng dư, một việc giải phóng vốn đang nằm ở hàng không bán được.
+  \end{remarks}
 \end{frame}
 \renewcommand{\activeitem}{7}
-\topicsubsection{lightbulb}{Bài học của nhóm}
+\topicsubsection{bulb}{Bài học của nhóm}
 \begin{frame}[t,label=baihoc]
-  \topic{lightbulb}{Bài học của nhóm}
+  \topic{bulb}{Bài học của nhóm}
+\lineDW{Đối chiếu đơn}{Khớp tiền và lượng chưa đủ để xác nhận ngày hoặc số đơn. Cần lưu chứng từ của cả hai phía.}
+\lineDW{Đối chiếu tồn}{Tổng hợp từng nghiệp vụ theo cửa hàng và mã hàng trước khi ghép. Cả 274.649 cặp đều cân bằng.}
+\lineDW{Quyết định nhập}{Ưu tiên kiểm tra ba cửa hàng có tồn tăng mạnh. Đối chiếu sức bán sau đợt nhập trước khi điều chỉnh đơn.}
 \end{frame}
 
 % 04 — Các chủ đề mở rộng, 4 phút.
 \chapterpage{Các chủ đề mở rộng}{plum}{5}{8}{morong}
-\topicsubsection{boxes}{Mô hình quản lý dự trữ}
+\topicsubsection{water}{Mini-Lakehouse}
+\suppDW{water}{Ba hướng mở rộng từ kho dữ liệu lõi}{104}
+\suppDW{water}{Kiến trúc Mini-Lakehouse ba tầng và lớp khai thác}{105}
+\suppDW{water}{Hiệu năng truy vấn và dung lượng lưu trữ}{106}
+\suppDW{water}{Quy trình nạp tăng dần và cổng kiểm định lô}{107}
+\topicsubsection{boxes}{Dự báo và quản lý dự trữ}
+\suppDW{boxes}{Dự báo nhu cầu 30 ngày đầu năm 2025}{108}
+\suppDW{boxes}{Cảnh báo điểm đặt hàng ROP 95\% theo cửa hàng và SKU}{109}
+\suppDW{boxes}{Phân cụm 132 nhà cung cấp bằng K-Means (K = 3)}{110}
+\suppDW{boxes}{Mô phỏng khuyến mãi H3 và 1.280 SKU chậm luân chuyển}{111}
+\topicsubsection{computer}{Ứng dụng web và trợ lý dữ liệu}
+\suppDW{computer}{Ứng dụng web với 10 trang nghiệp vụ}{112}
+\suppDW{computer}{Dự báo 30 ngày và mô phỏng giá trên ứng dụng}{113}
+\suppDW{computer}{Trợ lý dữ liệu Gemini AI hỏi đáp tiếng Việt}{114}
 \begin{frame}[t]
-  \topic{boxes}{Mô hình quản lý dự trữ}
-\end{frame}
-\topicsubsection{water}{Hồ dữ liệu}
-\begin{frame}[t]
-  \topic{water}{Hồ dữ liệu}
+\topic{bulb}{Cảm ơn thầy và các bạn}
+\vspace{27mm}\centering
+{\sizept{25}\bfseries\color{navy}Thảo luận và giải đáp\par}
+\vspace{7mm}{\sizept{14}Nhóm 12 \quad MI4214 \quad Khoa Toán -- Tin, ĐH Bách khoa Hà Nội\par}
 \end{frame}
 \end{document}

@@ -1,0 +1,14 @@
+\begin{bang}[11]{L{86.0mm} L{58.0mm} L{32.0mm}}
+\thd{Tồn đầu kỳ và cuối kỳ} & \thd{dim\_store} & \thd{Kiểu SQLite}\\\midrule
+Khóa sinh khi nạp & \textbf{store\_key} (PK) & INTEGER\\
+Store & store\_code & INTEGER\\
+Tên duy nhất sau khi bỏ ô trống & city & TEXT\\
+Số tên khác nhau có giá trị & city\_candidates & INTEGER\\
+Có dòng trong begin\_inventory & present\_at\_opening & INTEGER\\
+Có dòng trong end\_inventory & present\_at\_closing & INTEGER\\
+\end{bang}
+\begin{quytac}[Quy tắc nạp dữ liệu]
+\di{Lấy hợp các mã cửa hàng ở hai kỳ. Cửa hàng 81 chỉ xuất hiện cuối kỳ.}
+\di{Chỉ điền tên khi tìm được đúng một tên thành phố khác NULL cho mã đó.}
+\di{Mã 46 có tên TYWARDREATH ở đầu kỳ, dùng lại tên này cho cuối kỳ.}
+\end{quytac}

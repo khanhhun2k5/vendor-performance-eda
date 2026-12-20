@@ -1,0 +1,13 @@
+\begin{bang}[11.5]{L{80.0mm} L{66.0mm} L{30.0mm}}
+\thd{purchases} & \thd{fact\_purchase\_receipt} & \thd{Kiểu SQLite}\\\midrule
+Store tra dim\_store & \textbf{store\_key} (PK, FK) & INTEGER\\
+Brand tra dim\_product & \textbf{product\_key} (PK, FK) & INTEGER\\
+ReceivingDate tra dim\_date & \textbf{receiving\_date\_key} (PK, FK) & INTEGER\\
+PONumber tra dim\_po & \textbf{po\_key} (PK, FK) & INTEGER\\
+VendorNumber tra dim\_vendor & vendor\_key (FK) & INTEGER\\
+Quantity & quantity & INTEGER\\
+PurchasePrice đổi sang cent & unit\_\allowbreak{}purchase\_\allowbreak{}price\_\allowbreak{}cents & INTEGER\\
+Dollars đổi sang cent & amount\_cents & INTEGER\\
+ReceivingDate trừ PODate & line\_lead\_days & INTEGER\\
+PODate tra dim\_date & order\_date\_key (FK) & INTEGER\\
+\end{bang}

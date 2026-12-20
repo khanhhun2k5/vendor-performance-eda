@@ -1,0 +1,21 @@
+\muc[(không có nhóm trùng hoặc NULL ở khóa)]{Tính duy nhất của khóa}
+\begin{bang}[10]{L{60.0mm} L{88.0mm} R{28.0mm}}
+\thd{Bảng} & \thd{Khóa ứng viên} & \thd{Số dòng}\\\midrule
+vendor\_invoice & PONumber & 5.543\\
+purchases & PONumber, Store, Brand, ReceivingDate & 2.372.474\\
+sales & Store, Brand, SalesDate & 12.825.363\\
+3 bảng danh mục và tồn kho & Brand hoặc Store, Brand & 443.279\\
+\end{bang}
+\vspace{3mm}
+\muc{Quan hệ và cân đối tồn kho}
+\begin{bang}[10]{L{60.0mm} L{24.0mm} L{92.9mm}}
+\thd{Bảng cha và bảng con} & \thd{Khóa} & \thd{Kết quả trên dữ liệu thực tế}\\\midrule
+purchase\_prices $\to$ hai bảng tồn kho & Brand, 1--N & Khớp 100\%. 846 mã chưa phát sinh mua bán\\
+purchase\_prices $\to$ purchases & Brand, 1--N & Khớp 100\%. Giữ 5.880 dòng của 44 mã đổi nhà cung cấp\\
+purchase\_prices $\to$ sales & Brand, 1--N & Khớp 100\%. Giữ 39.933 dòng, 1,18 triệu USD của 47 mã\\
+begin\_inventory, end\_inventory & Store, Brand & Khớp 176.183 cặp. 30.346 chỉ đầu kỳ, 48.306 chỉ cuối kỳ\\
+vendor\_invoice $\to$ purchases & PONumber & 4.207 đơn khớp trực tiếp, \hl{1.336} đơn khớp lại, rà soát 86\\
+Store, VendorNumber $\to$ bảng chiều & Mã tham chiếu & 80 cửa hàng, 68 thành phố, 132 nhà cung cấp, 0 khóa mồ côi\\
+6 bảng gốc: nhập, bán, tồn & Store, Brand & Cân đối đủ 274.649 cặp, tồn cuối 4.885.776 chai\\
+vendor\_sales\_summary & Không nối & Đối chiếu 10.692 cặp: bán 451,62, mua 321,90 triệu USD\\
+\end{bang}

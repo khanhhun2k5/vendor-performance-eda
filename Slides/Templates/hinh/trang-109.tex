@@ -1,0 +1,17 @@
+\begin{sodo}[10.5]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Trạng thái 274.649 cặp cửa hàng, mã hàng ngày 31/12/2024};
+\foreach \lab/\v/\t/\c [count=\i from 0] in {{An toàn}/67.2/{67,2\%, 184.443 cặp}/guideBlue,{Hết tồn, còn nhu cầu}/19.1/{19,1\%, 52.445 cặp, đặt 4,09 triệu USD}/accent,{Tồn dưới điểm đặt hàng}/8.2/{8,2\%, 22.404 cặp, đặt 4,00 triệu USD}/guideBlue,{Trường hợp khác}/5.6/{5,6\%, 15.357 cặp}/guideBlue}{
+\node[anchor=mid west] at (0,12.1+8*\i) {\lab};
+\fill[\c] (44,9+8*\i) rectangle ++({1.5*\v},5.4);
+\node[anchor=mid west] at ({45.5+1.5*\v},12.1+8*\i) {\t};}
+\draw[noi] (44,8)--(44,39.5);
+\end{sodo}
+\vspace{3mm}
+\muc{Bốn đề xuất có giá trị đặt hàng cao nhất}
+\begin{bang}[10.5]{R{16.0mm} R{13.0mm} L{58.0mm} R{17.0mm} R{17.0mm} R{17.0mm} R{24.0mm}}
+\thd{Cửa hàng} & \thd{Mã} & \thd{Sản phẩm} & \thd{Tồn cuối} & \thd{Điểm đặt} & \thd{Đặt thêm} & \thd{Chi phí (USD)}\\\midrule
+61 & 2589 & Jameson Irish Whiskey & 113 & 347 & 672 & \hl{20.670,72}\\
+33 & 2589 & Jameson Irish Whiskey & 60 & 301 & 558 & 17.164,08\\
+59 & 42188 & Moet \& Chandon Nectar Imp Rs & 48 & 199 & 376 & 12.787,76\\
+34 & 3858 & Grey Goose Vodka & 88 & 278 & 637 & 11.319,49\\
+\end{bang}

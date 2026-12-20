@@ -1,0 +1,9 @@
+\begin{bang}[10]{L{39.0mm} L{47.0mm} L{42.0mm} L{45.0mm}}
+\thd{Bảng nguồn} & \thd{Thuộc tính chiều} & \thd{Số đo và ngày} & \thd{Bỏ do trùng lặp}\\\midrule
+\textbf{purchase\_prices}\newline\phu{Giữ 9/9} & \multicolumn{3}{L{138mm}}{Brand, Description, Size, Volume, Classification, PurchasePrice, Price vào dim\_product. VendorNumber, VendorName vào dim\_vendor}\\\gr
+\textbf{vendor\_invoice}\newline\phu{Giữ 10/10} & PONumber, Approval vào dim\_po. VendorNumber, VendorName vào dim\_vendor & PODate, InvoiceDate, PayDate, Quantity, Dollars, Freight & \\\gr
+\textbf{begin\_inventory, end\_inventory}\newline\phu{Giữ 7/9} & Store, City vào dim\_store. Brand tra dim\_product & InventoryId (truy vết), Price, startDate hoặc endDate, onHand & Description, Size\\\gr
+\textbf{purchases}\newline\phu{Giữ 9/16} & PONumber vào dim\_po. VendorNumber vào dim\_vendor. Store, Brand tra bảng chiều & ReceivingDate, PODate, PurchasePrice, Quantity, Dollars & InventoryId, VendorName, Description, Size, Classification, InvoiceDate, PayDate\\\gr
+\textbf{sales}\newline\phu{Giữ 8/14} & VendorNo vào dim\_vendor. Store, Brand tra bảng chiều & SalesDate, SalesQuantity, SalesPrice, SalesDollars, ExciseTax & InventoryId, VendorName, Description, Size, Volume, Classification\\\gr
+\textbf{vendor\_sales\_summary}\newline\phu{Giữ 0/18} & \multicolumn{3}{L{138mm}}{\hl{Không nạp vào kho.} Cước cộng lặp 400,4 lần, chỉ để đối chiếu.}\\
+\end{bang}

@@ -1,0 +1,20 @@
+\muc{Vùng trung gian: sales}
+\begin{bang}[11]{L{24.0mm} L{26.0mm} L{33.3mm} R{25.0mm} R{32.0mm} R{26.0mm}}
+\thd{Store} & \thd{Brand} & \thd{SalesDate} & \thd{Số lượng} & \thd{Doanh thu} & \thd{Thuế}\\\midrule
+6 & 3046 & 2024-02-21 & 1 & 56,99 & 1,84\\
+6 & 3046 & 2024-05-08 & 2 & 97,98 & 3,67\\
+6 & 3046 & 2024-07-03 & 1 & \hl{0,00} & 1,84\\
+\end{bang}
+\vspace{4mm}
+\muc[(các cột đều là INTEGER)]{Kho dữ liệu: fact\_sales\_daily}
+\begin{bang}[11]{L{19.0mm} L{23.0mm} L{28.8mm} R{16.0mm} R{22.0mm} R{30.0mm} R{24.0mm}}
+\thd{store\_key} & \thd{product\_key} & \thd{sales\_date\_key} & \thd{quantity} & \thd{sales\_cents} & \thd{excise\_tax\_cents} & \thd{Doanh thu 0}\\\midrule
+6 & 1631 & 20240221 & 1 & 5.699 & 184 & 0\\
+6 & 1631 & 20240508 & 2 & 9.798 & 367 & 0\\
+6 & 1631 & 20240703 & 1 & \hl{0} & 184 & \hl{1}\\
+\end{bang}
+\begin{quytac}
+\di{Tra khóa cửa hàng, mã hàng, ngày bán và nhà cung cấp. Mã 3046 có product\_key 1631.}
+\di{Ngày 08/05, doanh thu 97,98 USD và thuế 3,67 USD tương ứng 9.798 và 367 cent.}
+\di{Ngày 03/07 bán một chai với doanh thu 0, nên zero\_\allowbreak{}revenue\_\allowbreak{}with\_\allowbreak{}sales bằng 1.}
+\end{quytac}

@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+% Chạy XeLaTeX hai lần từ Slides/Final. Giữ đường dẫn tương đối đến hai PDF nguồn.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\usepackage{tikz,booktabs}
+\definecolor{ink}{HTML}{20145D}
+\definecolor{sea}{HTML}{00766B}
+\definecolor{fog}{HTML}{F3F7FE}
+\definecolor{body}{HTML}{202D47}
+\setbeamercolor{normal text}{fg=body,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Quản trị tồn kho và hiệu suất nhà cung cấp năm 2024},pdfauthor={Nhóm 12}}
+\newcommand{\canfile}{../../docs/Nhom-12-Inventory-Canva.pdf}
+\newcommand{\oldfile}{../Templates/mau-bao-cao-kho-du-lieu.pdf}
+\newcommand{\band}[2]{\begin{tikzpicture}[remember picture,overlay]
+\fill[#1] (current page.south west) rectangle ([yshift=6.5mm]current page.south east);
+\node[anchor=west,text=white,font=\fontsize{7.3}{8}\selectfont] at ([xshift=4mm,yshift=3.25mm]current page.south west){#2};
+\node[anchor=east,text=white,font=\scriptsize\bfseries] at ([xshift=-4mm,yshift=3.25mm]current page.south east){\insertframenumber};
+\end{tikzpicture}}
+\newcommand{\partnameDW}{}
+\newcommand{\chapterDW}[1]{\section{#1}\renewcommand{\partnameDW}{#1}}
+\newcommand{\sourcepage}[3]{\begin{frame}[plain]\relax
+\begin{tikzpicture}[remember picture,overlay]
+\fill[fog] (current page.south west) rectangle (current page.north east);
+\node[anchor=north,inner sep=0] at (current page.north){\includegraphics[page=#1,height=83.5mm]{\canfile}};
+\end{tikzpicture}\band{#2}{#3}\end{frame}}
+\newcommand{\C}[1]{\sourcepage{#1}{ink}{Nhóm 12\quad / \quad\partnameDW}}
+\newcommand{\A}[2]{\sourcepage{#1}{sea}{\textbf{Bản cũ}\quad / \quad #2}}
+\newcommand{\B}[3]{\begin{frame}[plain]\relax
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,inner sep=0] at (current page.north west){\includegraphics[page=#1,height=83.5mm]{\oldfile}};
+\fill[ink] ([xshift=118mm]current page.north west) rectangle (current page.south east);
+\node[anchor=west,text width=33mm,text=white,align=left] at ([xshift=121mm,yshift=4mm]current page.west){\raggedright\large\bfseries #2\par\vspace{4mm}\normalfont\sffamily\small #3};
+\end{tikzpicture}\band{sea}{Nhóm 12\quad / \quad\partnameDW}\end{frame}}
+\newcommand{\topic}[3]{\begin{frame}[plain]\relax
+{\color{sea}\small\bfseries NHÓM 12\quad / \quad\partnameDW\par}
+\vspace{3mm}{\color{ink}\LARGE\bfseries #1\par}\vspace{4mm}
+#2\par\vspace{4mm}
+{\color{sea}\small\bfseries #3\par}\vspace{5mm}
+\band{ink}{MI4214\quad / \quad Quản trị tồn kho và hiệu suất nhà cung cấp năm 2024}\end{frame}}
+\newcommand{\rowDW}[2]{\noindent\begin{minipage}[t]{.27\linewidth}\raggedright\color{ink}\bfseries #1\end{minipage}\hfill\begin{minipage}[t]{.71\linewidth}\raggedright #2\end{minipage}\par\vspace{2.5mm}}
+\newcommand{\metric}[3]{\begin{minipage}[t]{.305\linewidth}\raggedright{\color{sea}\Large\bfseries #1\par}\vspace{1.5mm}\textbf{#2}\par\vspace{2mm}\small #3\end{minipage}\hfill}
+\begin{document}
+\chapterDW{Khảo sát nghiệp vụ}
+\B{1}{Hiệu suất nhà cung cấp}{Đơn mua, cước vận chuyển và tốc độ bán ảnh hưởng thế nào đến lượng hàng còn lại cuối năm?}
+\topic{Vì sao tồn kho tăng 15,8\% trong năm 2024?}{
+\metric{+666.501}{đơn vị tồn kho}{Lượng nhập vượt lượng bán. Mức tăng tập trung ở một số cửa hàng.}
+\metric{55,6\%}{mức tăng ròng}{Ba cửa hàng 50, 74 và 81 đóng góp 370.282 đơn vị vào mức tăng của toàn chuỗi.}
+\metric{1.409}{đơn cần đối chiếu}{Số đơn hoặc ngày trên hóa đơn khác với phía mua hàng. Các cặp này vẫn khớp lượng và tiền.}
+}{Nhóm khảo sát quy trình, phân tích dữ liệu, kiểm tra kho và đề xuất cách theo dõi trên Power BI.}
+\topic{Nội dung báo cáo}{
+\rowDW{01\quad Khảo sát}{Quy trình mua, nhận, bán và kiểm kê hàng hóa.}
+\rowDW{02\quad Phân tích}{Chất lượng dữ liệu, nhóm hàng, mùa vụ và cửa hàng có tồn tăng mạnh.}
+\rowDW{03\quad Kho dữ liệu}{Trích xuất, biến đổi và nạp dữ liệu (ETL), đối sánh hóa đơn và mô hình chòm sao.}
+\rowDW{04\quad Power BI}{Bốn dashboard phục vụ thu mua, công nợ, tồn kho và bán hàng.}
+}{Phụ lục lưu các trang thiết kế ban đầu để đối chiếu với phiên bản hiện tại.}
+\C{3}\C{4}\C{5}\C{6}\C{7}\C{8}\C{9}\C{10}\C{11}\C{12}\C{13}\C{14}\C{15}\C{16}\C{17}\C{18}\C{19}\C{20}\C{21}
+\chapterDW{Dữ liệu nguồn}
+\C{22}\C{23}
+\B{9}{Hai mốc kiểm kê}{Dữ liệu chỉ ghi nhận tồn đầu và cuối năm. Muốn theo dõi từng tháng, nhóm phải cộng lượng nhập và trừ lượng bán.}
+\C{24}\C{25}\C{26}\C{27}\C{28}\C{29}\C{30}\C{31}\C{32}\C{33}\C{34}\C{35}\C{36}\C{37}
+\chapterDW{Phân tích khám phá dữ liệu}
+\B{14}{Tìm nguồn tăng tồn}{So sánh lượng nhập và bán theo tháng, sau đó đi sâu vào từng cửa hàng và mã hàng.}
+\B{15}{Chất lượng đầu vào}{Các phép kiểm ở đây áp dụng cho dữ liệu nguồn. Kho có bộ kiểm tra riêng sau khi nạp.}
+\B{16}{Hai phép đối soát}{Tồn kho cân bằng về lượng. Với đơn mua, nhóm còn phải xác minh số đơn và ngày chứng từ.}
+\B{17}{Hàng bán chậm}{Tách nhóm có số ngày tồn cao để xem xét trước khi đặt thêm hàng.}
+\B{18}{Phân phối lượng bán}{Sau biến đổi logarit, dữ liệu vẫn chưa phù hợp với giả thiết phân phối chuẩn.}
+\B{19}{Vốn nằm ở đâu?}{Nhóm hàng dẫn đầu về doanh thu và nhóm giữ nhiều vốn tồn có thể khác nhau.}
+\B{20}{Giá trị điển hình}{Khi một số mã hàng có doanh thu rất lớn, trung vị mô tả tốt hơn một mã hàng thông thường.}
+\B{21}{Chuẩn hóa quy cách}{Gộp các cách viết cùng dung tích trước khi so sánh doanh thu theo quy cách.}
+\B{22}{Phân hạng ABC}{Nhóm so sánh số ngày tồn giữa ba hạng doanh thu để đặt ưu tiên rà soát.}
+\B{23}{Quan hệ giữa các chỉ số}{So sánh thứ hạng của các mã hàng. Tương quan cao chưa chứng minh quan hệ nhân quả.}
+\B{24}{Khác biệt theo cửa hàng}{Khi đánh giá sức bán, cần xét cả điểm bán và ngày trong tuần.}
+\B{25}{Các chiều phân tích}{Xem cơ cấu sản phẩm của từng nhà cung cấp trước khi so sánh doanh thu.}
+\B{26}{Nhận diện tồn chậm}{Ở cùng tốc độ bán, mã hàng có tồn cao hơn cần nhiều ngày hơn để bán hết.}
+\B{27}{So sánh cửa hàng}{Dùng đường hồi quy làm mốc tham khảo để tìm cửa hàng có tồn cao so với sức bán.}
+\B{28}{Chu kỳ tuần}{Tách xu hướng và chu kỳ tuần để nhận diện những ngày doanh thu khác thường.}
+\B{29}{Mùa vụ năm 2024}{Dữ liệu một năm chỉ mô tả mùa vụ quan sát được trong năm đó.}
+\B{30}{Tháng 8}{Nhập vượt bán khoảng 436 nghìn đơn vị. Tháng 12 ghi nhận chiều ngược lại.}
+\B{31}{Cửa hàng 50}{Đối chiếu đợt nhận hàng ngày 17/08 với kế hoạch bán và các phiếu nhập liên quan.}
+\B{32}{Yêu cầu cho kho}{Giữ chi tiết theo cửa hàng, mã hàng và ngày. Lưu cả hai phía chứng từ để truy vết.}
+
+\chapterDW{Kiến trúc và quy trình ETL}
+\B{33}{Từ CSV đến Power BI}{Sáu tệp nghiệp vụ cung cấp dữ liệu tính chỉ số. Tệp tổng hợp của nhà cung cấp chỉ dùng để kiểm tra.}
+\B{34}{Kiểm soát khi nạp}{Nhóm lưu dữ liệu trung gian trong staging.db và dữ liệu phân tích trong warehouse.db.}
+\C{41}\C{42}\C{43}\C{44}\C{45}\C{46}\C{47}\C{48}\C{49}\C{50}
+\B{35}{Ghép đơn mua}{Khớp nhà cung cấp, lượng và tiền giúp tìm hóa đơn tương ứng. Số đơn hoặc ngày vẫn có thể khác.}
+\topic{5.543 cặp đơn mua và hóa đơn khớp lượng, tiền}{
+\rowDW{4.134 cặp khớp}{Hai phía thống nhất cả số đơn mua (PO) và các ngày đối chiếu.}
+\rowDW{1.409 cặp còn lệch}{Có 1.336 cặp lệch số PO, 1.273 cặp lệch ngày hóa đơn và 1.339 cặp lệch ngày thanh toán. Một cặp có thể lệch nhiều trường.}
+\rowDW{1.150 cặp cần xem}{Thuật toán đánh dấu riêng các cặp cần xác minh. Kho giữ cả hai bộ ngày và số đơn để kiểm tra chứng từ gốc.}
+}{Nguồn đối chiếu trong SQLite gồm audit\_po\_match, dim\_po và po\_resolution.}
+\topic{Kho vượt qua cả 66 kiểm tra bắt buộc}{
+\rowDW{87 phép kiểm}{66 kiểm tra bắt buộc đều đạt. Trong 21 kiểm tra cảnh báo, 14 đạt và 7 ghi nhận vấn đề.}
+\rowDW{Dữ liệu nguồn}{210 dòng có giá bằng 0. Hai trường hợp có tên nhà cung cấp hoặc địa danh thiếu nhất quán.}
+\rowDW{Ghép chứng từ}{Ba cảnh báo về cặp cần xác minh, cặp lệch thông tin và 13 tuần có tỷ lệ lệch số PO trên 5\%.}
+\rowDW{Kho phân tích}{Một mã hàng có bán nhưng thiếu giá vốn hợp lệ. Có 1.409 đơn còn tranh chấp.}
+}{Bảng dq\_result ghi kết quả từng phép kiểm. Số cảnh báo không phải số dòng lỗi.}
+\chapterDW{Các chiều và mô hình dữ liệu}
+\topic{Năm bảng chiều có 19.116 dòng trong SQLite}{
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule\textbf{Bảng chiều}&\textbf{Số dòng}&\textbf{Phạm vi và cách sử dụng}\\\midrule
+dim\_date&1.096&Từ 01/01/2023 đến 31/12/2025, bao gồm năm nhuận 2024.\\
+dim\_store&81&80 cửa hàng và một dòng chưa xác định.\\
+dim\_product&12.262&12.261 mã hàng và một dòng chưa xác định.\\
+dim\_vendor&133&132 nhà cung cấp và một dòng chưa xác định.\\
+dim\_po&5.544&5.543 đơn mua và một dòng dự phòng cho đơn chưa ghép.\\\bottomrule
+\end{tabular*}
+}{Bốn chiều nghiệp vụ dùng khóa 0 cho dòng dự phòng. Khi đếm đối tượng thực, loại khóa này.}
+\topic{Mỗi dòng trong bốn bảng sự kiện biểu diễn điều gì?}{
+\rowDW{Bán hàng}{fact\_sales\_daily có 12.825.363 dòng bán. Khóa ngày, cửa hàng, sản phẩm và nhà cung cấp cho phép phân tích doanh thu.}
+\rowDW{Nhận hàng}{fact\_purchase\_receipt có 2.372.474 dòng nhận hàng. Một đơn có thể được nhận nhiều lần.}
+\rowDW{Tồn kho}{fact\_inventory\_snapshot có 431.018 dòng ghi lượng tồn đầu hoặc cuối năm của từng mã hàng tại từng cửa hàng.}
+\rowDW{Hóa đơn}{fact\_ap\_invoice có 5.543 dòng hóa đơn. Cước được tính một lần trên từng hóa đơn.}
+}{Tổng cộng 15.634.398 dòng sự kiện. Các cột tiền có hậu tố \_cents lưu giá trị theo cent.}
+\C{65}\C{66}\C{69}\C{70}\C{71}\C{79}\C{81}\C{87}\C{102}
+\topic{Đối chiếu ba nghiệp vụ theo cửa hàng và mã hàng}{
+\rowDW{Bước 1}{Tổng hợp riêng tồn đầu kỳ, nhập, bán và tồn cuối kỳ theo cùng cặp cửa hàng và mã hàng.}
+\rowDW{Bước 2}{Ghép các kết quả đã tổng hợp. Nếu nối trực tiếp từng dòng nhập với từng dòng bán, số lượng có thể bị nhân lên.}
+\rowDW{Bước 3}{Tính tồn đầu cộng nhập trừ bán rồi so với lượng kiểm kê cuối kỳ. Kiểm tra từng cặp trước khi cộng toàn chuỗi.}
+}{Cả 274.649 cặp trong agg\_stock\_balance đều cân bằng.}
+\C{99}\C{100}\C{101}
+\chapterDW{Bốn dashboard Power BI}
+\B{39}{Chỉ số toàn chuỗi}{Bảng bên trái làm tròn để trình bày. Các trang sau dùng kết quả chi tiết từ kho dữ liệu.}
+\topic{D1. Thu mua và nhà cung cấp}{
+\metric{5.543}{đơn mua}{Chọn nhà cung cấp rồi xem từng đơn và các lần nhận hàng.}
+\metric{9,93 ngày}{để nhận đủ hàng}{Tính từ ngày đặt đến lần nhận cuối cùng của đơn.}
+\metric{374}{hóa đơn có dữ liệu phê duyệt}{Trường còn trống chưa cho biết hóa đơn đã được duyệt hay chưa.}
+}{Với đơn nhận chậm, kiểm tra ngày đặt và lịch nhận từng đợt trước khi đánh giá nhà cung cấp.}
+\topic{D2. Cước nhập hàng và công nợ phải trả}{
+\metric{321,90 triệu}{USD tiền hàng}{Tổng giá trị hàng trên hóa đơn nhà cung cấp.}
+\metric{1,64 triệu}{USD tiền cước}{Bình quân mỗi 1.000 USD tiền hàng phát sinh 5,10 USD cước.}
+\metric{35,47 ngày}{để thanh toán}{Tính từ ngày hóa đơn đến ngày trả tiền.}
+}{So sánh tỷ lệ cước theo nhà cung cấp rồi mở hóa đơn để xác minh các khoản bất thường.}
+\topic{D3. Ba cửa hàng đóng góp 55,6\% mức tăng tồn}{
+\rowDW{Cửa hàng 50}{\textbf{+165.997 đơn vị} trong năm. Kiểm tra riêng đợt nhận tháng 8 và lượng bán trong các tháng sau.}
+\rowDW{Cửa hàng 74}{\textbf{+110.551 đơn vị}. Xếp các mã hàng theo mức nhập vượt bán để tìm nhóm tích lũy nhiều nhất.}
+\rowDW{Cửa hàng 81}{\textbf{+93.734 đơn vị}. So sánh số ngày tồn với các cửa hàng bán cùng mặt hàng.}
+}{Tồn cuối năm đạt 4.885.776 đơn vị. Mức tăng tồn chỉ là tín hiệu để rà soát kế hoạch nhập.}
+\topic{D4. Sức bán và biên lợi nhuận}{
+\metric{452,06 triệu}{USD doanh thu}{Toàn chuỗi bán 32.917.876 đơn vị trong năm 2024.}
+\metric{13,73 USD}{giá bán bình quân}{Lấy tổng doanh thu chia cho tổng lượng bán trong cùng phạm vi lọc.}
+\metric{30,66\%}{biên gộp ước tính}{Giá vốn dựa trên danh mục giá mua. Chỉ số chưa trừ cước nhập hàng.}
+}{Khi so sánh các nhóm hàng, xem cả lượng bán và tỷ lệ lãi gộp ước tính.}
+\topic{Từ tồn tăng đến quyết định nhập hàng}{
+\rowDW{01\quad Chọn cửa hàng}{Trên D3, chọn cửa hàng 50 và xem các mã hàng có lượng nhập vượt bán trong tháng 8.}
+\rowDW{02\quad Kiểm tra sức bán}{Dùng Drill-through (xem chi tiết theo lựa chọn) sang D4 nếu có liên kết phù hợp. Kiểm tra bộ lọc cửa hàng và thời gian.}
+\rowDW{03\quad Đối chiếu đơn}{Tra đơn nhận hàng trên D1 và kiểm tra cước trên D2 trước khi đề xuất đổi lịch giao.}
+}{Trong Power BI Desktop, mở KhoDuLieu.pbix và giữ Ctrl khi bấm nút điều hướng.}
+\topic{Ưu tiên kiểm tra tồn và xác minh chứng từ}{
+\rowDW{Kế hoạch nhập}{Rà soát ba cửa hàng có tồn tăng mạnh nhất. Đối chiếu lượng bán sau đợt nhập lớn trước khi giảm đơn hoặc điều chuyển hàng.}
+\rowDW{Chất lượng dữ liệu}{Kiểm tra các cặp hóa đơn được đánh dấu, lưu căn cứ chọn ngày và số PO khi xử lý tranh chấp.}
+\rowDW{Hướng mở rộng}{Thử tính điểm đặt hàng lại theo sức bán và thời gian giao. Nếu lưu lịch sử nguồn trong hồ dữ liệu, cần giữ ngày chụp và phiên bản tệp.}
+}{Hai mốc kiểm kê và một năm bán hàng chưa đủ để xác nhận mức dự trữ tối ưu cho mọi mùa.}
+\C{103}
+
+\chapterDW{Phụ lục đối chiếu}
+\topic{Thiết kế ban đầu và kho hiện tại}{
+\rowDW{Phạm vi}{Các trang tiếp theo giữ nội dung của bản Canva ban đầu. Dải xanh dưới mỗi trang nêu cách đọc theo dự án hiện tại.}
+\rowDW{Bảng chiều}{Lịch mở rộng sang ba năm. Bốn chiều còn lại bổ sung dòng dự phòng. Kho dùng tên cột và khóa theo lược đồ SQLite hiện hành.}
+\rowDW{Đối soát}{Dùng kết quả trong dq\_result và audit\_po\_match để kết luận về chất lượng. Các sơ đồ cũ minh họa ý tưởng thiết kế.}
+}{Nguồn gồm thiết kế Canva DAHeKhtgqmA, bộ slide Beamer của nhóm và warehouse.db.}
+\A{1}{Bản trình bày chính đã bổ sung phân tích khám phá dữ liệu và bốn dashboard.}
+\A{2}{Bản trình bày chính đã bổ sung phân tích khám phá dữ liệu và bốn dashboard.}
+\A{38}{Bản trình bày chính đã bổ sung phân tích khám phá dữ liệu và bốn dashboard.}
+\A{39}{Bản trình bày chính đã bổ sung phân tích khám phá dữ liệu và bốn dashboard.}
+\A{40}{Bản trình bày chính đã bổ sung phân tích khám phá dữ liệu và bốn dashboard.}
+\A{51}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{52}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{53}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{54}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{55}{Kho hiện dùng dim\_date, dim\_store, dim\_product, dim\_vendor, dim\_po và audit\_po\_match.}
+\A{56}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{57}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{58}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{59}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{60}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{61}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{62}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{63}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{64}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{67}{Có 1.150 cặp cần xác minh và 1.409 cặp lệch số đơn hoặc ngày chứng từ.}
+\A{68}{Kho hiện có 19.116 dòng chiều, 15.634.398 dòng sự kiện và 87 phép kiểm.}
+\A{72}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{73}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{74}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{75}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{76}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{77}{Lịch hiện có 1.096 ngày trong giai đoạn 2023–2025. Năm chiều có 19.116 dòng.}
+\A{78}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{80}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{82}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{83}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{84}{Khóa dự phòng là 0. Số dòng thực tế gồm 80 cửa hàng, 12.261 mã hàng, 132 nhà cung cấp và 5.543 PO.}
+\A{85}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{86}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{88}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{89}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{90}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{91}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{92}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{93}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{94}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{95}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{96}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{97}{Sơ đồ minh họa nghiệp vụ. Tên cột, khóa và số dòng hiện hành theo warehouse.db.}
+\A{98}{Bốn tập tổng hợp phục vụ kiểm chứng. Power BI sử dụng dữ liệu từ kho SQLite.}
+\end{document}
+
+

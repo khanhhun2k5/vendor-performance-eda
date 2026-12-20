@@ -1,0 +1,14 @@
+\begin{sodo}[11]
+\dau{0}{0}{56}{8}{1. Trích xuất}
+\dau{64}{0}{56}{8}{2. Biến đổi}
+\dau{128}{0}{56}{8}{3. Nạp kho}
+\hop{0}{8}{56}{30}{\td{7 tệp CSV}Kiểm tra tên cột, đọc theo lô tối đa 200.000 dòng và lưu vào staging.db}
+\hop{64}{8}{56}{30}{\td{Làm sạch và ghép đơn}Chuẩn hóa mã, bổ sung 1.284 City. Ghép theo nhà cung cấp, lượng và tiền}
+\hop{128}{8}{56}{30}{\td{SQLite}Nạp 5 bảng chiều, tra khóa cho từng dòng rồi nạp 4 bảng sự kiện}
+\mt{56}{22}{64}\mt{120}{22}{128}
+\draw[luong] (156,38)--(156,42)--(92,42)--(92,46);
+\hop[nhan]{32}{46}{120}{19}{\td{Cổng kiểm định: 27 đạt, 4 cảnh báo, 0 lỗi}Tạo 5 chiều mở rộng và 4 bảng tổng hợp. Nếu có phép kiểm lỗi thì dừng công bố.}
+\draw[noi] (92,65)--(92,69);\draw[luong] (92,69)--(44,69)--(44,73);\draw[luong] (92,69)--(140,69)--(140,73);
+\hop{0}{73}{88}{22}{\td{Power BI: phân tích chi tiết}Nhập 4 bảng sự kiện và 5 bảng chiều để phân tích mã hàng, cửa hàng và nhà cung cấp}
+\hop{96}{73}{88}{22}{\td{MySQL, Power Query: đối soát}Tính lại tồn đầu + nhập − bán − tồn cuối. Có 0 cặp lệch trên 274.649 cặp}
+\end{sodo}

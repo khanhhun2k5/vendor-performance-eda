@@ -1,0 +1,7 @@
+\begin{bang}[12]{L{48.0mm} L{132.0mm}}
+\thd{Công nghệ} & \thd{Vai trò trong hệ thống}\\\midrule
+\textbf{Python, pandas, SQLite}\newline\phu{Đọc và làm sạch dữ liệu} & Xử lý 7 bảng nguồn, 15,66 triệu dòng, riêng sales.csv nặng 1,49 GiB. Cắt khoảng trắng tên nhà cung cấp, chuẩn hóa ngày YYYY-MM-DD, khớp lại 1.336 đơn lệch mã từ 25/09.\\\gr
+\textbf{SQL, SQLite}\newline\phu{Kiểm tra ràng buộc} & Lưu staging.db và kho dữ liệu. Điền 1.284 dòng City của cửa hàng 46, kiểm tra tồn cuối \hl{4.885.776} chai. MySQL và Power Query đối soát cân bằng tồn độc lập.\\\gr
+\textbf{Nạp theo lô T+1}\newline\phu{Chưa cần xử lý luồng} & Tải bình quân 41,8 nghìn dòng (5,13 MiB) mỗi ngày, cao nhất 11,39 MiB ngày 23/12. Dữ liệu gốc ghi theo ngày nên nạp ban đêm.\\\gr
+\textbf{Power BI, DAX}\newline\phu{Mô hình sao, 4 dashboard} & Nối 5 bảng chiều dùng chung với 4 bảng sự kiện, giữ cước ở cấp đơn mua. DAX tính thời gian giao, kỳ hạn trả 35,47 ngày, tỷ lệ cước, tỷ lệ tiêu thụ và lãi toàn chuỗi.\\
+\end{bang}

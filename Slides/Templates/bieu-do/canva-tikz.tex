@@ -1,0 +1,105 @@
+% Biểu đồ trang 27, 77, 79, 81, 82 của nội dung kho dữ liệu.
+% Theo Guide to becoming a Data Storyteller: xanh cho dữ liệu, cam cho điểm nhấn, xám cho đường lưới.
+\newcommand{\monthlyBars}[3]{% {tiêu đề}{giá trị lớn nhất}{dãy giá trị}
+\begin{tikzpicture}[x=6.05mm,y=24mm,font=\sizept{10},text=coal,inner sep=0pt]
+\node[anchor=west,font=\sizept{12}\bfseries] at (0,1.24) {#1};
+\draw[rulegray] (0,0)--(13.4,0);
+\foreach \v/\nhanDW/\colDW [count=\i] in {#3}{
+  \fill[\colDW] (\i-.36,0) rectangle (\i+.36,\v/#2);
+  \node[above=.6mm] at (\i,\v/#2){\v};
+  \node[below=1mm] at (\i,0){\nhanDW};}
+\end{tikzpicture}}
+\newcommand{\frequencyDW}{%
+\input{\dwpath giao-dich-ngay.tex}%
+\begin{columns}[T,onlytextwidth]
+\begin{column}{94mm}
+\blockhead{Giao dịch bán theo ngày (nghìn dòng)}
+{\sizept{10.5}\textcolor{notegray}{Từng ngày}\quad\textcolor{guideBlue}{\bfseries Trung bình trượt 7 ngày}\par}\vspace{1mm}
+\begin{tikzpicture}[x=.232mm,y=.5mm,font=\sizept{10},text=coal,inner sep=1pt]
+\foreach \y in {0,20,40,60,80}{\draw[rulegray] (0,\y)--(365,\y);\node[left] at (-2,\y){\y};}
+\foreach \x [count=\m] in {0,31,60,91,121,152,182,213,244,274,305,335}{\node[below] at (\x+15,-1){\m};}
+\draw[guideGray,line width=.7pt] plot coordinates {\DailySales};
+\draw[guideBlue,line width=1.2pt] plot coordinates {\WeeklySales};
+\fill[accent] (357,83.959) circle(2pt);
+\node[left,text=accent] at (350,86) {23/12: 83.959 dòng};
+\foreach \x/\lab/\an in {86/{27/03}/south,328/{24/11}/south}{\fill[accent] (\x,0) circle(2pt);\node[anchor=\an,text=accent,fill=white] at (\x,3){\lab};}
+\node[below] at (182,-9){Tháng năm 2024};
+\end{tikzpicture}
+\begin{remarks}\item Bình quân \hl{35.235} dòng mỗi ngày (4,18 MiB). Ngày 23/12 cao gấp 2,38 lần.
+\item Tải bán và nhập khoảng 41,8 nghìn dòng mỗi ngày. Đề xuất nạp theo lô T+1.\end{remarks}
+\end{column}
+\begin{column}{84mm}
+\monthlyBars{Nhập kho theo tháng (nghìn dòng)}{250}{161/1/guideBlue,159/2/guideBlue,176/3/guideBlue,159/4/guideBlue,200/5/guideBlue,220/6/guideBlue,225/7/guideBlue,232/8/guideBlue,207/9/guideBlue,187/10/guideBlue,213/11/guideBlue,233/12/accent}
+\par{\sizept{10.5}\color{notegray}364 ngày nhận hàng, trừ 27/03 và 25/12.\par}\vspace{5mm}
+\monthlyBars{Hóa đơn theo tháng (5.543 hóa đơn)}{540}{357/1/guideBlue,443/2/guideBlue,434/3/guideBlue,429/4/guideBlue,469/5/guideBlue,429/6/guideBlue,526/7/accent,466/8/guideBlue,426/9/guideBlue,518/10/guideBlue,452/11/guideBlue,454/12/guideBlue,140/{1/25}/guideBlue}
+\par{\sizept{10.5}\color{notegray}Từ 04/01/2024 đến 10/01/2025, trả tiền đến 19/02/2025.\par}
+\end{column}\end{columns}}
+\newcommand{\dateRolesDW}{%
+\begin{tikzpicture}[x=.325mm,y=-1mm,font=\sizept{10.5},text=coal,inner sep=0pt]
+\foreach \x/\labelDW in {0/01/01/24,91/01/04/24,182/01/07/24,274/01/10/24,365/31/12/24}{\draw[rulegray] (\x,0)--(\x,40);}
+\foreach \x/\labelDW in {0/{01/01/24},91/{01/04/24},182/{01/07/24},274/{01/10/24},365/{31/12/24},415/{19/02/25}}{\node[below=1.5mm] at (\x,40){\labelDW};}
+\draw[rulegray] (415,0)--(415,40);
+\foreach \y/\a/\b/\lab/\n in {3/-12/357/{Ngày đặt đơn}/319,10/0/365/{Ngày nhận kho}/364,17/3/375/{Ngày lập hóa đơn}/373,24/34/415/{Ngày thanh toán}/382,31/0/365/{Ngày bán lẻ}/364}{
+\node[anchor=mid west] at (-112,\y+.4){\lab};
+\fill[guideBlue] (\a,\y-2.3) rectangle (\b,\y+2.3);
+\node[anchor=mid west,white] at (\a+6,\y+.4){\n\ ngày};}
+\node[anchor=mid west] at (-112,37.7){Ngày kiểm kê};
+\foreach \x in {0,365}{\fill[accent] (\x-3,35) rectangle (\x+3,39.6);}
+\node[anchor=mid,text=accent] at (182,37.7){Hai mốc chốt tồn};
+\end{tikzpicture}\par\vspace{4mm}
+\input{\hinhPath trang-077.tex}}
+\newcommand{\priceDW}{%
+\noindent\begin{minipage}[t]{100mm}\vspace{0pt}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sizept{10},text=coal,inner sep=0pt]
+\node[anchor=west,font=\bfseries\sizept{12}] at (0,87){Biên gộp theo bậc giá (\%)};
+\draw[guideBlue,line width=1.2pt] (9,77.4)--(28,73.9)--(47,71.3)--(66,69.7)--(85,75.1);
+\draw[accent,line width=1.2pt] (9,65.7)--(28,66.4)--(47,64.3)--(66,60.8)--(85,54);
+\foreach \x/\v/\w/\a/\b in {9/77.4/65.7/{37,9}/{26,2},28/73.9/66.4/{34,4}/{26,9},47/71.3/64.3/{31,8}/{24,8},66/69.7/60.8/{30,2}/{21,3},85/75.1/54/{35,6}/{14,5}}{
+\fill[guideBlue] (\x,\v) circle(.8);\fill[accent] (\x,\w) circle(.8);
+\node[above=1.4mm] at (\x,\v){\a};\node[below=1.4mm] at (\x,\w){\b};}
+\node[anchor=west,text=guideBlue] at (90,75.1){Vang};\node[anchor=west,text=accent] at (90,54){Mạnh};
+\node[anchor=west,font=\bfseries\sizept{12}] at (0,44){Số mã hàng theo bậc giá};
+\fill[accent] (52,42.5) rectangle ++(3,3);\node[anchor=mid west] at (56.5,43){Rượu mạnh};\fill[guideBlue] (78,42.5) rectangle ++(3,3);\node[anchor=mid west] at (82.5,43){Rượu vang};
+\foreach \x/\a/\b/\t/\price in {9/2120/2884/{2.884}/{Dưới 10},28/3744/4917/{4.917}/{10--20},47/1775/2957/{2.957}/{20--50},66/677/966/{966}/{50--100},85/377/537/{537}/{Từ 100}}{
+\fill[guideBlue] (\x-6,0) rectangle (\x+6,\a*.0072);
+\fill[accent] (\x-6,\a*.0072) rectangle (\x+6,\b*.0072);
+\node[above=.8mm] at (\x,\b*.0072){\t};\node[below=1.4mm] at (\x,0){\price};}
+\draw[rulegray] (0,0)--(94,0);\node[below] at (47,-7){Giá bán (USD)};
+\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{80mm}\vspace{0pt}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sizept{10.5},text=coal,inner sep=0pt]
+\node[anchor=west,font=\bfseries\sizept{12}] at (0,54){Số mã hàng theo dung tích};
+\foreach \y/\lab/\v/\t/\c in {44/{750 mL}/9840/{9.840}/guideBlue,36/{751--1.750 mL}/1359/{1.359}/guideBlue,28/{Dưới 375 mL}/487/{487}/guideBlue,20/{375--749 mL}/391/{391}/guideBlue,12/{Trên 1.750 mL}/179/{179}/guideBlue,4/{Thiếu dung tích}/5/{5}/guideBlue}{
+\node[anchor=mid west] at (0,\y-.4){\lab};\fill[\c] (29,\y-2.6) rectangle ++({.0038*\v},5.2);
+\node[anchor=mid west] at ({30.5+.0038*\v},\y-.4){\t};}
+\draw[rulegray] (29,0)--(29,49);
+\end{tikzpicture}\par\vspace{5mm}
+\begin{remarks}
+\item Biên gộp rượu mạnh giảm từ \hl{26,9\%} ở bậc 10--20 USD xuống \hl{14,5\%} ở bậc từ 100 USD.
+\item Dung tích 750 mL chiếm 80,25\% trong 12.261 mã hàng.
+\end{remarks}\end{minipage}}
+\newcommand{\storeDW}{%
+\begin{sodo}[10.5]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Cơ cấu cửa hàng và doanh thu theo bậc};
+\node[anchor=north west,text=notegray] at (0,6) {Tỷ trọng số cửa hàng (xám) và doanh thu (xanh), \%. Tổng 80 cửa hàng, 452,06 triệu USD};
+\foreach \lab/\x/\z/\tx/\tz/\n/\amt [count=\i from 0] in {{Từ 10 triệu USD}/13.75/40.82/{13,75}/{40,82}/11/{184,54},{5 đến dưới 10}/26.25/30.46/{26,25}/{30,46}/21/{137,70},{2,5 đến dưới 5}/32.5/20.98/{32,50}/{20,98}/26/{94,86},{Dưới 2,5}/27.5/7.73/{27,50}/{7,73}/22/{34,95}}{
+\node[anchor=mid west] at (0,19.4+11*\i){\lab};
+\fill[guideGray] (36,14.6+11*\i) rectangle ++({2.4*\x},4.4);
+\fill[guideBlue] (36,19+11*\i) rectangle ++({2.4*\z},4.4);
+\node[anchor=mid west,text=notegray] at ({37.5+2.4*\x},17.2+11*\i){\tx\ (\n\ cửa hàng)};
+\node[anchor=mid west,text=guideBlue] at ({37.5+2.4*\z},21.6+11*\i){\tz\ (\amt\ triệu USD)};}
+\draw[noi] (36,13)--(36,58);
+\end{sodo}\par\vspace{3mm}
+\input{\hinhPath trang-081.tex}}
+\newcommand{\vendorDW}{%
+\begin{sodo}[10.5]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Cơ cấu doanh thu theo hạng nhà cung cấp};
+\node[anchor=north west,text=notegray] at (0,6) {Tỷ trọng doanh thu theo hạng, \%};
+\foreach \g/\lab/\n/\v/\t/\m/\l/\c [count=\i from 0] in {A/{Hạng 1--10}/10/64.99/{64,99}/{65,33}/{64,99}/accent,A/{Hạng 11--18}/8/16.04/{16,04}/{16,07}/{81,02}/accent,B/{Hạng 19--36}/18/14.47/{14,47}/{14,00}/{95,49}/guideBlue,C/{Hạng 37--129}/93/4.51/{4,51}/{4,59}/{100}/guideBlue,C/{Chưa giao dịch}/3/0/0/0/{100}/guideBlue}{
+\node[anchor=mid west] at (0,19.2+6.6*\i){\g};\node[anchor=mid west] at (14,19.2+6.6*\i){\lab};\node[anchor=mid east] at (54,19.2+6.6*\i){\n};
+\fill[\c] (60,16.4+6.6*\i) rectangle ++({\v*1.0},4.8);
+\node[anchor=mid west] at ({61.5+\v},19.2+6.6*\i){\t};
+\node[anchor=mid east] at (160,19.2+6.6*\i){\m};\node[anchor=mid east] at (184,19.2+6.6*\i){\l};}
+\draw[noi] (60,15)--(60,48.5);
+\foreach \x/\an/\t in {0/west/{Nhóm},54/east/{Số lượng},160/east/{Tỷ trọng mua},184/east/{Bán lũy kế}}{\node[anchor=mid \an,font=\bfseries\sizept{10.5},text=navy] at (\x,14){\t};}
+\end{sodo}\par\vspace{3mm}
+\input{\hinhPath trang-082.tex}}

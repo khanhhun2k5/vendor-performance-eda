@@ -1,0 +1,20 @@
+\muc{Trước đối sánh: vendor\_invoice}
+\begin{bang}[11]{L{33.8mm} L{34.0mm} R{30.0mm} R{37.0mm} R{35.0mm}}
+\thd{Mã trên hóa đơn} & \thd{Nhà cung cấp} & \thd{Số lượng} & \thd{Tiền (USD)} & \thd{Cước (USD)}\\\midrule
+12311 & 1128 & 21.757 & 286.441,40 & 1.288,99\\
+\hl{12342} & 60 & 249 & 4.051,23 & 19,04\\
+12343 & 2396 & 12 & 52,08 & 0,24\\
+\end{bang}
+\vspace{4mm}
+\muc[(các cột đều là INTEGER)]{Sau đối sánh: fact\_ap\_invoice nối dim\_po}
+\begin{bang}[11]{L{27.0mm} L{27.0mm} R{27.0mm} R{31.0mm} R{30.0mm} R{24.0mm}}
+\thd{Đơn mua} & \thd{invoice\_po} & \thd{Số lượng} & \thd{Tiền (cent)} & \thd{Cước (cent)} & \thd{Số ngày}\\\midrule
+\hl{12311} & \hl{12342} & 249 & 405.123 & 1.904 & 29\\
+12330 & 12343 & 12 & 5.208 & 24 & 44\\
+12393 & 12311 & 21.757 & 28.644.140 & 128.899 & 40\\
+\end{bang}
+\begin{quytac}
+\di{Cùng mã 12311 nhưng khác nhà cung cấp. Hóa đơn 12311 thực tế khớp đơn mua 12393.}
+\di{Đơn mua 12311 khớp hóa đơn 12342 theo nhà cung cấp 60, số lượng 249 và 4.051,23 USD.}
+\di{Tính cước 19,04 USD một lần cho đơn 12311. Từ 17/10 đến 15/11 là 29 ngày.}
+\end{quytac}

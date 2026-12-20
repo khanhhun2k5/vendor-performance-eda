@@ -1,0 +1,17 @@
+\begin{bang}[11]{L{59.8mm} R{28.0mm} R{28.0mm} R{28.0mm} R{26.0mm}}
+\thd{Truy vấn (mili giây)} & \thd{A. SQLite thô} & \thd{B. Kho SQLite} & \thd{C. Parquet} & \thd{C so với A}\\\midrule
+Q1. Doanh thu theo tháng & 11.307,0 & 29,4 & 12,9 & \hl{879,7 lần}\\
+Q2. 10 mã hàng đầu tháng 12 & 2.898,8 & 1.372,9 & 25,8 & 112,6 lần\\
+Q3. Theo ngày tại cửa hàng 46 & 2.042,1 & \textbf{0,8} & 6,5 & 315,3 lần\\
+Q4. Quý IV theo nhà cung cấp & 4.059,6 & 2.236,8 & 32,7 & 124,2 lần\\
+Q5. 20 mã hàng đầu cả năm & 8.004,4 & 5.536,6 & 93,6 & 85,6 lần\\
+\end{bang}
+\vspace{4mm}
+\begin{sodo}[10.5]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Dung lượng lưu trữ (MiB)};
+\foreach \lab/\v/\t/\c [count=\i from 0] in {{A. SQLite thô}/2076.62/{2.076,62}/guideBlue,{6 tệp CSV gốc}/1905.86/{1.905,86}/guideGray,{B. Kho SQLite}/541.26/{541,26}/guideBlue,{C. Ba tầng Parquet}/301.52/{301,52}/accent}{
+\node[anchor=mid west] at (0,11.9+7.5*\i) {\lab};
+\fill[\c] (36,9+7.5*\i) rectangle ++({.058*\v},5);
+\node[anchor=mid west] at ({37.5+.058*\v},11.9+7.5*\i) {\t};}
+\draw[noi] (36,8)--(36,38);
+\end{sodo}

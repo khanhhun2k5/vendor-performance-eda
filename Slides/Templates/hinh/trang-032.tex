@@ -1,0 +1,27 @@
+\muc[(2,37 triệu dòng)]{purchases}
+\begin{bang}[10]{r r r r l l l l r r}
+\thd{PONumber} & \thd{Store} & \thd{Brand} & \thd{Vendor} & \thd{PODate} & \thd{Receiving} & \thd{Invoice} & \thd{Pay} & \thd{Quantity} & \thd{Dollars}\\\midrule
+8124 & 69 & 8412 & 105 & 21/12/23 & 02/01/24 & 04/01/24 & 16/02/24 & 6 & 214,26\\
+8137 & 30 & 5255 & 4466 & 22/12/23 & 01/01/24 & 07/01/24 & 21/02/24 & 4 & 37,40\\
+\end{bang}
+\vspace{1.2mm}
+\muc[(5.543 hóa đơn)]{vendor\_invoice}
+\begin{bang}[10]{r r l l r r r l}
+\thd{PONumber} & \thd{Vendor} & \thd{VendorName} & \thd{Pay} & \thd{Quantity} & \thd{Dollars} & \thd{Freight} & \thd{Approval}\\\midrule
+8124 & 105 & ALTAMAR BRANDS LLC & 16/02/24 & 6 & 214,26 & 3,47 & NULL\\
+8288 & 480 & BACARDI USA INC & 18/02/24 & 32.463 & 396.606,13 & 1.864,05 & \hl{Frank Delahunt}\\
+\end{bang}
+\vspace{1.2mm}
+\muc[(12,83 triệu dòng, Jim Beam w/2 Rocks Glasses, 750mL)]{sales}
+\begin{bang}[10]{r r l r r r r r}
+\thd{Store} & \thd{Brand} & \thd{SalesDate} & \thd{SalesQuantity} & \thd{SalesPrice} & \thd{SalesDollars} & \thd{ExciseTax} & \thd{VendorNo}\\\midrule
+1 & 1004 & 2024-01-01 & 1 & 16,49 & 16,49 & 0,79 & 12546\\
+1 & 1004 & 2024-01-02 & 2 & 16,49 & 32,98 & 1,57 & 12546\\
+\end{bang}
+\vspace{1.2mm}
+\muc[(10.692 dòng)]{vendor\_sales\_summary}
+\begin{bang}[10]{r r l r r r r r}
+\thd{Vendor} & \thd{Brand} & \thd{Description} & \thd{Lượng mua} & \thd{Doanh thu} & \thd{Thuế} & \thd{FreightCost} & \thd{GrossProfit}\\\midrule
+1128 & 1233 & Jack Daniels No 7 & 145.080 & 5.101.919,51 & 260.999,20 & \hl{68.601,68} & 1.290.667,91\\
+4425 & 3405 & Tito's Handmade & 164.038 & 4.819.073,49 & 294.438,66 & \hl{144.929,24} & 1.015.032,27\\
+\end{bang}

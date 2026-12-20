@@ -1,0 +1,19 @@
+\begin{sodo}[10]
+\foreach \y in {0,26,52,78}{\mt{84}{\y+12}{86}\mt{134}{\y+12}{136}\mt{34}{\y+12}{36}}
+\dau{0}{0}{34}{24}{1. Thu mua, đặt hàng\\[1mm]\mdseries 321,90 triệu USD\\5.543 đơn mua}
+\hop{36}{0}{48}{24}{\td{1.1 Đàm phán giá}12.261 mã hàng với 132 nhà cung cấp\\\phu{purchase\_prices}}
+\hop{86}{0}{48}{24}{\td{1.2 Lập đơn mua}Đặt bổ sung theo nhu cầu của chuỗi\\\phu{purchases: PONumber}}
+\hop{136}{0}{48}{24}{\td{1.3 Ký duyệt đơn lớn}Xét duyệt đơn vượt 250.000 USD\\\phu{vendor\_invoice: Approval}}
+\dau{0}{26}{34}{24}{2. Giao nhận, lưu kho\\[1mm]\mdseries 2,37 triệu lô\\80 cửa hàng}
+\hop{36}{26}{48}{24}{\td{2.1 Giao theo đợt}Giao về cửa hàng tại 68 thành phố\\\phu{purchases: ReceivingDate}}
+\hop{86}{26}{48}{24}{\td{2.2 Nhập kho, lên kệ}Kiểm đếm, ký phiếu nhận hàng\\\phu{purchases: Quantity}}
+\hop{136}{26}{48}{24}{\td{2.3 Kiểm kê định kỳ}Chốt tồn ngày 01/01 và 31/12\\\phu{begin\_inventory, end\_inventory}}
+\dau{0}{52}{34}{24}{3. Bán lẻ tại quầy\\[1mm]\mdseries 12,83 triệu dòng\\452,06 triệu USD}
+\hop{36}{52}{48}{24}{\td{3.1 Khách chọn hàng}Rượu mạnh và rượu vang\\\phu{sales: Brand, Store}}
+\hop{86}{52}{48}{24}{\td{3.2 Quét mã, ghi doanh thu}32,92 triệu chai trong năm\\\phu{sales: SalesDollars}}
+\hop{136}{52}{48}{24}{\td{3.3 Thuế và biên lãi}Thuế tiêu thụ đặc biệt 18,97 triệu USD\\\phu{sales: ExciseTax}}
+\dau{0}{78}{34}{24}{4. Hóa đơn, thanh toán\\[1mm]\mdseries 5.543 hóa đơn\\1,64 triệu USD cước}
+\hop{36}{78}{48}{24}{\td{4.1 Nhận hóa đơn, cước}Công nợ kèm cước theo từng đơn mua\\\phu{vendor\_invoice: Freight}}
+\hop{86}{78}{48}{24}{\td{4.2 Đối chiếu ba chứng từ}Xử lý lệch mã đơn từ 25/09\\\phu{purchases, vendor\_invoice}}
+\hop{136}{78}{48}{24}{\td{4.3 Thanh toán công nợ}Kỳ hạn bình quân 35,5 ngày\\\phu{vendor\_invoice: PayDate}}
+\end{sodo}

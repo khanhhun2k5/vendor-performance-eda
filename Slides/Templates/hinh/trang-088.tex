@@ -1,0 +1,37 @@
+\begin{sodo}[10.5]
+\dau{62}{18.5}{60}{9}{fact\_sales\_daily}\path[khung] (62,27.5) rectangle ++(60,49);
+\node[anchor=mid west] at (64,34.4) {Số lượng bán};\node[anchor=mid east,font=\sizept{10.5},text=guideBlue] at (120,34.4) {Cộng được};
+\node[anchor=mid west] at (64,43.4) {Doanh thu};\node[anchor=mid east,font=\sizept{10.5},text=guideBlue] at (120,43.4) {Cộng được};
+\draw[rulegray,line width=.4pt] (64,38.5)--(120,38.5);
+\node[anchor=mid west] at (64,52.4) {Thuế tiêu thụ};\node[anchor=mid east,font=\sizept{10.5},text=guideBlue] at (120,52.4) {Cộng được};
+\draw[rulegray,line width=.4pt] (64,47.5)--(120,47.5);
+\node[anchor=mid west] at (64,61.4) {Giá vốn ước tính};\node[anchor=mid east,font=\sizept{10.5},text=guideBlue] at (120,61.4) {Cộng được};
+\draw[rulegray,line width=.4pt] (64,56.5)--(120,56.5);
+\node[anchor=mid west] at (64,70.4) {Đơn giá bán};\node[anchor=mid east,font=\sizept{10.5},text=accent] at (120,70.4) {Không cộng};
+\draw[rulegray,line width=.4pt] (64,65.5)--(120,65.5);
+\path[khung] (0,14) rectangle ++(50,32);\dau{0}{14}{50}{7.5}{Ngày bán}
+\node[anchor=north west,text=notegray] at (2,22.6) {dim\_date};
+\node[anchor=mid west] at (2,28.80) {Tháng $\to$ quý $\to$ năm};
+\node[anchor=mid west] at (2,33.00) {Tuần ISO};
+\node[anchor=mid west] at (2,37.20) {Thứ $\to$ loại thứ};
+\node[anchor=mid west] at (2,41.40) {Mùa vụ};
+\draw[noi] (50,30.0)--(56,30.0)--(56,30.0)--(62,30.0);
+\path[khung] (0,49) rectangle ++(50,32);\dau{0}{49}{50}{7.5}{Cửa hàng}
+\node[anchor=north west,text=notegray] at (2,57.6) {dim\_store};
+\node[anchor=mid west] at (2,63.80) {Thành phố $\to$ cụm thành phố};
+\node[anchor=mid west] at (2,68.00) {Bậc doanh thu};
+\node[anchor=mid west] at (2,72.20) {Trạng thái hoạt động};
+\draw[noi] (50,65.0)--(56,65.0)--(56,65.0)--(62,65.0);
+\path[khung] (134,14) rectangle ++(50,32);\dau{134}{14}{50}{7.5}{Sản phẩm}
+\node[anchor=north west,text=notegray] at (136,22.6) {dim\_product};
+\node[anchor=mid west] at (136,28.80) {Ngành hàng};
+\node[anchor=mid west] at (136,33.00) {Bậc giá};
+\node[anchor=mid west] at (136,37.20) {Dung tích $\to$ nhóm mL};
+\node[anchor=mid west] at (136,41.40) {Trạng thái mã hàng};
+\draw[noi] (134,30.0)--(128,30.0)--(128,30.0)--(122,30.0);
+\path[khung] (134,49) rectangle ++(50,32);\dau{134}{49}{50}{7.5}{Nhà cung cấp}
+\node[anchor=north west,text=notegray] at (136,57.6) {dim\_vendor};
+\node[anchor=mid west] at (136,63.80) {Bậc Pareto $\to$ nhóm ABC};
+\node[anchor=mid west] at (136,68.00) {Trạng thái giao dịch};
+\draw[noi] (134,65.0)--(128,65.0)--(128,65.0)--(122,65.0);
+\end{sodo}

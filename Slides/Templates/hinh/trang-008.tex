@@ -1,0 +1,34 @@
+\muc{Quy trình 1. Đàm phán và phê duyệt đơn mua}
+\begin{sodo}[10]
+\buoc{0}{0}{32}{13}{\textbf{B1.} Đàm phán giá 12.261 mã hàng}
+\buoc{38}{0}{32}{13}{\textbf{B2.} Lập đơn, gửi 132 nhà cung cấp}
+\buoc[nhan]{76}{0}{32}{13}{Vượt 250.000 USD?}
+\buoc{114}{0}{32}{13}{\textbf{B3.} Ký duyệt 374 đơn}
+\buoc{152}{0}{32}{13}{Phát hành 5.543 đơn mua}
+\mt{32}{6.5}{38}\mt{70}{6.5}{76}\mt{108}{6.5}{114}\mt{146}{6.5}{152}
+\node[chu] at (111,2.7) {Có};
+\draw[luong] (92,13)--(92,17)--(168,17)--(168,13);\node[chu] at (130,17) {Không: 5.169 đơn};
+\end{sodo}
+\vspace{2mm}
+\muc{Quy trình 2. Giao nhận, hóa đơn và trả nợ}
+\begin{sodo}[10]
+\buoc{0}{0}{41}{13}{\textbf{B4.} Giao theo đợt, tối đa 6.108 dòng mỗi đơn}
+\buoc{47.5}{0}{41}{13}{\textbf{B6--B9.} Kiểm đếm, chuyển phiếu nhận kho}
+\buoc[nhan]{95}{0}{41}{13}{Khớp ba chứng từ?}
+\buoc{142.5}{0}{41}{13}{\textbf{B10.} Ghi PayDate, trả nợ}
+\buoc{47.5}{16}{41}{13}{\textbf{B5.} Hóa đơn, cước, ngày InvoiceDate}
+\buoc{142.5}{16}{41}{13}{Ghép lại 1.336/1.351 đơn lệch mã từ 25/09}
+\mt{41}{6.5}{47.5}\mt{88.5}{6.5}{95}\mt{136}{6.5}{142.5}
+\node[chu] at (139,2.7) {Có};
+\draw[luong] (88.5,22.5)--(106,22.5)--(106,13);
+\draw[haichieu] (125,13)--(125,22.5)--(142.5,22.5);\node[chu] at (125,18.5) {Không};
+\end{sodo}
+\vspace{2mm}
+\begin{bang}[10.5]{L{50.0mm} L{112.0mm} L{14.5mm}}
+\thd{Bước} & \thd{Chỉ số theo dõi} & \thd{Trang}\\\midrule
+A1. Đàm phán, lập đơn & Giá trị đặt mua 321,9 triệu USD, tỷ trọng theo nhà cung cấp & D1\\
+A2. Phê duyệt đơn lớn & 6,75\% số đơn, chiếm \hl{56,33\%} giá trị & D1\\
+A3. Giao nhận theo đợt & Hoàn tất đơn sau 9,93 ngày, mỗi dòng nhận sau 7,62 ngày & D1\\
+A4. Hóa đơn và cước & Cước 1,64 triệu USD, hóa đơn trễ 8,87 ngày/dòng và 8,78 ngày/đơn & D2\\
+A5. Thanh toán công nợ & Từ lập hóa đơn đến trả tiền 35,47 ngày & D2\\
+\end{bang}

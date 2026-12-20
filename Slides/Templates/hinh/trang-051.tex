@@ -1,0 +1,14 @@
+\begin{bang}[11]{L{86.0mm} L{58.0mm} L{32.0mm}}
+\thd{Ngày nghiệp vụ} & \thd{dim\_date} & \thd{Kiểu SQLite}\\\midrule
+Ngày dạng YYYYMMDD & \textbf{date\_key} (PK) & INTEGER\\
+Ngày dạng YYYY-MM-DD & calendar\_date & TEXT\\
+Năm của ngày & year & INTEGER\\
+Quý tính từ tháng & quarter & INTEGER\\
+Tháng trong năm & month & INTEGER\\
+Thứ trong tuần, Chủ nhật = 0 & weekday & INTEGER\\
+\end{bang}
+\begin{quytac}[Quy tắc nạp dữ liệu]
+\di{Lấy các ngày chốt tồn, bán, đặt mua, nhận hàng, lập hóa đơn và thanh toán.}
+\di{Tạo 428 ngày liên tục từ 20/12/2023 đến 19/02/2025, kể cả ngày không có giao dịch.}
+\di{Một bảng đóng 6 vai trò ngày: 6 view cho SQL, hàm USERELATIONSHIP cho Power BI.}
+\end{quytac}

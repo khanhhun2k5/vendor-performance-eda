@@ -1,0 +1,8 @@
+\begin{bang}[11.5]{L{44.0mm} L{59.0mm} L{73.9mm}}
+\thd{Ngoại lệ} & \thd{Phạm vi quan sát} & \thd{Xử lý trong ETL}\\\midrule
+\textbf{Cửa hàng 81} & Chỉ có ở kỳ chốt cuối năm & Ghi có mặt đầu kỳ = 0, cuối kỳ = 1\\\gr
+\textbf{City trống} & 1.284 dòng, đều của cửa hàng 46 & Tra theo mã cửa hàng ở kỳ đầu năm\\\gr
+\textbf{Nhà cung cấp 201359} & Có ở hóa đơn, vắng trong bảng giá & Gộp mã từ các nguồn, 131 thành 132 nhà cung cấp\\\gr
+\textbf{Volume thiếu hoặc Unknown} & 4 giá trị Unknown và 1 ô trống & Lưu dạng chữ, volume\_ml là NULL khi thiếu dung tích\\\gr
+\textbf{Doanh thu bằng 0} & 55 dòng có lượng bán dương & Giữ giao dịch, đánh dấu ở cột zero\_\allowbreak{}revenue\_\allowbreak{}with\_\allowbreak{}sales\\
+\end{bang}

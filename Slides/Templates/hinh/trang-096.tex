@@ -1,0 +1,48 @@
+\begin{sodo}[10.5]
+\path[khung] (62,0) rectangle ++(60,73.0);\dau{62}{0}{60}{8}{fact\_ap\_invoice}
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,12.10) {po\_key};
+\node[anchor=mid east,text=guideBlue] at (120,12.10) {PK, FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,18.50) {order\_date\_key};
+\node[anchor=mid east,text=guideBlue] at (120,18.50) {FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,24.90) {vendor\_key};
+\node[anchor=mid east,text=guideBlue] at (120,24.90) {FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,31.30) {invoice\_date\_key};
+\node[anchor=mid east,text=guideBlue] at (120,31.30) {FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,37.70) {payment\_date\_key};
+\node[anchor=mid east,text=guideBlue] at (120,37.70) {FK};
+\node[anchor=mid west] at (64,44.10) {invoice\_po};
+\node[anchor=mid west] at (64,50.50) {invoice\_quantity};
+\node[anchor=mid west] at (64,56.90) {invoice\_amount\_cents};
+\node[anchor=mid west] at (64,63.30) {freight\_cents};
+\node[anchor=mid west] at (64,69.70) {pay\_lag\_days};
+\path[khung] (0,0) rectangle ++(50,25);\dau{0}{0}{50}{8}{dim\_po}
+\node[anchor=mid west] at (2,12.10) {\textbf{po\_key}};\node[anchor=mid east,text=guideBlue] at (48,12.10) {PK};
+\node[anchor=mid west] at (2,17.10) {po\_number};\node[anchor=mid east,text=guideBlue] at (48,17.10) {UQ};
+\node[anchor=mid west] at (2,22.10) {\phu{3 cột lõi, 5 cột mở rộng}};
+\draw[noi,draw=guideBlue] (50,11.70)--(54.50,11.70)--(54.50,11.70)--(62,11.70);
+\node[anchor=south west,text=notegray] at (50.8,11.20) {1};\node[anchor=south east,text=notegray] at (61.2,11.30) {1};
+\path[khung] (0,42) rectangle ++(50,25);\dau{0}{42}{50}{8}{dim\_vendor}
+\node[anchor=mid west] at (2,54.10) {\textbf{vendor\_key}};\node[anchor=mid east,text=guideBlue] at (48,54.10) {PK};
+\node[anchor=mid west] at (2,59.10) {vendor\_code};\node[anchor=mid east,text=guideBlue] at (48,59.10) {UQ};
+\node[anchor=mid west] at (2,64.10) {\phu{4 cột lõi, 3 cột mở rộng}};
+\draw[noi,draw=guideBlue] (50,53.70)--(56.20,53.70)--(56.20,24.50)--(62,24.50);
+\node[anchor=south west,text=notegray] at (50.8,53.20) {1};\node[anchor=south east,text=notegray] at (61.2,24.10) {n};
+\path[khung] (134,0) rectangle ++(50,25);\dau{134}{0}{50}{8}{dim\_date: ngày đặt}
+\node[anchor=mid west] at (136,12.10) {\textbf{date\_key}};\node[anchor=mid east,text=guideBlue] at (182,12.10) {PK};
+\node[anchor=mid west] at (136,17.10) {calendar\_date};\node[anchor=mid east,text=guideBlue] at (182,17.10) {UQ};
+\node[anchor=mid west] at (136,22.10) {\phu{Quan hệ không hoạt động}};
+\draw[noi,draw=khungxam] (134,11.70)--(129.50,11.70)--(129.50,18.10)--(122,18.10);
+\node[anchor=south east,text=notegray] at (133.2,11.20) {1};\node[anchor=south west,text=notegray] at (122.8,17.70) {n};
+\path[khung] (134,32) rectangle ++(50,25);\dau{134}{32}{50}{8}{dim\_date: ngày lập}
+\node[anchor=mid west] at (136,44.10) {\textbf{date\_key}};\node[anchor=mid east,text=guideBlue] at (182,44.10) {PK};
+\node[anchor=mid west] at (136,49.10) {calendar\_date};\node[anchor=mid east,text=guideBlue] at (182,49.10) {UQ};
+\node[anchor=mid west] at (136,54.10) {\phu{6 cột lõi, 7 cột mở rộng}};
+\draw[noi,draw=guideBlue] (134,43.70)--(127.80,43.70)--(127.80,30.90)--(122,30.90);
+\node[anchor=south east,text=notegray] at (133.2,43.20) {1};\node[anchor=south west,text=notegray] at (122.8,30.50) {n};
+\path[khung] (134,64) rectangle ++(50,25);\dau{134}{64}{50}{8}{dim\_date: ngày trả}
+\node[anchor=mid west] at (136,76.10) {\textbf{date\_key}};\node[anchor=mid east,text=guideBlue] at (182,76.10) {PK};
+\node[anchor=mid west] at (136,81.10) {calendar\_date};\node[anchor=mid east,text=guideBlue] at (182,81.10) {UQ};
+\node[anchor=mid west] at (136,86.10) {\phu{Quan hệ không hoạt động}};
+\draw[noi,draw=khungxam] (134,75.70)--(126.10,75.70)--(126.10,37.30)--(122,37.30);
+\node[anchor=south east,text=notegray] at (133.2,75.20) {1};\node[anchor=south west,text=notegray] at (122.8,36.90) {n};
+\end{sodo}

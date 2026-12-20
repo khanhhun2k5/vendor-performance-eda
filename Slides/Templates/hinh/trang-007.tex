@@ -1,0 +1,36 @@
+\begin{sodo}[10]
+\foreach \y/\lab in {0/{1. Thu mua},24/{2. Nhà cung cấp, vận tải},48/{3. Kho và quầy POS},72/{4. Kế toán công nợ}}{
+  \path[nen] (0,\y) rectangle ++(184,22);
+  \path[dam] (0,\y) rectangle ++(24,22);
+  \node[text=white,align=center,text width=21mm,font=\bfseries\sizept{10}] at (12,\y+11) {\lab};}
+\buoc{28}{3.5}{27}{15}{\textbf{B1.} Đàm phán giá}
+\buoc{60}{3.5}{27}{15}{\textbf{B2.} Lập đơn mua}
+\buoc[nhan]{92}{3.5}{27}{15}{Vượt 250.000 USD?}
+\buoc{124}{3.5}{27}{15}{\textbf{B3.} Phê duyệt đơn lớn}
+\buoc{60}{27.5}{27}{15}{\textbf{B4.} Giao theo đợt}
+\buoc[nhan]{92}{27.5}{27}{15}{Giao đủ một lần?}
+\buoc{124}{27.5}{27}{15}{\textbf{B5.} Hóa đơn và cước}
+\buoc{28}{51.5}{27}{15}{\textbf{B6.} Nhập kho, tồn 01/01}
+\buoc[nhan]{60}{51.5}{27}{15}{Đủ hàng để bán?}
+\buoc{92}{51.5}{27}{15}{\textbf{B7.} Bán lẻ POS}
+\buoc{124}{51.5}{27}{15}{\textbf{B8.} Kiểm kê 31/12}
+\buoc[nhan]{156}{51.5}{27}{15}{Khớp kiểm kê?}
+\buoc{60}{75.5}{27}{15}{Xử lý lệch chứng từ}
+\buoc{92}{75.5}{27}{15}{\textbf{B9.} Nhận phiếu kho}
+\buoc[nhan]{124}{75.5}{27}{15}{Khớp ba chứng từ?}
+\buoc{156}{75.5}{27}{15}{\textbf{B10.} Trả tiền}
+\mt{55}{11}{60}\mt{87}{11}{92}\mt{119}{11}{124}
+\mt{87}{35}{92}\mt{119}{35}{124}
+\mt{55}{59}{60}\mt{87}{59}{92}\mt{119}{59}{124}\mt{151}{59}{156}
+\mt{87}{83}{92}\mt{119}{83}{124}\mt{151}{83}{156}
+\draw[noi] (105.5,18.5)--(105.5,23)  (137.5,18.5)--(137.5,23)--(73.5,23);\draw[luong] (73.5,23)--(73.5,27.5);
+\draw[luong] (60,35)--(41.5,35)--(41.5,51.5);
+\draw[luong] (105.5,42.5)--(105.5,47)--(79,47)--(79,42.5);
+\draw[luong] (68,51.5)--(68,47)--(57.5,47)--(57.5,23)--(66,23)--(66,18.5);
+\draw[luong] (151,35)--(153.5,35)--(153.5,71)--(137.5,71)--(137.5,75.5);
+\draw[luong] (41.5,66.5)--(41.5,71)--(105.5,71)--(105.5,75.5);
+\draw[luong] (169.5,66.5)--(169.5,69)--(143,69)--(143,66.5);
+\draw[luong] (137.5,90.5)--(137.5,96)--(73.5,96)--(73.5,90.5);
+\node[chu] at (121.5,7) {Có};\node[chu] at (121.5,31) {Có};\node[chu] at (89.5,55) {Có};\node[chu] at (153.5,79) {Có};
+\node[chu] at (95,23) {Không};\node[chu] at (92,47) {Đợt tiếp};\node[chu] at (63,47) {Thiếu};\node[chu] at (164,69) {Đếm lại};\node[chu] at (105.5,96) {Không khớp};\node[chu] at (73,71) {Phiếu nhập kho};
+\end{sodo}

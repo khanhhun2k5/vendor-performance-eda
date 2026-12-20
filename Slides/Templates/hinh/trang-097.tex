@@ -1,0 +1,10 @@
+\begin{bang}[10.5]{L{39.0mm} R{13.0mm} L{60.0mm} L{61.0mm}}
+\thd{Nguồn} & \thd{Cột dùng} & \thd{Bảng đích} & \thd{Thông tin giữ lại}\\\midrule
+purchase\_prices & 9/9 & dim\_product, dim\_vendor & Mã hàng, giá danh mục, nhà cung cấp\\\gr
+vendor\_invoice & 10/10 & fact\_ap\_invoice, dim\_po, dim\_vendor, dim\_date & Tiền hàng, cước, trạng thái duyệt\\\gr
+begin\_inventory & 7/9 & fact\_\allowbreak{}inventory\_\allowbreak{}snapshot, dim\_store, dim\_date & Tồn, giá đầu kỳ và InventoryId\\\gr
+end\_inventory & 7/9 & fact\_\allowbreak{}inventory\_\allowbreak{}snapshot, dim\_store, dim\_date & Tồn, giá cuối kỳ và InventoryId\\\gr
+purchases & 9/16 & fact\_purchase\_receipt, dim\_date, dim\_po, dim\_vendor & Đơn mua, lượng, tiền và ngày nhận\\\gr
+sales & 8/14 & fact\_sales\_daily, dim\_date, dim\_vendor & Lượng bán, giá, doanh thu và thuế\\\gr
+vendor\_sales\_summary & \hl{0/18} & Chỉ ở vùng trung gian & Chỉ đối chiếu 10.692 cặp\\
+\end{bang}

@@ -1,0 +1,29 @@
+\noindent\begin{minipage}[t]{84mm}\vspace{0pt}
+\muc{Kết quả truy vấn QA\_Ton\_kho}
+\begin{bang}[11]{L{48.0mm} R{30.0mm}}
+\thd{Phép kiểm} & \thd{Kết quả}\\\midrule
+Số cặp cửa hàng, mã hàng & 274.649\\\gr
+Tồn cuối kỳ (chai) & 4.885.776\\\gr
+Số cặp có chênh lệch & \hl{0}\\
+\end{bang}
+\end{minipage}\hfill\begin{minipage}[t]{92mm}\vspace{0pt}
+\muc{Các bước trong Power Query}
+\begin{bang}[11]{L{34.0mm} L{54.0mm}}
+\thd{Bước} & \thd{Việc thực hiện}\\\midrule
+Source, Headers & Đọc tệp, lấy tên cột\\\gr
+SelectQty & Giữ các cột số lượng\\\gr
+Nulls, Typed & Xử lý ô trống, đặt kiểu số\\\gr
+\textbf{Recomputed} & Tính chênh lệch từng cặp\\\gr
+\textbf{Mismatches} & Giữ cặp có chênh lệch khác 0\\\gr
+QA & Tổng hợp ba phép kiểm\\
+\end{bang}
+\end{minipage}\par
+\vspace{4mm}
+\muc{Công thức M}
+\begin{sodo}[10]
+\path[nen] (0,0) rectangle (184,19);
+\node[anchor=north west,text width=178mm,align=left,font=\ttfamily\sizept{10}] at (3,2.5) {%
+Recomputed = Table.AddColumn(Typed, "gap", each\\
+~~[opening\_qty] + [received\_qty] - [sold\_qty] - [closing\_qty])\\
+Mismatches = Table.SelectRows(Recomputed, each [gap] <> 0)};
+\end{sodo}

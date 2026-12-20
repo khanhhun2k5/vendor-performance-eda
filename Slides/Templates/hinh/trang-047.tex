@@ -1,0 +1,21 @@
+\muc{Tệp gốc}
+\begin{bang}[10.5]{L{22.5mm} L{22.5mm} L{31.0mm} L{37.3mm} R{24.0mm} R{29.0mm}}
+\thd{Store} & \thd{Brand} & \thd{PONumber} & \thd{ReceivingDate} & \thd{Quantity} & \thd{Dollars (USD)}\\\midrule
+\hl{59} & 3979 & 12311 & 2024-10-05 & 5 & 81.35\\
+59 & 3979 & 12311 & 2024-10-07 & 12 & 195.24\\
+\hl{50} & 3979 & 12311 & 2024-10-05 & 5 & 81.35\\
+50 & 3979 & 12311 & 2024-10-08 & 60 & 976.20\\
+\end{bang}
+\vspace{3mm}
+\muc{Vùng trung gian}
+\begin{bang}[10.5]{L{22.5mm} L{22.5mm} L{31.0mm} L{37.3mm} R{24.0mm} R{29.0mm}}
+\thd{Store} \phu{INT} & \thd{Brand} \phu{INT} & \thd{PONumber} \phu{INT} & \thd{ReceivingDate} \phu{TEXT} & \thd{Quantity} \phu{INT} & \thd{Dollars} \phu{FLOAT}\\\midrule
+59 & 3979 & 12311 & 2024-10-05 & 5 & 81,35\\
+59 & 3979 & 12311 & 2024-10-07 & 12 & 195,24\\
+50 & 3979 & 12311 & 2024-10-05 & 5 & 81,35\\
+50 & 3979 & 12311 & 2024-10-08 & 60 & 976,20\\
+\end{bang}
+\begin{quytac}
+\di{Giữ từng dòng nhận. Ngày 05/10, cùng đơn và mã hàng nhưng có hai cửa hàng.}
+\di{Giữ PONumber, PODate, ReceivingDate để tính thời gian giao. Dollars chuyển sang cent khi nạp kho.}
+\end{quytac}

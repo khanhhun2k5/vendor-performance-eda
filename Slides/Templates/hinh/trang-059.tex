@@ -1,0 +1,13 @@
+\begin{bang}[11.5]{L{80.0mm} L{66.0mm} L{30.0mm}}
+\thd{Hóa đơn và bảng đối sánh} & \thd{fact\_ap\_invoice} & \thd{Kiểu SQLite}\\\midrule
+audit\_po\_match.po\_key & \textbf{po\_key} (PK, FK) & INTEGER\\
+PONumber trên hóa đơn & invoice\_po & INTEGER\\
+VendorNumber tra dim\_vendor & vendor\_key (FK) & INTEGER\\
+InvoiceDate tra dim\_date & invoice\_date\_key (FK) & INTEGER\\
+PayDate tra dim\_date & payment\_date\_key (FK) & INTEGER\\
+Quantity & invoice\_quantity & INTEGER\\
+Dollars đổi sang cent & invoice\_amount\_cents & INTEGER\\
+Freight đổi sang cent & freight\_cents & INTEGER\\
+PODate của đơn gốc tra dim\_date & order\_date\_key (FK) & INTEGER\\
+PayDate trừ InvoiceDate & pay\_lag\_days & INTEGER\\
+\end{bang}

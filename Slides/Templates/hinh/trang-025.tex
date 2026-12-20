@@ -1,0 +1,12 @@
+\begin{bang}[10.5]{L{18.0mm} L{42.0mm} L{71.8mm} L{41.5mm}}
+\thd{Luồng} & \thd{Nguồn và đích} & \thd{Dữ liệu trao đổi} & \thd{Tần suất, căn cứ}\\\midrule
+F1 & Nhà cung cấp $\to$ danh mục & Bảng giá, dung tích, ngành hàng (Brand, VendorNumber) & Theo kỳ giá, ghi trực tiếp\\\gr
+F2 & Thu mua $\to$ đơn mua & PONumber, PODate, số lượng và giá nhập & Hằng ngày, ghi trực tiếp\\\gr
+F3a, F3b & Danh mục $\to$ đơn mua, POS & Giá vốn sang đơn mua, giá niêm yết sang POS & Theo kỳ, suy luận qua Brand\\\gr
+F4a & Đơn mua $\to$ kế toán & PONumber, PODate, VendorNumber & Hằng ngày, suy luận\\\gr
+F4b & Kho $\to$ kế toán & PONumber, ReceivingDate, lượng thực nhận & Hằng ngày, suy luận\\\gr
+F4c & Nhà cung cấp $\to$ kế toán & Hóa đơn và cước: InvoiceDate, Freight & Theo hóa đơn, khớp lại từ 25/09\\\gr
+F5 & Đơn mua, cửa hàng $\to$ kho & Lô nhận hàng, phiếu kiểm kê đầu và cuối năm & Theo ngày và theo kỳ\\\gr
+F6 & Kho, khách hàng $\to$ POS & Hàng sẵn bán, nhật ký bán lẻ và thuế & Hằng ngày\\\gr
+F7a--F7c & Đơn mua, POS, kế toán $\to$ bảng cũ & Gộp sang vendor\_sales\_summary, \hl{cước lặp 400,4 lần} & Tĩnh, không đưa vào kho\\
+\end{bang}

@@ -1,0 +1,21 @@
+\begin{bang}[10]{L{31.0mm} R{11.0mm} L{134.0mm}}
+\thd{Thuộc tính} & \thd{Mức} & \thd{Giá trị và số đơn}\\\midrule
+approval\_status & 2 & Đã ký duyệt 374, chưa ký duyệt 5.169\\
+delivery\_split & 3 & Một đợt 543, 2 đến 3 đợt 875, \hl{từ 4 đợt 4.125}\\
+lead\_time\_band & 3 & 3--7 ngày 748, 8--10 ngày 2.538, 11--14 ngày 2.257. Trung bình 9,93 ngày/đơn\\
+pay\_terms\_band & 3 & 23--30 ngày 1.261, 31--40 ngày 3.037, 41--48 ngày 1.245. Trung bình 35,47 ngày\\
+match\_type & 2 & Khớp trực tiếp 4.207, khớp theo nhà cung cấp, lượng, tiền 1.336\\
+\end{bang}
+\vspace{2.5mm}
+\begin{sodo}[10]
+\node[anchor=north west,font=\bfseries\sizept{12}] at (0,0) {Cơ cấu số đơn và giá trị theo cỡ đơn};
+\node[anchor=north west,text=notegray] at (0,6) {Tỷ trọng số đơn (xám) và giá trị (xanh), \%};
+\foreach \lab/\n/\a/\b/\ta/\tb [count=\i from 0] in {Trên 250.000/374/6.75/56.33/{6,75}/{56,33},50.000--250.000/931/16.8/32.69/{16,80}/{32,69},10.000--50.000/1.014/18.29/8.84/{18,29}/{8,84},1.000--10.000/1.809/32.64/1.95/{32,64}/{1,95},Dưới 1.000/1.415/25.53/.18/{25,53}/{0,18}}{
+\node[anchor=mid west] at (0,15+9*\i) {\lab\ USD};
+\node[anchor=mid east] at (59,15+9*\i) {\n\ đơn};
+\fill[guideGray] (63,11+9*\i) rectangle ++({1.7*\a},3.6);
+\fill[guideBlue] (63,14.6+9*\i) rectangle ++({1.7*\b},3.6);
+\node[anchor=mid west,text=notegray] at ({64.5+1.7*\a},13.2+9*\i) {\ta};
+\node[anchor=mid west,text=guideBlue] at ({64.5+1.7*\b},16.8+9*\i) {\tb};}
+\draw[noi] (63,10)--(63,55);
+\end{sodo}

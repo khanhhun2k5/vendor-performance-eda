@@ -1,0 +1,17 @@
+\begin{bang}[10.5]{L{53.8mm} L{26.0mm} R{14.0mm} R{28.0mm} L{48.0mm}}
+\thd{Bảng đích} & \thd{Loại} & \thd{Cột} & \thd{Số dòng} & \thd{Đối chiếu}\\\midrule
+dim\_date & Chiều & 6 & 428 & Ngày liên tục\\
+dim\_store & Chiều & 6 & 80 & Mã cửa hàng\\
+dim\_product & Chiều & 9 & 12.261 & Danh mục giá\\
+dim\_vendor & Chiều & 4 & 132 & Gộp mã nhà cung cấp\\
+dim\_po & Chiều & 3 & 5.543 & Đơn mua\\\midrule
+fact\_\allowbreak{}inventory\_\allowbreak{}snapshot & Sự kiện & 9 & 431.018 & Hai kỳ chốt\\
+fact\_purchase\_receipt & Sự kiện & 10 & 2.372.474 & Phiếu nhập\\
+fact\_sales\_daily & Sự kiện & 10 & \hl{12.825.363} & Dòng bán\\
+fact\_ap\_invoice & Sự kiện & 10 & 5.543 & Hóa đơn\\\midrule
+audit\_po\_match & Kiểm toán & 8 & 5.543 & Nhật ký ghép đơn\\
+\end{bang}
+\vspace{2.5mm}
+\sizept{10.5}\di{31 phép kiểm: 27 đạt, 4 cảnh báo, 0 lỗi. Không có khóa ngoại mồ côi.}
+\di{5 bảng chiều có 18.444 dòng, 28 cột lõi. 4 bảng sự kiện có 15.634.398 dòng.}
+\di{15.657.351 − 10.692 (bảng tham chiếu) + 6.183 (ngày, cửa hàng, nhà cung cấp, đơn) = 15.652.842 dòng.}

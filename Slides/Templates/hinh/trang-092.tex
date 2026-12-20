@@ -1,0 +1,8 @@
+\begin{bang}[10]{L{24.0mm} L{31.0mm} L{57.0mm} L{61.0mm}}
+\thd{Bảng, số dòng} & \thd{Khóa chính, khóa tự nhiên} & \thd{Cột lõi còn lại} & \thd{27 cột mở rộng}\\\midrule
+\textbf{dim\_date}\newline 428 & date\_key\newline calendar\_date & year, quarter, month, weekday & year\_month, year\_quarter, iso\_year\_week, weekday\_name, is\_weekend, season\_group, is\_pos\_missing\_day\\\gr
+\textbf{dim\_store}\newline 80 & store\_key\newline store\_code & city, city\_candidates, present\_at\_opening, present\_at\_closing & city\_clean, city\_cluster, lifecycle\_status, is\_full\_12m, revenue\_tier, is\_current\\\gr
+\textbf{dim\_product}\newline 12.261 & product\_key\newline sku & description, package\_size, volume\_ml, classification, product\_category, catalog\_\allowbreak{}retail\_\allowbreak{}price\_\allowbreak{}cents, catalog\_\allowbreak{}purchase\_\allowbreak{}price\_\allowbreak{}cents & volume\_band, list\_price\_usd, price\_band, purchase\_price\_usd, catalog\_status, is\_dq\_flagged\\\gr
+\textbf{dim\_vendor}\newline 132 & vendor\_key\newline vendor\_code & vendor\_name, name\_variants & abc\_group, pareto\_tier, active\_status\\\gr
+\textbf{dim\_po}\newline 5.543 & po\_key\newline po\_number & approval\_status & po\_scale\_band, delivery\_split, lead\_time\_band, pay\_terms\_band, match\_type\\
+\end{bang}

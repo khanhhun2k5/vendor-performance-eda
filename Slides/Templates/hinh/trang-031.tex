@@ -1,0 +1,21 @@
+\muc[(12.261 mã hàng)]{purchase\_prices}
+\begin{bang}[10]{l l r r r r r l}
+\thd{Brand} & \thd{Description} & \thd{Price} & \thd{Size} & \thd{Volume} & \thd{Class} & \thd{PurchasePrice} & \thd{Nhà cung cấp}\\\midrule
+58 & Gekkeikan Black \& Gold & 12,99 & 750mL & 750 & 1 & 9,28 & 8320 SHAW ROSS\\
+62 & Herradura Silver Tequila & 36,99 & 750mL & 750 & 1 & 28,67 & 1128 BROWN-FORMAN\\
+4202 & \hl{NULL} & \hl{0,00} & \hl{NULL} & \hl{NULL} & 1 & 11,19 & 480 BACARDI USA\\
+\end{bang}
+\vspace{5mm}
+\muc[(79 cửa hàng, 206,5 nghìn dòng, startDate 2024-01-01)]{begin\_inventory}
+\begin{bang}[10]{l r l r l r r r}
+\thd{InventoryId} & \thd{Store} & \thd{City} & \thd{Brand} & \thd{Description} & \thd{Size} & \thd{onHand} & \thd{Price}\\\midrule
+1\_HARDERSFIELD\_58 & 1 & HARDERSFIELD & 58 & Gekkeikan Black \& Gold & 750mL & 8 & 12,99\\
+1\_HARDERSFIELD\_60 & 1 & HARDERSFIELD & 60 & Canadian Club 1858 VAP & 750mL & 7 & 10,99\\
+\end{bang}
+\vspace{5mm}
+\muc[(80 cửa hàng, 224,5 nghìn dòng, endDate 2024-12-31)]{end\_inventory}
+\begin{bang}[10]{l r l r l r r r}
+\thd{InventoryId} & \thd{Store} & \thd{City} & \thd{Brand} & \thd{Description} & \thd{Size} & \thd{onHand} & \thd{Price}\\\midrule
+1\_HARDERSFIELD\_58 & 1 & HARDERSFIELD & 58 & Gekkeikan Black \& Gold & 750mL & 11 & 12,99\\
+\hl{46\_\_58} & 46 & \hl{NULL} & 58 & Gekkeikan Black \& Gold & 750mL & 0 & 12,99\\
+\end{bang}

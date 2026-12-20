@@ -1,0 +1,20 @@
+\muc{Tệp gốc}
+\begin{bang}[11]{L{26.0mm} L{34.0mm} L{34.0mm} R{32.0mm} R{43.8mm}}
+\thd{Brand} & \thd{Size} & \thd{Volume} & \thd{Price} & \thd{PurchasePrice}\\\midrule
+58 & 750mL & 750 & 12.99 & 9.28\\
+77 & 750mL & 750 & 12.99 & 10.39\\
+2993 & \hl{Unknown} & \hl{Unknown} & 7.49 & 5.39\\
+\end{bang}
+\vspace{4mm}
+\muc{Vùng trung gian}
+\begin{bang}[11]{L{26.0mm} L{34.0mm} L{34.0mm} R{32.0mm} R{43.8mm}}
+\thd{Brand} \phu{INT} & \thd{Size} \phu{TEXT} & \thd{Volume} \phu{TEXT} & \thd{Price} \phu{FLOAT} & \thd{PurchasePrice} \phu{FLOAT}\\\midrule
+58 & 750mL & 750 & 12,99 & 9,28\\
+77 & 750mL & 750 & 12,99 & 10,39\\
+2993 & \hl{Unknown} & \hl{Unknown} & 7,49 & 5,39\\
+\end{bang}
+\begin{quytac}
+\di{Brand là mã hàng, dùng để tra dim\_product.}
+\di{Giữ nhãn Unknown. Cột Volume có 4 dòng Unknown và 1 ô trống trong dữ liệu nguồn.}
+\di{Hai mức giá lưu bằng USD, chuyển sang cent khi nạp dim\_product.}
+\end{quytac}

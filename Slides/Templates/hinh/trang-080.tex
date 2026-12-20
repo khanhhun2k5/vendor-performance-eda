@@ -1,0 +1,13 @@
+\begin{bang}[10.5]{L{31.0mm} R{11.0mm} L{63.0mm} L{68.0mm}}
+\thd{Thuộc tính} & \thd{Mức} & \thd{Nguồn và chuẩn hóa} & \thd{Mục tiêu phân tích}\\\midrule
+city\_clean & 68 & Gộp từ hai kỳ tồn, điền 1.284 dòng của cửa hàng 46 & Doanh thu và tồn kho theo địa bàn\\\gr
+city\_cluster & 2 & 7 thành phố có 19 cửa hàng, 61 thành phố có một cửa hàng & So sánh mật độ cửa hàng giữa các khu vực\\\gr
+revenue\_tier & 4 & Theo doanh thu năm 2024: 11, 21, 26 và 22 cửa hàng & Tách 11 cửa hàng từ 10 triệu USD khỏi nhóm nhỏ\\\gr
+lifecycle\_status & 3 & Từ lịch bán và kiểm kê: 78 mở đủ năm, 46 và 81 & Tách cửa hàng ngừng 28/07 và mở 30/08\\\gr
+is\_full\_12m & 2 & Bằng 1 cho 78 cửa hàng mở đủ năm & Lọc đúng mẫu khi tính vòng quay tồn kho\\
+\end{bang}
+\begin{quytac}[Nguyên tắc thiết kế]
+\di{Không lưu số đo trong dim\_store. Doanh thu 452,06 triệu USD chỉ dùng để gắn nhãn bậc, phân hạng động dùng DAX.}
+\di{78 cửa hàng mở trọn năm có tồn cuối 4.792.042 chai, dùng để so sánh vòng quay.}
+\di{Doanh thu cửa hàng 76 Doncaster gấp \hl{60,64 lần} cửa hàng 3 Hornsey.}
+\end{quytac}

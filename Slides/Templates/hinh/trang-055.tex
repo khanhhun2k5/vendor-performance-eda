@@ -1,0 +1,12 @@
+\begin{bang}[10]{L{27.0mm} R{9.0mm} L{72.0mm} L{65.0mm}}
+\thd{Bảng đích} & \thd{Cột} & \thd{27 cột mở rộng} & \thd{Quy tắc dẫn xuất}\\\midrule
+bi\_dim\_date & 14 & year\_quarter, year\_month, iso\_year, iso\_week, iso\_year\_week, weekday\_name, is\_weekend, season\_group & Từ calendar\_date, bổ sung tuần ISO, thứ và mùa\\\gr
+bi\_dim\_store & 11 & city\_clean, city\_cluster, revenue\_tier, lifecycle\_status, is\_full\_12m & Chuẩn tên thành phố, phân bậc doanh thu, tách cửa hàng 46 và 81\\\gr
+bi\_dim\_product & 13 & list\_price, price\_band, volume\_band, catalog\_status & Giá theo cent chia 100, phân bậc giá và dung tích\\\gr
+bi\_dim\_vendor & 9 & vendor\_name\_clean, active\_status, abc\_group, pareto\_tier, sales\_rank & Chuẩn tên, xếp hạng doanh thu, phân nhóm ABC\\\gr
+bi\_dim\_po & 8 & approval\_status, po\_scale\_band, delivery\_split, lead\_time\_band, pay\_terms\_band, match\_type & Bậc quy mô, số đợt giao, kỳ hạn. Thay order\_date\_key\\\midrule
+\textbf{5 bảng} & \textbf{55} & 28 cột lõi thành 55 cột ở lớp BI & \\
+\end{bang}
+\vspace{2.5mm}
+\muc[(5.543 dòng, 8 cột)]{Bảng kiểm toán audit\_po\_match}
+{\sizept{10}\raggedright po\_key (PK), source\_invoice\_po (UQ), match\_method, po\_date\_shift\_days, invoice\_\allowbreak{}signature\_\allowbreak{}candidates, requires\_review, invoice\_date\_differs, payment\_date\_differs.\par}

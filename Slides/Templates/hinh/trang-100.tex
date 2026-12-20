@@ -1,0 +1,9 @@
+\begin{sodo}[12]
+\hop[dam]{52}{0}{80}{15}{\color{white}\centering Quý I năm 2024\par\vspace{1mm}{\bfseries\sizept{15}87.719.047,09 USD}}
+\draw[noi] (92,15)--(92,32) (28,32)--(156,32);
+\foreach \x/\t/\v in {28/{Tháng 1}/{29.854.027,92 USD},92/{Tháng 2}/{28.876.607,23 USD},156/{Tháng 3}/{28.988.411,94 USD}}{
+\draw[luong] (\x,32)--(\x,42);
+\hop{\x-28}{42}{56}{15}{\centering \t\par\vspace{1mm}{\bfseries\color{guideBlue}\sizept{14}\v}}}
+\hop[nen]{0}{72}{88}{18}{\td{Khoan sâu (drill-down)}Từ quý xuống từng tháng}
+\hop[nen]{96}{72}{88}{18}{\td{Cuộn lên (roll-up)}Từ tháng lên quý}
+\end{sodo}

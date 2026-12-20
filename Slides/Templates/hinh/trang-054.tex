@@ -1,0 +1,19 @@
+\muc[(132 nhà cung cấp)]{dim\_vendor}
+\begin{bang}[11]{L{86.0mm} L{58.0mm} L{32.0mm}}
+\thd{Nguồn} & \thd{Cột đích} & \thd{Kiểu SQLite}\\\midrule
+Khóa sinh tự động & \textbf{vendor\_key} (PK) & INTEGER\\
+VendorNumber, VendorNo & vendor\_code & INTEGER\\
+Tên lớn nhất sau khi cắt khoảng trắng & vendor\_name & TEXT\\
+Số biến thể tên & name\_variants & INTEGER\\
+\end{bang}
+\vspace{4mm}
+\muc[(5.543 đơn mua)]{dim\_po}
+\begin{bang}[11]{L{86.0mm} L{58.0mm} L{32.0mm}}
+\thd{Nguồn} & \thd{Cột đích} & \thd{Kiểu SQLite}\\\midrule
+Khóa sinh tự động & \textbf{po\_key} (PK) & INTEGER\\
+Mã đơn mua gốc & po\_number & INTEGER\\
+PODate, nối dim\_date qua date\_key & order\_date\_key (FK) & INTEGER\\
+\end{bang}
+\vspace{3mm}
+\sizept{10.5}\di{Hai tên chuẩn sau khi gộp: 1587 là VINEYARD BRANDS LLC, 2000 là SOUTHERN WINE \& SPIRITS NE.}
+\di{bi\_dim\_po có cột approval\_status cho Power BI: 374 đơn đã ký duyệt, 5.169 đơn chưa ký duyệt.}

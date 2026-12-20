@@ -1,0 +1,33 @@
+\begin{sodo}[10.5]
+\path[khung] (62,0) rectangle ++(60,66.6);\dau{62}{0}{60}{8}{fact\_\allowbreak{}inventory\_\allowbreak{}snapshot}
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,12.10) {store\_key};
+\node[anchor=mid east,text=guideBlue] at (120,12.10) {PK, FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,18.50) {snapshot\_date\_key};
+\node[anchor=mid east,text=guideBlue] at (120,18.50) {PK, FK};
+\node[anchor=mid west,font=\bfseries\sizept{10.5}] at (64,24.90) {product\_key};
+\node[anchor=mid east,text=guideBlue] at (120,24.90) {PK, FK};
+\node[anchor=mid west] at (64,31.30) {snapshot\_role};
+\node[anchor=mid west] at (64,37.70) {on\_hand};
+\node[anchor=mid west] at (64,44.10) {snapshot\_price\_cents};
+\node[anchor=mid west] at (64,50.50) {retail\_value\_cents};
+\node[anchor=mid west] at (64,56.90) {source\_inventory\_id};
+\node[anchor=mid west] at (64,63.30) {city\_resolved};
+\path[khung] (0,0) rectangle ++(50,25);\dau{0}{0}{50}{8}{dim\_store}
+\node[anchor=mid west] at (2,12.10) {\textbf{store\_key}};\node[anchor=mid east,text=guideBlue] at (48,12.10) {PK};
+\node[anchor=mid west] at (2,17.10) {store\_code};\node[anchor=mid east,text=guideBlue] at (48,17.10) {UQ};
+\node[anchor=mid west] at (2,22.10) {\phu{6 cột lõi, 6 cột mở rộng}};
+\draw[noi,draw=guideBlue] (50,11.70)--(54.50,11.70)--(54.50,11.70)--(62,11.70);
+\node[anchor=south west,text=notegray] at (50.8,11.20) {1};\node[anchor=south east,text=notegray] at (61.2,11.30) {n};
+\path[khung] (0,42) rectangle ++(50,25);\dau{0}{42}{50}{8}{dim\_product}
+\node[anchor=mid west] at (2,54.10) {\textbf{product\_key}};\node[anchor=mid east,text=guideBlue] at (48,54.10) {PK};
+\node[anchor=mid west] at (2,59.10) {sku};\node[anchor=mid east,text=guideBlue] at (48,59.10) {UQ};
+\node[anchor=mid west] at (2,64.10) {\phu{9 cột lõi, 6 cột mở rộng}};
+\draw[noi,draw=guideBlue] (50,53.70)--(56.20,53.70)--(56.20,24.50)--(62,24.50);
+\node[anchor=south west,text=notegray] at (50.8,53.20) {1};\node[anchor=south east,text=notegray] at (61.2,24.10) {n};
+\path[khung] (134,0) rectangle ++(50,25);\dau{134}{0}{50}{8}{dim\_date: ngày chốt}
+\node[anchor=mid west] at (136,12.10) {\textbf{date\_key}};\node[anchor=mid east,text=guideBlue] at (182,12.10) {PK};
+\node[anchor=mid west] at (136,17.10) {calendar\_date};\node[anchor=mid east,text=guideBlue] at (182,17.10) {UQ};
+\node[anchor=mid west] at (136,22.10) {\phu{6 cột lõi, 7 cột mở rộng}};
+\draw[noi,draw=guideBlue] (134,11.70)--(129.50,11.70)--(129.50,18.10)--(122,18.10);
+\node[anchor=south east,text=notegray] at (133.2,11.20) {1};\node[anchor=south west,text=notegray] at (122.8,17.70) {n};
+\hop[nen]{134}{42}{50}{31}{\td{Định giá tồn}on\_hand × snapshot\_price\_cents = retail\_value\_cents. Chia 100 để ra USD.}\end{sodo}

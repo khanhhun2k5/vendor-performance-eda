@@ -1,0 +1,26 @@
+\begin{sodo}[10]
+\dau{0}{0}{24}{17}{1. Tác nhân}
+\dau{0}{26}{24}{47}{2. Phân hệ nghiệp vụ}
+\dau{0}{82}{24}{19}{3. Báo cáo hiện tại}
+\buoc[nen]{28}{0}{36}{17}{\textbf{Nhà cung cấp}\\132 đối tác}
+\buoc[nen]{68}{0}{36}{17}{\textbf{Quản lý thu mua}\\Ký đơn trên 250.000 USD}
+\buoc[nen]{108}{0}{36}{17}{\textbf{Kho 80 cửa hàng}\\Nhận hàng, kiểm kê}
+\buoc[nen]{148}{0}{36}{17}{\textbf{Khách bán lẻ}\\Mua tại quầy}
+\buoc{28}{26}{36}{18}{\textbf{Danh mục, giá}\\purchase\_prices\\12.261 mã hàng}
+\buoc{68}{26}{36}{18}{\textbf{Đơn mua}\\purchases\\2,37 triệu dòng}
+\buoc{108}{26}{36}{18}{\textbf{Tồn kho}\\begin, end\_inventory\\431 nghìn dòng}
+\buoc{148}{26}{36}{18}{\textbf{Bán lẻ POS}\\sales\\12,83 triệu dòng}
+\buoc{68}{57}{76}{16}{\textbf{Kế toán công nợ}\\vendor\_invoice, 5.543 hóa đơn, đối chiếu ba chứng từ}
+\buoc[nhan]{28}{82}{76}{19}{\textbf{vendor\_sales\_summary}\\10.692 dòng, cước bị lặp 400,4 lần: 656,85 so với 1,64 triệu USD}
+\buoc{112}{82}{72}{19}{\textbf{Ban điều hành}\\Báo cáo tĩnh đội cước, thiếu phân tích theo đơn mua, mã hàng và tồn kho}
+\foreach \x/\l in {46/F1,86/F2,126/F5b,166/F6b}{\draw[luong] (\x,17)--(\x,26);\node[chu] at (\x,21) {\l};}
+\mt{64}{32}{68}\mt{104}{32}{108}\mt{144}{32}{148}
+\draw[luong] (60,44)--(60,48)--(158,48)--(158,44);\node[chu] at (106,48) {F3b};
+\draw[luong] (80,44)--(80,57);\node[chu] at (80,52.5) {F4a};
+\draw[luong] (126,44)--(126,57);\node[chu] at (126,52.5) {F4b};
+\draw[luong] (36,17)--(36,20)--(26,20)--(26,65)--(68,65);\node[chu] at (46,65) {F4c};
+\draw[luong] (88,73)--(88,82);\node[chu] at (88,77.5) {F7c};
+\draw[luong] (72,44)--(72,54)--(40,54)--(40,82);\node[chu] at (40,73) {F7a};
+\draw[luong] (172,44)--(172,77.5)--(98,77.5)--(98,82);\node[chu] at (150,77.5) {F7b};
+\mt{104}{91.5}{112}
+\end{sodo}

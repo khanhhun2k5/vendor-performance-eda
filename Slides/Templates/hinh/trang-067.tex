@@ -1,0 +1,12 @@
+\begin{bang}[11.5]{L{52.0mm} R{22.0mm} L{102.0mm}}
+\thd{Cảnh báo} & \thd{Quy mô} & \thd{Quy tắc dùng trong kho}\\\midrule
+\textbf{Đơn mua cần rà soát} & 86 đơn & Đặt requires\_review = 1 trong audit\_po\_match để truy vết\\\gr
+\textbf{Lệch ngày hóa đơn} & 1.273 đơn & Lấy InvoiceDate từ vendor\_invoice, so với ngày trên purchases\\\gr
+\textbf{Lệch ngày thanh toán} & \hl{1.339 đơn} & Lấy PayDate từ vendor\_invoice. Kỳ hạn = PayDate − InvoiceDate\\\gr
+\textbf{Thiếu thuộc tính danh mục} & 5 dòng & Giữ mã hàng và lượng giao dịch, dung tích chưa rõ là NULL\\
+\end{bang}
+\begin{quytac}[Quy tắc ghép đơn]
+\di{Cùng nhà cung cấp, lượng và tiền thì ưu tiên mã đơn trùng, sau đó theo độ lệch ngày đặt và mã đơn.}
+\di{Chỉ ghép khi cả hai phía cùng xếp cặp đó đầu tiên.}
+\di{Trong khoảng ±5 ngày, 82 đơn chỉ có một cách ghép. Bốn đơn còn nhiều cách ghép cần kiểm tra chứng từ.}
+\end{quytac}

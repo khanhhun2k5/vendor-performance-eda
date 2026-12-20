@@ -1,0 +1,23 @@
+\begin{sodo}[10]
+\dau{0}{0}{41}{13}{1. Dữ liệu nguồn\\\mdseries 7 tệp CSV}
+\dau{47.5}{0}{41}{13}{2. Trích xuất\\\mdseries Python, staging.db}
+\dau{95}{0}{41}{13}{3. Kho dữ liệu\\\mdseries SQLite, mô hình sao}
+\dau{142.5}{0}{41.5}{13}{4. Khai thác\\\mdseries Power BI, MySQL}
+\mt{41}{6.5}{47.5}\mt{88.5}{6.5}{95}\mt{136}{6.5}{142.5}
+\hop{0}{16}{41}{14.8}{\td{Danh mục và giá}12,3 nghìn dòng}
+\hop{0}{33.8}{41}{14.8}{\td{Tồn kho hai kỳ}431 nghìn dòng}
+\hop{0}{51.6}{41}{14.8}{\td{Thu mua, hóa đơn}2,37 triệu và 5,5 nghìn}
+\hop{0}{69.4}{41}{14.8}{\td{Bán lẻ POS}12,83 triệu, 1,49 GiB}
+\hop[nen]{0}{87.2}{41}{14.8}{\td{Bảng tổng hợp cũ}10,7 nghìn dòng}
+\hop{47.5}{16}{41}{19.2}{\td{Nạp theo lô}200 nghìn dòng, kiểm tên cột và kiểu gốc}
+\hop{47.5}{38.2}{41}{19.2}{\td{Làm sạch}Cắt khoảng trắng, bổ sung 1.284 City}
+\hop{47.5}{60.5}{41}{19.2}{\td{Ghép đơn mua}Khớp lại 1.336 đơn từ 25/09}
+\hop[nen]{47.5}{82.8}{41}{19.2}{\td{Cô lập bảng cũ}ref\_\allowbreak{}vendor\_\allowbreak{}sales\_\allowbreak{}summary}
+\hop{95}{16}{41}{19.2}{\td{5 bảng chiều}18.444 dòng, 28 cột lõi lên 55 cột}
+\hop{95}{38.2}{41}{19.2}{\td{4 bảng sự kiện}15,63 triệu dòng, tiền lưu theo cent}
+\hop{95}{60.5}{41}{19.2}{\td{31 phép kiểm}audit\_po\_match, 0 khóa mồ côi}
+\hop{95}{82.8}{41}{19.2}{\td{6 vai trò ngày}dim\_date, 428 ngày, 2023--2025}
+\hop{142.5}{16}{41.5}{26}{\td{D1, D2}Giá trị nhập, thời gian giao, duyệt đơn, cước 0,51\%, trả sau 35,47 ngày}
+\hop{142.5}{45}{41.5}{26}{\td{D3, D4}Hết hàng, vòng quay 78 cửa hàng, biên theo 5 bậc giá}
+\hop{142.5}{74}{41.5}{28}{\td{Đối soát độc lập}4 tệp tổng hợp, 274.649 cặp, 0 cặp lệch, khớp 5.543 đơn}
+\end{sodo}

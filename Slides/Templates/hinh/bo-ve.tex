@@ -1,0 +1,66 @@
+% Bộ vẽ chung cho hình ngoài phần EDA.
+% Quy ước theo Guide to becoming a Data Storyteller (trang 14, 16, 18-23):
+% một phông chữ, chỉ dùng hình chữ nhật, xanh cho nội dung chính,
+% cam cho điểm cần chú ý, xám cho khung và phần phụ, nét liền, chữ từ 10pt.
+\definecolor{khungxam}{HTML}{AEB9C4}
+\definecolor{nenxam}{HTML}{F2F4F6}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\tikzset{
+  khung/.style={draw=khungxam,line width=.5pt,fill=white},
+  nen/.style={draw=nenxam,line width=.5pt,fill=nenxam},
+  dam/.style={draw=guideBlue,line width=.5pt,fill=guideBlue},
+  nhan/.style={draw=accent,line width=1pt,fill=white},
+  noi/.style={draw=guideBlue,line width=.7pt},
+  luong/.style={noi,-{Stealth[length=2mm,width=1.8mm]}},
+  haichieu/.style={noi,{Stealth[length=2mm,width=1.8mm]}-{Stealth[length=2mm,width=1.8mm]}},
+  chu/.style={text=notegray,fill=white,inner sep=.6mm},
+}
+\newcommand{\coChu}{10.5}
+% Vùng vẽ rộng 184 mm, gốc ở góc trên trái, đơn vị mm.
+\newenvironment{sodo}[1][10.5]{\renewcommand{\coChu}{#1}\par\noindent
+  \begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt,font=\sizept{\coChu},text=coal]
+  \path (0,0) (184,0);}{\end{tikzpicture}\par}
+\newsavebox{\hopBox}
+\newcommand{\doHop}[4]{% rộng, cao, căn, nội dung
+  \pgfinterruptpicture\global\setbox\hopBox=\hbox{\begin{minipage}{\dimexpr#1mm-3.6mm\relax}\sizept{\coChu}#3#4\par\end{minipage}}\endpgfinterruptpicture
+  \ifdim\dimexpr\ht\hopBox+\dp\hopBox\relax>\dimexpr#2mm-1.6mm\relax
+    \GenericWarning{}{TRAN HOP \the\dimexpr\ht\hopBox+\dp\hopBox\relax\space > #2 mm trang \insertframenumber}\fi}
+% [kiểu]{x}{y}{rộng}{cao}{nội dung}: chữ từ góc trên trái
+\newcommand{\hop}[6][khung]{\doHop{#4}{#5}{\color{coal}\raggedright}{#6}%
+  \path[#1] (#2,#3) rectangle ++(#4,#5);
+  \node[anchor=north west] at (#2+1.8,#3+1.8) {\box\hopBox};}
+% Bước trong luồng: chữ căn giữa
+\newcommand{\buoc}[6][khung]{\doHop{#4}{#5}{\color{coal}\centering}{#6}%
+  \path[#1] (#2,#3) rectangle ++(#4,#5);
+  \node at (#2+#4/2,#3+#5/2) {\box\hopBox};}
+\newcommand{\dau}[5]{\doHop{#3}{#4}{\color{white}\bfseries\centering}{\vphantom{Ởg}#5}%
+  \path[dam] (#1,#2) rectangle ++(#3,#4);
+  \node at (#1+#3/2,#2+#4/2) {\box\hopBox};}
+\newcommand{\mt}[3]{\draw[luong] (#1,#2) -- (#3,#2);}
+\newcommand{\td}[1]{{\bfseries\color{guideDark}#1\par}\vspace{.6mm}}
+\newcommand{\phu}[1]{{\leavevmode\color{notegray}#1}}
+\newcommand{\di}[1]{\par\noindent\hangindent=3mm\hangafter=1\makebox[3mm][l]{\color{guideBlue}\rule[.26em]{1.1mm}{1.1mm}}#1\par}
+% Con số chính: {rộng}{giá trị}{nhãn}
+\newcommand{\so}[3]{\begin{minipage}[t]{#1}\raggedright{\bfseries\color{guideBlue}\sizept{19}#2\par}\vspace{.6mm}{\sizept{10.5}\color{notegray}#3\par}\end{minipage}}
+% Bảng: [cỡ chữ]{cột}
+\newenvironment{bang}[2][10.5]{\par\noindent\tablestyle\sizept{#1}\renewcommand{\arraystretch}{1.25}%
+  \begin{tabular}{@{}#2@{}}\toprule}{\bottomrule\end{tabular}\par}
+% Ô có quan hệ trong ma trận
+\newcommand{\co}{{\leavevmode\color{guideBlue}\rule[-.1em]{3.2mm}{3.2mm}}}
+\newcommand{\gr}{\specialrule{.3pt}{.7mm}{.9mm}}
+\newcommand{\muc}[2][]{{\bfseries\sizept{12}\color{coal}#2\enspace\mdseries\sizept{10.5}\color{notegray}#1\par}\vspace{1.4mm}}
+\newenvironment{quytac}[1][Quy tắc xử lý]{\par\vspace{3mm}\muc{#1}\sizept{10.5}\color{coal}\raggedright}{\par}
+% Cây phân tích dashboard: {tên}{chỉ số}{khía cạnh}{nhóm câu hỏi 1}{2}{3}
+\newcommand{\cayDB}[6]{\begin{sodo}[10.5]
+  \dau{0}{0}{62}{11}{#1}
+  \begin{scope}[every node/.style={draw=khungxam,line width=.5pt,anchor=north west,inner sep=2mm,align=left,font=\sizept{10.5}}]
+    \node[text width=58mm] (cs) at (0,14) {\raggedright\td{Chỉ số}#2};
+    \node[text width=58mm] (kc) at ($(cs.south west)+(0,3)$) {\raggedright\td{Khía cạnh}#3};
+    \node[text width=113mm] (q1) at (67,0) {\raggedright#4};
+    \node[text width=113mm] (q2) at ($(q1.south west)+(0,3)$) {\raggedright#5};
+    \node[text width=113mm] (q3) at ($(q2.south west)+(0,3)$) {\raggedright#6};
+  \end{scope}
+  \draw[noi] (31,11)--(cs.north -| 31,0); \draw[noi] (cs.south -| 31,0)--(kc.north -| 31,0);
+\end{sodo}}
