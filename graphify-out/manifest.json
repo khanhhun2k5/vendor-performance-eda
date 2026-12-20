@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797755404.2046254,
-    "seen": 1797755448.601855,
-    "ast_hash": "b7be8e9715e8950a9199c662ffc1b9e3",
+    "mtime": 1797758550.3576577,
+    "seen": 1797758618.0042195,
+    "ast_hash": "4e7d624ac49457aa768b66accd637a11",
     "semantic_hash": ""
   },
   "dashboard/README.md": {
-    "mtime": 1797755404.2056353,
-    "seen": 1797755448.6018581,
-    "ast_hash": "2d23f727410eae531fe14d7cafab7595",
+    "mtime": 1797758550.3576577,
+    "seen": 1797758618.0042284,
+    "ast_hash": "886068e48a33ae2926066a6f221d3963",
     "semantic_hash": ""
   },
   "data/readme.md": {
@@ -246,62 +246,62 @@
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.pdf": {
-    "mtime": 1797748948.945132,
-    "seen": 1797755168.865725,
+    "mtime": 1797758761.7408745,
+    "seen": 1797758796.7665977,
     "ast_hash": "e4f8635900c2ca882043e03170163423",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.pdf": {
-    "mtime": 1797748948.947477,
-    "seen": 1797755168.8657274,
+    "mtime": 1797758761.7480638,
+    "seen": 1797758796.7666013,
     "ast_hash": "053c1e2a119eb59e2334dfffd109ad22",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.pdf": {
-    "mtime": 1797748948.947477,
-    "seen": 1797755168.8657303,
+    "mtime": 1797758761.7480638,
+    "seen": 1797758796.766605,
     "ast_hash": "57c1a7dd9e41bfdf832ccfbd7db63d10",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.pdf": {
-    "mtime": 1797748948.947477,
-    "seen": 1797755168.8657327,
+    "mtime": 1797758761.7480638,
+    "seen": 1797758796.7666075,
     "ast_hash": "80853936425dd3c19d218ba2c4e783ad",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.pdf": {
-    "mtime": 1797748948.947477,
-    "seen": 1797755168.8657355,
+    "mtime": 1797758761.753759,
+    "seen": 1797758796.7666106,
     "ast_hash": "603ee274eee27b6b1f4b354b3ba34fa8",
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.png": {
-    "mtime": 1797748884.4551854,
-    "seen": 1797755168.8662598,
+    "mtime": 1797758699.8670628,
+    "seen": 1797758796.7672012,
     "ast_hash": "1dc7d4205d511a1901d04e93522092bf",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.png": {
-    "mtime": 1797748889.1668835,
-    "seen": 1797755168.8662622,
+    "mtime": 1797758704.5557256,
+    "seen": 1797758796.767204,
     "ast_hash": "761eab58310094183506450ce5d456c6",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.png": {
-    "mtime": 1797748895.2242134,
-    "seen": 1797755168.866265,
+    "mtime": 1797758709.161243,
+    "seen": 1797758796.767207,
     "ast_hash": "ea49a54f47f84764f2f505d9669f25e4",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.png": {
-    "mtime": 1797748898.3064473,
-    "seen": 1797755168.8662677,
+    "mtime": 1797758713.5291815,
+    "seen": 1797758796.7672098,
     "ast_hash": "01dbcb7b4ffb148b3ccc48a7c5e82fda",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.png": {
-    "mtime": 1797748902.379473,
-    "seen": 1797755168.8662705,
+    "mtime": 1797758717.4979649,
+    "seen": 1797758796.7672129,
     "ast_hash": "13d7930788035bc75eee3982857cf5ed",
     "semantic_hash": ""
   },
@@ -3503,30 +3503,6 @@
     "ast_hash": "cabbfba76279052ca59d64c3b05fb2cc",
     "semantic_hash": ""
   },
-  "Slides/Templates/mau-bao-cao-kho-du-lieu.toc": {
-    "mtime": 1797678443.1940992,
-    "seen": 1797747426.684615,
-    "ast_hash": "7ed5d4f2a9119e10df1b09afd085e67d",
-    "semantic_hash": ""
-  },
-  "dashboard/KhoDuLieu.Report/.pbi/localSettings.json": {
-    "mtime": 1797735134.852306,
-    "seen": 1797747426.6846364,
-    "ast_hash": "ebc13aaf770d40f42d40eba26c01742e",
-    "semantic_hash": ""
-  },
-  "dashboard/KhoDuLieu.SemanticModel/.pbi/editorSettings.json": {
-    "mtime": 1797735134.903273,
-    "seen": 1797747426.6876767,
-    "ast_hash": "815637cf960b08cd3c7673febb99c86c",
-    "semantic_hash": ""
-  },
-  "dashboard/KhoDuLieu.SemanticModel/.pbi/localSettings.json": {
-    "mtime": 1797735134.912271,
-    "seen": 1797747426.6876836,
-    "ast_hash": "674b78b46b219366eb82402a2cfdda79",
-    "semantic_hash": ""
-  },
   "docs/checklist-giao-dien-dashboard.md": {
     "mtime": 1797748532.6360202,
     "seen": 1797748672.0447881,
@@ -5184,9 +5160,57 @@
     "semantic_hash": ""
   },
   "dashboard/phim-so.ps1": {
-    "mtime": 1797755404.2071588,
-    "seen": 1797755448.601256,
-    "ast_hash": "0945d2a754336e1525824b644dba1e1c",
+    "mtime": 1797758050.7611184,
+    "seen": 1797758427.9951117,
+    "ast_hash": "dac806b3392216bed8a010c5273523e9",
+    "semantic_hash": ""
+  },
+  "dashboard/build/__init__.py": {
+    "mtime": 1797748532.0052102,
+    "seen": 1797758796.765352,
+    "ast_hash": "fcc668aedab9eea303dcb28e5d605935",
+    "semantic_hash": ""
+  },
+  "dashboard/build/__main__.py": {
+    "mtime": 1797748532.0052102,
+    "seen": 1797758796.7653565,
+    "ast_hash": "5a0fa7f8fe1e4a0315b1c439c8fcbe2f",
+    "semantic_hash": ""
+  },
+  "dashboard/build/export_data.py": {
+    "mtime": 1797758050.7632704,
+    "seen": 1797758796.7653596,
+    "ast_hash": "260d1a96518119d7af8e28fd81229e7c",
+    "semantic_hash": ""
+  },
+  "dashboard/build/measures.py": {
+    "mtime": 1797748532.0082357,
+    "seen": 1797758796.7653637,
+    "ast_hash": "8a5801fc8c8e9bc1f363565b14aec1db",
+    "semantic_hash": ""
+  },
+  "dashboard/build/model.py": {
+    "mtime": 1797748532.0082357,
+    "seen": 1797758796.7653682,
+    "ast_hash": "6f29d30cd71ae4bbe1cdd70ab05f3f9f",
+    "semantic_hash": ""
+  },
+  "dashboard/build/pages.py": {
+    "mtime": 1797748532.014249,
+    "seen": 1797758796.7653728,
+    "ast_hash": "3fcb8d2508b1df7fd0dd45905a84a679",
+    "semantic_hash": ""
+  },
+  "dashboard/build/pbir.py": {
+    "mtime": 1797748532.0152695,
+    "seen": 1797758796.7653768,
+    "ast_hash": "25823e2824b3a34901af157e12b88d78",
+    "semantic_hash": ""
+  },
+  "dashboard/build/tables.py": {
+    "mtime": 1797748532.0168447,
+    "seen": 1797758796.7653813,
+    "ast_hash": "7a20de95540e0c1cfd5284a66aeb0485",
     "semantic_hash": ""
   }
 }
