@@ -11,7 +11,7 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import SOURCES
+from .config import ORDER_WEEK_ANCHOR, SOURCES
 from .db import QualityError, WarehouseError, log
 
 
@@ -57,6 +57,30 @@ def _sum(table: str, col: str, where: str = "") -> str:
 _INV_UNION = ("(SELECT on_hand, price_cents FROM stg.begin_inventory UNION ALL "
               "SELECT on_hand, price_cents FROM stg.end_inventory)")
 
+def _week(col: str) -> str:
+    """Số thứ tự tuần đặt (thứ Tư đến thứ Ba); cộng 70000 ngày để phép chia nguyên đúng cả với ngày trước mốc."""
+    return f"(CAST(julianday({col}) - julianday('{ORDER_WEEK_ANCHOR}') AS INTEGER) + 70000) / 7"
+
+
+# Tuần đặt (theo purchases) có trên 5% số cặp lệch số PO.
+_SQL_M05 = ("SELECT COUNT(*) FROM (SELECT 1 FROM audit_po_match WHERE diff_po_number IS NOT NULL "
+            f"GROUP BY {_week('po_order_date')} HAVING AVG(diff_po_number) > 0.05)")
+# Khóa NCC, tuần đặt, lượng, tiền: số nhóm trùng ở từng phía, cộng số cặp đã ghép mà hai phía khác tuần đặt,
+# cộng số cặp mà khóa ghép được nhưng match.sql để chưa ghép.
+_SQL_M06 = ("SELECT " + " + ".join(
+    f"(SELECT COUNT(*) FROM (SELECT 1 FROM audit_po_match WHERE {key} IS NOT NULL "
+    f"GROUP BY vendor_number, {_week(day)}, quantity, amount_cents HAVING COUNT(*) > 1))"
+    for key, day in (("po_number", "po_order_date"), ("invoice_row_no", "invoice_order_date")))
+    + f" + (SELECT COUNT(*) FROM audit_po_match WHERE {_week('po_order_date')} <> {_week('invoice_order_date')})"
+    + " + (SELECT COUNT(*) FROM audit_po_match p JOIN audit_po_match i USING (vendor_number, quantity, amount_cents) "
+      "WHERE p.method = 'unmatched_po' AND i.method = 'unmatched_invoice' "
+      f"AND {_week('p.po_order_date')} = {_week('i.invoice_order_date')})")
+
+# Tồn của tháng cuối khác mốc tồn cuối kỳ (cặp vắng ở mốc cuối coi là 0).
+_SQL_STOCK_END = ("SELECT COUNT(*) FROM agg_stock_month m JOIN agg_stock_balance b USING (store_key, product_key) "
+                  "WHERE m.year_month = (SELECT MAX(year_month) FROM agg_stock_month) AND m.end_qty <> b.end_qty")
+_SQL_STOCK_NEG = "SELECT COUNT(*) FROM agg_stock_month WHERE end_qty < 0"
+
 _W08 = "SELECT " + " + ".join(f"ABS({a} - {b})" for a, b in [
     (_sum("agg_po_receipt", "quantity"), _sum("fact_purchase_receipt", "quantity")),
     (_sum("agg_po_receipt", "amount_cents"), _sum("fact_purchase_receipt", "amount_cents")),
@@ -67,6 +91,14 @@ _W08 = "SELECT " + " + ".join(f"ABS({a} - {b})" for a, b in [
     (_sum("agg_stock_balance", "received_qty"), _sum("fact_purchase_receipt", "quantity")),
     (_sum("agg_stock_balance", "begin_qty"), _sum("fact_inventory_snapshot", "on_hand", "WHERE snapshot_type = 'BEGIN'")),
     (_sum("agg_stock_balance", "end_qty"), _sum("fact_inventory_snapshot", "on_hand", "WHERE snapshot_type = 'END'")),
+    (_sum("agg_sales_store_month", "quantity"), _sum("fact_sales_daily", "quantity")),
+    (_sum("agg_sales_store_month", "sales_cents"), _sum("fact_sales_daily", "sales_cents")),
+    (_sum("agg_store_month", "sales_qty"), _sum("fact_sales_daily", "quantity")),
+    (_sum("agg_store_month", "sales_cents"), _sum("fact_sales_daily", "sales_cents")),
+    (_sum("agg_store_month", "end_qty"), _sum("agg_stock_month", "end_qty")),
+    ("(SELECT COUNT(*) FROM agg_stock_month)",
+     "(SELECT COUNT(*) FROM agg_stock_balance WHERE in_begin = 1 OR in_receipt = 1 OR in_sales = 1)"
+     " * (SELECT COUNT(DISTINCT year_month) FROM agg_stock_month)"),
     ("(SELECT COUNT(*) FROM mart_01_procurement)", "(SELECT COUNT(*) FROM dim_po WHERE po_key <> 0)"),
     ("(SELECT COUNT(*) FROM mart_02_freight_ap)", "(SELECT COUNT(*) FROM fact_ap_invoice)"),
 ])
@@ -137,6 +169,10 @@ def _checks() -> list[Check]:
         Check("M03", "match", "WARN", "cặp đã ghép cần xác minh",
               "SELECT COUNT(*) FROM audit_po_match WHERE needs_review = 1 "
               "AND method NOT IN ('unmatched_invoice', 'unmatched_po')"),
+        Check("M04", "match", "WARN", "cặp đã ghép có số PO hoặc ngày khác nhau giữa hai phía",
+              "SELECT COUNT(*) FROM audit_po_match WHERE has_diff = 1"),
+        Check("M05", "match", "WARN", "tuần đặt có trên 5% số cặp lệch số PO", _SQL_M05),
+        Check("M06", "match", "WARN", "khóa đối chứng NCC, tuần đặt, lượng, tiền bị trùng hoặc khác cặp đã ghép", _SQL_M06),
         Check("W01", "warehouse", "BLOCK", "fact_sales_daily lệch staging (dòng, lượng, cent)",
               _diff("fact_sales_daily", "stg.sales", [
                   ("quantity", "sales_quantity"), ("unit_price_cents", "sales_price_cents"),
@@ -168,6 +204,18 @@ def _checks() -> list[Check]:
               "SELECT COUNT(DISTINCT a.product_key) FROM agg_sales_month a "
               "JOIN dim_product d ON d.product_key = a.product_key "
               "WHERE d.purchase_price_cents IS NULL OR d.purchase_price_cents = 0"),
+        Check("W12", "warehouse", "BLOCK", "dòng po_resolution không trỏ vào một cặp có chỗ lệch",
+              "SELECT COUNT(*) FROM po_resolution r WHERE NOT EXISTS (SELECT 1 FROM audit_po_match a "
+              "WHERE a.po_number = r.receipt_po_number AND a.invoice_po_number = r.invoice_po_number AND a.has_diff = 1)"),
+        Check("W13", "warehouse", "BLOCK", "PO thiếu ngày hiệu lực, hoặc trạng thái không khớp phía được chọn",
+              "SELECT COUNT(*) FROM dim_po WHERE po_key <> 0 AND (eff_order_date IS NULL OR eff_invoice_date IS NULL "
+              "OR eff_pay_date IS NULL OR (po_status IN ('da_xac_minh', 'suy_ra_tu_mau')) <> (chosen_side IS NOT NULL))"),
+        Check("W14", "warehouse", "WARN", "cặp cửa hàng-SKU-tháng có tồn cuối tháng âm", _SQL_STOCK_NEG),
+        Check("W15", "warehouse", "WARN", "cặp có tồn tháng cuối khác mốc tồn cuối kỳ", _SQL_STOCK_END),
+        Check("W16", "warehouse", "WARN", "PO còn tranh chấp, chưa chọn phía",
+              "SELECT COUNT(*) FROM dim_po WHERE po_status = 'tranh_chap'"),
+        Check("W17", "warehouse", "WARN", "số ngày âm theo ngày hiệu lực: nhận cuối trước ngày đặt, hoặc trả trước hóa đơn",
+              "SELECT COUNT(*) FROM dim_po WHERE last_receipt_date < eff_order_date OR eff_pay_date < eff_invoice_date"),
     ]
     return c
 
@@ -194,6 +242,12 @@ def _metrics() -> dict[str, tuple[str, str]]:
         "match_unique_group": ("match", _count("audit_po_match", "WHERE method = 'unique_group'")),
         "match_date_order": ("match", _count("audit_po_match", "WHERE method = 'date_order'")),
         "match_unmatched": ("match", _count("audit_po_match", "WHERE method IN ('unmatched_invoice', 'unmatched_po')")),
+        "diff_po_number": ("match", _count("audit_po_match", "WHERE diff_po_number = 1")),
+        "diff_order_date": ("match", _count("audit_po_match", "WHERE diff_order_date = 1")),
+        "diff_invoice_date": ("match", _count("audit_po_match", "WHERE diff_invoice_date = 1")),
+        "diff_pay_date": ("match", _count("audit_po_match", "WHERE diff_pay_date = 1")),
+        "diff_any": ("match", _count("audit_po_match", "WHERE has_diff = 1")),
+        "order_week_key_conflict": ("match", _SQL_M06),
         "products": ("warehouse", _count("dim_product", "WHERE product_key <> 0")),
         "stores": ("warehouse", _count("dim_store", "WHERE store_key <> 0")),
         "vendors": ("warehouse", _count("dim_vendor", "WHERE vendor_key <> 0")),
@@ -204,6 +258,15 @@ def _metrics() -> dict[str, tuple[str, str]]:
                                        "WHERE snapshot_type = 'BEGIN'"),
         "end_on_hand": ("warehouse", "SELECT COALESCE(SUM(on_hand), 0) FROM fact_inventory_snapshot "
                                      "WHERE snapshot_type = 'END'"),
+        "sales_store_month_rows": ("warehouse", _count("agg_sales_store_month")),
+        "stock_month_rows": ("warehouse", _count("agg_stock_month")),
+        "stock_month_quantity": ("warehouse", "SELECT COALESCE(SUM(end_qty), 0) FROM agg_stock_month"),
+        "stock_month_negative": ("warehouse", _SQL_STOCK_NEG),
+        "stock_month_end_mismatch": ("warehouse", _SQL_STOCK_END),
+        "kpi_cost_cents": ("warehouse", "SELECT cost_cents FROM kpi_component WHERE scope = 'chain'"),
+        "kpi_costed_sales_cents": ("warehouse", "SELECT costed_sales_cents FROM kpi_component WHERE scope = 'chain'"),
+        "kpi_begin_stock_cents": ("warehouse", "SELECT begin_cost_cents FROM kpi_component WHERE scope = 'chain'"),
+        "kpi_month_end_stock_cents": ("warehouse", "SELECT month_end_cost_cents FROM kpi_component WHERE scope = 'chain'"),
     }
     for s in SOURCES.values():
         m[f"rows_{s.name}"] = ("load", f"SELECT rows_loaded FROM load_audit WHERE source = '{s.name}'")

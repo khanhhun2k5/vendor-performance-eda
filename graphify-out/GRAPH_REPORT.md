@@ -1,18 +1,17 @@
-# Graph Report - Dashboard Kho dữ liệu  (2026-12-19)
+# Graph Report - Dashboard Kho dữ liệu  (2026-12-20)
 
 ## Corpus Check
-- 72 files · ~83,987 words
+- 460 files · ~256,929 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 76 file(s) not represented in the graph (top: .csv 64, (none) 1, .aux 1)
-- WARNING: 76 of 233 files seen (33%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 141 file(s) not represented in the graph (top: .csv 71, .tmdl 26, .parquet 17)
 
 ## Summary
-- 1686 nodes · 3897 edges · 113 communities (47 shown, 66 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 252 edges (avg confidence: 0.89)
+- 11675 nodes · 13678 edges · 475 communities (422 shown, 53 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 241 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5641b655`
+- Built from commit: `7d8f83e7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,10 +19,10 @@
 - The Essentials of Data Preparation
 - Mô hình sao Power BI
 - Applied Statistics and Probability for Engineers (7th ed.)
-- Đối soát tồn kho
+- Từ điển dữ liệu
 - test_staging.py
 - marts.sql
-- Tiền xử lý mô hình
+- Preprocessing with tidymodels recipes
 - Extract, Transform, Load – Aalborg University
 - db.py
 - test_publish.py
@@ -33,106 +32,473 @@
 - Mục lục The Microsoft Data Warehouse Toolkit
 - Time series graphics
 - quality.py
-- Data cleaning and preprocessing
+- Data cleaning and preparation with pandas
 - Retail Sales dimensional model
 - Điều phối tác vụ ETL
 - Tải dữ liệu tăng dần
 - table
 - Kể chuyện bằng dữ liệu
 - Phân hệ ETL Kimball
+- diagrams.py
+- test_po_status.py
 - staging.py
-- warehouse/conftest.py
-- warehouse/__main__.py
 - histograms.R
 - pandas
-- run
-- models.py
+- Quản trị tồn kho chuỗi bán lẻ đồ uống
+- story.py
 - staging.sql
 - Kế hoạch kiểm thử và nghiệm thu · v0.2
-- warehouse/config.py
-- Run
+- kpi.py
+- Tái cấu trúc kho dữ liệu, chỉ số đo lường và xử lý PO
 - match.sql
-- trend.py
+- visualContainerObjects
 - theme.R
-- correlation.py
+- visualContainerObjects
 - q
-- test_quality.py
+- visualContainerObjects
 - report.py
-- numpy
-- test_story_models.py
-- series.py
-- linkage.py
-- pipeline.py
-- rules.py
+- assess_normality
+- visualContainerObjects
+- regression.py
+- concentration
+- visualContainerObjects
+- test/conftest.py
 - test_build.py
-- style.py
+- visualContainerObjects
 - figures.py
 - Data Warehousing, Business Intelligence, and Dimensional Modeling Primer
+- visualContainerObjects
+- visualContainerObjects
 - Column distribution
-- Data cleaning and preparation with pandas
-- po.py
-- test/conftest.py
-- Kimball Dimensional Modeling Techniques
+- test_quality.py
+- visualContainerObjects
+- Loading a Slowly Changing Dimension Type 2
 - test_match.py
+- Kimball Dimensional Modeling Techniques
 - Drill Down into a More Detailed Bus Matrix
 - Goals, Process, and Challenges of Exploratory Data Analysis
 - Data Warehouses – North Dakota State University
 - Exploratory and Explanatory Data Analysis
-- Example: Sale Prices for Houses
+- visualContainerObjects
 - Exploring numerical data
 - notebook.py
 - factor.R
-- distribution.py
+- univariate_flags
 - Tidying messy spreadsheets with OpenRefine
-- 01 - Slides và Kimball
-- Multivariate Data Analysis (8th ed.)
+- Extract, transform, and load (ETL)
+- models.py
 - Exploratory data analysis in R
 - The Kimball Approach
-- Debezium Architecture
+- Kimball Inventory Models and Architecture
+- visualContainerObjects
 - Data Warehouse Back to Basics
-- Kind
-- Extract, transform, and load (ETL)
+- visualContainerObjects
+- Kết quả quét nguồn · EDA-008–041, 076–093
 - kho-du-lieu-eda
-- Visualizing statistical relationships
+- style.py
 - Data Cube: A Relational Aggregation Operator
-- Adventure Works Multidimensional Modeling
-- Querying OLAP 11g Cubes
-- Loading a Slowly Changing Dimension Type 2
-- Applied Multivariate Statistical Analysis (6th ed.)
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- trend.py
 - run_toolpak
 - sqlite3
-- concentration
-- A Practical Guide to Exploratory Data Analysis with Python
-- test_diagrams.py
-- Aggregate data with rollup in Apache Druid
-- Power BI drill mode
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- run_schema
+- Debezium Architecture
+- visualContainerObjects
+- dung_hinh.sh
+- visualContainerObjects
+- decide_missing
+- position
+- correlation.py
+- position
+- position
+- visualContainerObjects
 - Online analytical processing
-- item_month_frame
-- iqr_fences_sql
+- visualContainerObjects
+- position
+- position
+- objects
+- objects
+- objects
+- objects
+- objects
+- position
+- visualContainerObjects
+- position
+- objects
+- objects
+- position
+- objects
+- position
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- position
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- objects
+- position
+- position
+- objects
+- objects
+- position
+- objects
+- objects
+- objects
+- position
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- objects
+- objects
+- objects
+- objects
+- position
+- position
+- visualContainerObjects
+- position
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- position
+- position
+- position
+- position
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- position
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- visualContainerObjects
+- settings
+- 5ab33a8a549b382dd0b8.bookmark.json
+- 70ea0be3f0e661df75aa.bookmark.json
+- b6ae70a192bc9a397164.bookmark.json
+- fc637b88955d5a0be9b0.bookmark.json
+- 40d0e05be5f6d97c0686.bookmark.json
+- 86b618d2dfde98f0de2b.bookmark.json
+- 8b673030d43961930e71.bookmark.json
+- 8f749f705a34473c1b57.bookmark.json
+- 92f4aa4ece5756e5d1cb.bookmark.json
+- b396880cfef393540c0d.bookmark.json
+- bf399c9b5fc25195052b.bookmark.json
+- f6ef73817ab7f93cebca.bookmark.json
+- 7d1d5ed8fe577651089b/page.json
+- 8419b2392a89b16b63f5/page.json
+- position
+- position
+- position
+- position
+- position
+- position
+- position
+- position
+- a6f0e049afb6964e788f/page.json
+- 64a5223503d017f4e571/page.json
+- 8a39b3ee1b418edd4c94/page.json
+- b36ec7f2f1ac5f96e4f7/page.json
+- 73bca0e15ac50831587f/page.json
+- 9b73ec24f503b7ba32f1/page.json
+- dd826b42e24900a085e7/page.json
+- fb5282942a50a3407dc8/page.json
+- Comparing scalers with outliers
+- ColumnTransformer with mixed types
+- Categorical data vocabulary and one-hot encoding
+- pages.json
+- bookmarks.json
+- version.json
 
 ## God Nodes (most connected - your core abstractions)
 1. `Run` - 56 edges
-2. `build_staging()` - 48 edges
-3. `table()` - 42 edges
-4. `q()` - 40 edges
-5. `figure()` - 38 edges
-6. `save()` - 37 edges
-7. `vn()` - 34 edges
-8. `Source` - 31 edges
-9. `q()` - 30 edges
-10. `Story` - 29 edges
+2. `build_staging()` - 50 edges
+3. `q()` - 47 edges
+4. `table()` - 44 edges
+5. `figure()` - 40 edges
+6. `q()` - 40 edges
+7. `save()` - 39 edges
+8. `vn()` - 36 edges
+9. `build_warehouse()` - 32 edges
+10. `Source` - 31 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Column distribution` --semantically_similar_to--> `Detecting invalid entries`  [INFERRED] [semantically similar]
   docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/19 - Using the Data Profiling Tools – Microsoft Learn.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/22 - The Essentials of Data Preparation – Patrick Boily và Jennifer Schellinck.pdf
-- `Hierarchical data cubes` --semantically_similar_to--> `Lattice of cubes`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/05 - OLAP/45 - SQL for Aggregation in Data Warehouses – Oracle.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/05 - OLAP/42 - Data Warehouses – North Dakota State University.pdf
+- `Đối chiếu biến động tồn kho` --semantically_similar_to--> `Semi-additive facts`  [INFERRED] [semantically similar]
+  data/data_dictionary.md → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/03 - Kimball Inventory Models and Architecture.html
 - `Slowly Changing Dimension Type 2` --semantically_similar_to--> `Slowly changing dimension type 2`  [INFERRED] [semantically similar]
   docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/04 - ETL/38 - Loading a Data Warehouse Slowly Changing Dimension Type 2 – Databricks.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/02 - The Kimball Approach.pdf
 - `Missing data` --semantically_similar_to--> `Missing data`  [INFERRED] [semantically similar]
   docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/21 - Data Cleaning and Preprocessing – OpenStax.html → docs/Tài liệu tham khảo/Hair_2019_MultivariateDataAnalysis.pdf
-- `Exploratory Data Analysis` --semantically_similar_to--> `Goals, Process, and Challenges of Exploratory Data Analysis`  [INFERRED] [semantically similar]
-  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/12 - Exploratory and Explanatory Data Analysis – UC Berkeley.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf
+- `Outliers` --semantically_similar_to--> `Outliers`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/21 - Data Cleaning and Preprocessing – OpenStax.html → docs/Tài liệu tham khảo/Hair_2019_MultivariateDataAnalysis.pdf
 
 ## Import Cycles
 - None detected.
@@ -146,31 +512,31 @@
 - **Ba công cụ profiling trong Power Query** — docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_quality, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_distribution, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_profile [EXTRACTED 1.00]
 - **Preparing data for multivariate analysis** — docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_examining_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_missing_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_outliers, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_testing_assumptions_of_multivariate_analysis [EXTRACTED 1.00]
 
-## Communities (113 total, 66 thin omitted)
+## Communities (475 total, 53 thin omitted)
 
-### Community 3 - "Đối soát tồn kho"
-Cohesion: 0.06
-Nodes (36): begin_inventory.csv, Brand, Chuẩn hóa quy cách, end_inventory.csv, Freight, Đối chiếu biến động tồn kho, Đối soát hóa đơn với đơn mua, InventoryId (+28 more)
+### Community 2 - "Applied Statistics and Probability for Engineers (7th ed.)"
+Cohesion: 0.05
+Nodes (3): Applied Multivariate Statistical Analysis (6th ed.), Applied Statistics and Probability for Engineers (7th ed.), Multivariate Data Analysis (8th ed.)
+
+### Community 3 - "Từ điển dữ liệu"
+Cohesion: 0.18
+Nodes (17): begin_inventory.csv, Brand, Chuẩn hóa quy cách, end_inventory.csv, Freight, Đối chiếu biến động tồn kho, Đối soát hóa đơn với đơn mua, InventoryId (+9 more)
 
 ### Community 4 - "test_staging.py"
 Cohesion: 0.11
-Nodes (31): build_staging(), write_raw(), test_cli_ma_1_khi_loi_khong_in_traceback(), test_publish_fsync_tep_tmp_truoc_khi_thay(), test_tham_chieu_khong_co_tep(), test_tham_chieu_sai_mot_so_thi_chan(), test_tham_chieu_stage_warehouse_sai_chan_o_buoc_warehouse(), test_tham_chieu_ten_la_la_loi_cau_hinh() (+23 more)
+Nodes (30): build_staging(), table_ddl(), test_notebook_links_existing_figures(), _dump(), _read_csv(), rows(), _sales_lines(), test_bom_dau_phay_va_xuong_dong_trong_nhay_nap_duoc() (+22 more)
 
 ### Community 5 - "marts.sql"
-Cohesion: 0.14
-Nodes (29): prod_src, ux_receipt, ux_sales, ux_snapshot, vname, agg_po_receipt, agg_sales_month, agg_stock_balance (+21 more)
-
-### Community 6 - "Tiền xử lý mô hình"
-Cohesion: 0.07
-Nodes (5): Comparing scalers with outliers, Categorical data vocabulary and one-hot encoding, ColumnTransformer with mixed types, Common scikit-learn pitfalls and practices, Preprocessing with tidymodels recipes
+Cohesion: 0.10
+Nodes (39): agg_store_month, kpi_component, kpi_definition, kpi_purchasing, kpi_sales_stock, prod_src, ux_receipt, ux_sales (+31 more)
 
 ### Community 8 - "db.py"
-Cohesion: 0.13
-Nodes (15): build_warehouse(), _date_range(), date_rows(), attach_readonly(), build_guard(), check_target_writable(), connect(), publish() (+7 more)
+Cohesion: 0.11
+Nodes (17): build_warehouse(), _date_range(), date_rows(), attach_readonly(), build_guard(), check_target_writable(), connect(), publish() (+9 more)
 
 ### Community 9 - "test_publish.py"
-Cohesion: 0.11
-Nodes (15): Check, build_all(), dump(), sha(), test_canh_bao_khong_chan_phat_hanh(), test_chay_hai_lan_noi_dung_giong_het_va_khong_nhan_doi(), test_cli_ma_0_khi_dat_va_khong_dong_den_nguon(), test_cli_parent_is_file_reports_message() (+7 more)
+Cohesion: 0.06
+Nodes (19): dump(), sha(), test_canh_bao_khong_chan_phat_hanh(), test_chay_hai_lan_noi_dung_giong_het_va_khong_nhan_doi(), test_cli_ma_0_khi_dat_va_khong_dong_den_nguon(), test_cli_ma_1_khi_loi_khong_in_traceback(), test_cli_parent_is_file_reports_message(), test_khoa_that_tren_windows_khi_mot_ket_noi_doc_dang_mo() (+11 more)
 
 ### Community 13 - "Mục lục The Microsoft Data Warehouse Toolkit"
 Cohesion: 0.10
@@ -178,43 +544,43 @@ Nodes (3): Introducing the Kimball Lifecycle, Mục lục The Microsoft Data War
 
 ### Community 15 - "quality.py"
 Cohesion: 0.15
-Nodes (9): QualityError, _checks(), _count(), _diff(), load_reference(), _metrics(), run_checks(), _scalar() (+1 more)
+Nodes (10): Check, _checks(), _count(), _diff(), load_reference(), _metrics(), run_checks(), _scalar() (+2 more)
 
 ### Community 17 - "Retail Sales dimensional model"
-Cohesion: 0.21
-Nodes (12): Business process selection, Date dimension, Degenerate dimension, Dimension selection, Four-step dimensional design process, Market basket analysis, POS sales facts, Product dimension (+4 more)
+Cohesion: 0.19
+Nodes (14): Business process selection, Date dimension, Degenerate dimension, Dimension selection, Fact table grain, Four-step dimensional design process, Market basket analysis, POS sales facts (+6 more)
 
 ### Community 20 - "table"
-Cohesion: 0.13
-Nodes (7): factor_analysis(), Story, figure(), save(), table(), ticks(), vn()
+Cohesion: 0.09
+Nodes (12): cluster_sku(), cluster_store(), factor_analysis(), pca(), _ward(), normality(), Story, figure() (+4 more)
 
-### Community 23 - "staging.py"
-Cohesion: 0.17
-Nodes (10): Source, SourceError, check_header(), _convert_chunk(), load_source(), match_purchase_orders(), _open(), _records() (+2 more)
+### Community 23 - "diagrams.py"
+Cohesion: 0.24
+Nodes (9): _box(), _canvas(), _caption(), chain(), _line(), Node, render(), render_all() (+1 more)
 
-### Community 24 - "warehouse/conftest.py"
-Cohesion: 0.23
-Nodes (8): built(), cfg(), _inv(), _invoice(), make_frames(), _purchase(), raw_frames(), _sale()
+### Community 24 - "test_po_status.py"
+Cohesion: 0.10
+Nodes (29): build_all(), built(), cfg(), _inv(), _invoice(), make_frames(), _purchase(), raw_frames() (+21 more)
 
-### Community 25 - "warehouse/__main__.py"
-Cohesion: 0.15
-Nodes (4): RunConfig, main(), _print_dq(), test_chay_toan_bo_tren_du_lieu_that()
+### Community 25 - "staging.py"
+Cohesion: 0.10
+Nodes (15): _cols(), Column, Kind, Source, SourceError, read_resolution(), check_header(), convert() (+7 more)
 
 ### Community 26 - "histograms.R"
 Cohesion: 0.07
 Nodes (23): d, kw, lab, m, n, p, cv, d (+15 more)
 
 ### Community 27 - "pandas"
-Cohesion: 0.17
-Nodes (16): series(), test_concentration_indices_extremes(), test_daily_series_keeps_gaps_as_nan(), test_dcor_catches_nonlinear_dependence(), test_describe_mean_sd_ratio_and_empty(), test_group_compare_detects_variance_difference(), test_lead_lag_recovers_planted_delay(), test_lead_lag_same_transform_for_both_series() (+8 more)
+Cohesion: 0.07
+Nodes (37): series(), test_concentration_indices_extremes(), test_daily_series_keeps_gaps_as_nan(), test_dcor_catches_nonlinear_dependence(), test_describe_mean_sd_ratio_and_empty(), test_group_compare_detects_variance_difference(), test_lead_lag_recovers_planted_delay(), test_lead_lag_same_transform_for_both_series() (+29 more)
 
-### Community 28 - "run"
-Cohesion: 0.15
-Nodes (9): RunConfig, main(), _quiet(), start(), _start_timer(), post(), run(), test_pipeline_end_to_end() (+1 more)
+### Community 28 - "Quản trị tồn kho chuỗi bán lẻ đồ uống"
+Cohesion: 0.11
+Nodes (15): Dashboard Power BI, Mở và sửa, Quy ước số liệu, Đưa lên web, người xem không cần đăng nhập, Bốn nhu cầu theo khảo sát, Bổ sung phép đo từ khảo sát · K11–K18, Nghiệp vụ chuỗi bán lẻ đồ uống, Ngoài phạm vi · NV-104 (+7 more)
 
-### Community 29 - "models.py"
-Cohesion: 0.06
-Nodes (16): _best_cut(), _candidates(), choose_k(), classify_slow(), test(), cluster_sku(), cluster_store(), _factor_data() (+8 more)
+### Community 29 - "story.py"
+Cohesion: 0.08
+Nodes (17): compare(), _load(), _plot_amount(), _plot_checks(), reconcile(), change_point(), _model(), _pairs() (+9 more)
 
 ### Community 30 - "staging.sql"
 Cohesion: 0.33
@@ -224,137 +590,1637 @@ Nodes (5): audit_po_match, dq_result, etl_run, load_audit, rejected_row
 Cohesion: 0.40
 Nodes (4): Kế hoạch kiểm thử và nghiệm thu · v0.2, Ma trận yêu cầu và ca thử, UAT và báo cáo · KTNT-094–106, Điều kiện và trách nhiệm · KTNT-001–009
 
-### Community 32 - "warehouse/config.py"
-Cohesion: 0.22
-Nodes (8): _cols(), Column, Kind, convert(), test_chunk_rows_ngoai_khoang_bi_tu_choi(), test_convert_hop_le(), test_convert_loi(), test_rong_nullable_thanh_null_bat_buoc_thi_loi()
+### Community 32 - "kpi.py"
+Cohesion: 0.16
+Nodes (8): business(), connect(), daily_balance(), main(), month_end_cost(), po_pairs(), po_sensitivity(), zero_error_sample()
+
+### Community 33 - "Tái cấu trúc kho dữ liệu, chỉ số đo lường và xử lý PO"
+Cohesion: 0.13
+Nodes (15): 1. Tóm tắt, 2. Hiện trạng trước khi tái cấu trúc, 3. Kiến trúc đích, 4. Chỉ số đo lường, 5. Quyết định về PO, 6. Kế hoạch thực hiện, 7. Rủi ro, 8. Nguồn và cách dựng lại (+7 more)
 
 ### Community 34 - "match.sql"
 Cohesion: 0.50
 Nodes (4): inv_left, po_left, po_sum, temp
 
-### Community 36 - "trend.py"
-Cohesion: 0.10
-Nodes (15): autocorrelation(), change_points(), daily_series(), daily_store_frame(), decompose(), monthly_profile(), periodogram(), seasonal_columns() (+7 more)
+### Community 35 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 37 - "theme.R"
 Cohesion: 0.14
 Nodes (10): ACCENT, BLUE, draw(), INK, LIGHT, NAVY, num(), OUT (+2 more)
 
-### Community 38 - "correlation.py"
-Cohesion: 0.12
-Nodes (15): correlation_matrices(), correlation_table(), distance_correlation_matrix(), granger(), lead_lag(), nonlinearity_table(), _num(), partial_correlations() (+7 more)
+### Community 39 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 41 - "q"
-Cohesion: 0.10
-Nodes (18): Source, lit(), raw_view(), date_conventions(), format_schema(), format_sql(), normalize_sql(), text_variants() (+10 more)
+Cohesion: 0.03
+Nodes (53): Column, Kind, Source, Thresholds, cast_expr(), connect(), iter_batches(), lit() (+45 more)
 
-### Community 42 - "test_quality.py"
-Cohesion: 0.10
-Nodes (14): reg(), _screen(), test_consistency_flags_planted_errors_across_batches(), test_date_order_ignores_missing(), test_format_screen_flags_whitespace_and_slash_dates(), test_key_profile_and_duplicates(), test_mahalanobis_flags_multivariate_but_not_univariate_outlier(), test_mahalanobis_handles_tiny_input() (+6 more)
+### Community 42 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 43 - "report.py"
-Cohesion: 0.09
-Nodes (10): build_pdf(), footer(), FigureItem, _fmt(), _image(), _register_fonts(), ReportContent, _styles() (+2 more)
+Cohesion: 0.07
+Nodes (15): RunConfig, main(), run(), build_pdf(), footer(), FigureItem, _fmt(), _image() (+7 more)
 
-### Community 44 - "numpy"
-Cohesion: 0.15
-Nodes (13): coefficients(), correlation_tests(), diagnostics(), group_tests(), influence(), normality(), _positive(), residual_tests() (+5 more)
+### Community 44 - "assess_normality"
+Cohesion: 0.14
+Nodes (6): assess_normality(), describe(), group_compare(), normality(), NormalityAssessment, summarize_sql()
 
-### Community 45 - "test_story_models.py"
-Cohesion: 0.10
-Nodes (16): test_periodogram_peak_near_week(), test_iqr_fences_sql_matches_pandas(), _bills(), test_best_cut_maximises_f1(), test_captions_name_the_chart_only(), test_choose_k_finds_three_separated_blobs(), test_compare_exposes_swapped_po_numbers_hidden_by_totals(), test_compare_keeps_unmatched_records_of_both_sides() (+8 more)
+### Community 45 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 46 - "series.py"
-Cohesion: 0.13
-Nodes (12): acf(), arima_diagnostics(), _exog(), fit_arima(), garch(), _holidays(), season_tests(), _series() (+4 more)
+### Community 46 - "regression.py"
+Cohesion: 0.07
+Nodes (22): coefficients(), correlation_tests(), diagnostics(), group_tests(), influence(), residual_tests(), _store_data(), store_models() (+14 more)
 
-### Community 47 - "linkage.py"
-Cohesion: 0.17
-Nodes (13): q(), linkage_checks(), calendar_gaps(), _cols(), duplicate_rows(), inventory_balance(), join_fanout(), key_profile() (+5 more)
+### Community 47 - "concentration"
+Cohesion: 0.29
+Nodes (3): concentration(), concentration_indices(), frequency()
 
-### Community 48 - "pipeline.py"
-Cohesion: 0.12
-Nodes (6): connect(), iter_batches(), register_frame(), register_source(), sample(), run_schema()
+### Community 48 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 49 - "rules.py"
-Cohesion: 0.17
-Nodes (9): amount_matches(), consistency_schema(), date_order(), _ok(), _default_checks(), inventory_id_parts(), _snapshot_checks(), typed_sql() (+1 more)
+### Community 49 - "test/conftest.py"
+Cohesion: 0.16
+Nodes (9): con(), frame_con(), make_raw(), raw_dir(), raw_frames(), failed_codes(), test_kiem_tra_staging_bat_duoc_du_lieu_hong(), test_kiem_tra_warehouse_bat_duoc_du_lieu_hong() (+1 more)
 
 ### Community 50 - "test_build.py"
-Cohesion: 0.14
-Nodes (30): build_with(), q(), test_agg_stock_balance_va_tong_agg(), test_brand_ngoai_danh_muc_duoc_them_voi_gia_null(), test_brand_ngoai_danh_muc_lay_volume_tu_sales(), test_city_chi_co_o_mot_moc_thi_lay_moc_do(), test_city_khong_co_o_ca_hai_moc_la_null(), test_dim_date_phu_tron_nam_nho_nhat_den_nam_lon_nhat() (+22 more)
+Cohesion: 0.13
+Nodes (32): build_with(), q(), test_agg_stock_balance_va_tong_agg(), test_brand_ngoai_danh_muc_duoc_them_voi_gia_null(), test_brand_ngoai_danh_muc_lay_volume_tu_sales(), test_city_chi_co_o_mot_moc_thi_lay_moc_do(), test_city_khong_co_o_ca_hai_moc_la_null(), test_dim_date_phu_tron_nam_nho_nhat_den_nam_lon_nhat() (+24 more)
 
-### Community 51 - "style.py"
-Cohesion: 0.11
-Nodes (7): abc_class(), correlation_ratio(), cramers_v(), font_files(), math(), run_r(), use_style()
+### Community 51 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 52 - "figures.py"
+Cohesion: 0.07
+Nodes (40): transforms(), acf_plot(), _axes(), box_by_group(), calendar_heatmap(), chi2_plot(), corr_clustermap(), corr_heatmap() (+32 more)
+
+### Community 55 - "visualContainerObjects"
 Cohesion: 0.06
-Nodes (49): _box(), _canvas(), _caption(), chain(), _line(), Node, render(), render_all() (+41 more)
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 57 - "po.py"
-Cohesion: 0.26
-Nodes (6): compare(), _load(), _plot_amount(), _plot_checks(), reconcile(), log_ticks()
+### Community 56 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 58 - "test/conftest.py"
-Cohesion: 0.29
-Nodes (4): frame_con(), make_raw(), raw_dir(), raw_frames()
+### Community 58 - "test_quality.py"
+Cohesion: 0.09
+Nodes (17): reg(), _screen(), test_consistency_flags_planted_errors_across_batches(), test_date_order_ignores_missing(), test_decide_missing_follows_figure_1_1(), test_format_screen_flags_whitespace_and_slash_dates(), test_iqr_fences_sql_matches_pandas(), test_key_profile_and_duplicates() (+9 more)
+
+### Community 59 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 62 - "test_match.py"
 Cohesion: 0.32
 Nodes (18): inv(), pairs(), po(), run(), test_bo_nho_hai_exact_mot_unique_hai_date_order(), test_date_order_ghep_theo_thu_tu_ngay_khong_theo_so(), test_hai_hoa_don_tranh_mot_po_khong_gan_kep(), test_hoa_don_ghi_so_cua_po_khac_theo_audit_khong_theo_so_ghi() (+10 more)
 
+### Community 66 - "Goals, Process, and Challenges of Exploratory Data Analysis"
+Cohesion: 0.12
+Nodes (3): A Practical Guide to Exploratory Data Analysis with Python, EDA Case Studies, Goals, Process, and Challenges of Exploratory Data Analysis
+
+### Community 67 - "Data Warehouses – North Dakota State University"
+Cohesion: 0.16
+Nodes (3): Star schema, Data Warehouses – North Dakota State University, Querying OLAP 11g Cubes
+
+### Community 69 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
 ### Community 71 - "notebook.py"
-Cohesion: 0.15
-Nodes (30): build_series(), choose_series(), concentration(), confounding(), consistency(), data_types(), decomposition(), _each() (+22 more)
+Cohesion: 0.13
+Nodes (37): build_series(), choose_series(), concentration(), confounding(), consistency(), data_types(), decomposition(), _each() (+29 more)
 
 ### Community 72 - "factor.R"
 Cohesion: 0.18
 Nodes (8): b, drop, f, k, nf, pa, w, x
 
-### Community 73 - "distribution.py"
-Cohesion: 0.09
-Nodes (11): Thresholds, assess_normality(), describe(), group_compare(), normality(), NormalityAssessment, summarize_sql(), mahalanobis_flags() (+3 more)
+### Community 73 - "univariate_flags"
+Cohesion: 0.29
+Nodes (3): mahalanobis_flags(), outlier_summary(), univariate_flags()
+
+### Community 76 - "models.py"
+Cohesion: 0.06
+Nodes (12): _best_cut(), _candidates(), choose_k(), classify_slow(), test(), _factor_data(), _features(), _kmeans() (+4 more)
 
 ### Community 78 - "The Kimball Approach"
-Cohesion: 0.21
-Nodes (13): BI applications, Business requirements, Conformed dimension, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Kimball bus matrix (+5 more)
+Cohesion: 0.19
+Nodes (13): BI applications, Business requirements, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Slowly changing dimension, Slowly changing dimension type 2 (+5 more)
+
+### Community 80 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
 ### Community 81 - "Data Warehouse Back to Basics"
-Cohesion: 0.16
-Nodes (15): Slowly changing dimension, Slowly changing dimension type 2, Data warehouse, Data Warehouse Back to Basics, Date dimension, Dimension table, Dimensional modeling, Fact table (+7 more)
+Cohesion: 0.19
+Nodes (14): Conformed dimension, Kimball bus matrix, Conformed dimension, Data warehouse, Data Warehouse Back to Basics, Date dimension, Dimension table, Dimensional modeling (+6 more)
 
-### Community 82 - "Kind"
-Cohesion: 0.09
-Nodes (12): Column, Kind, cast_expr(), clean_expr(), _lit(), preprocess_log(), _q(), _note() (+4 more)
+### Community 82 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 83 - "Kết quả quét nguồn · EDA-008–041, 076–093"
+Cohesion: 0.25
+Nodes (7): D1–D2 · Ngày trống có đồng nghĩa không bán hàng?, D3–D5 · Đơn và hóa đơn có thể nối trực tiếp?, D4 · Có thể so tồn trên cùng mã hàng qua hai mốc không?, D5 · Quan hệ danh mục và ngưỡng phê duyệt, Khám phá và chất lượng dữ liệu nguồn, Kế hoạch phân tích tiếp · EDA-001–007, 011–016, 022–075, 094–107, Kết quả quét nguồn · EDA-008–041, 076–093
+
+### Community 88 - "style.py"
+Cohesion: 0.16
+Nodes (5): font_files(), run_r(), use_style(), test_captions_numbered(), test_render_all_writes_png()
+
+### Community 92 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 93 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 94 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 95 - "trend.py"
+Cohesion: 0.07
+Nodes (18): locate_differences(), reconcile_summary(), little_mcar(), iqr_fences_sql(), autocorrelation(), change_points(), daily_store_frame(), decompose() (+10 more)
 
 ### Community 97 - "sqlite3"
-Cohesion: 0.22
-Nodes (8): con(), test_decide_missing_follows_figure_1_1(), test_auto_ticks_never_repeats_labels(), failed_codes(), test_kiem_tra_staging_bat_duoc_du_lieu_hong(), test_kiem_tra_warehouse_bat_duoc_du_lieu_hong(), test_moi_khoa_va_ngay_cua_fact_khop_staging(), test_tham_chieu_khong_hop_le_bi_chan_truoc_khi_nap()
+Cohesion: 0.16
+Nodes (5): RunConfig, main(), _print_dq(), main(), test_chay_toan_bo_tren_du_lieu_that()
 
-### Community 98 - "concentration"
-Cohesion: 0.29
-Nodes (3): concentration(), concentration_indices(), frequency()
+### Community 98 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 99 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 100 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 101 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 102 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 105 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 107 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
+
+### Community 113 - "position"
+Cohesion: 0.06
+Nodes (33): projections, name, bubbles, categoryAxis, dataPoint, legend, valueAxis, position (+25 more)
+
+### Community 114 - "correlation.py"
+Cohesion: 0.12
+Nodes (16): correlation_matrices(), correlation_table(), distance_correlation_matrix(), granger(), item_month_frame(), lead_lag(), nonlinearity_table(), _num() (+8 more)
+
+### Community 116 - "position"
+Cohesion: 0.06
+Nodes (32): projections, name, columnHeaders, grid, rowHeaders, subTotals, values, parentGroupName (+24 more)
+
+### Community 117 - "position"
+Cohesion: 0.06
+Nodes (31): fieldParameters, projections, name, categoryAxis, dataPoint, labels, legend, valueAxis (+23 more)
+
+### Community 118 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (31): name, data, general, header, items, selection, parentGroupName, position (+23 more)
+
+### Community 123 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (31): name, data, general, header, items, selection, parentGroupName, position (+23 more)
+
+### Community 124 - "position"
+Cohesion: 0.06
+Nodes (31): projections, filterConfig, filters, name, categoryAxis, dataPoint, labels, legend (+23 more)
+
+### Community 125 - "position"
+Cohesion: 0.06
+Nodes (31): projections, filterConfig, filters, name, categoryAxis, dataPoint, labels, legend (+23 more)
+
+### Community 126 - "objects"
+Cohesion: 0.06
+Nodes (31): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+23 more)
+
+### Community 127 - "objects"
+Cohesion: 0.06
+Nodes (31): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+23 more)
+
+### Community 128 - "objects"
+Cohesion: 0.06
+Nodes (31): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+23 more)
+
+### Community 129 - "objects"
+Cohesion: 0.06
+Nodes (31): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+23 more)
+
+### Community 130 - "objects"
+Cohesion: 0.06
+Nodes (31): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+23 more)
+
+### Community 131 - "position"
+Cohesion: 0.06
+Nodes (31): projections, name, categoryAxis, dataPoint, labels, legend, valueAxis, position (+23 more)
+
+### Community 132 - "visualContainerObjects"
+Cohesion: 0.06
+Nodes (31): name, data, general, header, items, selection, parentGroupName, position (+23 more)
+
+### Community 133 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, columnHeaders, grid, rowHeaders, subTotals, values, parentGroupName (+22 more)
+
+### Community 134 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 135 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 136 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, legend, lineStyles, valueAxis, parentGroupName (+22 more)
+
+### Community 137 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 138 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, labels, legend, valueAxis, parentGroupName (+22 more)
+
+### Community 139 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 140 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 141 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 142 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 143 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 144 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 145 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 146 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 147 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 148 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 149 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 150 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 151 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 152 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 153 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 154 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 155 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, labels, legend, valueAxis, parentGroupName (+22 more)
+
+### Community 156 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 157 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 158 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 159 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 160 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 161 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 162 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 163 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 164 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 165 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 166 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, labels, percentBarLabel, position, height (+22 more)
+
+### Community 167 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, legend, valueAxis, position, height (+22 more)
+
+### Community 168 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 169 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 170 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, legend, valueAxis, position, height (+22 more)
+
+### Community 171 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 172 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 173 - "objects"
+Cohesion: 0.06
+Nodes (30): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+22 more)
+
+### Community 174 - "position"
+Cohesion: 0.06
+Nodes (30): projections, name, categoryAxis, dataPoint, labels, legend, lineStyles, valueAxis (+22 more)
+
+### Community 175 - "position"
+Cohesion: 0.07
+Nodes (29): projections, name, categoryAxis, dataPoint, legend, lineStyles, valueAxis, parentGroupName (+21 more)
+
+### Community 176 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 177 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 178 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 179 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 180 - "position"
+Cohesion: 0.07
+Nodes (29): projections, projections, name, categoryLabels, dataPoint, labels, legend, parentGroupName (+21 more)
+
+### Community 181 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 182 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 183 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 184 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 185 - "position"
+Cohesion: 0.07
+Nodes (29): projections, name, categoryAxis, dataPoint, legend, lineStyles, valueAxis, position (+21 more)
+
+### Community 186 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 187 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 188 - "position"
+Cohesion: 0.07
+Nodes (29): filterConfig, filters, name, columnHeaders, grid, total, values, parentGroupName (+21 more)
+
+### Community 189 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 190 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 191 - "objects"
+Cohesion: 0.07
+Nodes (29): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+21 more)
+
+### Community 192 - "objects"
+Cohesion: 0.07
+Nodes (29): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+21 more)
+
+### Community 193 - "objects"
+Cohesion: 0.07
+Nodes (29): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+21 more)
+
+### Community 194 - "objects"
+Cohesion: 0.07
+Nodes (29): projections, name, cardCalloutArea, divider, fillCustom, label, layout, outline (+21 more)
+
+### Community 195 - "position"
+Cohesion: 0.07
+Nodes (29): filterConfig, filters, name, columnFormatting, columnHeaders, grid, total, values (+21 more)
+
+### Community 196 - "position"
+Cohesion: 0.07
+Nodes (29): projections, name, categoryAxis, labels, legend, sentimentColors, valueAxis, position (+21 more)
+
+### Community 197 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 198 - "position"
+Cohesion: 0.07
+Nodes (29): projections, name, categoryAxis, dataPoint, labels, legend, valueAxis, position (+21 more)
+
+### Community 199 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 200 - "position"
+Cohesion: 0.07
+Nodes (29): filterConfig, filters, name, columnFormatting, columnHeaders, grid, total, values (+21 more)
+
+### Community 201 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (29): name, fill, icon, outline, shape, text, parentGroupName, position (+21 more)
+
+### Community 202 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 203 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 204 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 205 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 206 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 207 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 208 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 209 - "position"
+Cohesion: 0.07
+Nodes (28): projections, name, categoryAxis, dataPoint, legend, valueAxis, position, height (+20 more)
+
+### Community 210 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 211 - "position"
+Cohesion: 0.07
+Nodes (28): projections, name, categoryAxis, dataPoint, legend, valueAxis, position, height (+20 more)
+
+### Community 212 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 213 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 214 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 215 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 216 - "position"
+Cohesion: 0.07
+Nodes (28): projections, name, categoryAxis, dataPoint, labels, legend, valueAxis, parentGroupName (+20 more)
+
+### Community 217 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 218 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 219 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 220 - "position"
+Cohesion: 0.07
+Nodes (28): projections, name, categoryAxis, dataPoint, legend, valueAxis, position, height (+20 more)
+
+### Community 221 - "visualContainerObjects"
+Cohesion: 0.07
+Nodes (28): name, fill, icon, outline, shape, text, position, height (+20 more)
+
+### Community 222 - "position"
+Cohesion: 0.07
+Nodes (27): name, columnFormatting, columnHeaders, grid, total, values, position, height (+19 more)
+
+### Community 223 - "position"
+Cohesion: 0.07
+Nodes (27): name, columnFormatting, columnHeaders, grid, total, values, position, height (+19 more)
+
+### Community 224 - "position"
+Cohesion: 0.07
+Nodes (27): projections, name, axis, calloutValue, dataPoint, labels, parentGroupName, position (+19 more)
+
+### Community 225 - "position"
+Cohesion: 0.07
+Nodes (27): name, columnFormatting, columnHeaders, grid, total, values, position, height (+19 more)
+
+### Community 226 - "position"
+Cohesion: 0.07
+Nodes (26): name, columnHeaders, columnWidth, grid, total, values, parentGroupName, position (+18 more)
+
+### Community 227 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, image, parentGroupName, position, height, tabOrder, width, x (+17 more)
+
+### Community 228 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 229 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 230 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 231 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 232 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 233 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 234 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 235 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 236 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 237 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 238 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 239 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 240 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 241 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 242 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 243 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 244 - "position"
+Cohesion: 0.08
+Nodes (25): projections, name, dataPoint, labels, legend, position, height, tabOrder (+17 more)
+
+### Community 245 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 246 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 247 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 248 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 249 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 250 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 251 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 252 - "position"
+Cohesion: 0.08
+Nodes (25): name, columnHeaders, grid, total, values, parentGroupName, position, height (+17 more)
+
+### Community 253 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 254 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 255 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 256 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 257 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 258 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, image, parentGroupName, position, height, tabOrder, width, x (+17 more)
+
+### Community 259 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 260 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 261 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, image, parentGroupName, position, height, tabOrder, width, x (+17 more)
+
+### Community 262 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 263 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 264 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 265 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 266 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 267 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 268 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 269 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, icon, outline, text, position, height, tabOrder (+17 more)
+
+### Community 270 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 271 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, fill, outline, shape, parentGroupName, position, height, tabOrder (+17 more)
+
+### Community 272 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (25): name, image, parentGroupName, position, height, tabOrder, width, x (+17 more)
+
+### Community 273 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 274 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 275 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 276 - "position"
+Cohesion: 0.08
+Nodes (24): projections, projections, name, tree, parentGroupName, position, height, tabOrder (+16 more)
+
+### Community 277 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 278 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 279 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 280 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 281 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 282 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 283 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 284 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 285 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 286 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 287 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 288 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 289 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 290 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 291 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 292 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 293 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 294 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 295 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 296 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 297 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 298 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 299 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 300 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 301 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 302 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 303 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 304 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 305 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 306 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 307 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 308 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 309 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 310 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 311 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 312 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 313 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 314 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 315 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 316 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 317 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 318 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 319 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 320 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 321 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 322 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 323 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 324 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 325 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 326 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 327 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 328 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 329 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 330 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 331 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 332 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 333 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 334 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 335 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 336 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 337 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 338 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 339 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 340 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 341 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 342 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 343 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 344 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 345 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 346 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 347 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 348 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 349 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 350 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 351 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 352 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 353 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 354 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 355 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 356 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 357 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 358 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 359 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 360 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 361 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 362 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 363 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 364 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 365 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 366 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 367 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 368 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 369 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 370 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 371 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 372 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 373 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 374 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 375 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 376 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 377 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 378 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 379 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 380 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 381 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 382 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 383 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 384 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 385 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 386 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 387 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 388 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 389 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 390 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, fill, outline, shape, position, height, tabOrder, width (+16 more)
+
+### Community 391 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (24): name, image, position, height, tabOrder, width, x, y (+16 more)
+
+### Community 392 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, image, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 393 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 394 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 395 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 396 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 397 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, image, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 398 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 399 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 400 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, image, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 401 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 402 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, image, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 403 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 404 - "visualContainerObjects"
+Cohesion: 0.08
+Nodes (23): name, general, parentGroupName, position, height, tabOrder, width, x (+15 more)
+
+### Community 405 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 406 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 407 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 408 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 409 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 410 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 411 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 412 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 413 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 414 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 415 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 416 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 417 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 418 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 419 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 420 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 421 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 422 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 423 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 424 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 425 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 426 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 427 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 428 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 429 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 430 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 431 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 432 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 433 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 434 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 435 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 436 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 437 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 438 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 439 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 440 - "visualContainerObjects"
+Cohesion: 0.09
+Nodes (22): name, general, position, height, tabOrder, width, x, y (+14 more)
+
+### Community 441 - "settings"
+Cohesion: 0.09
+Nodes (24): name, reportVersionAtImport, type, name, reportVersionAtImport, type, linguisticSchemaSyncVersion, objects (+16 more)
+
+### Community 442 - "5ab33a8a549b382dd0b8.bookmark.json"
+Cohesion: 0.10
+Nodes (19): visualContainerGroups, visualContainers, isHidden, isHidden, displayName, explorationState, activeSection, sections (+11 more)
+
+### Community 443 - "70ea0be3f0e661df75aa.bookmark.json"
+Cohesion: 0.10
+Nodes (19): isHidden, visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections (+11 more)
+
+### Community 444 - "b6ae70a192bc9a397164.bookmark.json"
+Cohesion: 0.10
+Nodes (19): visualContainerGroups, visualContainers, isHidden, isHidden, displayName, explorationState, activeSection, sections (+11 more)
+
+### Community 445 - "fc637b88955d5a0be9b0.bookmark.json"
+Cohesion: 0.10
+Nodes (19): isHidden, visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections (+11 more)
+
+### Community 446 - "40d0e05be5f6d97c0686.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections, version (+9 more)
+
+### Community 447 - "86b618d2dfde98f0de2b.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, displayName, explorationState, activeSection, sections, version, isHidden (+9 more)
+
+### Community 448 - "8b673030d43961930e71.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, displayName, explorationState, activeSection, sections, version, isHidden (+9 more)
+
+### Community 449 - "8f749f705a34473c1b57.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections, version (+9 more)
+
+### Community 450 - "92f4aa4ece5756e5d1cb.bookmark.json"
+Cohesion: 0.11
+Nodes (17): displayName, isHidden, explorationState, activeSection, sections, version, visualContainerGroups, visualContainers (+9 more)
+
+### Community 451 - "b396880cfef393540c0d.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections, version (+9 more)
+
+### Community 452 - "bf399c9b5fc25195052b.bookmark.json"
+Cohesion: 0.11
+Nodes (17): displayName, isHidden, explorationState, activeSection, sections, version, visualContainerGroups, visualContainers (+9 more)
+
+### Community 453 - "f6ef73817ab7f93cebca.bookmark.json"
+Cohesion: 0.11
+Nodes (17): visualContainerGroups, visualContainers, isHidden, displayName, explorationState, activeSection, sections, version (+9 more)
+
+### Community 454 - "7d1d5ed8fe577651089b/page.json"
+Cohesion: 0.11
+Nodes (17): displayName, displayOption, filterConfig, filters, height, name, objects, background (+9 more)
+
+### Community 455 - "8419b2392a89b16b63f5/page.json"
+Cohesion: 0.11
+Nodes (17): displayName, displayOption, filterConfig, filters, height, name, objects, background (+9 more)
+
+### Community 457 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 458 - "position"
+Cohesion: 0.13
+Nodes (14): name, background, position, height, tabOrder, width, x, y (+6 more)
+
+### Community 459 - "position"
+Cohesion: 0.13
+Nodes (14): name, background, position, height, tabOrder, width, x, y (+6 more)
+
+### Community 460 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 461 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 462 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 463 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 464 - "position"
+Cohesion: 0.12
+Nodes (15): isHidden, name, background, position, height, tabOrder, width, x (+7 more)
+
+### Community 465 - "a6f0e049afb6964e788f/page.json"
+Cohesion: 0.12
+Nodes (15): displayName, displayOption, height, name, objects, background, outspace, pageBinding (+7 more)
+
+### Community 467 - "64a5223503d017f4e571/page.json"
+Cohesion: 0.17
+Nodes (11): displayName, displayOption, filterConfig, filters, height, name, objects, background (+3 more)
+
+### Community 468 - "8a39b3ee1b418edd4c94/page.json"
+Cohesion: 0.17
+Nodes (11): displayName, displayOption, filterConfig, filters, height, name, objects, background (+3 more)
+
+### Community 469 - "b36ec7f2f1ac5f96e4f7/page.json"
+Cohesion: 0.17
+Nodes (11): displayName, displayOption, filterConfig, filters, height, name, objects, background (+3 more)
+
+### Community 470 - "73bca0e15ac50831587f/page.json"
+Cohesion: 0.20
+Nodes (9): displayName, displayOption, height, name, objects, background, outspace, $schema (+1 more)
+
+### Community 471 - "9b73ec24f503b7ba32f1/page.json"
+Cohesion: 0.20
+Nodes (9): displayName, displayOption, height, name, objects, background, outspace, $schema (+1 more)
+
+### Community 472 - "dd826b42e24900a085e7/page.json"
+Cohesion: 0.20
+Nodes (9): displayName, displayOption, height, name, objects, background, outspace, $schema (+1 more)
+
+### Community 473 - "fb5282942a50a3407dc8/page.json"
+Cohesion: 0.20
+Nodes (9): displayName, displayOption, height, name, objects, background, outspace, $schema (+1 more)
+
+### Community 477 - "pages.json"
+Cohesion: 0.40
+Nodes (4): activePageName, landingPageName, pageOrder, $schema
 
 ## Knowledge Gaps
 - **21 isolated node(s):** `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension`, `Market basket analysis`, `Product dimension` (+16 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 615 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **66 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 8258 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **53 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `The Kimball Approach` connect `The Kimball Approach` to `Data Warehouse Back to Basics`, `Data Warehouses – North Dakota State University`, `Column distribution`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
 - **Are the 32 inferred relationships involving `Run` (e.g. with `build_series()` and `choose_series()`) actually correct?**
   _`Run` has 32 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension` to the rest of the system?**
   _21 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Applied Statistics and Probability for Engineers (7th ed.)` be split into smaller, more focused modules?**
-  _Cohesion score 0.14619883040935672 - nodes in this community are weakly interconnected._
+- **Should `Mô hình sao Power BI` be split into smaller, more focused modules?**
+  _Cohesion score 0.1380952380952381 - nodes in this community are weakly interconnected._
 - **Why does `Star schema` connect `Data Warehouses – North Dakota State University` to `Mô hình khối OLAP`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
-- **Are the 10 inferred relationships involving `build_staging()` (e.g. with `RunConfig` and `con()`) actually correct?**
-  _`build_staging()` has 10 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Đối soát tồn kho` be split into smaller, more focused modules?**
-  _Cohesion score 0.0593990216631726 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `build_staging()` (e.g. with `RunConfig` and `con()`) actually correct?**
+  _`build_staging()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Should `Applied Statistics and Probability for Engineers (7th ed.)` be split into smaller, more focused modules?**
+  _Cohesion score 0.05084745762711865 - nodes in this community are weakly interconnected._

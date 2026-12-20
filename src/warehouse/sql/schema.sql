@@ -18,7 +18,19 @@ CREATE TABLE audit_po_match (
   order_gap_days INTEGER,
   po_invoice_date DATE, invoice_date DATE,
   invoice_gap_days INTEGER,
+  po_pay_date DATE, invoice_pay_date DATE, -- PayDate theo purchases và theo hóa đơn
+  -- Đánh dấu chỗ lệch giữa hai phía của cặp đã ghép (1 = khác nhau); NULL khi chưa ghép.
+  diff_po_number INTEGER, diff_order_date INTEGER, diff_invoice_date INTEGER, diff_pay_date INTEGER,
+  has_diff INTEGER,                        -- 1 nếu có ít nhất một chỗ lệch
   CHECK (po_number IS NOT NULL OR invoice_row_no IS NOT NULL)
+);
+CREATE TABLE po_resolution (             -- quyết định chọn phía, nạp từ data/reference/po_resolution.csv
+  receipt_po_number INTEGER NOT NULL, invoice_po_number INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('da_xac_minh','suy_ra_tu_mau')),
+  chosen_side TEXT NOT NULL CHECK (chosen_side IN ('nhan_hang','hoa_don')),
+  evidence_ref TEXT NOT NULL,            -- mã chứng từ hoặc mã đợt mẫu
+  approver_role TEXT NOT NULL, decided_on DATE NOT NULL,   -- vai trò, không ghi tên người
+  PRIMARY KEY (receipt_po_number, invoice_po_number)
 );
 CREATE TABLE dq_result (
   check_code TEXT NOT NULL, stage TEXT NOT NULL, level TEXT NOT NULL,
@@ -51,9 +63,18 @@ CREATE TABLE dim_date (
   day INTEGER NOT NULL, weekday INTEGER NOT NULL, weekday_name TEXT NOT NULL, -- ISO: 1 = Thứ Hai
   is_weekend INTEGER NOT NULL
 );
-CREATE TABLE dim_po (                    -- grain: một PO theo purchases
+CREATE TABLE dim_po (                    -- grain: một PO theo purchases; po_key 0 không phải PO, lọc bỏ khi đếm trạng thái
   po_key INTEGER PRIMARY KEY, po_number INTEGER UNIQUE,
-  vendor_number INTEGER, order_date DATE, first_receipt_date DATE, last_receipt_date DATE
+  vendor_number INTEGER, order_date DATE, first_receipt_date DATE, last_receipt_date DATE,
+  -- pur_*: theo purchases (order_date cũng theo purchases); inv_*: theo hóa đơn đã ghép, NULL nếu chưa ghép.
+  pur_invoice_date DATE, pur_pay_date DATE,
+  inv_po_number INTEGER, inv_order_date DATE, inv_invoice_date DATE, inv_pay_date DATE,
+  po_status TEXT NOT NULL CHECK (po_status IN
+    ('da_khop','tranh_chap','da_xac_minh','suy_ra_tu_mau','chua_ghep')),
+  chosen_side TEXT CHECK (chosen_side IN ('nhan_hang','hoa_don')),
+  -- eff_*: ngày hiệu lực mà báo cáo dùng. Khi còn tranh chấp: ngày đặt theo purchases, ngày hóa đơn và ngày trả
+  -- theo hóa đơn. Đó là quy ước tạm, không phải kết luận phía đúng.
+  eff_order_date DATE, eff_invoice_date DATE, eff_pay_date DATE
 );
 
 CREATE TABLE fact_sales_daily (          -- grain: cửa hàng x SKU x ngày bán

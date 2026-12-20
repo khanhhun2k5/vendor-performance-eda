@@ -1,0 +1,41 @@
+table 'Phân khúc'
+	lineageTag: 4c25d65c-acdf-539d-978c-e2481e6c337c
+
+	column segment_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: a5736415-f455-5600-85ce-ab96909d44c1
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Nhóm hàng'
+		dataType: string
+		lineageTag: 99459154-0aee-5337-a6f5-0ac9b736bb98
+		summarizeBy: none
+		sourceColumn: Nhóm hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Hạng ABC'
+		dataType: string
+		lineageTag: c44f9ec5-b21a-5dda-b99c-da1197d0aae0
+		summarizeBy: none
+		sourceColumn: Hạng ABC
+
+		annotation SummarizationSetBy = User
+
+	partition 'Phân khúc' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "phan_khuc.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"segment_key", Int64.Type}, {"Nhóm hàng", type text}, {"Hạng ABC", type text}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

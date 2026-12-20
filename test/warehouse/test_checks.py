@@ -71,7 +71,7 @@ def test_kiem_tra_staging_bat_duoc_du_lieu_hong(built, tmp_path, code, stage, sa
     copy = tmp_path / "staging.db"
     shutil.copy(built.staging_db, copy)
     with closing(connect(copy)) as con:
-        if code == "M03":                                   # bộ nhỏ vốn có 3 cặp cần xác minh: xóa cờ để so sánh
+        if code == "M03":                                   # bộ nhỏ vốn có 3 cặp cần xác minh: bỏ đánh dấu để so sánh
             con.execute("UPDATE audit_po_match SET needs_review = 0")
         assert code not in failed_codes(con, stage), "bản gốc đã sai sẵn, test vô nghĩa"
         con.execute(sabotage)

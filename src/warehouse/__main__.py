@@ -1,5 +1,6 @@
 """CLI: ``python -m warehouse [--steps staging warehouse] [--raw-dir P] [--staging-db P] [--warehouse-db P]
-[--chunk-rows N] [--reference P | --no-reference]``.
+[--po-resolution P] [--chunk-rows N]
+[--reference P | --no-reference]``.
 
 Từ thư mục gốc cần ``PYTHONPATH=src``. Mã thoát: 0 đạt, 1 lỗi WarehouseError (in thông báo, không in traceback).
 Chạy với CSV thử nghiệm thì dùng ``--no-reference`` (số tham chiếu chỉ đúng cho bộ 2024).
@@ -48,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw-dir", type=Path)
     ap.add_argument("--staging-db", type=Path)
     ap.add_argument("--warehouse-db", type=Path)
+    ap.add_argument("--po-resolution", type=Path, help="CSV quyết định chọn phía của PO")
     ap.add_argument("--chunk-rows", type=int)
     ref = ap.add_mutually_exclusive_group()
     ref.add_argument("--reference", type=Path, help="TOML số tham chiếu (mặc định: reference_2024.toml)")
@@ -61,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     log.propagate = False
 
     over = {"raw_dir": a.raw_dir, "staging_db": a.staging_db, "warehouse_db": a.warehouse_db,
-            "chunk_rows": a.chunk_rows, "reference": a.reference}
+            "po_resolution": a.po_resolution, "chunk_rows": a.chunk_rows, "reference": a.reference}
     try:
         cfg = replace(RunConfig(), **{k: v for k, v in over.items() if v is not None})
         if a.no_reference:

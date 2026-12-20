@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Đóng bộ lọc, D4. Sức bán và biên lợi nhuận",
+  "name": "f6ef73817ab7f93cebca",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "76ce3b1f036b41db093b"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "64a5223503d017f4e571",
+    "sections": {
+      "64a5223503d017f4e571": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "76ce3b1f036b41db093b": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

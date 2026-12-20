@@ -1,0 +1,93 @@
+table 'Tồn kỳ'
+	lineageTag: 73c20eb0-c8c6-5dd1-92c7-1e9437ab8288
+
+	column store_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4d27a8d-db45-5467-b076-f53190496fa7
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60136bd2-dc48-57f3-95ec-a94be2c01dc6
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column Đầu
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84b28306-4b8b-5dc9-8e85-f1ecb282b969
+		summarizeBy: sum
+		sourceColumn: begin_qty
+
+		annotation SummarizationSetBy = User
+
+	column Nhận
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 722d0af4-dd02-5a21-a0ae-1378e3f0d6d0
+		summarizeBy: sum
+		sourceColumn: received_qty
+
+		annotation SummarizationSetBy = User
+
+	column Bán
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1628a5b0-9dd9-5033-a700-c35897113011
+		summarizeBy: sum
+		sourceColumn: sold_qty
+
+		annotation SummarizationSetBy = User
+
+	column Cuối
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6db852c0-b125-5509-8e36-0f64b8014ec8
+		summarizeBy: sum
+		sourceColumn: end_qty
+
+		annotation SummarizationSetBy = User
+
+	column 'Có mốc cuối'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 100cb192-4052-53ea-8a5f-24e72c003e56
+		summarizeBy: sum
+		sourceColumn: in_end
+
+		annotation SummarizationSetBy = User
+
+	column 'Giá trị cuối'
+		dataType: double
+		isHidden
+		lineageTag: 4a4b1e1e-1aa1-520f-8326-6eb63660b26f
+		summarizeBy: sum
+		sourceColumn: end_value
+
+		annotation SummarizationSetBy = User
+
+	partition 'Tồn kỳ' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "ton_ky.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"store_key", Int64.Type}, {"product_key", Int64.Type}, {"begin_qty", Int64.Type}, {"received_qty", Int64.Type}, {"sold_qty", Int64.Type}, {"end_qty", Int64.Type}, {"in_end", Int64.Type}, {"end_value", type number}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

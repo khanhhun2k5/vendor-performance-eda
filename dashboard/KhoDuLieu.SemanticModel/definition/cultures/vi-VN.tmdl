@@ -1,0 +1,294 @@
+cultureInfo vi-VN
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "chỉ_số.tiền_hàng_hóa_đơn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Tiền hàng hóa đơn"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Giá trị PO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Tiền hàng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.số_hóa_đơn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Số hóa đơn"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số PO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.ngày_nhận_po_đã_khớp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Ngày nhận, PO đã khớp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhận đủ sau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.tỷ_lệ_nhận_chậm_po_đã_khớp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Tỷ lệ nhận chậm, PO đã khớp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhận chậm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.hóa_đơn_tranh_chấp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Hóa đơn tranh chấp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tranh chấp": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.mức_cảnh_báo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Mức cảnh báo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cảnh báo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.cước_nhập": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Cước nhập"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.cước_trên_1_000_usd_hàng": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Cước trên 1.000 USD hàng"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cước mỗi 1.000 USD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.giá_trị_tồn_cuối_kỳ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Giá trị tồn cuối kỳ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Giá trị tồn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.tồn_cuối_kỳ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Tồn cuối kỳ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tồn cuối": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.cảnh_báo_tồn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Cảnh báo tồn"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cảnh báo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.doanh_thu_trung_bình_7_ngày": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Doanh thu trung bình 7 ngày"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Trung bình 7 ngày (khi xem theo ngày)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chỉ_số.số_vi_phạm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Chỉ số",
+			          "ConceptualProperty": "Số vi phạm"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số dòng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

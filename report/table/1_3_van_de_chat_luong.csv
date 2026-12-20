@@ -2,7 +2,7 @@
 Volume ghi dạng 750.0,sales,12825292,12825363,99.99944640943106,Ép về số
 Approval để trống,vendor_invoice,5169,5543,93.25275121775212,"Giữ NULL, không dùng để lọc"
 VendorName thừa khoảng trắng,sales,11719199,12825363,91.37518368875797,"TRIM, nối bằng mã"
-Số PO trên hóa đơn sai,vendor_invoice,1336,5543,24.10247158578387,"Dùng audit_po_match, rà 1.150 cặp"
+Số PO hai phía khác nhau,vendor_invoice,1336,5543,24.10247158578387,"Dùng audit_po_match, rà 1.150 cặp"
 Nhà cung cấp có hai tên,dim_vendor,2,132,1.5151515151515151,Gộp theo mã
 Thiếu City,end_inventory,1284,224489,0.5719656642419005,Lấy theo Store từ tồn đầu kỳ
 Ngày không có doanh thu,sales,2,366,0.546448087431694,Loại khi tính bình quân ngày

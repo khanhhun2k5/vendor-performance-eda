@@ -1,0 +1,31 @@
+\input{kieu.tex}
+\tikzset{o/.style={khoi,draw=navy,line width=1.2pt,text width=47mm,minimum height=23mm,align=left,anchor=center},
+ dt/.style={font=\bfseries\Large,text=navy},cot/.style={font=\bfseries\Large,text=white}}
+\newcommand{\sao}{\textcolor{navy}{\faStar}}\newcommand{\gia}{\textcolor{navy}{\faDollarSign}}\newcommand{\luong}{\textcolor{navy}{\faChartBar}}
+\newcommand{\bo}[4]{\dau{#1}\\\nho{#2}\\[3pt]{\large\bfseries #3}\hfill #4}
+\begin{document}
+\begin{tikzpicture}
+\fill[navy] (11.6,1.9) rectangle (14.8,-13.2);
+\node[tieude] at (-8.8,2.6) {Mô hình doanh thu của chuỗi bán lẻ đồ uống, năm 2024};
+\node[cot,font=\bfseries] at (13.2,1.55) {Doanh thu};
+\foreach \y/\a/\b/\l/\g/\d in {0/Nhóm 1/78 cửa hàng đủ 12 tháng/\sLuongMot/\sGiaMot/\sDoanhThuMot,
+  -3.5/Nhóm 2/78 cửa hàng đủ 12 tháng/\sLuongHai/\sGiaHai/\sDoanhThuHai,
+  -7/Cửa hàng 46 và 81/Không đủ 12 tháng/\sLuongLe/\sGiaLe/\sDoanhThuLe}{
+ \node[o] at (0,\y) {\bo{Lượng bán, \a}{\b}{\l\ triệu đơn vị}{\sao\ \luong}};
+ \node[o] at (6.6,\y) {\bo{Giá bình quân, \a}{\b}{\g\ USD}{\sao\ \gia}};
+ \node[o] at (13.2,\y) {\bo{Doanh thu, \a}{\b}{\d\ triệu USD}{}};
+ \node[dt] at (3.3,\y) {×}; \node[dt] at (9.9,\y) {=};}
+\foreach \y in {-1.75,-5.25} {\node[dt] at (0,\y) {+}; \node[cot] at (13.2,\y) {+};}
+\node[dt] at (0,-8.75) {=}; \node[cot] at (13.2,-8.75) {=};
+\node[o] at (0,-10.5) {\bo{Tổng lượng bán}{80 cửa hàng}{\sLuongBan\ triệu đơn vị}{\luong}};
+\node[o] at (6.6,-10.5) {\bo{Giá bình quân chung}{Doanh thu chia lượng bán}{\sGiaBQ\ USD}{\gia}};
+\node[o,fill=light] at (13.2,-10.5) {\bo{Tổng doanh thu}{80 cửa hàng}{\sDoanhThu\ triệu USD}{\sao}};
+\node[cot] at (13.2,-12.35) {−};
+\node[o] at (13.2,-14) {\bo{Giá vốn ước tính}{Theo giá mua danh mục}{\sGiaVon\ triệu USD}{}};
+\draw[mui] (10.65,-14)--(9.2,-14);
+\node[o,fill=light] at (6.6,-14) {\bo{Lãi gộp ước tính}{Biên gộp \sBienGop\,\%, trước cước}{\sLaiGop\ triệu USD}{\sao}};
+\node[o,draw=accent,fill=accentbg,dashed] at (0,-14) {\dau{Tăng trưởng cùng cửa hàng}\\\nho{Cửa hàng mở trên 12 tháng, so cùng kỳ năm trước}\\[3pt]{\bfseries Chưa đo được: thiếu năm 2023}};
+\node[anchor=north west,align=left,text width=52mm] at (-8.8,-1.4) {{\large\bfseries\color{navy}Chú giải}\\[6pt]\sao\enspace Chỉ số chính\\[5pt]\gia\enspace Yếu tố giá\\[5pt]\luong\enspace Yếu tố lượng\\[10pt]
+ \nho{Nhóm 1 và Nhóm 2 là mã Classification, chưa có bảng nhãn.\\[4pt]Cửa hàng 46 bán đến 28/07, cửa hàng 81 bán từ 30/08.\\[4pt]Lãi gộp không tính doanh thu của mặt hàng thiếu giá vốn.\\[4pt]Không có số giao dịch nên chưa tách được lượt khách và giá trị mỗi lần mua.}};
+\end{tikzpicture}
+\end{document}

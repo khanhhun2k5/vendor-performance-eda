@@ -20,6 +20,13 @@ match_exact = 4207
 match_unique_group = 1282
 match_date_order = 54
 match_unmatched = 0
+# Chỗ lệch giữa hai phía của cặp PO và hóa đơn
+diff_po_number = 1336
+diff_order_date = 1139
+diff_invoice_date = 1273
+diff_pay_date = 1339
+diff_any = 1409
+order_week_key_conflict = 0
 products = 12261
 stores = 80
 vendors = 132
@@ -28,3 +35,13 @@ balance_pairs = 274649
 balance_mismatch = 0
 begin_on_hand = 4219275
 end_on_hand = 4885776
+# Bảng tháng và chỉ số, tính độc lập từ staging bằng test/warehouse/doi_chieu_2024.py
+sales_store_month_rows = 2117636
+stock_month_rows = 3285288
+stock_month_quantity = 56416867
+stock_month_negative = 0
+stock_month_end_mismatch = 0
+kpi_cost_cents = 31338529994
+kpi_costed_sales_cents = 45196470634
+kpi_begin_stock_cents = 4691410341
+kpi_month_end_stock_cents = 62975812187

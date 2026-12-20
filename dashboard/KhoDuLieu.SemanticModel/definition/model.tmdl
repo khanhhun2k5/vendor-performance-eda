@@ -1,0 +1,39 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: vi-VN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Lịch","Cửa hàng","Nhà cung cấp","Phân khúc","Mặt hàng","Bán ngày","Bán tháng","Nhập tháng","Tồn tháng","Tồn kỳ","Hóa đơn","Kiểm tra","Bảng kho","Định nghĩa","Danh mục dashboard","Loại biểu đồ","Lần chạy","ThuMucDuLieu"]
+
+ref table Lịch
+ref table 'Cửa hàng'
+ref table 'Nhà cung cấp'
+ref table 'Phân khúc'
+ref table 'Mặt hàng'
+ref table 'Bán ngày'
+ref table 'Bán tháng'
+ref table 'Nhập tháng'
+ref table 'Tồn tháng'
+ref table 'Tồn kỳ'
+ref table 'Hóa đơn'
+ref table 'Kiểm tra'
+ref table 'Bảng kho'
+ref table 'Định nghĩa'
+ref table 'Danh mục dashboard'
+ref table 'Loại biểu đồ'
+ref table 'Lần chạy'
+ref table 'Chọn chỉ số'
+ref table 'Ngưỡng nhận chậm'
+ref table 'Chọn chiều'
+ref table 'Chỉ số'
+
+ref cultureInfo vi-VN
+

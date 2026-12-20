@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from warehouse.build import build_warehouse
-from warehouse.config import SOURCES, RunConfig
+from warehouse.config import PO_RESOLUTION, SOURCES, RunConfig
 from warehouse.staging import build_staging
 
 V10 = "NHÀ CUNG CẤP A   "      # khoảng trắng cuối tên phải được giữ nguyên trong staging
@@ -90,6 +90,12 @@ def make_frames() -> dict[str, list[dict[str, str]]]:
             "sales": sales, "vendor_invoice": invoices, "vendor_sales_summary": summary}
 
 
+def write_resolution(path: Path, *lines: str) -> Path:
+    header = ",".join(c.header for c in PO_RESOLUTION.columns)
+    path.write_text("\n".join((header, *lines)) + "\n", encoding="utf-8")
+    return path
+
+
 def write_raw(directory: Path, frames: dict[str, list[dict[str, str]]]) -> None:
     """Ghi CSV theo header của config; cột nào frame thiếu thì để rỗng."""
     directory.mkdir(parents=True, exist_ok=True)
@@ -112,7 +118,8 @@ def cfg(tmp_path: Path, raw_frames) -> RunConfig:
     base = tmp_path / "kho dữ liệu"
     write_raw(base / "raw", raw_frames)
     return RunConfig(raw_dir=base / "raw", staging_db=base / "interim" / "staging.db",
-                     warehouse_db=base / "processed" / "warehouse.db", reference=None)
+                     warehouse_db=base / "processed" / "warehouse.db", reference=None,
+                     po_resolution=write_resolution(base / "po_resolution.csv"))
 
 
 @pytest.fixture(scope="session")
@@ -121,7 +128,8 @@ def built(tmp_path_factory) -> RunConfig:
     base = tmp_path_factory.mktemp("kho dữ liệu")
     write_raw(base / "raw", make_frames())
     c = RunConfig(raw_dir=base / "raw", staging_db=base / "interim" / "staging.db",
-                  warehouse_db=base / "processed" / "warehouse.db", reference=None)
+                  warehouse_db=base / "processed" / "warehouse.db", reference=None,
+                     po_resolution=write_resolution(base / "po_resolution.csv"))
     build_staging(c)
     build_warehouse(c)
     return c

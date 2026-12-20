@@ -1,0 +1,69 @@
+table 'Cửa hàng'
+	lineageTag: c7c2b5b6-1cdb-59ca-88f1-a43369effdda
+
+	column store_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: ea407eb0-01d1-5bb7-9ea7-81649ae6a5e2
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Số cửa hàng'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6338c94d-73ad-5e12-b9bb-1d002983692b
+		summarizeBy: none
+		sourceColumn: Số cửa hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Thành phố'
+		dataType: string
+		lineageTag: 070b2e02-8011-5767-9ec9-430af136f1de
+		summarizeBy: none
+		sourceColumn: Thành phố
+
+		annotation SummarizationSetBy = User
+
+	column 'Cửa hàng'
+		dataType: string
+		lineageTag: 5016b405-3210-5b96-88de-e911ff6c8f65
+		summarizeBy: none
+		sourceColumn: Cửa hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Kỳ hoạt động'
+		dataType: string
+		lineageTag: 16c6f4e3-93cf-5c3d-abe3-6bae10f9a870
+		summarizeBy: none
+		sourceColumn: Kỳ hoạt động
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Địa điểm'
+		lineageTag: 90a21baa-d6f6-5352-8a16-1b704aff1cf1
+
+		level 'Thành phố'
+			lineageTag: dabd0727-3e40-5340-9de5-a4450f9e1f2e
+			column: 'Thành phố'
+
+		level 'Cửa hàng'
+			lineageTag: 732579ec-0c77-5e9b-a948-ab9b6833eb2a
+			column: 'Cửa hàng'
+
+	partition 'Cửa hàng' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "cua_hang.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"store_key", Int64.Type}, {"Số cửa hàng", Int64.Type}, {"Thành phố", type text}, {"Cửa hàng", type text}, {"Kỳ hoạt động", type text}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

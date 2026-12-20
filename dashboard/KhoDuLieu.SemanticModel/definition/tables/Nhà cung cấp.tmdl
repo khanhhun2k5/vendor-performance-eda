@@ -1,0 +1,42 @@
+table 'Nhà cung cấp'
+	lineageTag: 0bdc950a-313d-5475-8f19-23d7f797b543
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: cc5d1bf1-a8f2-526d-a401-b80bd94adcee
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Mã nhà cung cấp'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2164ffe9-fc5d-5ec8-a4aa-9736f7ebe160
+		summarizeBy: none
+		sourceColumn: Mã nhà cung cấp
+
+		annotation SummarizationSetBy = User
+
+	column 'Nhà cung cấp'
+		dataType: string
+		lineageTag: 4d7a14a9-a3f7-5853-86b9-59dce542fb10
+		summarizeBy: none
+		sourceColumn: Nhà cung cấp
+
+		annotation SummarizationSetBy = User
+
+	partition 'Nhà cung cấp' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "nha_cung_cap.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"vendor_key", Int64.Type}, {"Mã nhà cung cấp", Int64.Type}, {"Nhà cung cấp", type text}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

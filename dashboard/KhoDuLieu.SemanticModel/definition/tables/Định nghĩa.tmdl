@@ -1,0 +1,38 @@
+table 'Định nghĩa'
+	lineageTag: 6653c53d-15db-52fe-890a-91b5af1bd6e4
+
+	column 'Chỉ số'
+		dataType: string
+		lineageTag: 6abc5b23-e816-583f-99c6-3bd7ce4765e9
+		summarizeBy: none
+		sourceColumn: Chỉ số
+
+		annotation SummarizationSetBy = User
+
+	column 'Cách tính'
+		dataType: string
+		lineageTag: 7df8d68e-c883-576f-b0b6-eaaf1ce3e684
+		summarizeBy: none
+		sourceColumn: Cách tính
+
+		annotation SummarizationSetBy = User
+
+	column 'Đơn vị'
+		dataType: string
+		lineageTag: 549d090c-d619-51c2-8f71-aa8b982dd214
+		summarizeBy: none
+		sourceColumn: Đơn vị
+
+		annotation SummarizationSetBy = User
+
+	partition 'Định nghĩa' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "dinh_nghia.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Chỉ số", type text}, {"Cách tính", type text}, {"Đơn vị", type text}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

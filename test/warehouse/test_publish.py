@@ -154,6 +154,11 @@ match_exact = 2
 match_unique_group = 1
 match_date_order = 2
 match_unmatched = 0
+diff_po_number = 3
+diff_order_date = 3
+diff_invoice_date = 0
+diff_pay_date = 0
+diff_any = 3
 products = 3
 stores = 2
 vendors = 2
@@ -162,6 +167,9 @@ balance_pairs = 4
 balance_mismatch = 0
 begin_on_hand = 19
 end_on_hand = 26
+sales_store_month_rows = 4
+stock_month_rows = 48
+stock_month_negative = 0
 """
 
 
@@ -171,7 +179,7 @@ def test_tham_chieu_dung_thi_dat(cfg, tmp_path):
     build_all(replace(cfg, reference=ref))
     with closing(sqlite3.connect(cfg.warehouse_db)) as con:
         rows = con.execute("SELECT passed, expected, actual FROM dq_result WHERE check_code LIKE 'REF_%'").fetchall()
-    assert len(rows) == 28 and all(r[0] == 1 and r[1] == r[2] for r in rows)
+    assert len(rows) == 36 and all(r[0] == 1 and r[1] == r[2] for r in rows)
 
 
 def test_tham_chieu_sai_mot_so_thi_chan(cfg, tmp_path):
@@ -216,7 +224,7 @@ def test_tep_tham_chieu_2024_khop_voi_danh_muc_so_lieu():
 
 # 30. CLI
 ARGS = lambda c: ["--no-reference", "--raw-dir", str(c.raw_dir), "--staging-db", str(c.staging_db),
-                  "--warehouse-db", str(c.warehouse_db)]
+                  "--warehouse-db", str(c.warehouse_db), "--po-resolution", str(c.po_resolution)]
 
 
 def test_cli_ma_0_khi_dat_va_khong_dong_den_nguon(cfg, capsys):

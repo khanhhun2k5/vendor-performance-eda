@@ -1,4 +1,4 @@
-"""staging.db -> warehouse.db: dim_date, 5 dim, 4 fact, 3 bảng agg, 4 view mart, kiểm tra stage warehouse."""
+"""staging.db -> warehouse.db: dim_date, 5 dim, 4 fact, bảng agg, 4 view mart, lớp chỉ số, kiểm tra stage warehouse."""
 from __future__ import annotations
 
 from contextlib import closing
@@ -10,6 +10,7 @@ from .config import SOURCES, Kind, RunConfig
 from .db import (SourceError, WarehouseError, attach_readonly, build_guard, check_target_writable, connect,
                  publish, remove_stale, run_sql, step, temp_path)
 from .quality import load_reference, run_checks
+from .resolution import load_resolution, read_resolution
 
 MONTH_NAMES = [f"Tháng {m}" for m in range(1, 13)]
 WEEKDAY_NAMES = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
@@ -42,6 +43,7 @@ def _date_range(con) -> tuple[date, date]:
 
 def build_warehouse(cfg: RunConfig) -> Path:
     load_reference(cfg.reference)
+    resolution = read_resolution(cfg.po_resolution)   # tệp hỏng thì báo ngay, trước khi dựng
     if not cfg.staging_db.is_file():
         raise SourceError(f"chưa có {cfg.staging_db}: chạy bước staging trước")
     cfg.warehouse_db.parent.mkdir(parents=True, exist_ok=True)
@@ -58,6 +60,7 @@ def build_warehouse(cfg: RunConfig) -> Path:
                         (now.isoformat(), staging_run, now.isoformat(timespec="seconds")))
             con.execute("INSERT INTO audit_po_match SELECT * FROM stg.audit_po_match")
             con.execute("INSERT INTO dq_result SELECT * FROM stg.dq_result")
+            load_resolution(con, resolution)
             with step("dim_date"):
                 first, last = _date_range(con)
                 con.execute("BEGIN")
@@ -68,6 +71,8 @@ def build_warehouse(cfg: RunConfig) -> Path:
                 run_sql(con, "load")
             with step("agg và mart"):
                 run_sql(con, "marts")
+            with step("lớp chỉ số"):
+                run_sql(con, "kpi")
             with step("kiểm tra stage warehouse"):
                 run_checks(con, "warehouse", cfg.reference)
     publish(tmp, cfg.warehouse_db)

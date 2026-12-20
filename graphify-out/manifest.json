@@ -6,21 +6,21 @@
     "semantic_hash": "2e203b0beeb0ff4b53dcc0c082b5cc4a"
   },
   "dashboard/assets/theme.json": {
-    "mtime": 1797478980.3432603,
-    "seen": 1797496243.9631712,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1797704429.0154667,
+    "seen": 1797706273.3546422,
+    "ast_hash": "90f3b89e16a832ea640f5116beef05f5",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797691607.6802402,
-    "seen": 1797692647.1439826,
-    "ast_hash": "7ce27ebb85084a51a36feff0120d347d",
+    "mtime": 1797736339.1338022,
+    "seen": 1797736371.5470989,
+    "ast_hash": "d93b30eeefb9e2ef802e41e773aa7301",
     "semantic_hash": ""
   },
   "dashboard/README.md": {
-    "mtime": 1797478980.3327487,
-    "seen": 1797496243.9632087,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1797736308.66015,
+    "seen": 1797736371.5471017,
+    "ast_hash": "86b930d4af54493bccf7f2876230d94c",
     "semantic_hash": ""
   },
   "data/readme.md": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "dashboard/assets/logo.png": {
-    "mtime": 1797478980.3432603,
-    "seen": 1797496243.963292,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1797704432.7332516,
+    "seen": 1797706273.3551044,
+    "ast_hash": "34167d61f1f8abb45237fea0f797c392",
     "semantic_hash": ""
   },
   "pyproject.toml": {
@@ -246,87 +246,81 @@
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.pdf": {
-    "mtime": 1797693627.2882094,
-    "seen": 1797693681.110614,
-    "ast_hash": "c79191d140e901d7dae77799f1a4cdc8",
+    "mtime": 1797702437.245449,
+    "seen": 1797702815.051667,
+    "ast_hash": "e4f8635900c2ca882043e03170163423",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.pdf": {
-    "mtime": 1797693639.970497,
-    "seen": 1797693681.1106167,
-    "ast_hash": "f4ecd1b4004ae979abb3d31b759b3b37",
+    "mtime": 1797702442.4373262,
+    "seen": 1797702815.05167,
+    "ast_hash": "053c1e2a119eb59e2334dfffd109ad22",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.pdf": {
-    "mtime": 1797693644.8356376,
-    "seen": 1797693681.1106186,
-    "ast_hash": "3e8b4b5758b76c70bedc3e6fdff940e8",
+    "mtime": 1797702445.3559852,
+    "seen": 1797702815.051672,
+    "ast_hash": "57c1a7dd9e41bfdf832ccfbd7db63d10",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.pdf": {
-    "mtime": 1797693650.2346542,
-    "seen": 1797693681.110621,
-    "ast_hash": "b34dd9fba0b191648078a6dfee29a7da",
+    "mtime": 1797702449.6076024,
+    "seen": 1797702815.0516741,
+    "ast_hash": "80853936425dd3c19d218ba2c4e783ad",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.pdf": {
-    "mtime": 1797693654.3679879,
-    "seen": 1797693681.1106236,
-    "ast_hash": "a7eb9071b9e553259f43bbdbdfc36aa0",
+    "mtime": 1797702453.5172896,
+    "seen": 1797702815.0516765,
+    "ast_hash": "603ee274eee27b6b1f4b354b3ba34fa8",
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.png": {
-    "mtime": 1797693624.9821665,
-    "seen": 1797693681.1107798,
+    "mtime": 1797702435.7321796,
+    "seen": 1797702815.0518575,
     "ast_hash": "1dc7d4205d511a1901d04e93522092bf",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.png": {
-    "mtime": 1797693635.0105069,
-    "seen": 1797693681.110782,
+    "mtime": 1797702440.3840604,
+    "seen": 1797702815.0518596,
     "ast_hash": "761eab58310094183506450ce5d456c6",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.png": {
-    "mtime": 1797693643.7050576,
-    "seen": 1797693681.110784,
+    "mtime": 1797702444.8539543,
+    "seen": 1797702815.0518618,
     "ast_hash": "ea49a54f47f84764f2f505d9669f25e4",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.png": {
-    "mtime": 1797693648.8002,
-    "seen": 1797693681.1107862,
+    "mtime": 1797702448.465213,
+    "seen": 1797702815.051864,
     "ast_hash": "01dbcb7b4ffb148b3ccc48a7c5e82fda",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.png": {
-    "mtime": 1797693652.9523444,
-    "seen": 1797693681.1107886,
+    "mtime": 1797702452.2369506,
+    "seen": 1797702815.051866,
     "ast_hash": "13d7930788035bc75eee3982857cf5ed",
     "semantic_hash": ""
   },
-  "Slides/Templates/mau-bao-cao-kho-du-lieu.toc": {
-    "mtime": 1797678443.1940992,
-    "seen": 1797679788.0248919,
-    "ast_hash": "7ed5d4f2a9119e10df1b09afd085e67d",
-    "semantic_hash": ""
-  },
   "src/warehouse/__init__.py": {
-    "mtime": 1797673599.0852718,
-    "seen": 1797674004.2135448,
-    "ast_hash": "81f08e72ceff32566b8d10cb5ba44106",
+    "mtime": 1797701145.5031018,
+    "seen": 1797702248.9781504,
+    "ast_hash": "382d094bf7cdd19772455731db4c35b0",
     "semantic_hash": ""
   },
   "src/warehouse/build.py": {
-    "mtime": 1797677854.8683894,
-    "seen": 1797678068.450061,
-    "ast_hash": "a10be4ed1b55f3011ce0c42cdabce589",
+    "mtime": 1797701076.609991,
+    "seen": 1797702248.978166,
+    "ast_hash": "b10c0138b3f322d0bbcc4efefa4e6ef4",
     "semantic_hash": ""
   },
   "src/warehouse/config.py": {
-    "mtime": 1797677846.5255055,
-    "seen": 1797678068.450067,
-    "ast_hash": "3eb2e7a0747e4d953d4ae88b29cfd2b7",
+    "mtime": 1797701076.6079645,
+    "seen": 1797702248.9781737,
+    "ast_hash": "960ff19f2bb34cf17e27ad4bf328ed29",
     "semantic_hash": ""
   },
   "src/warehouse/db.py": {
@@ -336,45 +330,45 @@
     "semantic_hash": ""
   },
   "src/warehouse/quality.py": {
-    "mtime": 1797677880.4193788,
-    "seen": 1797678068.4500775,
-    "ast_hash": "565d7c5663423537f9af4a6e6daebc05",
+    "mtime": 1797702054.831942,
+    "seen": 1797702248.9781876,
+    "ast_hash": "8860eeca142bd0059a3fed3e8737d521",
     "semantic_hash": ""
   },
   "src/warehouse/sql/load.sql": {
-    "mtime": 1797677880.435752,
-    "seen": 1797678068.4500823,
-    "ast_hash": "4c584a50dbdb0ce0131b7b70af522276",
+    "mtime": 1797701076.6094856,
+    "seen": 1797702248.978208,
+    "ast_hash": "514680e76cc1a69d1c392ed29f2833f9",
     "semantic_hash": ""
   },
   "src/warehouse/sql/marts.sql": {
-    "mtime": 1797677880.427646,
-    "seen": 1797678068.450086,
-    "ast_hash": "8ff2c3df085f263eed4cac737f2554f4",
+    "mtime": 1797701076.609991,
+    "seen": 1797702248.9782135,
+    "ast_hash": "6aded4db8c8757b6d7e33221d72c4cee",
     "semantic_hash": ""
   },
   "src/warehouse/sql/match.sql": {
-    "mtime": 1797677880.4418154,
-    "seen": 1797678068.4500904,
-    "ast_hash": "9caa586625758044f19523d7837063a8",
+    "mtime": 1797701076.6067612,
+    "seen": 1797702248.9782197,
+    "ast_hash": "3b308b42045ba1e122aefd1aea353a50",
     "semantic_hash": ""
   },
   "src/warehouse/sql/schema.sql": {
-    "mtime": 1797673790.083098,
-    "seen": 1797674004.2135649,
-    "ast_hash": "79002da4f3340e92a6998eeeb243a49a",
+    "mtime": 1797702054.8329515,
+    "seen": 1797702248.9782257,
+    "ast_hash": "e5c881a9c94490edf8db808f8434999f",
     "semantic_hash": ""
   },
   "src/warehouse/sql/staging.sql": {
-    "mtime": 1797673627.6578276,
-    "seen": 1797674004.213567,
-    "ast_hash": "f1b62cce4252827c8f0f231b646d2b43",
+    "mtime": 1797701076.6057625,
+    "seen": 1797702248.978234,
+    "ast_hash": "dba5c56bb2a817da2c2f0aed1f02a69f",
     "semantic_hash": ""
   },
   "src/warehouse/staging.py": {
-    "mtime": 1797677925.0132637,
-    "seen": 1797678068.450109,
-    "ast_hash": "6ebb1114632dbe1639f7c15afce07466",
+    "mtime": 1797701076.6084793,
+    "seen": 1797702248.9782403,
+    "ast_hash": "8f3b8ccda85582279b53a85138de7f10",
     "semantic_hash": ""
   },
   "test/warehouse/__init__.py": {
@@ -384,9 +378,9 @@
     "semantic_hash": ""
   },
   "test/warehouse/conftest.py": {
-    "mtime": 1797673728.5315907,
-    "seen": 1797674004.2135913,
-    "ast_hash": "8dc117160e7d80a74332a618e90fe2ab",
+    "mtime": 1797701076.6722276,
+    "seen": 1797702248.9783046,
+    "ast_hash": "f8ad1fa4af9a213971bb93672a9ba46b",
     "semantic_hash": ""
   },
   "test/warehouse/test_staging.py": {
@@ -414,9 +408,9 @@
     "semantic_hash": ""
   },
   "src/warehouse/__main__.py": {
-    "mtime": 1797679384.0877323,
-    "seen": 1797679788.024967,
-    "ast_hash": "60fecdc838e3abd13362a7fe594eea5c",
+    "mtime": 1797701076.610996,
+    "seen": 1797702248.9781592,
+    "ast_hash": "b65361c1e3f290ef5ac471f39446a38e",
     "semantic_hash": ""
   },
   "test/warehouse/test_build.py": {
@@ -426,21 +420,21 @@
     "semantic_hash": ""
   },
   "test/warehouse/test_match.py": {
-    "mtime": 1797677914.62524,
-    "seen": 1797678068.4501734,
-    "ast_hash": "86e9c835d457951832232cd1603bf954",
+    "mtime": 1797701178.292138,
+    "seen": 1797702248.9783306,
+    "ast_hash": "5dcc301919a08cacbfe537b679ce0895",
     "semantic_hash": ""
   },
   "test/warehouse/test_publish.py": {
-    "mtime": 1797679380.0790713,
-    "seen": 1797679788.0250201,
-    "ast_hash": "39851467cf9b905f8fc9c6ecad567061",
+    "mtime": 1797701098.9882321,
+    "seen": 1797702248.9783423,
+    "ast_hash": "92973e4616865d19438a88a676b199a8",
     "semantic_hash": ""
   },
   "test/warehouse/test_real_data.py": {
-    "mtime": 1797677889.4294913,
-    "seen": 1797678068.4501839,
-    "ast_hash": "730cdf2c01d87a0cc6f3022b35f5ebb3",
+    "mtime": 1797702054.8370757,
+    "seen": 1797702248.9783487,
+    "ast_hash": "d7e0bdb88ef8f2a33c9e2ab587679205",
     "semantic_hash": ""
   },
   "docs/data-pipeline.html": {
@@ -468,9 +462,9 @@
     "semantic_hash": ""
   },
   "test/warehouse/test_checks.py": {
-    "mtime": 1797678206.4202762,
-    "seen": 1797678327.3936775,
-    "ast_hash": "93cccd28de3046accdacef2680319c02",
+    "mtime": 1797701076.6734958,
+    "seen": 1797702248.9783247,
+    "ast_hash": "2e66da2c927f11ebe72d451406e6a071",
     "semantic_hash": ""
   },
   "src/eda/excel_tool.py": {
@@ -504,9 +498,9 @@
     "semantic_hash": ""
   },
   "src/eda/story.py": {
-    "mtime": 1797692268.3134131,
-    "seen": 1797692647.1439135,
-    "ast_hash": "338aec67eb583451fcc24c54fb413ffd",
+    "mtime": 1797699758.0689554,
+    "seen": 1797700239.464054,
+    "ast_hash": "23a00361c26ea1670d02cfb46393807b",
     "semantic_hash": ""
   },
   "test/test_story.py": {
@@ -516,230 +510,230 @@
     "semantic_hash": ""
   },
   "report/pdf/1_1_van_de_chat_luong.pdf": {
-    "mtime": 1797693318.9623368,
-    "seen": 1797693681.1106257,
-    "ast_hash": "f80d3ee25d9db0d99d43565f9bf62cf8",
+    "mtime": 1797699812.8441274,
+    "seen": 1797700239.4641757,
+    "ast_hash": "1790bdd7dca169f1d5dac8fd8c588b69",
     "semantic_hash": ""
   },
   "report/pdf/1_2_can_doi_ton_kho.pdf": {
-    "mtime": 1797693319.6729262,
-    "seen": 1797693681.1106284,
-    "ast_hash": "07603e54e4ca1db681f28639d5e938c2",
+    "mtime": 1797699813.5996947,
+    "seen": 1797700239.4641774,
+    "ast_hash": "e31cc7c0eff9f388c2422e1fcbbc5549",
     "semantic_hash": ""
   },
   "report/pdf/1_3_hoa_don_sai_po.pdf": {
-    "mtime": 1797693320.3412702,
-    "seen": 1797693681.1106305,
-    "ast_hash": "3abb3d3e5e4458f56176db97cbf9e90a",
+    "mtime": 1797699814.3024132,
+    "seen": 1797700239.4641793,
+    "ast_hash": "42050be8c785bc432f69705d1c43f7ef",
     "semantic_hash": ""
   },
   "report/pdf/1_4_nhan_thu.pdf": {
-    "mtime": 1797693325.149904,
-    "seen": 1797693681.1106327,
-    "ast_hash": "39cf20d66d4b85f02135cbb3f92f32a1",
+    "mtime": 1797699842.7177858,
+    "seen": 1797700239.4641812,
+    "ast_hash": "550e246e6aad76766127acd4a28d2a6d",
     "semantic_hash": ""
   },
   "report/pdf/2_1_phan_phoi.pdf": {
-    "mtime": 1797693328.1845317,
-    "seen": 1797693681.11064,
-    "ast_hash": "483bd04dd9776b732bca13a97e1d61b4",
+    "mtime": 1797699845.8782482,
+    "seen": 1797700239.4641888,
+    "ast_hash": "0bf5041b900377004a0d8fc2a8e947d5",
     "semantic_hash": ""
   },
   "report/pdf/2_2_pareto_nha_cung_cap.pdf": {
-    "mtime": 1797693333.0567694,
-    "seen": 1797693681.1106422,
-    "ast_hash": "d21998df681d6a37ea87d834037db086",
+    "mtime": 1797699851.0130782,
+    "seen": 1797700239.4641907,
+    "ast_hash": "fea07076df1d38a22a6f2882411c5c64",
     "semantic_hash": ""
   },
   "report/pdf/2_3_pareto_mat_hang.pdf": {
-    "mtime": 1797693333.7948198,
-    "seen": 1797693681.1106446,
-    "ast_hash": "1d3d29ec6a1322ce75f1044ab163aafe",
+    "mtime": 1797699851.7521944,
+    "seen": 1797700239.4641926,
+    "ast_hash": "13a3f62d4aadf82dac70d743b7e5d639",
     "semantic_hash": ""
   },
   "report/pdf/3_1_dac_trung_phan_loai.pdf": {
-    "mtime": 1797693334.826944,
-    "seen": 1797693681.1106634,
-    "ast_hash": "c247d91ad1abf0f41680e699212c5184",
+    "mtime": 1797699852.8180852,
+    "seen": 1797700239.464207,
+    "ast_hash": "00c5fd2afe7c4b029314abfa56923f77",
     "semantic_hash": ""
   },
   "report/pdf/3_2_co_cau_abc.pdf": {
-    "mtime": 1797693335.6280267,
-    "seen": 1797693681.1106658,
-    "ast_hash": "2f7150017add5c3358e27d029f8b50d0",
+    "mtime": 1797699853.6530697,
+    "seen": 1797700239.4642088,
+    "ast_hash": "0798484da4567f8b73fa097843985047",
     "semantic_hash": ""
   },
   "report/pdf/3_3_ngay_ton_theo_abc.pdf": {
-    "mtime": 1797693337.8474936,
-    "seen": 1797693681.1106677,
-    "ast_hash": "ff33c3c275e794a1d8507d8e60d40051",
+    "mtime": 1797699855.9147873,
+    "seen": 1797700239.4642107,
+    "ast_hash": "bcbc6f34855db469574d7c691d05da47",
     "semantic_hash": ""
   },
   "report/pdf/3_4_tuong_quan_fact.pdf": {
-    "mtime": 1797693339.0119455,
-    "seen": 1797693681.11067,
-    "ast_hash": "57338ea65194b8c7963144ed07a69a63",
+    "mtime": 1797699857.1468837,
+    "seen": 1797700239.4642127,
+    "ast_hash": "1bb6d28971fbcaeee888bd59d412218a",
     "semantic_hash": ""
   },
   "report/pdf/3_5_lien_he_dim.pdf": {
-    "mtime": 1797693342.2111056,
-    "seen": 1797693681.1106725,
-    "ast_hash": "be280f3530b28f397dc81043324e6663",
+    "mtime": 1797699860.5200212,
+    "seen": 1797700239.4642146,
+    "ast_hash": "cb2280a4420897c33a818408454788c4",
     "semantic_hash": ""
   },
   "report/pdf/3_6_toc_do_ban_va_ton.pdf": {
-    "mtime": 1797693343.9077377,
-    "seen": 1797693681.1106746,
-    "ast_hash": "6173ed4b446d55c8dc9753e76a4a1f09",
+    "mtime": 1797699862.2916665,
+    "seen": 1797700239.4642162,
+    "ast_hash": "eadc3cf912620927077db27bdf1a0ec8",
     "semantic_hash": ""
   },
   "report/pdf/3_7_hoi_quy_cua_hang_excel.pdf": {
-    "mtime": 1797693351.3288782,
-    "seen": 1797693681.110677,
-    "ast_hash": "6e7f3cb1ed21bf61f051ac0e322dfe93",
+    "mtime": 1797699870.4636738,
+    "seen": 1797700239.4642181,
+    "ast_hash": "6f49014121a8d60f8833066c2760712e",
     "semantic_hash": ""
   },
   "report/pdf/3_8_ton_tang_theo_cua_hang.pdf": {
-    "mtime": 1797693359.010717,
-    "seen": 1797693681.1106794,
-    "ast_hash": "ecc899591438944854c150c4dfb87de0",
+    "mtime": 1797699879.247058,
+    "seen": 1797700239.4642198,
+    "ast_hash": "a36ee61609939ba2a4e7aa61b772b611",
     "semantic_hash": ""
   },
   "report/pdf/4_1_nhap_ban_theo_thang.pdf": {
-    "mtime": 1797693459.8136065,
-    "seen": 1797693681.1106837,
-    "ast_hash": "96028c555fd082e5e0b8370d662c96e4",
+    "mtime": 1797699980.356197,
+    "seen": 1797700239.4642231,
+    "ast_hash": "24f6a8102e15f134605ecffafd23d08a",
     "semantic_hash": ""
   },
   "report/pdf/4_2_xu_huong_chu_ky_tuan.pdf": {
-    "mtime": 1797693462.2688365,
-    "seen": 1797693681.110686,
-    "ast_hash": "e5c67cb2d87941b3f929940e75bce4a2",
+    "mtime": 1797699982.8862715,
+    "seen": 1797700239.464225,
+    "ast_hash": "9bf1f69750db77cf9942f4ddaf6f3883",
     "semantic_hash": ""
   },
   "report/pdf/4_3_thu_va_thang.pdf": {
-    "mtime": 1797693463.322816,
-    "seen": 1797693681.1106882,
-    "ast_hash": "476c867ba58757340cc9bf05c77fe63a",
+    "mtime": 1797699983.9692829,
+    "seen": 1797700239.4642267,
+    "ast_hash": "b6627ff9588584c147172317d4dfafe8",
     "semantic_hash": ""
   },
   "report/pdf/4_4_cua_hang_50.pdf": {
-    "mtime": 1797693507.5126343,
-    "seen": 1797693681.1106906,
-    "ast_hash": "5f30611bef2b768e8a38ed3e9cdad8cd",
+    "mtime": 1797700029.5500536,
+    "seen": 1797700239.4642286,
+    "ast_hash": "d990e53466754e07dcf70be7c3bbfc62",
     "semantic_hash": ""
   },
   "report/figure/1_1_van_de_chat_luong.png": {
-    "mtime": 1797693318.6165376,
-    "seen": 1797693681.110705,
-    "ast_hash": "eec3669a872b1456f9e22fa60b47cd5a",
+    "mtime": 1797699812.4633708,
+    "seen": 1797700239.4642534,
+    "ast_hash": "60238d470bf7ed84d6234792e9f80adf",
     "semantic_hash": ""
   },
   "report/figure/1_2_can_doi_ton_kho.png": {
-    "mtime": 1797693319.560023,
-    "seen": 1797693681.1107073,
+    "mtime": 1797699813.4748046,
+    "seen": 1797700239.4642556,
     "ast_hash": "9c64419fbc8b7cc84bacf56639b1a14b",
     "semantic_hash": ""
   },
   "report/figure/1_3_hoa_don_sai_po.png": {
-    "mtime": 1797693320.1845932,
-    "seen": 1797693681.1107094,
+    "mtime": 1797699814.1367855,
+    "seen": 1797700239.4642572,
     "ast_hash": "e5a161a287a1556fef55ffc21d1b5b04",
     "semantic_hash": ""
   },
   "report/figure/1_4_nhan_thu.png": {
-    "mtime": 1797693324.9137938,
-    "seen": 1797693681.1107116,
+    "mtime": 1797699842.469763,
+    "seen": 1797700239.4642591,
     "ast_hash": "21bcc0891ddf62eb57f2c76b9eed3f31",
     "semantic_hash": ""
   },
   "report/figure/2_1_phan_phoi.png": {
-    "mtime": 1797693327.9119377,
-    "seen": 1797693681.1107187,
+    "mtime": 1797699845.5956726,
+    "seen": 1797700239.4642668,
     "ast_hash": "bc35dc74dae5da948a6b7bdfbd26ede1",
     "semantic_hash": ""
   },
   "report/figure/2_2_pareto_nha_cung_cap.png": {
-    "mtime": 1797693332.8051407,
-    "seen": 1797693681.1107216,
+    "mtime": 1797699850.7542138,
+    "seen": 1797700239.4642684,
     "ast_hash": "233ba69d99e014e5881632f722ee23ab",
     "semantic_hash": ""
   },
   "report/figure/2_3_pareto_mat_hang.png": {
-    "mtime": 1797693333.6840215,
-    "seen": 1797693681.1107235,
+    "mtime": 1797699851.6435914,
+    "seen": 1797700239.4642704,
     "ast_hash": "0a0e1f789ffd3a484a4ee109e384f4d6",
     "semantic_hash": ""
   },
   "report/figure/3_1_dac_trung_phan_loai.png": {
-    "mtime": 1797693334.51826,
-    "seen": 1797693681.1107423,
+    "mtime": 1797699852.5107129,
+    "seen": 1797700239.4642851,
     "ast_hash": "169832d8324ba855e0936b454958ca04",
     "semantic_hash": ""
   },
   "report/figure/3_2_co_cau_abc.png": {
-    "mtime": 1797693335.4709027,
-    "seen": 1797693681.1107445,
+    "mtime": 1797699853.4886332,
+    "seen": 1797700239.464287,
     "ast_hash": "c80c48d1dd16baefeb7f362fe405e94d",
     "semantic_hash": ""
   },
   "report/figure/3_3_ngay_ton_theo_abc.png": {
-    "mtime": 1797693337.6670494,
-    "seen": 1797693681.1107469,
+    "mtime": 1797699855.7327495,
+    "seen": 1797700239.464289,
     "ast_hash": "c76d5f25836ebec931164b2170267c37",
     "semantic_hash": ""
   },
   "report/figure/3_4_tuong_quan_fact.png": {
-    "mtime": 1797693338.7297068,
-    "seen": 1797693681.1107495,
+    "mtime": 1797699856.848863,
+    "seen": 1797700239.4642909,
     "ast_hash": "3b5b6cb30c94835aad5cb13e42e27014",
     "semantic_hash": ""
   },
   "report/figure/3_5_lien_he_dim.png": {
-    "mtime": 1797693341.6921453,
-    "seen": 1797693681.1107516,
+    "mtime": 1797699860.1073046,
+    "seen": 1797700239.4642925,
     "ast_hash": "ad65ec6f8220d0f57388967e83e61eff",
     "semantic_hash": ""
   },
   "report/figure/3_6_toc_do_ban_va_ton.png": {
-    "mtime": 1797693343.318185,
-    "seen": 1797693681.110754,
+    "mtime": 1797699861.615454,
+    "seen": 1797700239.4642944,
     "ast_hash": "ea52999629d7b6a558e3adc98c276399",
     "semantic_hash": ""
   },
   "report/figure/3_7_hoi_quy_cua_hang_excel.png": {
-    "mtime": 1797693351.1883948,
-    "seen": 1797693681.1107566,
+    "mtime": 1797699870.296685,
+    "seen": 1797700239.464296,
     "ast_hash": "2f6981a6b23ba2153fa72a2b53d3c29c",
     "semantic_hash": ""
   },
   "report/figure/3_8_ton_tang_theo_cua_hang.png": {
-    "mtime": 1797693358.853408,
-    "seen": 1797693681.110759,
+    "mtime": 1797699879.058488,
+    "seen": 1797700239.464298,
     "ast_hash": "f9cf1370d831ef50d566f0c5c6cf8ed9",
     "semantic_hash": ""
   },
   "report/figure/4_1_nhap_ban_theo_thang.png": {
-    "mtime": 1797693459.6101553,
-    "seen": 1797693681.1107635,
+    "mtime": 1797699980.1108663,
+    "seen": 1797700239.4643016,
     "ast_hash": "133df422e1c28973e2eee965ffc88bae",
     "semantic_hash": ""
   },
   "report/figure/4_2_xu_huong_chu_ky_tuan.png": {
-    "mtime": 1797693462.0973487,
-    "seen": 1797693681.110766,
+    "mtime": 1797699982.7221417,
+    "seen": 1797700239.4643033,
     "ast_hash": "a7256085655e3e2d82086f9208823760",
     "semantic_hash": ""
   },
   "report/figure/4_3_thu_va_thang.png": {
-    "mtime": 1797693462.9760869,
-    "seen": 1797693681.110768,
+    "mtime": 1797699983.6214762,
+    "seen": 1797700239.4643052,
     "ast_hash": "7bbd3b86cfae9004946d65a136fede6a",
     "semantic_hash": ""
   },
   "report/figure/4_4_cua_hang_50.png": {
-    "mtime": 1797693507.3558614,
-    "seen": 1797693681.1107705,
+    "mtime": 1797700029.3953512,
+    "seen": 1797700239.4643073,
     "ast_hash": "aebe5626663d02098c03188f9dc54536",
     "semantic_hash": ""
   },
@@ -780,165 +774,2733 @@
     "semantic_hash": ""
   },
   "test/test_story_models.py": {
-    "mtime": 1797692390.6375566,
-    "seen": 1797692647.1439624,
-    "ast_hash": "6984d6a3f21b4460fe1adcd8f0a469e4",
+    "mtime": 1797699305.9588635,
+    "seen": 1797699439.964736,
+    "ast_hash": "4c05726a6eb314d9232c22c014722125",
     "semantic_hash": ""
   },
   "report/pdf/1_5_doi_soat_tien_po.pdf": {
-    "mtime": 1797693323.0968366,
-    "seen": 1797693681.1106348,
-    "ast_hash": "99f733eccf4ceefe97604fd3bbf96d1c",
+    "mtime": 1797699817.235399,
+    "seen": 1797700239.464183,
+    "ast_hash": "001264364ad808aea13a7a146c2986e3",
     "semantic_hash": ""
   },
   "report/pdf/1_6_doi_soat_tieu_chi.pdf": {
-    "mtime": 1797693324.2491515,
-    "seen": 1797693681.1106377,
-    "ast_hash": "131a43311b05ac179c7e86418dc32914",
+    "mtime": 1797699818.5018423,
+    "seen": 1797700239.464185,
+    "ast_hash": "c047cd07581f493097dda107270a94fa",
     "semantic_hash": ""
   },
   "report/pdf/2_4_qq_mat_hang.pdf": {
-    "mtime": 1797693330.7753174,
-    "seen": 1797693681.110647,
-    "ast_hash": "2b69a69777ac99d8c19f5948b0e8e8ea",
+    "mtime": 1797699848.7577286,
+    "seen": 1797700239.4641943,
+    "ast_hash": "fcccb9c3f4cdb8eee35bf0c7854c2547",
     "semantic_hash": ""
   },
   "report/pdf/3_10_he_so_hoi_quy.pdf": {
-    "mtime": 1797693358.105657,
-    "seen": 1797693681.1106493,
-    "ast_hash": "6054975f963c109c399bac0d7fe7a3a8",
+    "mtime": 1797699877.8508222,
+    "seen": 1797700239.4641962,
+    "ast_hash": "d960262803b7b8d5ccb99d4e6df20c38",
     "semantic_hash": ""
   },
   "report/pdf/3_11_pca.pdf": {
-    "mtime": 1797693360.8739884,
-    "seen": 1797693681.1106517,
-    "ast_hash": "ed20865d7e5e530c3f166e10c842bc37",
+    "mtime": 1797699881.4545362,
+    "seen": 1797700239.4641979,
+    "ast_hash": "d3cc6ba2c1731175f1549713470338ad",
     "semantic_hash": ""
   },
   "report/pdf/3_12_fa.pdf": {
-    "mtime": 1797693365.365939,
-    "seen": 1797693681.110654,
-    "ast_hash": "24ec08cdf4783008dd83d9d1204f6314",
+    "mtime": 1797699886.599651,
+    "seen": 1797700239.4641998,
+    "ast_hash": "f9c88350f8df2ecc223225ad75c0f874",
     "semantic_hash": ""
   },
   "report/pdf/3_13_phan_cum_mat_hang.pdf": {
-    "mtime": 1797693390.5629563,
-    "seen": 1797693681.1106567,
-    "ast_hash": "5be255e032ef55c211ddcf3633117b3f",
+    "mtime": 1797699913.033889,
+    "seen": 1797700239.4642015,
+    "ast_hash": "ea83eb2bd6e165b93efde235d208aadf",
     "semantic_hash": ""
   },
   "report/pdf/3_14_phan_cum_cua_hang.pdf": {
-    "mtime": 1797693394.3145435,
-    "seen": 1797693681.1106591,
-    "ast_hash": "527374f2d056f98d1ad60aab6d2d1c1d",
+    "mtime": 1797699916.6078098,
+    "seen": 1797700239.4642036,
+    "ast_hash": "d4ab3625fa338bce2eea9b2cb05d9569",
     "semantic_hash": ""
   },
   "report/pdf/3_15_phan_lop_ton_cham.pdf": {
-    "mtime": 1797693458.5566907,
-    "seen": 1797693681.110661,
-    "ast_hash": "08dbfc0014b4d0050a0f1110d6c49cdf",
+    "mtime": 1797699978.9053693,
+    "seen": 1797700239.464205,
+    "ast_hash": "7057d7fdf1c783c1979bd955f335b672",
     "semantic_hash": ""
   },
   "report/pdf/3_9_chan_doan_phan_du.pdf": {
-    "mtime": 1797693355.3722646,
-    "seen": 1797693681.1106813,
-    "ast_hash": "2ed5b71e23b26751f4f66b017935a25a",
+    "mtime": 1797699874.834177,
+    "seen": 1797700239.4642217,
+    "ast_hash": "00cecf6382603631b59f7e6842332044",
     "semantic_hash": ""
   },
   "report/pdf/4_5_acf_pacf.pdf": {
-    "mtime": 1797693465.1232636,
-    "seen": 1797693681.1106925,
-    "ast_hash": "8d2944b450d27c5ae83cacfc8ecee923",
+    "mtime": 1797699985.903682,
+    "seen": 1797700239.4642303,
+    "ast_hash": "4303db8566692d1a93809d5d67f4c2ee",
     "semantic_hash": ""
   },
   "report/pdf/4_6_chan_doan_arima.pdf": {
-    "mtime": 1797693505.1577914,
-    "seen": 1797693681.110695,
-    "ast_hash": "8482e7f62235b15c75143e68af63bbeb",
+    "mtime": 1797700027.0870404,
+    "seen": 1797700239.4642322,
+    "ast_hash": "99ef7a5b00272bb054ff06834e714b17",
     "semantic_hash": ""
   },
   "report/pdf/4_7_garch.pdf": {
-    "mtime": 1797693506.6498015,
-    "seen": 1797693681.1106973,
-    "ast_hash": "1f1d06934c65d9ab03e52fa6c0b3e765",
+    "mtime": 1797700028.719288,
+    "seen": 1797700239.4642339,
+    "ast_hash": "0eb7c0e6ae5c8a736d70f5a95e22b97f",
     "semantic_hash": ""
   },
   "report/figure/1_5_doi_soat_tien_po.png": {
-    "mtime": 1797693322.0736172,
-    "seen": 1797693681.1107142,
+    "mtime": 1797699816.1028523,
+    "seen": 1797700239.464261,
     "ast_hash": "95f52ab8c86c80b1a7831383134361c0",
     "semantic_hash": ""
   },
   "report/figure/1_6_doi_soat_tieu_chi.png": {
-    "mtime": 1797693324.0581434,
-    "seen": 1797693681.1107163,
+    "mtime": 1797699818.2588453,
+    "seen": 1797700239.4642632,
     "ast_hash": "cc59d7fee2d7f801ce06f787a5e562c6",
     "semantic_hash": ""
   },
   "report/figure/2_4_qq_mat_hang.png": {
-    "mtime": 1797693329.7014575,
-    "seen": 1797693681.1107259,
+    "mtime": 1797699847.4817364,
+    "seen": 1797700239.464272,
     "ast_hash": "5bfcd1ad7ea1cb3524dc3d1b72ce2305",
     "semantic_hash": ""
   },
   "report/figure/3_10_he_so_hoi_quy.png": {
-    "mtime": 1797693357.673238,
-    "seen": 1797693681.1107283,
+    "mtime": 1797699877.3692462,
+    "seen": 1797700239.4642742,
     "ast_hash": "3c349499ab883da933bca71e5e093380",
     "semantic_hash": ""
   },
   "report/figure/3_11_pca.png": {
-    "mtime": 1797693360.1582341,
-    "seen": 1797693681.1107306,
+    "mtime": 1797699880.5750153,
+    "seen": 1797700239.464276,
     "ast_hash": "3d5291be681242501260b6a2b0e0ca84",
     "semantic_hash": ""
   },
   "report/figure/3_12_fa.png": {
-    "mtime": 1797693365.0043347,
-    "seen": 1797693681.1107328,
+    "mtime": 1797699886.1886835,
+    "seen": 1797700239.464278,
     "ast_hash": "a1eb4489b8ba024e2d89f1bceb298642",
     "semantic_hash": ""
   },
   "report/figure/3_13_phan_cum_mat_hang.png": {
-    "mtime": 1797693389.6246612,
-    "seen": 1797693681.1107354,
+    "mtime": 1797699912.0463266,
+    "seen": 1797700239.46428,
     "ast_hash": "8e341191ec03e82cd84dce16a573bc0d",
     "semantic_hash": ""
   },
   "report/figure/3_14_phan_cum_cua_hang.png": {
-    "mtime": 1797693393.3543975,
-    "seen": 1797693681.1107376,
+    "mtime": 1797699915.7147021,
+    "seen": 1797700239.4642816,
     "ast_hash": "d7764815fb27bf767e374a93023a5c0b",
     "semantic_hash": ""
   },
   "report/figure/3_15_phan_lop_ton_cham.png": {
-    "mtime": 1797693458.0366032,
-    "seen": 1797693681.11074,
+    "mtime": 1797699978.3818693,
+    "seen": 1797700239.4642835,
     "ast_hash": "2f83b14159e664b768b818f33714e191",
     "semantic_hash": ""
   },
   "report/figure/3_9_chan_doan_phan_du.png": {
-    "mtime": 1797693353.9109879,
-    "seen": 1797693681.1107612,
+    "mtime": 1797699873.317178,
+    "seen": 1797700239.4642997,
     "ast_hash": "d5c52a9d4cee31bcc542a2b83b38b4e1",
     "semantic_hash": ""
   },
   "report/figure/4_5_acf_pacf.png": {
-    "mtime": 1797693464.6443243,
-    "seen": 1797693681.1107728,
+    "mtime": 1797699985.338281,
+    "seen": 1797700239.4643087,
     "ast_hash": "c38fd35d86124397e0ec6ed9dbdf4f88",
     "semantic_hash": ""
   },
   "report/figure/4_6_chan_doan_arima.png": {
-    "mtime": 1797693504.569042,
-    "seen": 1797693681.1107748,
-    "ast_hash": "6652b392b57782a4a29a44402c4d9c2e",
+    "mtime": 1797700026.4262607,
+    "seen": 1797700239.4643106,
+    "ast_hash": "d149f581ba2a004a7e3c214a3a9cc0e9",
     "semantic_hash": ""
   },
   "report/figure/4_7_garch.png": {
-    "mtime": 1797693506.3986647,
-    "seen": 1797693681.1107771,
-    "ast_hash": "fec5c7709ba8cfec4d54ee908eeb8d1e",
+    "mtime": 1797700028.4365537,
+    "seen": 1797700239.4643126,
+    "ast_hash": "286e4ef0ffaf50d56c442af990397809",
+    "semantic_hash": ""
+  },
+  "src/eda/po_side.py": {
+    "mtime": 1797696301.6205144,
+    "seen": 1797696726.950432,
+    "ast_hash": "ea229ed722b203d6b79b7584c6b5a99d",
+    "semantic_hash": ""
+  },
+  "report/pdf/1_7_kiem_dinh_phia_sai_po.pdf": {
+    "mtime": 1797699841.4970043,
+    "seen": 1797700239.464187,
+    "ast_hash": "d3ea74a33bbf075252361b68e7ab9573",
+    "semantic_hash": ""
+  },
+  "report/figure/1_7_kiem_dinh_phia_sai_po.png": {
+    "mtime": 1797699841.032321,
+    "seen": 1797700239.4642649,
+    "ast_hash": "a13bd0438efbf761a4f51c20f16216a9",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/dung_hinh.sh": {
+    "mtime": 1797699194.6263156,
+    "seen": 1797699439.9646235,
+    "ast_hash": "c7100133162011eb6a3f0a2dd76ae02a",
+    "semantic_hash": ""
+  },
+  "src/eda/kpi.py": {
+    "mtime": 1797700306.8077629,
+    "seen": 1797700356.9624338,
+    "ast_hash": "84c66a1bcb0b01b2d9a014565c525211",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/README.md": {
+    "mtime": 1797702223.594619,
+    "seen": 1797702248.978415,
+    "ast_hash": "7d3a334d46f4f30a70ebf9c1beb40d3a",
+    "semantic_hash": ""
+  },
+  "docs/Nhom-12-Inventory-Canva.pdf": {
+    "mtime": 1797697163.090999,
+    "seen": 1797699439.9647856,
+    "ast_hash": "e28e45b0f7828a7df50fd66d8b8315c0",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_1_hien_trang.pdf": {
+    "mtime": 1797701149.669407,
+    "seen": 1797702248.9784803,
+    "ast_hash": "dcfebc041118b22c01ac68a1fe80a1e4",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_2_kien_truc_dich.pdf": {
+    "mtime": 1797701154.441896,
+    "seen": 1797702248.9784865,
+    "ast_hash": "67d3e636c1519c7dacb26572534a0bc9",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_3_ma_tran_bus.pdf": {
+    "mtime": 1797701158.9621892,
+    "seen": 1797702248.9784923,
+    "ast_hash": "0f32c595cd14e9dd2f50c518161358dd",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/6_1_mo_hinh_doanh_thu.pdf": {
+    "mtime": 1797701163.5218172,
+    "seen": 1797702248.978498,
+    "ast_hash": "c1b08c2527a1d586677329fa684cf829",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/6_2_cay_ton_kho.pdf": {
+    "mtime": 1797701168.1663916,
+    "seen": 1797702248.9785042,
+    "ast_hash": "2eb4765ff66bb63f842a1eb8982975dc",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/7_1_luong_xu_ly_po.pdf": {
+    "mtime": 1797701172.7726192,
+    "seen": 1797702248.9785104,
+    "ast_hash": "8c20b79cf5771fe171090937907c157a",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/7_2_ke_hoach.pdf": {
+    "mtime": 1797701177.401981,
+    "seen": 1797702248.9785159,
+    "ast_hash": "c4d18f58280e05fe048c33111101edd1",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_1_hien_trang.png": {
+    "mtime": 1797701150.3734431,
+    "seen": 1797702248.9788027,
+    "ast_hash": "34bcc824f54ab36250761e4c6e9615b8",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_2_kien_truc_dich.png": {
+    "mtime": 1797701155.2352023,
+    "seen": 1797702248.9788086,
+    "ast_hash": "c690cb4ccd35f64e193f046da7e103b8",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/5_3_ma_tran_bus.png": {
+    "mtime": 1797701159.5935066,
+    "seen": 1797702248.9788146,
+    "ast_hash": "0c35e0e79c1fa274491608efa1f79aef",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/6_1_mo_hinh_doanh_thu.png": {
+    "mtime": 1797701164.3674493,
+    "seen": 1797702248.9788213,
+    "ast_hash": "500b8144b8e6ecf3e4f3e5928482d1f2",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/6_2_cay_ton_kho.png": {
+    "mtime": 1797701168.9776125,
+    "seen": 1797702248.9788275,
+    "ast_hash": "09c3635fd16ed45ade24ac4d06ef5d79",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/7_1_luong_xu_ly_po.png": {
+    "mtime": 1797701173.4496853,
+    "seen": 1797702248.9788337,
+    "ast_hash": "260e9f398bab250de12d657e8a9562d3",
+    "semantic_hash": ""
+  },
+  "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/hinh/7_2_ke_hoach.png": {
+    "mtime": 1797701178.115617,
+    "seen": 1797702248.9788396,
+    "ast_hash": "4e51d61cee715c827399fd65a1b96ce2",
+    "semantic_hash": ""
+  },
+  "src/warehouse/resolution.py": {
+    "mtime": 1797702054.8329515,
+    "seen": 1797702248.9781947,
+    "ast_hash": "2f95bbc1c582f50ed312f9696c1601e3",
+    "semantic_hash": ""
+  },
+  "src/warehouse/sql/kpi.sql": {
+    "mtime": 1797702223.594619,
+    "seen": 1797702248.9782016,
+    "ast_hash": "50ee332e280c8aa373c56efb5456e60f",
+    "semantic_hash": ""
+  },
+  "test/warehouse/doi_chieu_2024.py": {
+    "mtime": 1797702036.733346,
+    "seen": 1797702248.9783103,
+    "ast_hash": "b044a55f831c0bf7f9978d5141879609",
+    "semantic_hash": ""
+  },
+  "test/warehouse/test_po_status.py": {
+    "mtime": 1797702223.594619,
+    "seen": 1797702248.9783366,
+    "ast_hash": "b9f2b7cb6ef298612850c59b4c5ebc75",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/theme.json": {
+    "mtime": 1797735134.8433046,
+    "seen": 1797736371.5457044,
+    "ast_hash": "0575a7b0c86b0b9d54bd15dbd9076bbb",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/SharedResources/BaseThemes/CY26SU05.json": {
+    "mtime": 1797735134.8453057,
+    "seen": 1797736371.54571,
+    "ast_hash": "db51d323973410509dc4340d8265fffe",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/40d0e05be5f6d97c0686.bookmark.json": {
+    "mtime": 1797735125.3291922,
+    "seen": 1797736371.545714,
+    "ast_hash": "f7461f54b036514b6e963c90ee470de6",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/5ab33a8a549b382dd0b8.bookmark.json": {
+    "mtime": 1797735125.3321905,
+    "seen": 1797736371.5457177,
+    "ast_hash": "abcf129b5b4a4c1a5e2ba09e44d9643c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/70ea0be3f0e661df75aa.bookmark.json": {
+    "mtime": 1797735125.3321905,
+    "seen": 1797736371.5457208,
+    "ast_hash": "3a17b1b348a222d2b28826027e4b9596",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/86b618d2dfde98f0de2b.bookmark.json": {
+    "mtime": 1797735125.3291922,
+    "seen": 1797736371.5457237,
+    "ast_hash": "c7809eebb860ddc89b405037e4ad1749",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/8b673030d43961930e71.bookmark.json": {
+    "mtime": 1797735125.3281784,
+    "seen": 1797736371.5457268,
+    "ast_hash": "d8986b18bc24f6c330ce16613b4e16e8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/8f749f705a34473c1b57.bookmark.json": {
+    "mtime": 1797735125.3291922,
+    "seen": 1797736371.5457299,
+    "ast_hash": "85815f78df3dc057be22496d2a691b40",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/92f4aa4ece5756e5d1cb.bookmark.json": {
+    "mtime": 1797735125.3281784,
+    "seen": 1797736371.5457325,
+    "ast_hash": "4f4b13e492c14c6284818629f142d896",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/b396880cfef393540c0d.bookmark.json": {
+    "mtime": 1797735125.3321905,
+    "seen": 1797736371.5457358,
+    "ast_hash": "2cce49c52da52511294b62dae2ff10f3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/b6ae70a192bc9a397164.bookmark.json": {
+    "mtime": 1797735125.3301914,
+    "seen": 1797736371.5457385,
+    "ast_hash": "c571b02a028916ea290c3b89fd5bc26c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/bf399c9b5fc25195052b.bookmark.json": {
+    "mtime": 1797735125.3281784,
+    "seen": 1797736371.5457418,
+    "ast_hash": "36876b34f25d4e25acb3b1217d566446",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/bookmarks.json": {
+    "mtime": 1797735125.3266656,
+    "seen": 1797736371.5457447,
+    "ast_hash": "dbd3bf20ad5fcdc408b9eb810783bf08",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/f6ef73817ab7f93cebca.bookmark.json": {
+    "mtime": 1797735125.3321905,
+    "seen": 1797736371.5457478,
+    "ast_hash": "7da9ec5f6e945ee767e0e02dbd8b336f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/bookmarks/fc637b88955d5a0be9b0.bookmark.json": {
+    "mtime": 1797735125.3321905,
+    "seen": 1797736371.5457509,
+    "ast_hash": "02711bef4c2f73bca8fc39983ff71a27",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/page.json": {
+    "mtime": 1797735125.222475,
+    "seen": 1797736371.5457537,
+    "ast_hash": "695bd29651ae881f9fa522d76ca29ed4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/168f91945c7cb5a65f2c/visual.json": {
+    "mtime": 1797735125.245479,
+    "seen": 1797736371.5457568,
+    "ast_hash": "730cc8260e8864c92f1347ceb54b5495",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/1e11d83ad7c0be737f35/visual.json": {
+    "mtime": 1797735125.2494774,
+    "seen": 1797736371.5457597,
+    "ast_hash": "f582c7d2964f1e3303e0e45877127e45",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/235f850c6c48551319d3/visual.json": {
+    "mtime": 1797735125.2234755,
+    "seen": 1797736371.5457628,
+    "ast_hash": "59375acac6071b8757d82835b0c948bc",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/25222d88c8fe6df0d683/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457659,
+    "ast_hash": "eb00734571d0ed2424eec99c77094a04",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/25cfdc6e0fb4e11c0ef3/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457687,
+    "ast_hash": "73b663844047164f7ef7f76187c6322e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/3789c702e75e92dbebfd/visual.json": {
+    "mtime": 1797735125.246479,
+    "seen": 1797736371.5457716,
+    "ast_hash": "32a006b5b2ec39de240d11ab2052657f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/3898ed757745abf5e9d7/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457747,
+    "ast_hash": "571ba9fc79465bd4c023a8d01ce7f28f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/3c8fceede350059b9afd/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457773,
+    "ast_hash": "c8efdb40c09dee2a73550555cecf5c63",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/4130af7e40e73c357eca/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457804,
+    "ast_hash": "ced6230ce55381a09389ba8ee6754c35",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/490f6d1e5c7ec5460f3e/visual.json": {
+    "mtime": 1797735125.246479,
+    "seen": 1797736371.5457833,
+    "ast_hash": "4d93c51b44bbf3f441dbd47a85106ed9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/4afe4145964c973606d3/visual.json": {
+    "mtime": 1797735125.229476,
+    "seen": 1797736371.5457866,
+    "ast_hash": "e6f0f2dad1f1bb73ec64440fb29c0dfb",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/5ca9f2203b80d2778f3e/visual.json": {
+    "mtime": 1797735125.2494774,
+    "seen": 1797736371.54579,
+    "ast_hash": "3107e68eb5e60d5062bfe799f8a121f8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/5cd13f62cb7e0bd088bd/visual.json": {
+    "mtime": 1797735125.229476,
+    "seen": 1797736371.545793,
+    "ast_hash": "232b314281b77b0868916568db948f16",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/646f7472a6d7df1692e8/visual.json": {
+    "mtime": 1797735125.2494774,
+    "seen": 1797736371.545796,
+    "ast_hash": "450b1167d0b29812c3bb05e3dbd19662",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/676190a9434c7f5a5822/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5457985,
+    "ast_hash": "69f200a73b9b495194e0fcb4effb96e9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/743eef7b31d40c24d5a7/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5458014,
+    "ast_hash": "3796537474b28c815061c0c9f917a7e7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/74d5d033f3b918269b36/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5458043,
+    "ast_hash": "ff32238cdc2ec47773cd0ef77c717d0e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/76ce3b1f036b41db093b/visual.json": {
+    "mtime": 1797735125.227476,
+    "seen": 1797736371.5458071,
+    "ast_hash": "a4866f294c63f794905c240fa380bf8e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/76feca700f5856c35d41/visual.json": {
+    "mtime": 1797735125.229476,
+    "seen": 1797736371.54581,
+    "ast_hash": "8d0142c9670bc6582e26056ba5de3132",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/79c8782e325a3d39215c/visual.json": {
+    "mtime": 1797735125.2414775,
+    "seen": 1797736371.545813,
+    "ast_hash": "92a97e6cc91e28d275c89e274a22231f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/7a8697a46eced28cc89a/visual.json": {
+    "mtime": 1797735125.2414775,
+    "seen": 1797736371.5458164,
+    "ast_hash": "25e2fd4b4681b62c833288c4a6314bcd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/85a87d27d3f1114947f5/visual.json": {
+    "mtime": 1797735125.242478,
+    "seen": 1797736371.545819,
+    "ast_hash": "8f77a223b2263bf9c005f8f6ef6c1134",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/8e8a8f6f6abab11298f5/visual.json": {
+    "mtime": 1797735125.2504787,
+    "seen": 1797736371.5458221,
+    "ast_hash": "01291c70ee5227aa19c3425dbd059e51",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/8f195f7fb9aab621ae18/visual.json": {
+    "mtime": 1797735125.2504787,
+    "seen": 1797736371.545825,
+    "ast_hash": "124b45c40c46eaf14044890ade5e7281",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/8f1ea7923166011fe4f6/visual.json": {
+    "mtime": 1797735125.242478,
+    "seen": 1797736371.5458279,
+    "ast_hash": "20fd1de2c0125b12f42ef1f18dc59515",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/91fa3c9df8baaaf32a07/visual.json": {
+    "mtime": 1797735125.235479,
+    "seen": 1797736371.545831,
+    "ast_hash": "c708df9cec80b833693f15b7d8a257c8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/941275250139cb466cba/visual.json": {
+    "mtime": 1797735125.2434762,
+    "seen": 1797736371.5458336,
+    "ast_hash": "9de5dbef6d7dff5ef85b1f4c65a7fdce",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/9719cc0daaa4c1798f37/visual.json": {
+    "mtime": 1797735125.2434762,
+    "seen": 1797736371.5458364,
+    "ast_hash": "bc937562089d1ff0c3af5153bb926812",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/9b566f9a800c6001b7ab/visual.json": {
+    "mtime": 1797735125.235479,
+    "seen": 1797736371.5458393,
+    "ast_hash": "8d119ebce6f846e0132b725cf5285988",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/9d730fe4a45c729da0de/visual.json": {
+    "mtime": 1797735125.2474773,
+    "seen": 1797736371.5458422,
+    "ast_hash": "96bb5a4149aeedd41df2e3cc86cf74d7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/9da2f7f427f4f66ad9eb/visual.json": {
+    "mtime": 1797735125.2514777,
+    "seen": 1797736371.545845,
+    "ast_hash": "fbb0cef0c40eb27fe1dbf237f70d014e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/a70a2c6726da70b00aec/visual.json": {
+    "mtime": 1797735125.2444758,
+    "seen": 1797736371.545848,
+    "ast_hash": "4355d69a5ebd3d56d1baf40e51bbc6c1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/b096da615df398213827/visual.json": {
+    "mtime": 1797735125.2444758,
+    "seen": 1797736371.5458505,
+    "ast_hash": "ba48c301f55b6619877f8c02a6fc8acd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/b115ac5cde6b915e2393/visual.json": {
+    "mtime": 1797735125.2514777,
+    "seen": 1797736371.5458536,
+    "ast_hash": "4ad6561ff8e7b224696419b1b26dced3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/b3a459b25eef67e6c3da/visual.json": {
+    "mtime": 1797735125.245479,
+    "seen": 1797736371.5458565,
+    "ast_hash": "3e89760204b63b1f82fce6c2fac4919e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/b4d74183a3f912926909/visual.json": {
+    "mtime": 1797735125.2484794,
+    "seen": 1797736371.545859,
+    "ast_hash": "9d8d0601ac7475a862d94daf65ea6b3a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/b9307e41a0678a2a1ed3/visual.json": {
+    "mtime": 1797735125.2524781,
+    "seen": 1797736371.545862,
+    "ast_hash": "e07fff0390a4f67b12a5cd0285063f09",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/bdf6b5ea11ec9e63b78b/visual.json": {
+    "mtime": 1797735125.2364795,
+    "seen": 1797736371.545865,
+    "ast_hash": "a70b6511779aef72070e74d2628fc655",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/bec32d78201582a59fb9/visual.json": {
+    "mtime": 1797735125.2474773,
+    "seen": 1797736371.545868,
+    "ast_hash": "cc914b86c8086842710503eb6f6ea32f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/c18b97520fcde68941ae/visual.json": {
+    "mtime": 1797735125.2384787,
+    "seen": 1797736371.545871,
+    "ast_hash": "43eed1e7a205000e2a6071cb1d995492",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/c49fc8a2ceecfe51b097/visual.json": {
+    "mtime": 1797735125.2534785,
+    "seen": 1797736371.5458739,
+    "ast_hash": "4e10a63451e27867d916c2b51f7f447a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/c5ba3a4089307bea654c/visual.json": {
+    "mtime": 1797735125.2384787,
+    "seen": 1797736371.5458767,
+    "ast_hash": "23fadd4023ff885bbfdf228a1700df79",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/c5f81ab3bedbd6ca1da8/visual.json": {
+    "mtime": 1797735125.2534785,
+    "seen": 1797736371.5458796,
+    "ast_hash": "795049aaffebf4a41cc31f4aa571b88d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/cedc5b05934f7f4d14f0/visual.json": {
+    "mtime": 1797735125.239477,
+    "seen": 1797736371.5458827,
+    "ast_hash": "b577d39e98bbf560ac73993ad90b510b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/cf74d6a642eca988ea2a/visual.json": {
+    "mtime": 1797735125.2484794,
+    "seen": 1797736371.5458853,
+    "ast_hash": "ba9afc1dbbebcba10d9f7bb5fe8d6e29",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/d361d3e4dbb2127ca97a/visual.json": {
+    "mtime": 1797735125.2484794,
+    "seen": 1797736371.5458884,
+    "ast_hash": "29315b3071fe459dc647ec2b85a959f0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/d4d2d21f2772ebfd8f10/visual.json": {
+    "mtime": 1797735125.2534785,
+    "seen": 1797736371.5458913,
+    "ast_hash": "6ac144b11c1825d0d3830c7281914a70",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/d89ed4570b4c285d87f9/visual.json": {
+    "mtime": 1797735125.2544794,
+    "seen": 1797736371.5458941,
+    "ast_hash": "8c34af4ff19b7fd010feefa780dc0b9d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/db33fe20b7211eb9143f/visual.json": {
+    "mtime": 1797735125.2544794,
+    "seen": 1797736371.5458972,
+    "ast_hash": "1e0c1595c38afe48437bcfbc10407e52",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/dc0e636ef23a477fa437/visual.json": {
+    "mtime": 1797735125.239477,
+    "seen": 1797736371.5459003,
+    "ast_hash": "070eed426684a8e16ad652c9dc16d660",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/de4770aedc1570f25c4b/visual.json": {
+    "mtime": 1797735125.2404764,
+    "seen": 1797736371.5459032,
+    "ast_hash": "ebb16aad8fb9044c397bcb7e37c73800",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/df2533e65a3be3132a98/visual.json": {
+    "mtime": 1797735125.2414775,
+    "seen": 1797736371.545906,
+    "ast_hash": "fbb34ab52f1655c6dde4fcebeb9ae638",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/e0e697f8023d3bba6507/visual.json": {
+    "mtime": 1797735125.2524781,
+    "seen": 1797736371.545909,
+    "ast_hash": "b645cfc7c73aefea7d4f2960089b22a1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/e3e95cc2f99cb9ab15be/visual.json": {
+    "mtime": 1797735125.2554793,
+    "seen": 1797736371.545912,
+    "ast_hash": "e9996061c6434e1a738f2fc5468799ec",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/e67287c6d31946089c6e/visual.json": {
+    "mtime": 1797735125.2554793,
+    "seen": 1797736371.545915,
+    "ast_hash": "724eeded3ad3cbb16e188b9244dff5fd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/64a5223503d017f4e571/visuals/f2bd3f8fa9461b65524f/visual.json": {
+    "mtime": 1797735125.2414775,
+    "seen": 1797736371.5459177,
+    "ast_hash": "cc3f9c474128f9f779b2e2ffa075bbaf",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/page.json": {
+    "mtime": 1797735125.273478,
+    "seen": 1797736371.545921,
+    "ast_hash": "1ad879ecc62a3d96580c100c33331dd2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/0c13a554d3d0d99ca1ae/visual.json": {
+    "mtime": 1797735125.273478,
+    "seen": 1797736371.5459235,
+    "ast_hash": "3e6ea6288f595247413edd649a873771",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/144cf422e55e50243646/visual.json": {
+    "mtime": 1797735125.2744775,
+    "seen": 1797736371.5459263,
+    "ast_hash": "a4bbf83313ad1125f9d451076c9cb370",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/17cbb8c4a3c48837f481/visual.json": {
+    "mtime": 1797735125.2744775,
+    "seen": 1797736371.5459294,
+    "ast_hash": "314b23aa45d5d7f878071cb038d9ba49",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/302a2415d0652e1e2c05/visual.json": {
+    "mtime": 1797735125.2754767,
+    "seen": 1797736371.5459323,
+    "ast_hash": "cb689566b934961501e4520d3884163b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/407071da93800e9f6764/visual.json": {
+    "mtime": 1797735125.2754767,
+    "seen": 1797736371.5459356,
+    "ast_hash": "a4897faff55a2fb116decbdc7866b210",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/41b906b6e755a30598d9/visual.json": {
+    "mtime": 1797735125.2764785,
+    "seen": 1797736371.5459385,
+    "ast_hash": "04295a81b8bcf8ec44cc04d13995cd18",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/43fb2fb2344c83b6a6e7/visual.json": {
+    "mtime": 1797735125.2764785,
+    "seen": 1797736371.5459414,
+    "ast_hash": "e18ac8fbb1a307387a22d72b458077a4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/462c6e4e5937816920f3/visual.json": {
+    "mtime": 1797735125.280476,
+    "seen": 1797736371.5459442,
+    "ast_hash": "bf8e6638a4f1497ed369845243067fb8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/46569a9d38eb15ae3776/visual.json": {
+    "mtime": 1797735125.2784767,
+    "seen": 1797736371.545947,
+    "ast_hash": "fd4c067b114caedc7e8dfba40217cff4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/4df82bbd3eb3b3e8c58f/visual.json": {
+    "mtime": 1797735125.280476,
+    "seen": 1797736371.5459502,
+    "ast_hash": "34e5c84f31c3fb194b7b6a263ab35e92",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/55097afba0cd7478b6f0/visual.json": {
+    "mtime": 1797735125.280476,
+    "seen": 1797736371.545953,
+    "ast_hash": "5d64c920f5a87e48d993013e333308f1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/604f62bd9b200cdbd3c7/visual.json": {
+    "mtime": 1797735125.289476,
+    "seen": 1797736371.545956,
+    "ast_hash": "fecfea9e1d57e4c64f68cb5e0c911c69",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/709fbefeb9f6b6cc6681/visual.json": {
+    "mtime": 1797735125.2884765,
+    "seen": 1797736371.5459588,
+    "ast_hash": "3036bb25dff8d917aa544f97fe484701",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/7484667a1cf474eb425f/visual.json": {
+    "mtime": 1797735125.2844782,
+    "seen": 1797736371.5459614,
+    "ast_hash": "d567895c5c84329ae0f03582ec9e8717",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/7a86885817e0913418de/visual.json": {
+    "mtime": 1797735125.2884765,
+    "seen": 1797736371.5459642,
+    "ast_hash": "6c6521b063f8c0c24bf70d8a63402468",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/7b9beb3be9d5625ee91b/visual.json": {
+    "mtime": 1797735125.2884765,
+    "seen": 1797736371.545967,
+    "ast_hash": "7e94caa4cd382d563b6efeded85475db",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/815bda93afca96d33130/visual.json": {
+    "mtime": 1797735125.2844782,
+    "seen": 1797736371.5459702,
+    "ast_hash": "b60f476b4c818ba2975a90291f2e6602",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/845cc2e2c925fc528e88/visual.json": {
+    "mtime": 1797735125.2844782,
+    "seen": 1797736371.5459733,
+    "ast_hash": "30a80bbc1c83e3ba43442c06063e104f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/90c6cfd47e50495d3c48/visual.json": {
+    "mtime": 1797735125.2884765,
+    "seen": 1797736371.5459764,
+    "ast_hash": "1e06c66ee0eaf0b8abe936ad662e3368",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/940779d5cd3eacd7f929/visual.json": {
+    "mtime": 1797735125.289476,
+    "seen": 1797736371.5459795,
+    "ast_hash": "74ee894c274ff48c055fa3cd09935ff6",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/9df4d6fbeb949f1fc592/visual.json": {
+    "mtime": 1797735125.2904768,
+    "seen": 1797736371.5459821,
+    "ast_hash": "e3cef01982dce4e8d2319b2e97c8caa3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/b5b2a5666846206cba5e/visual.json": {
+    "mtime": 1797735125.2904768,
+    "seen": 1797736371.545985,
+    "ast_hash": "a346348764049e11d0297380095b5680",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/c480fc2e443de7ad0b61/visual.json": {
+    "mtime": 1797735125.2914767,
+    "seen": 1797736371.545988,
+    "ast_hash": "3af69dbe4476907346feadff2e0bee83",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/c49ead8454cd914bb43c/visual.json": {
+    "mtime": 1797735125.2914767,
+    "seen": 1797736371.545991,
+    "ast_hash": "25ee746ffa2fe04fa0f8588f1d5666e2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/c7e0dd794f534d47cf47/visual.json": {
+    "mtime": 1797735125.2914767,
+    "seen": 1797736371.545994,
+    "ast_hash": "bc5513e7fcecd2ce6ae62d6749ef064b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/c99993afbe86f1060716/visual.json": {
+    "mtime": 1797735125.2924764,
+    "seen": 1797736371.5459964,
+    "ast_hash": "d1f664c72d98adc89fb7f34360f9cae2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/d34122db7d482d83de30/visual.json": {
+    "mtime": 1797735125.2924764,
+    "seen": 1797736371.5459995,
+    "ast_hash": "a8b502d47a6163cbea184a1f4ad1e635",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/e876a8f494619e18f851/visual.json": {
+    "mtime": 1797735125.2934773,
+    "seen": 1797736371.5460024,
+    "ast_hash": "652d7bf3d2457f2307397c6a07a6bd95",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/73bca0e15ac50831587f/visuals/f675e6c999893862f7b5/visual.json": {
+    "mtime": 1797735125.294479,
+    "seen": 1797736371.5460052,
+    "ast_hash": "84065c52651725a88fdd020f087cfdb7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/page.json": {
+    "mtime": 1797735125.3084805,
+    "seen": 1797736371.5460083,
+    "ast_hash": "d011faa659ba941e0360abc419bafb8c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/03ee2082d6c50d9ba8de/visual.json": {
+    "mtime": 1797735125.3084805,
+    "seen": 1797736371.5460112,
+    "ast_hash": "ccb5fb34afdf610acac540e53f2d9e98",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/19f67f774530df28f7bb/visual.json": {
+    "mtime": 1797735125.3094778,
+    "seen": 1797736371.5460143,
+    "ast_hash": "8e21b53f50e9d58c3245c4d1c89d8de9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/2656ecd6fc8848642196/visual.json": {
+    "mtime": 1797735125.3094778,
+    "seen": 1797736371.5460172,
+    "ast_hash": "c702e8fe49d70488f77e1e3cf5c60c33",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/2748b2fe904e18d0e8f7/visual.json": {
+    "mtime": 1797735125.3104808,
+    "seen": 1797736371.54602,
+    "ast_hash": "5539ded16b3e27f8c3da4412b4879c96",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/2907ae13db9940ae3e93/visual.json": {
+    "mtime": 1797735125.3114755,
+    "seen": 1797736371.5460231,
+    "ast_hash": "154697dbe7440f39c21cb55c0812ee8e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/3a108122a6fb901384f3/visual.json": {
+    "mtime": 1797735125.3114755,
+    "seen": 1797736371.5460262,
+    "ast_hash": "868081470d7794b9cb43d8df918926ca",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/46462d3947c46c2400a9/visual.json": {
+    "mtime": 1797735125.312477,
+    "seen": 1797736371.546029,
+    "ast_hash": "3eec536d22b8b110b50c05dd4e390f8c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/48fbaf0a743d44397ba3/visual.json": {
+    "mtime": 1797735125.312477,
+    "seen": 1797736371.5460322,
+    "ast_hash": "9e4dd481b0c26398cdba899341acc033",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/4d51140a5ccd0f3f63bd/visual.json": {
+    "mtime": 1797735125.312477,
+    "seen": 1797736371.546035,
+    "ast_hash": "1cf9a9704dc9f5efa8d27f9d08eadf6c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/4d732123d433e7606671/visual.json": {
+    "mtime": 1797735125.3134897,
+    "seen": 1797736371.546038,
+    "ast_hash": "72401079a3b0344d53d8cc3ccdf847af",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/52f62dcde2de935d4ba5/visual.json": {
+    "mtime": 1797735125.3134897,
+    "seen": 1797736371.5460413,
+    "ast_hash": "3e84525893f239e45a85c1332718ff29",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/59653d0cad09f2497c82/visual.json": {
+    "mtime": 1797735125.3144898,
+    "seen": 1797736371.5460443,
+    "ast_hash": "04adcbcf93fcee1884eb655989c83b15",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/5ab6c4916aecf419369b/visual.json": {
+    "mtime": 1797735125.3144898,
+    "seen": 1797736371.546047,
+    "ast_hash": "5342a7d5f7a5172e5dc2f119936d2145",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/5fb2e9f208ff9448ab60/visual.json": {
+    "mtime": 1797735125.3156245,
+    "seen": 1797736371.54605,
+    "ast_hash": "764a325bcc2cb108aec4d70fd80e393f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/68a5c2c6ab9f7c47c8fc/visual.json": {
+    "mtime": 1797735125.3186667,
+    "seen": 1797736371.546053,
+    "ast_hash": "5638bfc2c4d5d34bf9f73b43a80f7a4b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/6c15cc3d2f42110a2215/visual.json": {
+    "mtime": 1797735125.3186667,
+    "seen": 1797736371.546056,
+    "ast_hash": "f05eaca79ef768cd49d7cd33042eac31",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/98928cd871a6271e5e55/visual.json": {
+    "mtime": 1797735125.3186667,
+    "seen": 1797736371.546059,
+    "ast_hash": "aadbc17f3e12d29760bc3bb4c2175377",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/a5a9bfea0ec84ced4d18/visual.json": {
+    "mtime": 1797735125.3186667,
+    "seen": 1797736371.5460618,
+    "ast_hash": "55fb300f040dea3e966c1cd44835065f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/a9a93528be757e456c76/visual.json": {
+    "mtime": 1797735125.319666,
+    "seen": 1797736371.5460649,
+    "ast_hash": "dbb0c79cc5ea00c8d134b6c5be11a044",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/abcd1303b26c0ac30639/visual.json": {
+    "mtime": 1797735125.319666,
+    "seen": 1797736371.546068,
+    "ast_hash": "60bf134d6225d9a1c8bc7ecc3a6268af",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/b01b890d4b95ce141572/visual.json": {
+    "mtime": 1797735125.319666,
+    "seen": 1797736371.5460708,
+    "ast_hash": "62e7e365cfbbb75393eabf2939140752",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/b975a1ffa3f33ce80a5b/visual.json": {
+    "mtime": 1797735125.3206656,
+    "seen": 1797736371.546074,
+    "ast_hash": "bc7fe383d9d81444866e83643bc981df",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/c7a85f57987bb5568246/visual.json": {
+    "mtime": 1797735125.321666,
+    "seen": 1797736371.5460768,
+    "ast_hash": "0ebe28ce7b969fe877937dab686d9453",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/d55b89e7098f0cae0bda/visual.json": {
+    "mtime": 1797735125.3226678,
+    "seen": 1797736371.5460794,
+    "ast_hash": "db755358b65b3dbbe31489ef7c8a77cf",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/d5db003b610d695d1adc/visual.json": {
+    "mtime": 1797735125.323666,
+    "seen": 1797736371.5460823,
+    "ast_hash": "2a7434d08b4b7bb9fcebaa8310d870e8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/e173924cc36dde3ca6f1/visual.json": {
+    "mtime": 1797735125.3226678,
+    "seen": 1797736371.5460854,
+    "ast_hash": "159d77c07bda30a076a4b0d8d85e21fb",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/7d1d5ed8fe577651089b/visuals/eacabcb77bad28fb6a7c/visual.json": {
+    "mtime": 1797735125.323666,
+    "seen": 1797736371.5460885,
+    "ast_hash": "bf2fcca03c09142afeb888988ef03b34",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/page.json": {
+    "mtime": 1797735125.294479,
+    "seen": 1797736371.5460913,
+    "ast_hash": "9014ee1f010c0061a90fc4b7df1657d5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/0486064166435ff7adc7/visual.json": {
+    "mtime": 1797735125.2954774,
+    "seen": 1797736371.5460942,
+    "ast_hash": "95e6dd662c66af089873c4fdaea519b4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/08ce6eecbf969a4cf710/visual.json": {
+    "mtime": 1797735125.2954774,
+    "seen": 1797736371.546097,
+    "ast_hash": "b0c76b45c216e1c6855c0d88108cbb0f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/0a6f563558fdf7f59090/visual.json": {
+    "mtime": 1797735125.2954774,
+    "seen": 1797736371.5461001,
+    "ast_hash": "ac94c9960f00c50f487f94feacb2ca3d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/148b75e8b2141010c2c7/visual.json": {
+    "mtime": 1797735125.2964773,
+    "seen": 1797736371.5461028,
+    "ast_hash": "5810cd174b765c408af207b36f9b6c75",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/1942c792a4e87d092636/visual.json": {
+    "mtime": 1797735125.2964773,
+    "seen": 1797736371.5461059,
+    "ast_hash": "863131b1268f84047a848333baadbc02",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/1f3e5d7a8d1a1bccf981/visual.json": {
+    "mtime": 1797735125.2974765,
+    "seen": 1797736371.5461087,
+    "ast_hash": "3854e102de00b40b207e91cebce93220",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/273bbc76ba1cc555c31c/visual.json": {
+    "mtime": 1797735125.2984748,
+    "seen": 1797736371.5461118,
+    "ast_hash": "45a7df52a77b85e26125a27d0f1f6911",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/2a2992258ed3449a6910/visual.json": {
+    "mtime": 1797735125.2984748,
+    "seen": 1797736371.5461144,
+    "ast_hash": "c7f94dd8452fc9065c5cbd39a5aa096b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/2d2dbf2090bd9a3b59b6/visual.json": {
+    "mtime": 1797735125.3004777,
+    "seen": 1797736371.5461173,
+    "ast_hash": "58ec962efe8a9a1f0b91d21e641eab95",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/4fc1033012916d3b6700/visual.json": {
+    "mtime": 1797735125.3004777,
+    "seen": 1797736371.5461204,
+    "ast_hash": "4faddda8fdaa802b6f00efabb11c84ce",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/518aded94b89f3579a49/visual.json": {
+    "mtime": 1797735125.3004777,
+    "seen": 1797736371.5461233,
+    "ast_hash": "06e5d033ca758f8fbff90a4663348ef2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/5ec2829cce2f83b8a486/visual.json": {
+    "mtime": 1797735125.3004777,
+    "seen": 1797736371.5461264,
+    "ast_hash": "f9aa334a9eed14efe44c71d9a36e91bb",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/5f404775a4ba052f4944/visual.json": {
+    "mtime": 1797735125.3014777,
+    "seen": 1797736371.5461292,
+    "ast_hash": "89b70e181bbeef23dbe959b89ad3645b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/61cd9ae74ce9af990c0a/visual.json": {
+    "mtime": 1797735125.3014777,
+    "seen": 1797736371.5461323,
+    "ast_hash": "4a29c711ad13b21c8ad507e436a32d9c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/67c33e755c8ef6e1edeb/visual.json": {
+    "mtime": 1797735125.3024757,
+    "seen": 1797736371.5461347,
+    "ast_hash": "9f2a01ef3727752fa5f692aafe2a6799",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/6d47e040caf1d05100b9/visual.json": {
+    "mtime": 1797735125.303476,
+    "seen": 1797736371.5461378,
+    "ast_hash": "89546c4b859e845e6978aaa515f703af",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/723b53026a541bb276d6/visual.json": {
+    "mtime": 1797735125.303476,
+    "seen": 1797736371.546141,
+    "ast_hash": "e1d2a52ddf44ea9cf4244ff8e5e07177",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/80ebe18acc7f70d522b6/visual.json": {
+    "mtime": 1797735125.303476,
+    "seen": 1797736371.5461438,
+    "ast_hash": "41fec6afab0eebe94890ae60db6e4441",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/920c008649d29e692581/visual.json": {
+    "mtime": 1797735125.303476,
+    "seen": 1797736371.5461469,
+    "ast_hash": "e13825af4adb88d64ffe6028a6332421",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/95660847aa42e6c26841/visual.json": {
+    "mtime": 1797735125.3044782,
+    "seen": 1797736371.5461495,
+    "ast_hash": "e6356ec708faf8fec1d1949ac9e43c6a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/adfb7c601b5165d2b0aa/visual.json": {
+    "mtime": 1797735125.3044782,
+    "seen": 1797736371.5461524,
+    "ast_hash": "acd8e4f7d987e9e9b1b1864554d59c18",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/cfd3b3e0a220bd40aa26/visual.json": {
+    "mtime": 1797735125.3064778,
+    "seen": 1797736371.5461555,
+    "ast_hash": "0228f68d64435d0cf4a27c0fbd371782",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/d011b51ec96f23b62799/visual.json": {
+    "mtime": 1797735125.3064778,
+    "seen": 1797736371.5461583,
+    "ast_hash": "330cf46468b62be65ff57137aeebf343",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/d52566c433cb93b54680/visual.json": {
+    "mtime": 1797735125.3064778,
+    "seen": 1797736371.5461614,
+    "ast_hash": "3138256f2cfca365796dceb53e1efd65",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/d662a121d79019c069e1/visual.json": {
+    "mtime": 1797735125.3064778,
+    "seen": 1797736371.5461643,
+    "ast_hash": "c49955b0787187f3397983fc4309d1ea",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/d8c72812899e9b394b51/visual.json": {
+    "mtime": 1797735125.3064778,
+    "seen": 1797736371.5461674,
+    "ast_hash": "46faf8cbab97b91acc921e4007594ea2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/e0e564bb954277c1706c/visual.json": {
+    "mtime": 1797735125.3074753,
+    "seen": 1797736371.54617,
+    "ast_hash": "4cbbef66fc2cacce12f6ce8c50af5247",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8419b2392a89b16b63f5/visuals/e4bba5f12227c14479e9/visual.json": {
+    "mtime": 1797735125.3074753,
+    "seen": 1797736371.5461729,
+    "ast_hash": "55d60f9ef847d877bc7421136f2646c8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/page.json": {
+    "mtime": 1797735125.1244972,
+    "seen": 1797736371.5461757,
+    "ast_hash": "bfb2748730f9560bb7eba10eb04cc018",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/00118a3a2aa997cc60ad/visual.json": {
+    "mtime": 1797735125.1244972,
+    "seen": 1797736371.546179,
+    "ast_hash": "f31e319b4a12b206719a413433649e44",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/0d3d46eee7b0ad0e9519/visual.json": {
+    "mtime": 1797735125.1244972,
+    "seen": 1797736371.546182,
+    "ast_hash": "b0d6aed0e8e492e652674dc73313740f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/0ff61f4b6b800ee3ccdc/visual.json": {
+    "mtime": 1797735125.1255,
+    "seen": 1797736371.546185,
+    "ast_hash": "f437e0e2b90ac0282af2c27fa6433cef",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/156028795aea7ac044f5/visual.json": {
+    "mtime": 1797735125.1255,
+    "seen": 1797736371.5461879,
+    "ast_hash": "714b4f918f33c40ce950c0efd27f46ff",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/196b8de5660cbc7ab134/visual.json": {
+    "mtime": 1797735125.1265035,
+    "seen": 1797736371.5461905,
+    "ast_hash": "b60bc8f22999df338fe34d8810441004",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/23b31c17a85dd5f48bbc/visual.json": {
+    "mtime": 1797735125.1265035,
+    "seen": 1797736371.5461936,
+    "ast_hash": "609e1fc70f8eba857548afa541e3ed02",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/2c065bad468e0047bafd/visual.json": {
+    "mtime": 1797735125.1275012,
+    "seen": 1797736371.5461965,
+    "ast_hash": "ce04cd296b554b2f15cdafad57b47c85",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/2cfe5770983077a41750/visual.json": {
+    "mtime": 1797735125.1275012,
+    "seen": 1797736371.5461996,
+    "ast_hash": "1e436ac7bbe57bdbda13227d9ddad317",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/3081169c767190a1a662/visual.json": {
+    "mtime": 1797735125.1285038,
+    "seen": 1797736371.5462024,
+    "ast_hash": "5317dd2c9039b5150aa22e1489f01689",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/38dbba4d1a7902cd27d6/visual.json": {
+    "mtime": 1797735125.1285038,
+    "seen": 1797736371.5462055,
+    "ast_hash": "4cf3f67ecad6254650dd8c37e2a58ee9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/3aff8cc63e3026ac4995/visual.json": {
+    "mtime": 1797735125.1285038,
+    "seen": 1797736371.5462086,
+    "ast_hash": "c4c2dc434abacf4906863e3c4441243d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/3d7602234584cf5c29f2/visual.json": {
+    "mtime": 1797735125.1294992,
+    "seen": 1797736371.5462112,
+    "ast_hash": "4d4b905f436077d114d5ca68c98187a6",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/40aee105ac7f33fe8fbf/visual.json": {
+    "mtime": 1797735125.1375005,
+    "seen": 1797736371.5462146,
+    "ast_hash": "3eaae9ea85cccc9a0a60cdd903ea3e9e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/446b80b264d9b495331d/visual.json": {
+    "mtime": 1797735125.1384988,
+    "seen": 1797736371.5462177,
+    "ast_hash": "92d41b89b68a557c9c2cca896b8f3db2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/68aa46e7cb545b4878fc/visual.json": {
+    "mtime": 1797735125.142501,
+    "seen": 1797736371.5462205,
+    "ast_hash": "2c57aaeb01142d837e59afd6ae38fab8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/6b76391c2f6d6de39195/visual.json": {
+    "mtime": 1797735125.142501,
+    "seen": 1797736371.5462236,
+    "ast_hash": "8a1a0b04bca17ea780f074e2fde662a5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/6c28be23e1ab2d4fc028/visual.json": {
+    "mtime": 1797735125.142501,
+    "seen": 1797736371.5462265,
+    "ast_hash": "2054e6022c37cc31af3b5d04dbdc097b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/70a49ea740e6aa429dca/visual.json": {
+    "mtime": 1797735125.142501,
+    "seen": 1797736371.5462294,
+    "ast_hash": "e258c2354d2ab8b25d7b5a02ad91885a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/73ff3f40734d7abad73f/visual.json": {
+    "mtime": 1797735125.143503,
+    "seen": 1797736371.546232,
+    "ast_hash": "c277245aeaeaef80481b8a2204cdf68b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/74288be52da5c55fdb56/visual.json": {
+    "mtime": 1797735125.143503,
+    "seen": 1797736371.5462353,
+    "ast_hash": "bf85e846c3177a9873c22cc9a4761475",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/7660a354edbac5024162/visual.json": {
+    "mtime": 1797735125.1444993,
+    "seen": 1797736371.5462382,
+    "ast_hash": "2becf04741918c10525dbe6953358c2c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/77ccbfeebf9e12004c11/visual.json": {
+    "mtime": 1797735125.1444993,
+    "seen": 1797736371.546241,
+    "ast_hash": "61dfb51f059907e630bee020ca79ddd2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/7df118005b349bcb2e81/visual.json": {
+    "mtime": 1797735125.1444993,
+    "seen": 1797736371.5462441,
+    "ast_hash": "70a5f3d1ad4bd152945c764e88d15c9d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/820ee9a17731a718c890/visual.json": {
+    "mtime": 1797735125.1454997,
+    "seen": 1797736371.5462472,
+    "ast_hash": "45e018e71e13b7e8e2e00fe5e91c88a1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/84f6342db83aea0efbc9/visual.json": {
+    "mtime": 1797735125.1454997,
+    "seen": 1797736371.5462499,
+    "ast_hash": "a0c67d501f06b6cf555325269d940823",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/8a44b1932d6da68ca594/visual.json": {
+    "mtime": 1797735125.1464987,
+    "seen": 1797736371.5462527,
+    "ast_hash": "5e4911a90d37c8ec773c9025fd401d47",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/9796b61f9c5e05d2930d/visual.json": {
+    "mtime": 1797735125.1464987,
+    "seen": 1797736371.5462556,
+    "ast_hash": "7a8c230e483852eccecc8088e2768ae8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/a34433ba7f0fc20e5099/visual.json": {
+    "mtime": 1797735125.1474986,
+    "seen": 1797736371.5462584,
+    "ast_hash": "60a2d23b97459416cd2ed71aae2ea6f0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/a4b827b233044ba4d338/visual.json": {
+    "mtime": 1797735125.1474986,
+    "seen": 1797736371.5462613,
+    "ast_hash": "7c111913968094e0b24e5bff0b8098e3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/a9ecf947384b69d7fead/visual.json": {
+    "mtime": 1797735125.1474986,
+    "seen": 1797736371.5462644,
+    "ast_hash": "99b9a57aa878039b4cf5b805bcf30d59",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/b27a94c91b98abe3e332/visual.json": {
+    "mtime": 1797735125.148499,
+    "seen": 1797736371.546267,
+    "ast_hash": "51792c929c4dbecf045bf300682e4441",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/bdbafc9bd8d02966a3e1/visual.json": {
+    "mtime": 1797735125.148499,
+    "seen": 1797736371.54627,
+    "ast_hash": "57f9799ce6391656f9b072105619708b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/bfda76a6a18d0eb0c46d/visual.json": {
+    "mtime": 1797735125.1495016,
+    "seen": 1797736371.546273,
+    "ast_hash": "26777b83f71b4b7d5ed774e7328c87f5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/c29636bd6bbe7d6a3434/visual.json": {
+    "mtime": 1797735125.1505022,
+    "seen": 1797736371.5462756,
+    "ast_hash": "7d9ec0d830f9cd692fa9d87a9b297636",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/cc8dacb4472ff60e9fbd/visual.json": {
+    "mtime": 1797735125.1505022,
+    "seen": 1797736371.5462787,
+    "ast_hash": "1c93455497b30580e4c9969e7e622233",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/cfe5615bc391b5871eb2/visual.json": {
+    "mtime": 1797735125.1514995,
+    "seen": 1797736371.5462816,
+    "ast_hash": "bdb3e6e3e34a522440b3e7af06bfe2e9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/d014981abf6723b0c9a9/visual.json": {
+    "mtime": 1797735125.1514995,
+    "seen": 1797736371.5462842,
+    "ast_hash": "5f76de912189203875500e160c828569",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/d43c92880d3a64959688/visual.json": {
+    "mtime": 1797735125.152503,
+    "seen": 1797736371.5462873,
+    "ast_hash": "513f81c26a6a5c0df3d85f698bd1db23",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/d56d099ca29cec8a356c/visual.json": {
+    "mtime": 1797735125.152503,
+    "seen": 1797736371.5462902,
+    "ast_hash": "78058d0c76b56965b1f0e3f604d9ea92",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/da9236d2edc5802c1962/visual.json": {
+    "mtime": 1797735125.152503,
+    "seen": 1797736371.5462933,
+    "ast_hash": "e1602c4a0359eb9b060fe21e75d1e3b0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/e636748eae15441b5be5/visual.json": {
+    "mtime": 1797735125.1535017,
+    "seen": 1797736371.5462961,
+    "ast_hash": "c26fc5f06e6c1169baf41da53bf11ca7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/e96c9adf6b4fb154a5fa/visual.json": {
+    "mtime": 1797735125.1535017,
+    "seen": 1797736371.546299,
+    "ast_hash": "ddfb8560ba1d5c02b40224e146be3c13",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/f2f24df8291739ed9137/visual.json": {
+    "mtime": 1797735125.1544998,
+    "seen": 1797736371.5463016,
+    "ast_hash": "06b909403634e9d8bbbd31e463b37b56",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/f6a6724f074608384414/visual.json": {
+    "mtime": 1797735125.1544998,
+    "seen": 1797736371.5463047,
+    "ast_hash": "9192ce3601b629bc4f2b9623c2e348ac",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/8a39b3ee1b418edd4c94/visuals/fe74247a85f87a83eb85/visual.json": {
+    "mtime": 1797735125.1554995,
+    "seen": 1797736371.5463076,
+    "ast_hash": "2aab7b910a1e06c60a351f93d262019b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/page.json": {
+    "mtime": 1797735125.2554793,
+    "seen": 1797736371.5463104,
+    "ast_hash": "d76d746c800bfac4ef8ddb04918c88af",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/0884324e81ef123ae84b/visual.json": {
+    "mtime": 1797735125.2564778,
+    "seen": 1797736371.5463135,
+    "ast_hash": "e2a0717b887755758cd07b0a5e0b052c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/0d168ec303f2aa253992/visual.json": {
+    "mtime": 1797735125.2594776,
+    "seen": 1797736371.5463169,
+    "ast_hash": "353f389ddf3b32c8bb9e9378b5b02394",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/12d9eaad45d14359c4db/visual.json": {
+    "mtime": 1797735125.2574792,
+    "seen": 1797736371.54632,
+    "ast_hash": "739a72f03963bf3e2d7aa1cf4f37503c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/1e29669b08d648853fff/visual.json": {
+    "mtime": 1797735125.2574792,
+    "seen": 1797736371.5463274,
+    "ast_hash": "8e26601df4d01074f2d5a998b86afc75",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/2145959c4a302b568854/visual.json": {
+    "mtime": 1797735125.2694788,
+    "seen": 1797736371.5463307,
+    "ast_hash": "9f0f0b3073dfa53276d7ece678540c08",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/38b5c4ec1f0ed87b11b0/visual.json": {
+    "mtime": 1797735125.2594776,
+    "seen": 1797736371.5463338,
+    "ast_hash": "31b04f6563279e992ab3be3c32e61126",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/430d742954877b3b2490/visual.json": {
+    "mtime": 1797735125.2694788,
+    "seen": 1797736371.5463367,
+    "ast_hash": "5c9a415266c4a36393719bc135d53173",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/463a358827fb8690127c/visual.json": {
+    "mtime": 1797735125.2594776,
+    "seen": 1797736371.5463395,
+    "ast_hash": "af456070c6e568fbefd49230ccf3ec5b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/495d438661c68f1725cc/visual.json": {
+    "mtime": 1797735125.2704778,
+    "seen": 1797736371.5463424,
+    "ast_hash": "94fba7ab759868075cd36023c7dddb55",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/4ec39a0d490d25b40b27/visual.json": {
+    "mtime": 1797735125.2594776,
+    "seen": 1797736371.5463455,
+    "ast_hash": "ca3145ddc75be817c168310085bedac2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/5b7dc85101bde6a0749b/visual.json": {
+    "mtime": 1797735125.2604766,
+    "seen": 1797736371.5463486,
+    "ast_hash": "0c28fe8308abef144c65ff36dcbfd4ad",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/6139c756bc8d793d477c/visual.json": {
+    "mtime": 1797735125.2604766,
+    "seen": 1797736371.5463517,
+    "ast_hash": "2150adcc36b47c1777e477718175bbd5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/620de4500f7234310b03/visual.json": {
+    "mtime": 1797735125.2624762,
+    "seen": 1797736371.5463545,
+    "ast_hash": "7f5e77cdb50d70a2aae5bf0f43760e19",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/6b8786a34d7a0066b495/visual.json": {
+    "mtime": 1797735125.2594776,
+    "seen": 1797736371.5463572,
+    "ast_hash": "ec7e58dd0bceb72bafe03a9095212e4d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/7789373c1cab61fb1829/visual.json": {
+    "mtime": 1797735125.265476,
+    "seen": 1797736371.5463605,
+    "ast_hash": "05255aedc8aa2e8cdcaa3d11c665f2a7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/780be73896cd8d90b8f1/visual.json": {
+    "mtime": 1797735125.2664757,
+    "seen": 1797736371.5463636,
+    "ast_hash": "6f189a3380dbe79b460aa4c3bc206941",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/7d4d1e95af237065d9d6/visual.json": {
+    "mtime": 1797735125.2624762,
+    "seen": 1797736371.5463667,
+    "ast_hash": "297b14706d2feb0aec12e52d40c14a73",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/81f76497cf0a4d6eaa3a/visual.json": {
+    "mtime": 1797735125.2664757,
+    "seen": 1797736371.5463696,
+    "ast_hash": "ed7013a13a1b8711a150e15d237695a9",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/827526e3950e987ef45b/visual.json": {
+    "mtime": 1797735125.2634747,
+    "seen": 1797736371.5463724,
+    "ast_hash": "52bbf8474420326515ec728aa113f8bb",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/8b509f19584155ef2af5/visual.json": {
+    "mtime": 1797735125.2664757,
+    "seen": 1797736371.5463758,
+    "ast_hash": "1edd089a46406f268a30f8670f702c23",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/a6e9982acaf57cd950cc/visual.json": {
+    "mtime": 1797735125.2704778,
+    "seen": 1797736371.5463786,
+    "ast_hash": "cb41d942a7a6a60dfe6d58b04abd5544",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/b8ea8292775e3748bcbc/visual.json": {
+    "mtime": 1797735125.2634747,
+    "seen": 1797736371.5463815,
+    "ast_hash": "cb2403cbd4558920be30c6a4c49d80af",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/be6097ebf0a335f12477/visual.json": {
+    "mtime": 1797735125.2674809,
+    "seen": 1797736371.5463848,
+    "ast_hash": "92e48b92b7725010339a9646d7bc8608",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/c338523d24dd37d7efcf/visual.json": {
+    "mtime": 1797735125.2674809,
+    "seen": 1797736371.546388,
+    "ast_hash": "93cdc54bd73f9b8b997fa00eb3756ccf",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/c3918497fe62e6e99bb9/visual.json": {
+    "mtime": 1797735125.268478,
+    "seen": 1797736371.546391,
+    "ast_hash": "f7b637399c27916023c17e64b2a8e375",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/c8cc1a44d422e0301754/visual.json": {
+    "mtime": 1797735125.268478,
+    "seen": 1797736371.5463939,
+    "ast_hash": "a76d3bf4a0e1e31fa026eeae1835875b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/c9d3de754b8030aa4311/visual.json": {
+    "mtime": 1797735125.2634747,
+    "seen": 1797736371.5463967,
+    "ast_hash": "203c02114eddae39021aca5e699b6745",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/d58d7d77e68e769e1ea8/visual.json": {
+    "mtime": 1797735125.2694788,
+    "seen": 1797736371.5463998,
+    "ast_hash": "e654249befd2afe2e52721a8089892d7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/d6dfb360c39db646dc0b/visual.json": {
+    "mtime": 1797735125.271475,
+    "seen": 1797736371.546403,
+    "ast_hash": "e40dec68b99528359b09863bd1cefb1c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/d94eae69160acec93baf/visual.json": {
+    "mtime": 1797735125.271475,
+    "seen": 1797736371.5464058,
+    "ast_hash": "6f9c62620a43de4610ab397f82e2d008",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/d9c1389457f14fc990ec/visual.json": {
+    "mtime": 1797735125.271475,
+    "seen": 1797736371.5464087,
+    "ast_hash": "08f3ad1f3dc579945e452281d9f04db0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/e26a6fa7b28e062a3dcd/visual.json": {
+    "mtime": 1797735125.273478,
+    "seen": 1797736371.546412,
+    "ast_hash": "6e88729851fac3cb8bc6c4f45e4918ab",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/e9c0c6c0a3b257df40ee/visual.json": {
+    "mtime": 1797735125.2644756,
+    "seen": 1797736371.5464149,
+    "ast_hash": "166379d6d89a6971518ee1ac0f32e354",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/ead3588bbeabdd7eca81/visual.json": {
+    "mtime": 1797735125.273478,
+    "seen": 1797736371.546418,
+    "ast_hash": "99377f9fe5c69ae43273e522dda9c356",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/f48206afed4ad5bdcd3f/visual.json": {
+    "mtime": 1797735125.265476,
+    "seen": 1797736371.5464208,
+    "ast_hash": "91fa85926259c769cd74ca9255f380ae",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/9b73ec24f503b7ba32f1/visuals/f606187769d5e12764d5/visual.json": {
+    "mtime": 1797735125.273478,
+    "seen": 1797736371.546426,
+    "ast_hash": "e1abaec4a2563dc05c76b01d3bfddbe0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/page.json": {
+    "mtime": 1797735125.323666,
+    "seen": 1797736371.546429,
+    "ast_hash": "41b581a4336b939fbb3a1f343115c79d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/visuals/20c7a636b54849c1a600/visual.json": {
+    "mtime": 1797735125.323666,
+    "seen": 1797736371.5464318,
+    "ast_hash": "22fadad0df7e31b6d66ee9db4416cf13",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/visuals/4de77480eb63e86caba6/visual.json": {
+    "mtime": 1797735125.3246667,
+    "seen": 1797736371.5464349,
+    "ast_hash": "1bbd39e99fb3a5f7bfc5655fb210a86d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/visuals/5be57f60122d066b33af/visual.json": {
+    "mtime": 1797735125.3246667,
+    "seen": 1797736371.5464377,
+    "ast_hash": "990fbdc26422a7f9507f5c0e3ec3d5bd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/visuals/a05cf7f1b822c3f90fbd/visual.json": {
+    "mtime": 1797735125.3266656,
+    "seen": 1797736371.5464404,
+    "ast_hash": "07b70a3fb8227a6e42e397557e402727",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/a6f0e049afb6964e788f/visuals/dabad03a868f307c3e3e/visual.json": {
+    "mtime": 1797735125.3266656,
+    "seen": 1797736371.5464432,
+    "ast_hash": "d5cd83426ce1addba66c27f9e80bee58",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/page.json": {
+    "mtime": 1797735125.202423,
+    "seen": 1797736371.546446,
+    "ast_hash": "f86a976939e5564ca7327474ce9764ea",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/0dad091d8a0955558dd9/visual.json": {
+    "mtime": 1797735125.203426,
+    "seen": 1797736371.5464492,
+    "ast_hash": "6c467ceab7ba7cea01e2614345c228d2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/1ed95a67f59de55a6c82/visual.json": {
+    "mtime": 1797735125.203426,
+    "seen": 1797736371.5464525,
+    "ast_hash": "e5419261b8803ace8d66de22a98e0faa",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/1f00b3b5322d9487f8f2/visual.json": {
+    "mtime": 1797735125.2039385,
+    "seen": 1797736371.5464556,
+    "ast_hash": "24592181f39051d50bd6721bcd11c097",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/20b4960e0542248a37a0/visual.json": {
+    "mtime": 1797735125.2039385,
+    "seen": 1797736371.5464585,
+    "ast_hash": "c6b41d44937d0993584e4178ff6aa895",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/2a1a57ccbe5091518131/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5464613,
+    "ast_hash": "113cb33a36606e3dd06aef5c13c6fc45",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/2c4573e45e10a0a4d8a0/visual.json": {
+    "mtime": 1797735125.2049513,
+    "seen": 1797736371.5464644,
+    "ast_hash": "573f3bf151266359e374081e49e189bd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/3185ebe24628078be3a4/visual.json": {
+    "mtime": 1797735125.2049513,
+    "seen": 1797736371.5464673,
+    "ast_hash": "07717276eb86fc1f9e0b8fc30554a0e0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/3c696ef4a8cf86673bff/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5464704,
+    "ast_hash": "7285991aab3571631199c565481839ca",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/4d28b640dd9645b28d1d/visual.json": {
+    "mtime": 1797735125.2049513,
+    "seen": 1797736371.5464733,
+    "ast_hash": "38e5e66a0716e9f08fc543925d5507d5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/4ebb6ab26e2843cfb2e5/visual.json": {
+    "mtime": 1797735125.2059524,
+    "seen": 1797736371.5464764,
+    "ast_hash": "71da08c1c3a437d91b78c0cf32c1eb1d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/51c43911737781c0a873/visual.json": {
+    "mtime": 1797735125.2059524,
+    "seen": 1797736371.5464795,
+    "ast_hash": "7ebc359d4f55a8ce2d2cd065f732efc0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/5a5da17afe0241569204/visual.json": {
+    "mtime": 1797735125.2139523,
+    "seen": 1797736371.546482,
+    "ast_hash": "32d9b8a66b72249f75d9e763049dfc29",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/603b440b9569d61fd1eb/visual.json": {
+    "mtime": 1797735125.2069519,
+    "seen": 1797736371.5464852,
+    "ast_hash": "16e8cc1ab1f1f7f6ee0ab55378e4e530",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/617408d50756e7cc7958/visual.json": {
+    "mtime": 1797735125.2149515,
+    "seen": 1797736371.546488,
+    "ast_hash": "19ec9d723059cfc8d22acb0e7cb6a4cc",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/64ce45d474b0b44f1679/visual.json": {
+    "mtime": 1797735125.2149515,
+    "seen": 1797736371.546491,
+    "ast_hash": "5ad43e7477df567bd2cb0d9073b4cce5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/72210cf8ec969203fea4/visual.json": {
+    "mtime": 1797735125.2069519,
+    "seen": 1797736371.5464942,
+    "ast_hash": "c1b959ac2c6df0c9f391cbbb4bd307ff",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/73adf24c5e6e9962aa7a/visual.json": {
+    "mtime": 1797735125.2089503,
+    "seen": 1797736371.5464973,
+    "ast_hash": "8dd2268f6c7614c2bdeb09031a080f21",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/84856d140abd6bef5bf4/visual.json": {
+    "mtime": 1797735125.2149515,
+    "seen": 1797736371.5465002,
+    "ast_hash": "90aa27fc6e6bf07a84fd23357a9f245d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/88ff182122f477c24f0e/visual.json": {
+    "mtime": 1797735125.2089503,
+    "seen": 1797736371.546503,
+    "ast_hash": "963d2bd939bcf1903ecec3d37df4a29c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/89e7e5d0d79effc8210a/visual.json": {
+    "mtime": 1797735125.2089503,
+    "seen": 1797736371.5465064,
+    "ast_hash": "136698743926c1745c9ff8d74b616ea6",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/93ea1043855ec25fbb91/visual.json": {
+    "mtime": 1797735125.2089503,
+    "seen": 1797736371.5465093,
+    "ast_hash": "dcea39595b530a1b9a848ea531db4733",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/9aa624627399cf0eaf61/visual.json": {
+    "mtime": 1797735125.2089503,
+    "seen": 1797736371.5465121,
+    "ast_hash": "f513ef08c33069dcd5969e3980298e67",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/9c99f2fe6cdd0793d14e/visual.json": {
+    "mtime": 1797735125.2099514,
+    "seen": 1797736371.546515,
+    "ast_hash": "eef00baf6dce7a483260d2c65981ead8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/b2df55a2200ce854dc26/visual.json": {
+    "mtime": 1797735125.215952,
+    "seen": 1797736371.546518,
+    "ast_hash": "a1189b04aef70a81a3d57a9902aeffe3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/c272060fc5449a1eb28c/visual.json": {
+    "mtime": 1797735125.215952,
+    "seen": 1797736371.5465236,
+    "ast_hash": "e0329305904befe1cb2ec6320d254450",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/c4d7b3a5b703eacb201a/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465267,
+    "ast_hash": "6594f0c5339c4936b6901c0f9fa082f0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/c7d1cda14b9e7b2b1e10/visual.json": {
+    "mtime": 1797735125.2179518,
+    "seen": 1797736371.5465298,
+    "ast_hash": "c65bdfdc96fcd81b04715524e70958d0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/c8b4a754565257a995da/visual.json": {
+    "mtime": 1797735125.2204783,
+    "seen": 1797736371.5465326,
+    "ast_hash": "3ac26d7161bbcfd780db9bb2b1a84517",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/c9a5671e9dbea0a1f61f/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465355,
+    "ast_hash": "ed079d605a8abf1de99924ba5346b38a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/cabf18adce84fdd4dae4/visual.json": {
+    "mtime": 1797735125.2204783,
+    "seen": 1797736371.5465386,
+    "ast_hash": "18e1b791cae2e9f43e57d77017a4a58a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/cee5111881256ee2778c/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465415,
+    "ast_hash": "b80792745561add7e4883529a2c311ac",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/d0b9738b3bcb99d7652c/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465443,
+    "ast_hash": "69939ffa448b1b287b5bedf8fb1d9534",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/d37f0c649d8c33beefa1/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465472,
+    "ast_hash": "ddfb14d44eaf964f1ebe0b459800d2c0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/d3e8be0da75678a43407/visual.json": {
+    "mtime": 1797735125.2204783,
+    "seen": 1797736371.54655,
+    "ast_hash": "18dff946b295bf18b79e6b45c14cc3c0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/d649396350ab30e99692/visual.json": {
+    "mtime": 1797735125.212952,
+    "seen": 1797736371.5465531,
+    "ast_hash": "5024b34b198ccb15c6bcdf68d91a28a4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/d6c34f11f6edd27a7685/visual.json": {
+    "mtime": 1797735125.2214773,
+    "seen": 1797736371.546556,
+    "ast_hash": "c013bb794ac52c25917546d57772c226",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/dd57e04197c9195a82b2/visual.json": {
+    "mtime": 1797735125.2214773,
+    "seen": 1797736371.5465589,
+    "ast_hash": "c4f9247ed06911ddd9aad7564db7cae1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/de4f60b83dba31ef27cd/visual.json": {
+    "mtime": 1797735125.2214773,
+    "seen": 1797736371.5465617,
+    "ast_hash": "f507bb098e6f075ef44bcb36ee7fc9e8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/e07858846c6f69f397db/visual.json": {
+    "mtime": 1797735125.2214773,
+    "seen": 1797736371.546565,
+    "ast_hash": "0ad3df64cd8e7bb15bd97954fbd054e3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/e3b70aceb38742ced8e7/visual.json": {
+    "mtime": 1797735125.2214773,
+    "seen": 1797736371.5465677,
+    "ast_hash": "23ade31b10782b0d5bc185c0544470a8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/e4afb825f28f507d2d7c/visual.json": {
+    "mtime": 1797735125.222475,
+    "seen": 1797736371.546571,
+    "ast_hash": "cd8c743b98907ea1440d5df6199bc72b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/b36ec7f2f1ac5f96e4f7/visuals/f84dab7f311c6a398dae/visual.json": {
+    "mtime": 1797735125.222475,
+    "seen": 1797736371.546574,
+    "ast_hash": "574c6a5287ce925b45fc10e4aaa7add2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/page.json": {
+    "mtime": 1797735125.1554995,
+    "seen": 1797736371.546577,
+    "ast_hash": "b8e4abbe5d05b1e81d0023e5292bd955",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/0d896d09e5a019f87a1e/visual.json": {
+    "mtime": 1797735125.1755006,
+    "seen": 1797736371.5465796,
+    "ast_hash": "c917f6348e93be595fbfb2f75b7d2e5d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/14c839cf5091228bc725/visual.json": {
+    "mtime": 1797735125.1565006,
+    "seen": 1797736371.5465825,
+    "ast_hash": "f418556d5fc06fea5597668831f2c818",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/1630ec9c3891538c3fb9/visual.json": {
+    "mtime": 1797735125.1565006,
+    "seen": 1797736371.5465856,
+    "ast_hash": "18ebb3f70457f312a3b2d9cefcd05d99",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/1b09a996ad46271f4afb/visual.json": {
+    "mtime": 1797735125.1585004,
+    "seen": 1797736371.5465884,
+    "ast_hash": "6d61fb01dae53a5970983a11e5d75254",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/2391be3483a5693b0344/visual.json": {
+    "mtime": 1797735125.1764984,
+    "seen": 1797736371.5465913,
+    "ast_hash": "5e45caf498b15e11686ce3d728132324",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/2c823664d49dd156ccd0/visual.json": {
+    "mtime": 1797735125.159503,
+    "seen": 1797736371.5465944,
+    "ast_hash": "2e2ca08b29a5c86b72ffcc232dca84e7",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/2d949700f2c718d62706/visual.json": {
+    "mtime": 1797735125.159503,
+    "seen": 1797736371.546597,
+    "ast_hash": "e85b1fc8285058c7bd4b4756695c67fd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/31079a90fd557073c296/visual.json": {
+    "mtime": 1797735125.159503,
+    "seen": 1797736371.5466,
+    "ast_hash": "6cea81894cb111c847ff4f8e6bf77d5c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/37c15e4a64a384211f3e/visual.json": {
+    "mtime": 1797735125.1764984,
+    "seen": 1797736371.546603,
+    "ast_hash": "a04608a9f0ff8103185cdd96377c9184",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4160ad5094359aeb2fef/visual.json": {
+    "mtime": 1797735125.1764984,
+    "seen": 1797736371.5466058,
+    "ast_hash": "20fb87adebd67a54e62b837952fb9b7a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4479fdd8d2a15bd262d3/visual.json": {
+    "mtime": 1797735125.159503,
+    "seen": 1797736371.5466087,
+    "ast_hash": "4121b07150c0f3014bdb1db36ef99842",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/46d0df0485ef63bfe2c1/visual.json": {
+    "mtime": 1797735125.1775002,
+    "seen": 1797736371.5466118,
+    "ast_hash": "e5f6e0a044cbbed06362ca74eeec1639",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4c1aa11477b504c2e8b9/visual.json": {
+    "mtime": 1797735125.1775002,
+    "seen": 1797736371.5466146,
+    "ast_hash": "2556b4b58dbb9c7ef27858f36be486e2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4c523c6d7a0840302018/visual.json": {
+    "mtime": 1797735125.1634994,
+    "seen": 1797736371.5466175,
+    "ast_hash": "f3328abc0d89a9d2a636f220b0dd2e91",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4df830c25481850b4207/visual.json": {
+    "mtime": 1797735125.1645,
+    "seen": 1797736371.5466204,
+    "ast_hash": "e28af48997acc1934172dcad731de4db",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/4e805a89c53db0361e50/visual.json": {
+    "mtime": 1797735125.1785016,
+    "seen": 1797736371.5466235,
+    "ast_hash": "3dfa12e3e5a665ad3d074bb2bb5dc6b5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/5023d71cc39c46c444e7/visual.json": {
+    "mtime": 1797735125.1645,
+    "seen": 1797736371.5466263,
+    "ast_hash": "4ebf4c7d5e7dd0960818cd236aae491b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/529e8489a596ba8af9b7/visual.json": {
+    "mtime": 1797735125.1654992,
+    "seen": 1797736371.5466294,
+    "ast_hash": "e4e3c5c8c3b18a3c53e42a8e74899eb4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/55bcb6d3d6352b8fd6fa/visual.json": {
+    "mtime": 1797735125.1785016,
+    "seen": 1797736371.5466325,
+    "ast_hash": "a88f59261ee4d28a3326102d78083dd4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/56ba3b362f8ea26f85ca/visual.json": {
+    "mtime": 1797735125.1675005,
+    "seen": 1797736371.5466352,
+    "ast_hash": "ad3eebbe521fc59a71e416a5aaa90596",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/5b7d8c96bff75c19b650/visual.json": {
+    "mtime": 1797735125.1695015,
+    "seen": 1797736371.5466383,
+    "ast_hash": "626324ae05c8fca442384e60023d8ecd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/5d13784da712fe9ba3e9/visual.json": {
+    "mtime": 1797735125.1794999,
+    "seen": 1797736371.5466413,
+    "ast_hash": "b6363f915d41dc12afff49806a779e6a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/5d8d69cd1a786415277b/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466444,
+    "ast_hash": "8c8c874653600678eb2f6e377874d4ca",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/6211dff2dad36dab4e67/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466475,
+    "ast_hash": "e666ab1585b87aee3b1540cb0bfaf121",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/66f930adee65915bd87a/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466506,
+    "ast_hash": "af6eec3a027ab4a007d82eb4b107c57f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/672a397444e2b06963b7/visual.json": {
+    "mtime": 1797735125.1794999,
+    "seen": 1797736371.5466537,
+    "ast_hash": "fb3dbaec4a3d88cab161485678d14874",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/74bde81afa2801659db6/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466566,
+    "ast_hash": "c1ed2b3e4df72746c3161de98bf33b2d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/762617775d92740d4348/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466595,
+    "ast_hash": "ee26a0cbced1dfe702e802b6c786cacd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/7ef85d7ad6c9b80d07ca/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466623,
+    "ast_hash": "d263c843ce1a8ac595a43014b9a6865a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/90603e5c1d9ab3bf1e9a/visual.json": {
+    "mtime": 1797735125.1705003,
+    "seen": 1797736371.5466652,
+    "ast_hash": "607ae8bc9619fbd967f11d331f80e222",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/91738f4688a50f2d5d42/visual.json": {
+    "mtime": 1797735125.1804996,
+    "seen": 1797736371.5466685,
+    "ast_hash": "2b1d69322947e08de7abda45281b682f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/9ef037b7ab12461d13d1/visual.json": {
+    "mtime": 1797735125.1714995,
+    "seen": 1797736371.5466716,
+    "ast_hash": "4efceb7cdddfd54805069f3d16e05395",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/a5a7d8a3032b269b0445/visual.json": {
+    "mtime": 1797735125.1714995,
+    "seen": 1797736371.5466745,
+    "ast_hash": "971769f340f9256bf3d13b60ead32651",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/b4cb0dab6a9773a4d671/visual.json": {
+    "mtime": 1797735125.172499,
+    "seen": 1797736371.5466776,
+    "ast_hash": "b69f0378c8b1e545b9bc518d76842f3a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/b9e99b1af3852fd2745b/visual.json": {
+    "mtime": 1797735125.1804996,
+    "seen": 1797736371.5466802,
+    "ast_hash": "ed41e4b4cab35142d008eadc08b705ae",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/c06ca123a76316d6461f/visual.json": {
+    "mtime": 1797735125.1734993,
+    "seen": 1797736371.5466833,
+    "ast_hash": "18ad7d091081623a5d8e9763df7b955a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/d62ed8c20afc671a8c85/visual.json": {
+    "mtime": 1797735125.1734993,
+    "seen": 1797736371.5466864,
+    "ast_hash": "386496cdae32a5516e1e82f1795f90f1",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/d6e7a961a3d921f8a342/visual.json": {
+    "mtime": 1797735125.1734993,
+    "seen": 1797736371.5466893,
+    "ast_hash": "0d406954b5d6b7d9e84bc07bca119117",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/e0006d4b7eb7b19fc917/visual.json": {
+    "mtime": 1797735125.1815,
+    "seen": 1797736371.5466924,
+    "ast_hash": "94e3952cb54dcd162ede26c04d4c5d21",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/e0dc4c49ec2f6846f2b6/visual.json": {
+    "mtime": 1797735125.1745005,
+    "seen": 1797736371.5466952,
+    "ast_hash": "0dc3646a29970254a76b412047be593f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/e4360f1665493b9983ad/visual.json": {
+    "mtime": 1797735125.1745005,
+    "seen": 1797736371.546698,
+    "ast_hash": "ce924e0ffb3ea3b216dc954bbf448113",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/f23bc3eaa27299434eb1/visual.json": {
+    "mtime": 1797735125.1755006,
+    "seen": 1797736371.546701,
+    "ast_hash": "3d1b38bfe8574de1b8ef375627825008",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/dd826b42e24900a085e7/visuals/f6342ae848f4413a46fd/visual.json": {
+    "mtime": 1797735125.1825004,
+    "seen": 1797736371.5467038,
+    "ast_hash": "dc568723fccd7f305f5d40f291a8cda8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/page.json": {
+    "mtime": 1797735125.1825004,
+    "seen": 1797736371.5467067,
+    "ast_hash": "2e3a06e82fc768ba5a62c90a45d0a848",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/0d3ab764817940889063/visual.json": {
+    "mtime": 1797735125.1825004,
+    "seen": 1797736371.5467098,
+    "ast_hash": "c2bcf5bd4262760396c7cfec682431c5",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/156aab4e4ed5bbb6a075/visual.json": {
+    "mtime": 1797735125.183653,
+    "seen": 1797736371.5467126,
+    "ast_hash": "aa6993ab83740e528fe7c8291a0e1002",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/1c54e83bbc9a0c32aba2/visual.json": {
+    "mtime": 1797735125.1841757,
+    "seen": 1797736371.546716,
+    "ast_hash": "dcb02112d26fe270c97e8b2f75aeb588",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/1fafdaf70f6f486245de/visual.json": {
+    "mtime": 1797735125.1964202,
+    "seen": 1797736371.546719,
+    "ast_hash": "fa6ec9efd006a762af551da030efdc7f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/29b5ee57b4e4d7565407/visual.json": {
+    "mtime": 1797735125.1841757,
+    "seen": 1797736371.546722,
+    "ast_hash": "5a1212743a243c81a402bdb9a580699f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/3f498ed561a70c6935ba/visual.json": {
+    "mtime": 1797735125.185409,
+    "seen": 1797736371.5467248,
+    "ast_hash": "6805052947530607cc95e042a34faf1b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/431b1a55d4400ed07a06/visual.json": {
+    "mtime": 1797735125.185409,
+    "seen": 1797736371.5467277,
+    "ast_hash": "1be92a1b54d2339fcb16584bc9ecd692",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/450a92465d63124f2cf1/visual.json": {
+    "mtime": 1797735125.186411,
+    "seen": 1797736371.5467305,
+    "ast_hash": "704583d745747312f4f8517e3663aa2d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/4e3e84be6a199976b587/visual.json": {
+    "mtime": 1797735125.1964202,
+    "seen": 1797736371.5467336,
+    "ast_hash": "bcaeea921052e5f22b64b6978d5f75e4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/52801ca5b09ce9586142/visual.json": {
+    "mtime": 1797735125.1874118,
+    "seen": 1797736371.5467365,
+    "ast_hash": "26f276e2223a0d3f7d4de45fc2e102d8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/53e81d9c345f8b039520/visual.json": {
+    "mtime": 1797735125.1874118,
+    "seen": 1797736371.546739,
+    "ast_hash": "4992156b07081ecb4cb1d1a634f17dc8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/5e48adb7fc8892d43f76/visual.json": {
+    "mtime": 1797735125.1874118,
+    "seen": 1797736371.546742,
+    "ast_hash": "8b10185ee717ce0c95b27739b8d70e5e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/64de9fd77a8ffd9dd16c/visual.json": {
+    "mtime": 1797735125.188411,
+    "seen": 1797736371.5467722,
+    "ast_hash": "fd8de71fb4f3dde2a1083857ba239710",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/7552ab3bf1e66cae5d53/visual.json": {
+    "mtime": 1797735125.188411,
+    "seen": 1797736371.5467753,
+    "ast_hash": "3857264205d904a8ff8eee6f6fbba133",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/83567a5765c3c5caa946/visual.json": {
+    "mtime": 1797735125.1964202,
+    "seen": 1797736371.5467784,
+    "ast_hash": "4e1c1b94396a875c10ef7f9a1a8493ea",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/858f25acb39e7f2a10a3/visual.json": {
+    "mtime": 1797735125.197423,
+    "seen": 1797736371.5467815,
+    "ast_hash": "6385fdc3a1625f4886c37d52dbd135c8",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/891bdd85479565c02aa1/visual.json": {
+    "mtime": 1797735125.188411,
+    "seen": 1797736371.5467849,
+    "ast_hash": "7406a6d4c92d9022dfbf88e293fc3dda",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/8a1f804faf8dead40101/visual.json": {
+    "mtime": 1797735125.1894224,
+    "seen": 1797736371.546788,
+    "ast_hash": "0942a05cb6bdfc990ab0b9db55b75437",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/8dcea6423e29562f07d1/visual.json": {
+    "mtime": 1797735125.1894224,
+    "seen": 1797736371.546791,
+    "ast_hash": "92921c808cde33ba295d8ab97d344a08",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/8e662b2990864fe31954/visual.json": {
+    "mtime": 1797735125.190421,
+    "seen": 1797736371.5467942,
+    "ast_hash": "6bed945fa1a13c7e1610f30b4aef63ed",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/9186a7e5d03f8fa6e10c/visual.json": {
+    "mtime": 1797735125.1984248,
+    "seen": 1797736371.5467973,
+    "ast_hash": "73f4e06b4509246831d80c03f1fe0f5b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/a00e8b057d47cf03437a/visual.json": {
+    "mtime": 1797735125.190421,
+    "seen": 1797736371.5468004,
+    "ast_hash": "1fa5149c72ab81ed59b1a19508431cd0",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/b01a48c0c4fc227ba836/visual.json": {
+    "mtime": 1797735125.190421,
+    "seen": 1797736371.5468037,
+    "ast_hash": "ea6d1ed5ca2c72b2025499937c7ec73a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/b145f13f59d127c8dfb4/visual.json": {
+    "mtime": 1797735125.1924224,
+    "seen": 1797736371.5468068,
+    "ast_hash": "3035a7a1a467fcb435682a9167a4d30b",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/b84c3dcec870ae438b2b/visual.json": {
+    "mtime": 1797735125.1924224,
+    "seen": 1797736371.54681,
+    "ast_hash": "117e9dd389399325d2d9d499a24b42b4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/b9d8a1b9d62ef4d7de7b/visual.json": {
+    "mtime": 1797735125.1924224,
+    "seen": 1797736371.546813,
+    "ast_hash": "0216c5c9a1d2523a6ad996e9f92417db",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/bbbde8880f3fc25af2de/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.546816,
+    "ast_hash": "dbcd7ee717e988d5ad45a1eaed285402",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/c04e585b2883571915d1/visual.json": {
+    "mtime": 1797735125.1984248,
+    "seen": 1797736371.546819,
+    "ast_hash": "05191bcbe108d9135c3c6f1818f389b2",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/cec6eb633fcda163b6c7/visual.json": {
+    "mtime": 1797735125.1984248,
+    "seen": 1797736371.5468218,
+    "ast_hash": "f6a6743d762a694dd0437fc6f7638373",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/d185bc7725babcec3559/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.546825,
+    "ast_hash": "41ad1549260ad00970f9e7b74366c483",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/d6adff69f4e07b2e5c9e/visual.json": {
+    "mtime": 1797735125.1994257,
+    "seen": 1797736371.546828,
+    "ast_hash": "d4561b5102594d0fa4e62b8d8d5fcf3f",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/d7dedf0a9ea501dfb6e9/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.546831,
+    "ast_hash": "0eaa77cc6e75ebb53d6aaaa5d4d83ee4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/d8e55ea641fdeed5a133/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.546834,
+    "ast_hash": "09dc32ea01088499cf8caa88b5176047",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/dfd9d6c18965789cf9a1/visual.json": {
+    "mtime": 1797735125.2004206,
+    "seen": 1797736371.546837,
+    "ast_hash": "9c57a8a713af7bf93ee8af840e1a7aaa",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/e20c16dcaf489ac38fcc/visual.json": {
+    "mtime": 1797735125.2004206,
+    "seen": 1797736371.5468404,
+    "ast_hash": "5480f8697b28f6fec69b3b51b7014ee3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/e24e82008edf7b73cc08/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.5468433,
+    "ast_hash": "c59f4b4f6e3db2fe98a719d1ca2f5cea",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/e771ccba79c7363d5c25/visual.json": {
+    "mtime": 1797735125.194424,
+    "seen": 1797736371.5468464,
+    "ast_hash": "6e5d4d3c933c5d4dbd778e6f0dafa571",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/e8ffc71dd8a3db45ca0d/visual.json": {
+    "mtime": 1797735125.201422,
+    "seen": 1797736371.5468497,
+    "ast_hash": "c0ab1aee45501f14c09ade6c8ed049fc",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/fa16f4468f0744662c3e/visual.json": {
+    "mtime": 1797735125.202423,
+    "seen": 1797736371.5468528,
+    "ast_hash": "d6fc765d0f0387f66d9c37afdf7c5e77",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/fda146ab162037df94f8/visual.json": {
+    "mtime": 1797735125.2004206,
+    "seen": 1797736371.5468557,
+    "ast_hash": "6d905b32f4768f281fe44634a63b5051",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/fb5282942a50a3407dc8/visuals/feb0e32dfa7c25973c3a/visual.json": {
+    "mtime": 1797735125.201422,
+    "seen": 1797736371.546859,
+    "ast_hash": "200051b708c674de9e8f7d4ca210b5b3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/pages/pages.json": {
+    "mtime": 1797735125.123499,
+    "seen": 1797736371.5468621,
+    "ast_hash": "2d90f61a343dec21bb7f709795bb4411",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/report.json": {
+    "mtime": 1797735125.123499,
+    "seen": 1797736371.546865,
+    "ast_hash": "f573351316f4ce04fd7a08d1780ac5d4",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/definition/version.json": {
+    "mtime": 1797735125.123499,
+    "seen": 1797736371.5468674,
+    "ast_hash": "2d41e94bfd81f78a5e8e6298e93d4311",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/CY26SU05.json": {
+    "mtime": 1797704432.7367651,
+    "seen": 1797706273.3546345,
+    "ast_hash": "db51d323973410509dc4340d8265fffe",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/book-2.svg": {
+    "mtime": 1797735134.8293028,
+    "seen": 1797736371.5473006,
+    "ast_hash": "8f2c4cfa163b509f19e2a905ac182917",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/chart-line.svg": {
+    "mtime": 1797735134.8293028,
+    "seen": 1797736371.5473042,
+    "ast_hash": "f7607aedcff3083aaf62dbe1eeb51c23",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/filter-navy.svg": {
+    "mtime": 1797735134.8293028,
+    "seen": 1797736371.5473077,
+    "ast_hash": "9b7ce99351c58ea7c604abf160eab0f3",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/home.svg": {
+    "mtime": 1797735134.830304,
+    "seen": 1797736371.5473106,
+    "ast_hash": "79332f356e7b039e04d08b538b82536a",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/keyboard.svg": {
+    "mtime": 1797735134.830304,
+    "seen": 1797736371.5473137,
+    "ast_hash": "f6da77299a29de5874fb1d20b862447d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/logo.svg": {
+    "mtime": 1797735134.8313055,
+    "seen": 1797736371.5473168,
+    "ast_hash": "cabbfba76279052ca59d64c3b05fb2cc",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/menu-2.svg": {
+    "mtime": 1797735134.8313055,
+    "seen": 1797736371.5473197,
+    "ast_hash": "ba2621283be782c059405271628755f6",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/packages.svg": {
+    "mtime": 1797735134.832306,
+    "seen": 1797736371.5473232,
+    "ast_hash": "d55e6fa7f4b27b4f63744e7ff31a74cd",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/receipt-dollar.svg": {
+    "mtime": 1797735134.8333094,
+    "seen": 1797736371.5473263,
+    "ast_hash": "330aadc612f59cf6200fdd04bf3d0b24",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/shopping-cart.svg": {
+    "mtime": 1797735134.8333094,
+    "seen": 1797736371.5473294,
+    "ast_hash": "733855dd5bd417f3b095d371c358d173",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/StaticResources/RegisteredResources/x-navy.svg": {
+    "mtime": 1797735134.8433046,
+    "seen": 1797736371.5473325,
+    "ast_hash": "01099e0d3b98102c39b5d5951b165664",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/book-2.svg": {
+    "mtime": 1797704432.6902676,
+    "seen": 1797706273.35508,
+    "ast_hash": "8f2c4cfa163b509f19e2a905ac182917",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/chart-line.svg": {
+    "mtime": 1797704975.8346524,
+    "seen": 1797706273.3550823,
+    "ast_hash": "f7607aedcff3083aaf62dbe1eeb51c23",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/filter-navy.svg": {
+    "mtime": 1797704432.6932359,
+    "seen": 1797706273.355085,
+    "ast_hash": "9b7ce99351c58ea7c604abf160eab0f3",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/home.svg": {
+    "mtime": 1797704432.6653388,
+    "seen": 1797706273.355087,
+    "ast_hash": "79332f356e7b039e04d08b538b82536a",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/keyboard.svg": {
+    "mtime": 1797704432.6922326,
+    "seen": 1797706273.3550897,
+    "ast_hash": "f6da77299a29de5874fb1d20b862447d",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/menu-2.svg": {
+    "mtime": 1797704432.6653388,
+    "seen": 1797706273.355092,
+    "ast_hash": "ba2621283be782c059405271628755f6",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/packages.svg": {
+    "mtime": 1797704432.6872337,
+    "seen": 1797706273.3550944,
+    "ast_hash": "d55e6fa7f4b27b4f63744e7ff31a74cd",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/receipt-dollar.svg": {
+    "mtime": 1797704975.8093016,
+    "seen": 1797706273.3550968,
+    "ast_hash": "330aadc612f59cf6200fdd04bf3d0b24",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/shopping-cart.svg": {
+    "mtime": 1797704975.779064,
+    "seen": 1797706273.3550992,
+    "ast_hash": "733855dd5bd417f3b095d371c358d173",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/icons/x-navy.svg": {
+    "mtime": 1797704432.6942358,
+    "seen": 1797706273.3551016,
+    "ast_hash": "01099e0d3b98102c39b5d5951b165664",
+    "semantic_hash": ""
+  },
+  "dashboard/assets/logo.svg": {
+    "mtime": 1797704432.6942358,
+    "seen": 1797706273.355107,
+    "ast_hash": "cabbfba76279052ca59d64c3b05fb2cc",
     "semantic_hash": ""
   }
 }

@@ -1,0 +1,40 @@
+table 'Loại biểu đồ'
+	lineageTag: fd23f538-c9f5-596e-8223-5e9ee3635d56
+
+	column 'Loại biểu đồ'
+		dataType: string
+		lineageTag: 941afc56-975a-55b9-b1f7-6149ba3fe702
+		summarizeBy: none
+		sourceColumn: Loại biểu đồ
+
+		annotation SummarizationSetBy = User
+
+	column Dashboard
+		dataType: string
+		lineageTag: 7a7cd6a1-823d-502a-b91d-e6463aeef6db
+		summarizeBy: none
+		sourceColumn: Dashboard
+
+		annotation SummarizationSetBy = User
+
+	column Số
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fc9d7721-c634-5f01-8d06-ee582f6ed006
+		summarizeBy: sum
+		sourceColumn: Số lượng
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loại biểu đồ' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "loai_bieu_do.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Loại biểu đồ", type text}, {"Dashboard", type text}, {"Số lượng", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

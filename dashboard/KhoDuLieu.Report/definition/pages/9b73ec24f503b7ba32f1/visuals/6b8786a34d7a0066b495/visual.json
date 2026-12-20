@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6b8786a34d7a0066b495",
+  "position": {
+    "x": 60,
+    "y": 54,
+    "z": 24000,
+    "height": 638,
+    "width": 1208,
+    "tabOrder": 24000
+  },
+  "visualGroup": {
+    "displayName": "Thống kê dự án",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -18,7 +18,7 @@ import pymannkendall as mk
 import seaborn as sns
 from scipy import stats
 
-from . import models, po, regression, series
+from . import models, po, po_side, regression, series
 from .style import (ACCENT, BLUE, DIV, FIG, GRAY, INK, LIGHT, NAVY, PDF, ROOT, SEQ, TAB, TMP, figure, log_ticks, math,
                     run_r, save, table, ticks, use_style, vn)
 
@@ -140,6 +140,7 @@ class Story:
 
     # đối soát, kiểm định và mô hình
     po_reconcile = po.reconcile
+    po_side_tests = po_side.side_tests
     normality = regression.normality
     group_tests = regression.group_tests
     correlation_tests = regression.correlation_tests
@@ -224,7 +225,7 @@ class Story:
             ("Volume ghi dạng 750.0", "sales", dot, ns, "Ép về số"),
             ("Approval để trống", "vendor_invoice", appr, inv, "Giữ NULL, không dùng để lọc"),
             ("VendorName thừa khoảng trắng", "sales", pad, ns, "TRIM, nối bằng mã"),
-            ("Số PO trên hóa đơn sai", "vendor_invoice", wrong, inv, f"Dùng audit_po_match, rà {vn(review)} cặp"),
+            ("Số PO hai phía khác nhau", "vendor_invoice", wrong, inv, f"Dùng audit_po_match, rà {vn(review)} cặp"),
             ("Nhà cung cấp có hai tên", "dim_vendor", names, nv, "Gộp theo mã"),
             ("Thiếu City", "end_inventory", city, ne, "Lấy theo Store từ tồn đầu kỳ"),
             ("Ngày không có doanh thu", "sales", closed, YEAR_DAYS, "Loại khi tính bình quân ngày"),

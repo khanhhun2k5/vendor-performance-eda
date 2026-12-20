@@ -1,0 +1,39 @@
+table 'Chọn chiều'
+	lineageTag: 28763e4e-a652-5677-b9e7-306b438af311
+
+	column 'Chọn chiều'
+		dataType: string
+		lineageTag: 45c85d4d-4a49-5ac5-a537-a85e47660216
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Chọn chiều (thứ tự)'
+
+		relatedColumnDetails
+			groupByColumn: 'Chọn chiều (trường)'
+
+	column 'Chọn chiều (trường)'
+		dataType: string
+		isHidden
+		lineageTag: 8f36db6d-2ca3-5fef-87c4-4434a3e6962e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Chọn chiều (thứ tự)'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Chọn chiều (thứ tự)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: efd10c1b-c43e-52f2-8476-84b7413d1f41
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition 'Chọn chiều' = calculated
+		mode: import
+		source = {("Thành phố", NAMEOF('Cửa hàng'[Thành phố]), 0), ("Cửa hàng", NAMEOF('Cửa hàng'[Cửa hàng]), 1), ("Nhà cung cấp", NAMEOF('Nhà cung cấp'[Nhà cung cấp]), 2), ("Mặt hàng", NAMEOF('Mặt hàng'[Mặt hàng]), 3), ("Dải giá", NAMEOF('Mặt hàng'[Dải giá]), 4), ("Hạng ABC", NAMEOF('Phân khúc'[Hạng ABC]), 5), ("Nhóm hàng", NAMEOF('Phân khúc'[Nhóm hàng]), 6)}
+

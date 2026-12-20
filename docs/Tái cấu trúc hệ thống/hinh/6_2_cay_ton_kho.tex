@@ -1,0 +1,31 @@
+\input{kieu.tex}
+\tikzset{o/.style={khoi,draw=navy,line width=1.1pt,text width=45mm,minimum height=17mm,anchor=center},goc/.style={o,fill=navy},
+ nhanh/.style={o,fill=light},noi/.style={draw=navy,line width=1pt},dt/.style={circle,fill=white,draw=navy,text=navy,font=\bfseries,inner sep=1pt,minimum size=6mm}}
+\newcommand{\bo}[3]{\dau{#1}\\\nho{#2}\\[2pt]{\large\bfseries #3}}
+\begin{document}
+\begin{tikzpicture}
+\node[tieude] at (-2.6,7.0) {Cây chỉ số hiệu quả tồn kho và mua hàng, năm 2024};
+\node[goc] (g) at (0,1.75) {{\bfseries\color{white}GMROI ước tính}\\{\small\color{white}Lãi gộp trên 1 USD tồn kho}\\[2pt]{\large\bfseries\color{white}\sGMROI\ USD}};
+\node[nhanh] (a) at (7.2,4.5) {\bo{Lãi gộp ước tính}{Biên gộp \sBienGop\,\%}{\sLaiGop\ triệu USD}};
+\node[nhanh] (b) at (7.2,-1) {\bo{Tồn bình quân}{Theo giá vốn, hai mốc}{\sTonBQ\ triệu USD}};
+\node[o] (a1) at (14.4,5.6) {\bo{Doanh thu}{Phần có giá vốn}{\sDoanhThuCoVon\ triệu USD}};
+\node[o] (a2) at (14.4,3.4) {\bo{Giá vốn ước tính}{Lượng bán nhân giá danh mục}{\sGiaVon\ triệu USD}};
+\node[o] (b1) at (14.4,0.1) {\bo{Tồn đầu năm}{Mốc 01/01}{\sTonDau\ triệu USD}};
+\node[o] (b2) at (14.4,-2.1) {\bo{Tồn cuối năm}{Mốc 31/12}{\sTonCuoi\ triệu USD}};
+\node[dt] (pa) at (10.8,4.5) {$-$}; \node[dt] (pb) at (10.8,-1) {\small TB}; \node[dt] (pg) at (3.6,1.75) {$\div$};
+\draw[noi] (g)--(pg) (pg)|-(a) (pg)|-(b) (a)--(pa) (pa)|-(a1) (pa)|-(a2) (b)--(pb) (pb)|-(b1) (pb)|-(b2);
+\node[nhanh] (t) at (22.4,5.6) {\bo{Vòng quay tồn kho}{Giá vốn chia tồn bình quân}{\sVongQuay\ lần/năm}};
+\node[nhanh] (n) at (22.4,3.4) {\bo{Số ngày tồn kho}{366 ngày chia vòng quay}{\sNgayTon\ ngày}};
+\node[o] (s) at (22.4,0.1) {\bo{Tỷ lệ tiêu thụ}{Bán chia tồn đầu cộng nhận}{\sTieuThu\,\%}};
+\node[o] (h) at (22.4,-2.1) {\bo{Cặp hết tồn cuối kỳ}{Cửa hàng và SKU có tồn bằng 0}{\sHetTon\,\%}};
+\node[o,text width=38mm] (p1) at (0,-5.3) {\bo{Giá trị nhận hàng}{Theo ngày nhận}{\sTienNhap\ triệu USD}};
+\node[o,text width=38mm] (p2) at (5.7,-5.3) {\bo{Tỷ lệ cước}{Cước chia tiền hàng}{\sTyLeCuoc\,\%}};
+\node[o,text width=38mm,draw=accent,fill=accentbg] (p3) at (11.4,-5.3) {\bo{Thời gian nhận đủ}{Ngày đặt đến lần nhận cuối}{\sNgayNhan\ ngày}};
+\node[o,text width=38mm,draw=accent,fill=accentbg] (p4) at (17.1,-5.3) {\bo{Số ngày trả tiền}{Ngày hóa đơn đến ngày trả}{\sNgayTra\ ngày}};
+\node[o,text width=38mm] (p5) at (22.8,-5.3) {\bo{Có thông tin duyệt}{Số hóa đơn có cột Approval}{\sCoDuyet\,\%}};
+\node[tang,anchor=south west] at (-2.2,-4.2) {Chỉ số mua hàng và công nợ};
+\node[tang,anchor=south] at (22.4,6.65) {Chỉ số dẫn xuất};
+\node[khoi,draw=accent,fill=accentbg,minimum width=8mm,minimum height=5mm] at (-1.8,-7.1) {};
+\node[anchor=west] at (-1.2,-7.1) {Dùng ngày đang tranh chấp giữa hai phía PO: đọc được ở cấp chuỗi, chưa dùng để xếp hạng từng PO hoặc nhà cung cấp};
+\end{tikzpicture}
+\end{document}

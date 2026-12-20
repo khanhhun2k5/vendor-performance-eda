@@ -147,7 +147,7 @@ def test_hoa_don_ghi_so_cua_po_khac_theo_audit_khong_theo_so_ghi():
     assert (matched["po_number"], matched["invoice_po_number"]) == (8007, 8001)
 
 
-# 15. unique_group: cờ cần xác minh theo ngày đặt
+# 15. unique_group: cột cần xác minh theo ngày đặt
 def test_unique_group_cung_ngay_dat_khong_can_xac_minh_khac_ngay_can():
     same = run([po(9001, order="2024-01-10")], [inv(7777, order="2024-01-10")])
     diff = run([po(9001, order="2024-01-10")], [inv(7777, order="2024-01-12")])

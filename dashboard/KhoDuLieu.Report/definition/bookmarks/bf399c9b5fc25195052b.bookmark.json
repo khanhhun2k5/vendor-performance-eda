@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Mở bộ lọc, D2. Cước nhập hàng và công nợ AP",
+  "name": "bf399c9b5fc25195052b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "e771ccba79c7363d5c25"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "fb5282942a50a3407dc8",
+    "sections": {
+      "fb5282942a50a3407dc8": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "e771ccba79c7363d5c25": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

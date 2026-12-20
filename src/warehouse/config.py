@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
+PO_RESOLUTION_CSV = ROOT / "data" / "reference" / "po_resolution.csv"
 REFERENCE_2024 = Path(__file__).with_name("reference_2024.toml")
 
 MAX_CHUNK_ROWS = 200_000
@@ -107,6 +108,15 @@ SOURCES: dict[str, Source] = {s.name: s for s in (
 )}
 
 
+PO_RESOLUTION = Source("po_resolution", _cols(
+    "receipt_po_number:receipt_po_number:id, invoice_po_number:invoice_po_number:id, status:status:text, "
+    "chosen_side:chosen_side:text, evidence_ref:evidence_ref:text, approver_role:approver_role:text, "
+    "decided_on:decided_on:date"), ("receipt_po_number", "invoice_po_number"))
+
+# Tuần đặt hàng chạy từ thứ Tư đến thứ Ba (không phải tuần ISO), chỉ dùng cho kiểm tra M05 và M06.
+ORDER_WEEK_ANCHOR = "2023-12-20"
+
+
 @dataclass(frozen=True)
 class RunConfig:
     raw_dir: Path = RAW_DIR
@@ -115,6 +125,7 @@ class RunConfig:
     chunk_rows: int = MAX_CHUNK_ROWS
     max_day_gap: int = 7              # trần lệch ngày đặt khi ghép tầng 2, 3 (đo được tối đa 5)
     reference: Path | None = REFERENCE_2024
+    po_resolution: Path = PO_RESOLUTION_CSV
 
     def __post_init__(self) -> None:
         if not 1 <= self.chunk_rows <= MAX_CHUNK_ROWS:

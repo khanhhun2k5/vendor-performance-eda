@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 import statsmodels.formula.api as smf
 
-from eda import models, po, regression, series, style
+from eda import kpi, models, po, po_side, regression, series, style
 
 SRC = style.ROOT / "src" / "eda"
 
@@ -36,6 +36,27 @@ def test_compare_keeps_unmatched_records_of_both_sides():
     d = po.compare(p, i, pd.DataFrame({"po_number": [1], "row_no": [1]}))
     assert d["_merge"].value_counts().to_dict() == {"left_only": 2, "right_only": 2, "both": 1}
     assert d["sai_amount"].sum() == 0
+
+
+def test_zero_error_sample_matches_rule_of_three():
+    assert kpi.zero_error_sample(10**6, 0.05) == 59          # tổng thể lớn: ln(0,05) / ln(0,95)
+    assert kpi.zero_error_sample(100, 0.05) < 59
+
+
+def test_change_point_finds_planted_break():
+    cut, gain = po_side.change_point([0] * 60 + [1] * 40)
+    assert cut == 60 and gain > 50
+
+
+def test_shuffle_keeps_values_inside_each_week():
+    d = pd.DataFrame({"week": [0] * 5 + [1] * 5, "x": range(10)})
+    v = po_side.shuffle(d, "x", np.random.default_rng(0))
+    assert sorted(v[:5]) == [0, 1, 2, 3, 4] and sorted(v[5:]) == [5, 6, 7, 8, 9]
+
+
+def test_week_rank_corr_ignores_differences_between_weeks():
+    d = pd.DataFrame({"week": np.repeat([0, 1], 4), "a": [1, 2, 3, 4, 11, 12, 13, 14], "b": [4, 3, 2, 1, 14, 13, 12, 11]})
+    assert po_side.week_rank_corr(d, "a", "b") == pytest.approx(-1)
 
 
 def test_influence_flags_planted_outlier():
@@ -120,7 +141,7 @@ def test_auto_ticks_never_repeats_labels(locs, labels):
 def test_captions_name_the_chart_only():
     kinds = ("Biểu đồ", "Bản đồ nhiệt", "Đồ thị", "Đường cong", "Phân cụm", "Phân lớp")
     found = []
-    for name in ("story", "po", "regression", "series", "models"):
+    for name in ("story", "po", "po_side", "regression", "series", "models"):
         for node in ast.walk(ast.parse((SRC / f"{name}.py").read_text(encoding="utf-8"))):
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "figure":
                 cap = node.args[0]

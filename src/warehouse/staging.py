@@ -81,8 +81,7 @@ def _open(path: Path):
     return open(path, encoding="utf-8-sig", newline="")
 
 
-def check_header(source: Source, raw_dir: Path) -> None:
-    path = raw_dir / source.file
+def check_header(source: Source, path: Path) -> None:
     if not path.is_file():
         raise SourceError(f"thiếu tệp nguồn {path}")
     try:
@@ -90,13 +89,13 @@ def check_header(source: Source, raw_dir: Path) -> None:
             reader = csv.reader(f, strict=True)
             header = next(reader, [])
     except (csv.Error, UnicodeDecodeError) as e:
-        raise SourceError(f"{source.file} dòng 1: không đọc được tiêu đề ({e})") from e
+        raise SourceError(f"{path.name} dòng 1: không đọc được tiêu đề ({e})") from e
     want = [c.header for c in source.columns]
     if header == want:
         return
     missing = [h for h in want if h not in header]
     extra = [h for h in header if h not in want]
-    msg = f"{source.file}: tiêu đề không khớp."
+    msg = f"{path.name}: tiêu đề không khớp."
     if missing:
         msg += f" Thiếu cột: {missing}."
     if extra:
@@ -186,7 +185,7 @@ def match_purchase_orders(con: sqlite3.Connection, max_day_gap: int) -> None:
 def build_staging(cfg: RunConfig) -> Path:
     load_reference(cfg.reference)            # tệp tham chiếu hỏng thì báo ngay, trước khi nạp
     for source in SOURCES.values():
-        check_header(source, cfg.raw_dir)
+        check_header(source, cfg.raw_dir / source.file)
     cfg.staging_db.parent.mkdir(parents=True, exist_ok=True)
     check_target_writable(cfg.staging_db)
     tmp = temp_path(cfg.staging_db)

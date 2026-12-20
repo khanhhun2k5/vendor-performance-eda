@@ -71,12 +71,28 @@ FROM prod_src;
 DROP TABLE temp.prod_src;
 
 -- dim_po: gom purchases theo po_number.
-INSERT INTO dim_po (po_key, po_number, vendor_number, order_date, first_receipt_date, last_receipt_date)
-SELECT 0, NULL, NULL, NULL, NULL, NULL;
-INSERT INTO dim_po (po_key, po_number, vendor_number, order_date, first_receipt_date, last_receipt_date)
-SELECT ROW_NUMBER() OVER (ORDER BY po_number), po_number, MIN(vendor_number), MIN(po_date),
-       MIN(receiving_date), MAX(receiving_date)
-FROM stg.purchases GROUP BY po_number;
+-- Ngày của phía hóa đơn lấy qua audit_po_match; trạng thái và phía được chọn lấy từ po_resolution.
+INSERT INTO dim_po (po_key, po_status) SELECT 0, 'chua_ghep';
+INSERT INTO dim_po (po_key, po_number, vendor_number, order_date, first_receipt_date, last_receipt_date,
+                    pur_invoice_date, pur_pay_date, inv_po_number, inv_order_date, inv_invoice_date, inv_pay_date,
+                    po_status, chosen_side)
+SELECT ROW_NUMBER() OVER (ORDER BY p.po_number), p.po_number, p.vendor_number, p.order_date, p.first_receipt,
+       p.last_receipt, p.invoice_date, p.pay_date, a.invoice_po_number, a.invoice_order_date, a.invoice_date,
+       a.invoice_pay_date,
+       CASE WHEN a.invoice_row_no IS NULL THEN 'chua_ghep' WHEN a.has_diff = 0 THEN 'da_khop'
+            ELSE COALESCE(r.status, 'tranh_chap') END,
+       CASE WHEN a.has_diff = 1 THEN r.chosen_side END
+FROM (SELECT po_number, MIN(vendor_number) AS vendor_number, MIN(po_date) AS order_date,
+             MIN(receiving_date) AS first_receipt, MAX(receiving_date) AS last_receipt,
+             MIN(invoice_date) AS invoice_date, MIN(pay_date) AS pay_date
+      FROM stg.purchases GROUP BY po_number) p
+LEFT JOIN audit_po_match a ON a.po_number = p.po_number
+LEFT JOIN po_resolution r ON r.receipt_po_number = a.po_number AND r.invoice_po_number = a.invoice_po_number;
+UPDATE dim_po SET
+  eff_order_date = CASE chosen_side WHEN 'hoa_don' THEN inv_order_date ELSE order_date END,
+  eff_invoice_date = CASE chosen_side WHEN 'nhan_hang' THEN pur_invoice_date
+                     ELSE COALESCE(inv_invoice_date, pur_invoice_date) END,
+  eff_pay_date = CASE chosen_side WHEN 'nhan_hang' THEN pur_pay_date ELSE COALESCE(inv_pay_date, pur_pay_date) END;
 
 -- Fact: LEFT JOIN theo khóa tự nhiên, COALESCE về khóa 0, giữ thứ tự source_row_no.
 INSERT INTO fact_sales_daily (source_row_no, date_key, store_key, product_key, vendor_key,

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Đóng bộ lọc, D1. Thu mua và nhà cung cấp",
+  "name": "86b618d2dfde98f0de2b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "f23bc3eaa27299434eb1"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "dd826b42e24900a085e7",
+    "sections": {
+      "dd826b42e24900a085e7": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "f23bc3eaa27299434eb1": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

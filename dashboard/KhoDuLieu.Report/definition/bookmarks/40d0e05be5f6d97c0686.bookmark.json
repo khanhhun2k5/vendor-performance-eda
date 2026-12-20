@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Đóng bộ lọc, D3. Quản trị tồn kho",
+  "name": "40d0e05be5f6d97c0686",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "d649396350ab30e99692"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b36ec7f2f1ac5f96e4f7",
+    "sections": {
+      "b36ec7f2f1ac5f96e4f7": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "d649396350ab30e99692": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

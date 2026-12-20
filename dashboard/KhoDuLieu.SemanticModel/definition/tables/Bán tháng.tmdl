@@ -1,0 +1,77 @@
+table 'Bán tháng'
+	lineageTag: 54e3c0f2-b920-5826-bf4f-179121f78df6
+
+	column Ngày
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 775b985e-d6b3-5ac3-af1a-cfc8270cc09f
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column store_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06581ac5-1634-52c2-9ebe-e15d7deb5103
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c1cb7d5-0722-57fd-bbe8-aa54cc1bf676
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1d36551-145f-5dde-b2ad-173314e3c412
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = User
+
+	column Lượng
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5aa7857-819c-5cdc-9f9c-0b1d3701ab9e
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column Tiền
+		dataType: double
+		isHidden
+		lineageTag: 9f509e43-596b-5c1c-93d1-5f968ebbfe2d
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = User
+
+	partition 'Bán tháng' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "ban_thang.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Ngày", type date}, {"store_key", Int64.Type}, {"product_key", Int64.Type}, {"vendor_key", Int64.Type}, {"quantity", Int64.Type}, {"amount", type number}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,689 @@
+table 'Chỉ số'
+	lineageTag: 91620843-e1bd-5c7f-840b-6df792c52cac
+
+	/// Tổng thành tiền bán, USD. Lọc theo mặt hàng hoặc nhà cung cấp thì đọc bảng tháng, còn lại đọc bảng ngày; hai bảng cùng tổng.
+	measure 'Doanh thu' = IF(ISFILTERED('Mặt hàng') || ISFILTERED('Nhà cung cấp'), SUM('Bán tháng'[Tiền]), SUM('Bán ngày'[Tiền]))
+		displayFolder: 1. Bán
+		lineageTag: 80e605d0-5d37-5440-acba-a3a08085edb1
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Tổng số lượng bán, đơn vị hàng.
+	measure 'Lượng bán' = IF(ISFILTERED('Mặt hàng') || ISFILTERED('Nhà cung cấp'), SUM('Bán tháng'[Lượng]), SUM('Bán ngày'[Lượng]))
+		displayFolder: 1. Bán
+		lineageTag: 464aaa84-cff4-5b80-87e2-5de46fdca214
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Doanh thu chia lượng bán.
+	measure 'Giá bán bình quân' = DIVIDE([Doanh thu], [Lượng bán])
+		formatString: #,0" USD"
+		displayFolder: 1. Bán
+		lineageTag: be728f79-52c0-5f55-ae2f-b46640ada74f
+
+	/// Số ngày phân biệt có bán.
+	measure 'Số ngày có bán' = DISTINCTCOUNT('Bán ngày'[Ngày])
+		formatString: #,0
+		displayFolder: 1. Bán
+		lineageTag: b8bdc61e-3e6c-5844-8f26-2b506fdba2d1
+
+	/// Doanh thu chia số ngày có bán.
+	measure 'Doanh thu bình quân ngày' = DIVIDE([Doanh thu], [Số ngày có bán])
+		displayFolder: 1. Bán
+		lineageTag: 5457553f-535f-5317-af5c-3fd0a89e3e5e
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Doanh thu bình quân ngày, đơn vị nghìn USD.
+	measure 'Nghìn USD mỗi ngày' = DIVIDE([Doanh thu bình quân ngày], 1000)
+		formatString: #,0
+		displayFolder: 1. Bán
+		lineageTag: d0970f71-1ca8-5348-8ae1-edd9243eee32
+
+	/// Trung bình trượt 7 ngày, chỉ hiện ở cấp ngày.
+	measure 'Doanh thu trung bình 7 ngày' = IF(ISINSCOPE('Lịch'[Ngày]) && NOT ISBLANK([Doanh thu]), AVERAGEX(DATESINPERIOD('Lịch'[Ngày], MAX('Lịch'[Ngày]), -7, DAY), [Doanh thu]))
+		displayFolder: 1. Bán
+		lineageTag: 55ba1ef9-9ea3-596e-a8b2-f6494095843e
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Phần đóng góp trong phạm vi đang chọn.
+	measure 'Tỷ trọng doanh thu' = DIVIDE([Doanh thu], CALCULATE([Doanh thu], ALLSELECTED()))
+		formatString: 0%
+		displayFolder: 1. Bán
+		lineageTag: 0c16f5de-172a-5327-979c-58ab26c61bc2
+
+	/// Thứ hạng cửa hàng theo doanh thu.
+	measure 'Xếp hạng doanh thu' = IF(ISINSCOPE('Cửa hàng'[Cửa hàng]) && NOT ISBLANK([Doanh thu]), RANKX(ALLSELECTED('Cửa hàng'), [Doanh thu]))
+		formatString: #,0
+		displayFolder: 1. Bán
+		lineageTag: ed4f562f-d6de-5153-9343-a779eb077c30
+
+	/// Doanh thu của tháng liền trước.
+	measure 'Doanh thu tháng trước' = CALCULATE([Doanh thu], DATEADD('Lịch'[Ngày], -1, MONTH))
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 0ffd663b-6d4d-5fad-adb2-eccfd5b8a59a
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// (Tháng này trừ tháng trước) chia tháng trước.
+	measure 'Tăng trưởng tháng' = VAR truoc = [Doanh thu tháng trước] VAR nay = [Doanh thu] RETURN IF(HASONEVALUE('Lịch'[Tháng]) && NOT ISBLANK(truoc) && NOT ISBLANK(nay), DIVIDE(nay - truoc, truoc))
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 4183a15f-d962-54e9-a18e-2a6d1696fca5
+
+	/// Cam khi giảm, xanh khi tăng.
+	measure 'Màu tăng trưởng' = IF([Tăng trưởng tháng] < 0, "#CC4802", "#1F5A96")
+		displayFolder: 2. Tăng trưởng
+		lineageTag: c68cb31c-065a-533a-8af3-1b36dc1ebb56
+
+	/// Ngày cuối có bán trong phạm vi đang chọn.
+	measure 'Ngày bán cuối' = MAX('Bán ngày'[Ngày])
+		formatString: dd/mm/yyyy
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 92917d38-0bb8-56f6-bfaf-e6bae6f2f6d1
+
+	/// Tăng trưởng của tháng cuối trong phạm vi đang chọn.
+	measure 'Tăng trưởng tháng cuối' = VAR dau = EOMONTH([Ngày bán cuối], -1) + 1 VAR dauTruoc = EDATE(dau, -1) VAR nay = CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Đầu tháng] = dau) VAR truoc = CALCULATE([Doanh thu], REMOVEFILTERS('Lịch'), 'Lịch'[Đầu tháng] = dauTruoc) RETURN DIVIDE(nay - truoc, truoc)
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 6978432e-3e09-51a0-a4a9-cf89e73f84d3
+
+	/// Lượng hàng nhận. Lọc theo mặt hàng thì là số cả năm.
+	measure 'Lượng nhập' = IF(ISFILTERED('Mặt hàng'), SUM('Tồn kỳ'[Nhận]), SUM('Nhập tháng'[Lượng]))
+		displayFolder: 3. Nhập và tồn
+		lineageTag: eaffa239-a4b0-5b0e-a3ad-2a92b5b057ff
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Giá trị hàng nhận, USD.
+	measure 'Tiền nhập' = SUM('Nhập tháng'[Tiền])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 9326691a-2f74-55df-b182-2ee95f9a1163
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Dương: tồn tăng. Âm: tồn giảm.
+	measure 'Nhập trừ bán' = VAR nhap = [Lượng nhập] VAR ban = [Lượng bán] RETURN IF(NOT ISBLANK(nhap) || NOT ISBLANK(ban), nhap - ban)
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 4ed4c500-263d-58b5-b1d9-f8fc5fcf3efb
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "+#,0,,."" triệu"";-#,0,,."" triệu"";0", ABS(SELECTEDMEASURE()) >= 1E4, "+#,0,."" nghìn"";-#,0,."" nghìn"";0", "+#,0;-#,0;0")
+
+	/// Nhập trừ bán, đơn vị nghìn.
+	measure 'Nhập trừ bán (nghìn)' = DIVIDE([Nhập trừ bán], 1000)
+		formatString: +#,0;-#,0;0
+		displayFolder: 3. Nhập và tồn
+		lineageTag: a61cb492-789e-5e20-a6dd-533c726a15a3
+
+	/// Tồn tại mốc 01/01/2024.
+	measure 'Tồn đầu kỳ' = SUM('Tồn kỳ'[Đầu])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 728f11e4-7966-59fb-a502-958577c67c93
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Lượng nhận năm 2024.
+	measure 'Nhập cả năm' = SUM('Tồn kỳ'[Nhận])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: c92ceb56-a4a6-5a46-a18e-f3f84191a017
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Lượng bán năm 2024.
+	measure 'Bán cả năm' = SUM('Tồn kỳ'[Bán])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: beb89a44-c813-5121-9807-369e0e40b1fe
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Tồn tại mốc 31/12/2024.
+	measure 'Tồn cuối kỳ' = SUM('Tồn kỳ'[Cuối])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 03647a10-50b3-5436-919d-bda7cf36bc93
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Số cặp cửa hàng và SKU đã so tồn đầu cộng nhập trừ bán với tồn cuối.
+	measure 'Cặp đối soát' = COUNTROWS('Tồn kỳ')
+		formatString: #,0
+		displayFolder: 3. Nhập và tồn
+		lineageTag: f375a014-1e5a-5ed6-be97-a3cf0ca74961
+
+	/// Số cặp có tồn cuối khác kết quả tính.
+	measure 'Cặp lệch' = COUNTROWS(FILTER('Tồn kỳ', 'Tồn kỳ'[Đầu] + 'Tồn kỳ'[Nhận] - 'Tồn kỳ'[Bán] <> 'Tồn kỳ'[Cuối])) + 0
+		formatString: #,0
+		displayFolder: 3. Nhập và tồn
+		lineageTag: cec94973-2769-5f4e-a939-c3905bf0699d
+
+	/// Tồn cuối kỳ trừ tồn đầu kỳ.
+	measure 'Tồn tăng' = [Tồn cuối kỳ] - [Tồn đầu kỳ]
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 573b0a8b-e3b4-5f7f-8c8a-dc41ca677dd5
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "+#,0,,."" triệu"";-#,0,,."" triệu"";0", ABS(SELECTEDMEASURE()) >= 1E4, "+#,0,."" nghìn"";-#,0,."" nghìn"";0", "+#,0;-#,0;0")
+
+	/// Tồn tăng chia tồn đầu kỳ.
+	measure 'Tỷ lệ tồn tăng' = DIVIDE([Tồn tăng], [Tồn đầu kỳ])
+		formatString: ▲ 0%;▼ 0%;0%
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 991be2ae-edfd-55db-ae02-7aa9ee2f6584
+
+	/// Số dư cuối tháng, không cộng qua các tháng.
+	measure 'Tồn cuối tháng' = VAR moc = MAX('Tồn tháng'[Ngày]) RETURN CALCULATE(SUM('Tồn tháng'[Lượng]), 'Tồn tháng'[Ngày] = moc)
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 37394c29-1522-55ab-9fec-81ab59790952
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Tồn cuối nhân giá bán tại mốc kiểm kê.
+	measure 'Giá trị tồn cuối kỳ' = SUM('Tồn kỳ'[Giá trị cuối])
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 5246bbc6-b9fc-5451-965a-7b5503a17fb9
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
+
+	/// Cặp cửa hàng và mặt hàng có tồn bằng 0 ở mốc cuối, chia tổng số cặp.
+	measure 'Tỷ lệ cặp hết tồn' = DIVIDE(CALCULATE(COUNTROWS('Tồn kỳ'), 'Tồn kỳ'[Có mốc cuối] = 1, 'Tồn kỳ'[Cuối] = 0), SUM('Tồn kỳ'[Có mốc cuối]))
+		formatString: 0%
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 43927943-56b5-5f53-adb1-3f8ae3f5ed85
+
+	/// Số mặt hàng có tồn cuối lớn hơn lượng bán cả năm.
+	measure 'Mặt hàng tồn vượt bán' = SUMX(VALUES('Mặt hàng'[product_key]), IF([Tồn cuối kỳ] > [Bán cả năm], 1))
+		formatString: #,0
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 1054b27c-576e-532b-aa08-1b454c9aad01
+
+	/// Giá trị tồn cuối của các mặt hàng có tồn vượt lượng bán cả năm.
+	measure 'Giá trị tồn vượt bán' = SUMX(VALUES('Mặt hàng'[product_key]), IF([Tồn cuối kỳ] > [Bán cả năm], [Giá trị tồn cuối kỳ]))
+		displayFolder: 3. Nhập và tồn
+		lineageTag: a9abf845-e824-59ff-8195-db0bb2edd6d9
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
+
+	/// Cam khi tồn tăng, xanh khi tồn giảm.
+	measure 'Màu tồn tăng' = IF([Tồn tăng] > 0, "#CC4802", "#1F5A96")
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 035a9ece-ba52-503e-a9da-bcf602582d51
+
+	/// Vượt bán: tồn cuối lớn hơn lượng bán cả năm.
+	measure 'Cảnh báo tồn' = SWITCH(TRUE(), ISBLANK([Tồn cuối kỳ]), BLANK(), [Tồn cuối kỳ] > [Bán cả năm], "▲ Vượt bán", [Tồn tăng] > 0, "Tăng", "Giảm")
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 99eba136-ecd5-54b3-ab38-988f38d8bc3c
+
+	/// Màu chữ của cảnh báo tồn.
+	measure 'Màu cảnh báo tồn' = IF([Tồn cuối kỳ] > [Bán cả năm], "#CC4802", "#3C4650")
+		displayFolder: 3. Nhập và tồn
+		lineageTag: 97e991a8-cfa6-54ab-9de3-fd25bac8622d
+
+	/// Số hóa đơn theo tháng của ngày hóa đơn hiệu lực.
+	measure 'Số hóa đơn' = COUNTROWS('Hóa đơn')
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: 472b1e45-1e53-53cb-903a-eff386a38ddd
+
+	/// Tổng thành tiền trên hóa đơn, USD.
+	measure 'Tiền hàng hóa đơn' = SUM('Hóa đơn'[Tiền])
+		displayFolder: 4. Mua hàng
+		lineageTag: 89e1e756-e14e-5d16-94c3-999de5add6d2
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Tổng cước, mỗi hóa đơn một lần.
+	measure 'Cước nhập' = SUM('Hóa đơn'[Cước])
+		displayFolder: 4. Mua hàng
+		lineageTag: fc615357-fbed-519f-92b5-01884d2476be
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
+
+	/// Cước phải trả cho mỗi 1.000 USD tiền hàng.
+	measure 'Cước trên 1.000 USD hàng' = 1000 * DIVIDE([Cước nhập], [Tiền hàng hóa đơn])
+		formatString: #,0" USD"
+		displayFolder: 4. Mua hàng
+		lineageTag: 0b036f07-54bf-5d50-b7cf-609faa56ef64
+
+	/// Hóa đơn có số PO hoặc ngày khác nhau giữa hai bảng nguồn, chưa chọn phía.
+	measure 'Hóa đơn tranh chấp' = IF(NOT ISBLANK([Số hóa đơn]), CALCULATE([Số hóa đơn], KEEPFILTERS('Hóa đơn'[Trạng thái PO] = "Đang tranh chấp")) + 0)
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: 47ccefe7-3b36-51c5-9da1-f6acd3b65881
+
+	/// Hóa đơn tranh chấp chia số hóa đơn.
+	measure 'Tỷ lệ tranh chấp' = DIVIDE([Hóa đơn tranh chấp], [Số hóa đơn])
+		formatString: 0%
+		displayFolder: 4. Mua hàng
+		lineageTag: 05032e30-dbab-5d4c-aa8b-6fcf645df8a7
+
+	/// Bình quân số ngày từ ngày đặt đến lần nhận cuối.
+	measure 'Ngày nhận đủ hàng' = AVERAGE('Hóa đơn'[Số ngày nhận])
+		formatString: 0.0" ngày"
+		displayFolder: 4. Mua hàng
+		lineageTag: b308613e-9234-5e3f-b88b-2eb0f7df4a96
+
+	/// Chỉ tính PO đã khớp, dùng khi so nhà cung cấp.
+	measure 'Ngày nhận, PO đã khớp' = CALCULATE([Ngày nhận đủ hàng], KEEPFILTERS('Hóa đơn'[Trạng thái PO] = "Đã khớp"))
+		formatString: 0.0" ngày"
+		displayFolder: 4. Mua hàng
+		lineageTag: 3a74e3d7-75cc-56ed-8ee1-76721158c7e7
+
+	/// Bình quân số ngày từ ngày hóa đơn đến ngày trả. Không dùng để xếp hạng nhà cung cấp.
+	measure 'Ngày trả tiền' = AVERAGE('Hóa đơn'[Số ngày trả])
+		formatString: 0.0" ngày"
+		displayFolder: 4. Mua hàng
+		lineageTag: 6a5d93d9-2756-570b-a868-938dcddefe50
+
+	/// Giá trị PO có thông tin phê duyệt chia tổng giá trị PO. Không có thông tin chưa có nghĩa là chưa duyệt.
+	measure 'Tỷ trọng có phê duyệt' = DIVIDE(CALCULATE([Tiền hàng hóa đơn], KEEPFILTERS('Hóa đơn'[Có phê duyệt] = 1)), [Tiền hàng hóa đơn])
+		formatString: 0%
+		displayFolder: 4. Mua hàng
+		lineageTag: 7cf2211f-dc39-5e04-a294-1da904df016c
+
+	/// Số PO có cước trên 10 USD cho mỗi 1.000 USD hàng, gấp đôi mức chung.
+	measure 'PO cước cao' = IF(NOT ISBLANK([Số hóa đơn]), COUNTROWS(FILTER('Hóa đơn', 1000 * 'Hóa đơn'[Cước] > 10 * 'Hóa đơn'[Tiền])) + 0)
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: f018c502-7bff-59e4-bb3f-e4cb2c3457d6
+
+	/// Tổng cước của các PO có cước cao.
+	measure 'Cước của PO cước cao' = SUMX(FILTER('Hóa đơn', 1000 * 'Hóa đơn'[Cước] > 10 * 'Hóa đơn'[Tiền]), 'Hóa đơn'[Cước])
+		displayFolder: 4. Mua hàng
+		lineageTag: 277cb116-84a0-5a0a-b12e-c0fbd310d35f
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
+
+	/// Cước của các PO còn lại.
+	measure 'Cước thường' = [Cước nhập] - [Cước của PO cước cao]
+		displayFolder: 4. Mua hàng
+		lineageTag: c3256b22-5b60-5f1a-8893-e209fedb9dd5
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
+
+	/// Cam khi cước trên 10 USD cho mỗi 1.000 USD hàng.
+	measure 'Màu cước' = IF([Cước trên 1.000 USD hàng] > 10, "#CC4802", "#1F5A96")
+		displayFolder: 4. Mua hàng
+		lineageTag: 3a0c3a61-1bab-5b79-ac0f-5160d62b15e1
+
+	/// Tiền hàng của hóa đơn đã lập nhưng chưa trả ở ngày cuối kỳ đang chọn, muộn nhất 31/12/2024. Không có nợ mang sang từ năm 2023.
+	measure 'Công nợ cuối tháng' = VAR moc = MIN(MAX('Lịch'[Ngày]), DATE(2024, 12, 31)) RETURN IF(MIN('Lịch'[Ngày]) <= moc, CALCULATE(SUM('Hóa đơn'[Tiền]), REMOVEFILTERS('Lịch'), FILTER(ALL('Hóa đơn'[Ngày hóa đơn], 'Hóa đơn'[Số ngày trả]), 'Hóa đơn'[Ngày hóa đơn] <= moc && 'Hóa đơn'[Ngày hóa đơn] + 'Hóa đơn'[Số ngày trả] > moc)))
+		displayFolder: 4. Mua hàng
+		lineageTag: 5b3cd87e-f68e-58c3-9be9-a3dcb792b854
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Số hóa đơn chưa trả ở ngày cuối kỳ.
+	measure 'Hóa đơn chưa trả' = VAR moc = MIN(MAX('Lịch'[Ngày]), DATE(2024, 12, 31)) RETURN CALCULATE(COUNTROWS('Hóa đơn'), REMOVEFILTERS('Lịch'), FILTER(ALL('Hóa đơn'[Ngày hóa đơn], 'Hóa đơn'[Số ngày trả]), 'Hóa đơn'[Ngày hóa đơn] <= moc && 'Hóa đơn'[Ngày hóa đơn] + 'Hóa đơn'[Số ngày trả] > moc))
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: 27153c9c-80c1-599d-9d05-89775a3bb9bf
+
+	/// Ngưỡng nhận chậm do người xem chọn, mặc định 12 ngày.
+	measure 'Ngưỡng ngày' = SELECTEDVALUE('Ngưỡng nhận chậm'[Ngưỡng (ngày)], 12)
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: 0697d9d0-da06-5152-aa71-d2a15cb0bde0
+
+	/// Đơn có số ngày nhận lớn hơn ngưỡng đang chọn.
+	measure 'Đơn nhận chậm' = VAR nguong = [Ngưỡng ngày] RETURN IF(NOT ISBLANK([Số hóa đơn]), CALCULATE([Số hóa đơn], KEEPFILTERS('Hóa đơn'[Số ngày nhận] > nguong)) + 0)
+		formatString: #,0
+		displayFolder: 4. Mua hàng
+		lineageTag: 4f3e903b-9e9d-55dd-9ee5-35bb4f6e39f2
+
+	/// Đơn nhận chậm chia số hóa đơn.
+	measure 'Tỷ lệ nhận chậm' = DIVIDE([Đơn nhận chậm], [Số hóa đơn])
+		formatString: 0%
+		displayFolder: 4. Mua hàng
+		lineageTag: d6063c8c-1196-5eea-b7b8-159d410bacbf
+
+	/// Dùng để so nhà cung cấp: chỉ tính PO đã khớp.
+	measure 'Tỷ lệ nhận chậm, PO đã khớp' = CALCULATE([Tỷ lệ nhận chậm], KEEPFILTERS('Hóa đơn'[Trạng thái PO] = "Đã khớp"))
+		formatString: 0%
+		displayFolder: 4. Mua hàng
+		lineageTag: a60a829e-1631-51ab-afcd-5b008ee35ac2
+
+	/// Tỷ lệ nhận chậm của toàn chuỗi, để so nhà cung cấp.
+	measure 'Mức nhận chậm chung' = CALCULATE([Tỷ lệ nhận chậm, PO đã khớp], REMOVEFILTERS('Nhà cung cấp'))
+		formatString: 0%
+		displayFolder: 4. Mua hàng
+		lineageTag: 7e2de977-edf1-5c45-9943-b8430d7db61d
+
+	/// Cam khi vượt ngưỡng nhận chậm.
+	measure 'Màu theo ngưỡng' = IF(MAX('Hóa đơn'[Số ngày nhận]) > [Ngưỡng ngày], "#CC4802", "#1F5A96")
+		displayFolder: 4. Mua hàng
+		lineageTag: 23541794-e128-5ad3-833a-9f6e518fc9f8
+
+	/// Cần rà khi tỷ lệ nhận chậm từ 2 lần mức chung; theo dõi khi cao hơn mức chung.
+	measure 'Mức cảnh báo' = VAR r = [Tỷ lệ nhận chậm, PO đã khớp] VAR chung = [Mức nhận chậm chung] RETURN SWITCH(TRUE(), ISBLANK(r), BLANK(), r >= 2 * chung && r > 0, "▲ Cần rà", r > chung, "Theo dõi", "Bình thường")
+		displayFolder: 4. Mua hàng
+		lineageTag: 4f0831bc-77c5-588e-bfb6-373333b7087e
+
+	/// Màu của mức cảnh báo.
+	measure 'Màu cảnh báo' = SWITCH([Mức cảnh báo], "▲ Cần rà", "#CC4802", "Theo dõi", "#A9780A", "#3C4650")
+		displayFolder: 4. Mua hàng
+		lineageTag: 9e0cc334-6d16-5eb4-a4ce-3da4d12ee6dc
+
+	/// Đổi theo chỉ số người xem chọn.
+	measure 'Giá trị OLAP' = SWITCH(SELECTEDVALUE('Chọn chỉ số'[Chỉ số xem], "Doanh thu"), "Lượng bán", [Lượng bán], "Giá bán bình quân", [Giá bán bình quân], "Tăng trưởng tháng", [Tăng trưởng tháng], [Doanh thu])
+		displayFolder: 5. OLAP
+		lineageTag: a456853e-39e5-5303-a778-17fb00de81d5
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Chọn chỉ số'[Chỉ số xem], "Doanh thu"), "Giá bán bình quân", "#,0"" USD""", "Tăng trưởng tháng", "▲ 0%;▼ 0%;0%", SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0"))
+
+	/// Số dashboard trong báo cáo.
+	measure 'Số dashboard' = COUNTROWS('Danh mục dashboard')
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: 6b7236d2-6c75-509b-8d7a-e3b1261a7ac2
+
+	/// Biểu đồ và bảng, không tính thẻ chỉ số và nút.
+	measure 'Số biểu đồ' = SUM('Danh mục dashboard'[Biểu đồ])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: 82097bc9-69a5-5094-a016-1ab8fe3f13fa
+
+	/// Số thẻ chỉ số.
+	measure 'Số thẻ chỉ số' = SUM('Danh mục dashboard'[Thẻ])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: db48b691-39b6-5cb9-80a6-1739d99ebb72
+
+	/// Số slicer.
+	measure 'Số bộ lọc' = SUM('Danh mục dashboard'[Lọc])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: a5f920be-9007-506a-a882-6d5f99f672a8
+
+	/// Số kiểu biểu đồ khác nhau.
+	measure 'Số kiểu biểu đồ' = DISTINCTCOUNT('Loại biểu đồ'[Loại biểu đồ])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: 6a73a1d5-e147-5db1-80d0-a22961d9dd90
+
+	/// Số biểu đồ theo kiểu.
+	measure 'Số lượng theo kiểu' = SUM('Loại biểu đồ'[Số])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: c0634eeb-a61e-55c5-9d94-1342d8a3caf3
+
+	/// Tổng số dòng của các bảng trong kho.
+	measure 'Dòng trong kho' = SUM('Bảng kho'[Dòng])
+		displayFolder: 6. Dự án
+		lineageTag: 10d83c60-d203-5340-9b3a-91070e96cd1a
+
+		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn""", "#,0")
+
+	/// Số bảng chiều, sự kiện và bảng gom.
+	measure 'Số bảng' = COUNTROWS('Bảng kho')
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: bf5cb64b-5d99-510e-ad16-40aa5090eabf
+
+	/// Số kiểm tra chất lượng.
+	measure 'Số kiểm tra' = COUNTROWS('Kiểm tra')
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: cc7ac30b-b31b-51dd-ab50-37b5f7bce3cc
+
+	/// Số kiểm tra đạt.
+	measure 'Kiểm tra đạt' = SUM('Kiểm tra'[Đạt])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: c31ea9b8-b6a9-54dc-9f69-03eabd2562cf
+
+	/// Số kiểm tra chưa đạt.
+	measure 'Kiểm tra chưa đạt' = [Số kiểm tra] - [Kiểm tra đạt]
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: eb48a251-c77e-5447-a3bd-5db2c88541a0
+
+	/// Kiểm tra đạt chia số kiểm tra.
+	measure 'Tỷ lệ kiểm tra đạt' = DIVIDE([Kiểm tra đạt], [Số kiểm tra])
+		formatString: 0%
+		displayFolder: 6. Dự án
+		lineageTag: 57dbb318-8dc6-5de9-b9d6-f55b6af91ae8
+
+	/// Số dòng vi phạm của kiểm tra.
+	measure 'Số vi phạm' = SUM('Kiểm tra'[Vi phạm])
+		formatString: #,0
+		displayFolder: 6. Dự án
+		lineageTag: e41678e1-eeee-5e99-b8a5-895ed93aebe1
+
+	/// Giá trị lớn nhất của đồng hồ đo.
+	measure 'Mốc 100%' = 1
+		formatString: 0%
+		displayFolder: 6. Dự án
+		lineageTag: 0313071e-bfa8-5534-a8e2-cd93040ccf77
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Nhãn kỳ dữ liệu' = "Dữ liệu đến " & FORMAT(CALCULATE([Ngày bán cuối], ALL()), "dd/MM/yyyy", "vi-VN")
+		displayFolder: 7. Nhãn động
+		lineageTag: 0e920def-9f82-5b34-9606-f3307b82aa07
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Nhãn cập nhật' = "Kho dữ liệu dựng ngày " & FORMAT(MAX('Lần chạy'[Ngày dựng kho]), "dd/MM/yyyy", "vi-VN")
+		displayFolder: 7. Nhãn động
+		lineageTag: 36ed09af-77c5-59d3-b5b5-d7ab3542bc9c
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Nhãn bộ lọc' = VAR n = INT(ISFILTERED('Lịch'[Tháng])) + INT(ISFILTERED('Cửa hàng'[Thành phố])) + INT(ISFILTERED('Cửa hàng'[Cửa hàng])) + INT(ISFILTERED('Phân khúc'[Nhóm hàng])) + INT(ISFILTERED('Phân khúc'[Hạng ABC])) + INT(ISFILTERED('Nhà cung cấp'[Nhà cung cấp])) RETURN IF(n = 0, "Đang xem: toàn chuỗi, cả kỳ", "Đang lọc theo " & n & " chiều")
+		displayFolder: 7. Nhãn động
+		lineageTag: 67597747-87e2-5c00-9fba-379ad12a1b5c
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề doanh thu' = VAR g = [Tăng trưởng tháng cuối] RETURN IF(NOT ISBLANK(g), "T" & MONTH([Ngày bán cuối]) & " " & FORMAT(g, "▲ 0%;▼ 0%;0%", "vi-VN") & " so với tháng trước")
+		displayFolder: 7. Nhãn động
+		lineageTag: 6982f511-fbd6-52bc-9dc9-c2450530dbf6
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Màu phụ đề doanh thu' = IF([Tăng trưởng tháng cuối] < 0, "#CC4802", "#1F5A96")
+		displayFolder: 7. Nhãn động
+		lineageTag: 19bdef84-05e7-5f77-9db6-c68f1e218615
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề lượng bán' = "đơn vị, giá bình quân " & FORMAT([Giá bán bình quân], "#,0", "vi-VN") & " USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: ef3b2e70-f689-5d1f-b71e-05aefd9224db
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề nhập' = "đơn vị, nhập trừ bán " & FORMAT([Nhập trừ bán], "+#,0;-#,0;0", "vi-VN")
+		displayFolder: 7. Nhãn động
+		lineageTag: 7edd0726-c181-5ef6-bd28-a146ed211e76
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tháng bán cao nhất' = MAXX(TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Doanh thu])), [Doanh thu], DESC), 'Lịch'[Tháng])
+		displayFolder: 7. Nhãn động
+		lineageTag: 9b2a55f5-88ca-5abe-9a56-918147510297
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề tháng cao nhất' = VAR v = MAXX(TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Doanh thu])), [Doanh thu], DESC), [Doanh thu]) RETURN FORMAT(v / 1E6, "#,0", "vi-VN") & " triệu USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: 8ee14c55-2b63-5bc7-9047-9a2f35847027
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề bình quân ngày' = "USD, trên " & [Số ngày có bán] & " ngày có bán"
+		displayFolder: 7. Nhãn động
+		lineageTag: 422fdee7-a804-5bc5-bf53-62dcff74af5d
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề xu hướng' = "Doanh thu: cao nhất ở " & [Tháng bán cao nhất] & ", thấp nhất ở " & MAXX(TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Doanh thu])), [Doanh thu], ASC), 'Lịch'[Tháng])
+		displayFolder: 7. Nhãn động
+		lineageTag: f5bc9961-1225-5b67-928a-3e2f503f2909
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề tăng trưởng' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tăng trưởng tháng])), [Tăng trưởng tháng], DESC) RETURN IF(ISEMPTY(t), "Tăng trưởng so với tháng trước", "Tăng trưởng tháng: mạnh nhất ở " & MAXX(t, 'Lịch'[Tháng]) & " (" & FORMAT(MAXX(t, [Tăng trưởng tháng]), "+0%;-0%;0%", "vi-VN") & ")")
+		displayFolder: 7. Nhãn động
+		lineageTag: e9b0082e-e37f-55f2-9b17-90927b338e3f
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề thứ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Thứ]), NOT ISBLANK([Doanh thu bình quân ngày])), [Doanh thu bình quân ngày], DESC) RETURN MAXX(t, 'Lịch'[Thứ]) & " bán cao nhất: bình quân " & FORMAT(MAXX(t, [Doanh thu bình quân ngày]) / 1E3, "#,0", "vi-VN") & " nghìn USD mỗi ngày"
+		displayFolder: 7. Nhãn động
+		lineageTag: a198541f-6b74-5c29-9f72-4fa7f976e019
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề nhập bán' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR v = MAXX(t, [Nhập trừ bán]) RETURN IF(v > 0, "Nhập vượt bán nhiều nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(v, "#,0", "vi-VN") & " đơn vị", "Bán nhiều hơn nhập ở mọi tháng đang chọn")
+		displayFolder: 7. Nhãn động
+		lineageTag: 524d5b3c-ecb4-5ecd-b9d3-231c1e20bec3
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề thác nước' = [Tiêu đề nhập bán] & " (cột: nghìn đơn vị)"
+		displayFolder: 7. Nhãn động
+		lineageTag: 362b513f-7bb8-53a9-83b9-d69272c69c0d
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề cửa hàng tồn tăng' = VAR t = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) VAR v = SUMX(t, [Tồn tăng]) VAR a = [Tồn tăng] RETURN IF(a > 0 && v < a, "Ba cửa hàng đầu chiếm " & FORMAT(DIVIDE(v, a), "0%", "vi-VN") & " lượng tồn tăng", "Tồn tăng theo cửa hàng")
+		displayFolder: 7. Nhãn động
+		lineageTag: d41bf6f0-58d8-5b17-94c5-b6d9c0e5215f
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề tồn cuối' = "đơn vị, đầu kỳ có " & FORMAT([Tồn đầu kỳ], "#,0", "vi-VN")
+		displayFolder: 7. Nhãn động
+		lineageTag: 84fa6aa1-d941-56e1-9e69-aa7894c43b3d
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề tồn tăng' = "đơn vị, " & FORMAT([Tỷ lệ tồn tăng], "+0%;-0%;0%", "vi-VN") & " so với đầu kỳ"
+		displayFolder: 7. Nhãn động
+		lineageTag: 94d12232-59d9-574c-a8e3-c70f90c55441
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề tồn vượt bán' = "mặt hàng, giữ " & FORMAT(DIVIDE([Giá trị tồn vượt bán], 1E6), "#,0", "vi-VN") & " triệu USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: 829d7879-a97b-5f29-8945-2032c1655ea4
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề giá trị PO' = "USD, " & FORMAT([Số hóa đơn], "#,0", "vi-VN") & " PO của " & DISTINCTCOUNT('Hóa đơn'[vendor_key]) & " nhà cung cấp"
+		displayFolder: 7. Nhãn động
+		lineageTag: 76dd30df-3e94-56b4-a86c-5cdfe6151f65
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề phê duyệt' = "chỉ có ở đơn từ 100.000 USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: d8d55c99-f6ea-54bb-892e-c071933872c8
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề cước cao' = "giữ " & FORMAT(DIVIDE([Cước của PO cước cao], 1E3), "#,0", "vi-VN") & " nghìn USD cước"
+		displayFolder: 7. Nhãn động
+		lineageTag: fa38f55a-b6d0-5ac8-b7ee-88c58b7be3aa
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề công nợ' = "USD, " & FORMAT([Hóa đơn chưa trả], "#,0", "vi-VN") & " hóa đơn chưa trả"
+		displayFolder: 7. Nhãn động
+		lineageTag: 87539ff1-fcfa-5fb5-a475-edbe1234d132
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề đối soát' = FORMAT([Cặp lệch], "#,0", "vi-VN") & " cặp lệch, " & FORMAT([Tỷ lệ cặp hết tồn], "0%", "vi-VN") & " cặp hết tồn"
+		displayFolder: 7. Nhãn động
+		lineageTag: c15be3b2-0b17-5665-9e0e-a2131f92fb4e
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Trạng thái biên' = "Chưa công bố"
+		displayFolder: 7. Nhãn động
+		lineageTag: a7ad4211-9791-59b5-bcc4-4aa13513e5bc
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề giá trị PO' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tiền hàng hóa đơn])), [Tiền hàng hóa đơn], DESC) RETURN "Giá trị PO cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Tiền hàng hóa đơn]) / 1E6, "#,0", "vi-VN") & " triệu USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: d33eb308-90ee-5173-af96-b69c87970150
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề cước' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([PO cước cao])), [PO cước cao], DESC) VAR n = [PO cước cao] RETURN IF(n > 0, "Cước cao bất thường nhiều nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & MAXX(t, [PO cước cao]) & " trên " & n & " PO", "Không có PO cước cao trong phạm vi chọn")
+		displayFolder: 7. Nhãn động
+		lineageTag: f0b18c18-fa5c-58a5-b5b3-c3d4cbd9bff7
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề công nợ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Công nợ cuối tháng])), [Công nợ cuối tháng], DESC) RETURN "Công nợ cuối tháng cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Công nợ cuối tháng]) / 1E6, "#,0", "vi-VN") & " triệu USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: 899f69fd-98d7-54b7-a04f-e667b9ba9cf8
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề hóa đơn' = "tiền hàng " & FORMAT(DIVIDE([Tiền hàng hóa đơn], 1E6), "#,0", "vi-VN") & " triệu USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: 166d7981-a58a-5853-a3db-b13c5f2a52b0
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề tranh chấp' = FORMAT([Tỷ lệ tranh chấp], "0%", "vi-VN") & " số hóa đơn, chưa chọn phía"
+		displayFolder: 7. Nhãn động
+		lineageTag: 5cb5741e-bb4f-5488-a66a-79b579d60d6c
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề cước' = "mỗi 1.000 USD hàng trả " & FORMAT([Cước trên 1.000 USD hàng], "#,0", "vi-VN") & " USD"
+		displayFolder: 7. Nhãn động
+		lineageTag: 01e59efe-d1ee-50e5-92d3-522609466c9d
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề nhận chậm' = FORMAT([Tỷ lệ nhận chậm], "0%", "vi-VN") & " số đơn, quá " & [Ngưỡng ngày] & " ngày"
+		displayFolder: 7. Nhãn động
+		lineageTag: 081202f0-80f0-588b-aa71-96dce7099cbd
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề ngày có tranh chấp' = "gồm " & FORMAT([Hóa đơn tranh chấp], "#,0", "vi-VN") & " hóa đơn tranh chấp"
+		displayFolder: 7. Nhãn động
+		lineageTag: 9d93b426-0ac0-5630-b5bb-862e9a2ac664
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề nhận hàng' = "Thời gian nhận đủ hàng: " & FORMAT([Đơn nhận chậm], "#,0", "vi-VN") & " đơn quá " & [Ngưỡng ngày] & " ngày"
+		displayFolder: 7. Nhãn động
+		lineageTag: 1c7c5eaa-c034-5605-8b4b-16e25a1d44ca
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề OLAP' = SELECTEDVALUE('Chọn chỉ số'[Chỉ số xem], "Doanh thu") & " theo địa điểm và thời gian"
+		displayFolder: 7. Nhãn động
+		lineageTag: 6f1d97c9-5a82-56e4-afd9-f28bb71878c3
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề OLAP chiều' = SELECTEDVALUE('Chọn chỉ số'[Chỉ số xem], "Doanh thu") & " theo chiều đang chọn"
+		displayFolder: 7. Nhãn động
+		lineageTag: f6f4a426-2670-5301-a904-d425f58cc812
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề cửa hàng' = SELECTEDVALUE('Cửa hàng'[Cửa hàng], "Tất cả cửa hàng")
+		displayFolder: 7. Nhãn động
+		lineageTag: 7fdbd812-879e-5338-b384-fef3186d1813
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề nhà cung cấp' = SELECTEDVALUE('Nhà cung cấp'[Nhà cung cấp], "Tất cả nhà cung cấp")
+		displayFolder: 7. Nhãn động
+		lineageTag: 182caf49-44d9-591a-94c5-dce0fe892be9
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Tiêu đề tooltip' = VAR d = SELECTEDVALUE('Lịch'[Ngày]) VAR m = SELECTEDVALUE('Lịch'[Tháng]) RETURN SWITCH(TRUE(), NOT ISBLANK(d), FORMAT(d, "dd/MM/yyyy", "vi-VN"), NOT ISBLANK(m), "Tháng " & SUBSTITUTE(m, "T", ""), "Phạm vi đang chọn")
+		displayFolder: 7. Nhãn động
+		lineageTag: 726d3e10-7176-53aa-85dc-958758c95ad5
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề kiểm tra' = [Kiểm tra đạt] & " trên " & [Số kiểm tra] & " kiểm tra đạt"
+		displayFolder: 7. Nhãn động
+		lineageTag: a34425c8-90b4-5722-bda5-8a148216e8d2
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề dashboard' = [Số biểu đồ] & " biểu đồ, " & [Số bộ lọc] & " bộ lọc"
+		displayFolder: 7. Nhãn động
+		lineageTag: c13eb839-ef13-5772-b9d2-9b0a5f5585ed
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề kiểu biểu đồ' = "thuộc " & [Số kiểu biểu đồ] & " kiểu"
+		displayFolder: 7. Nhãn động
+		lineageTag: 6701cc59-2fc5-5128-8f92-001525eef5e9
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Phụ đề dòng kho' = "dòng, trong " & [Số bảng] & " bảng"
+		displayFolder: 7. Nhãn động
+		lineageTag: 0fe4b53c-71ca-5664-ad37-22b63f5bacd1
+
+	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
+	measure 'Nhãn trang chủ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR s = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) RETURN "Năm 2024 chuỗi nhập nhiều hơn bán " & FORMAT([Tồn tăng], "#,0", "vi-VN") & " đơn vị. " & MAXX(t, 'Lịch'[Tháng]) & " dư nhiều nhất (" & FORMAT(MAXX(t, [Nhập trừ bán]), "#,0", "vi-VN") & " đơn vị), và ba cửa hàng chiếm " & FORMAT(DIVIDE(SUMX(s, [Tồn tăng]), [Tồn tăng]), "0%", "vi-VN") & " lượng tồn tăng."
+		displayFolder: 7. Nhãn động
+		lineageTag: 6fead3f7-c204-559c-bcad-469b2c3cb2bd
+
+	column Trống
+		dataType: string
+		isHidden
+		lineageTag: a88dea3d-5339-5964-8e8f-206b7a7bd850
+		summarizeBy: none
+		sourceColumn: [Trống]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Chỉ số' = calculated
+		mode: import
+		source = ROW("Trống", BLANK())
+

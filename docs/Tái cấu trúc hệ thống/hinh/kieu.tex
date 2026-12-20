@@ -1,0 +1,26 @@
+% Kiểu chung của các sơ đồ: font Latin Modern Sans như lớp Beamer, màu như src/eda/style.py.
+\documentclass[10pt,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
+\definecolor{navy}{HTML}{0D2F52}\definecolor{blue}{HTML}{27517D}\definecolor{light}{HTML}{EAF1F7}
+\definecolor{accent}{HTML}{CC4802}\definecolor{accentbg}{HTML}{FDF1EA}
+\definecolor{gray}{HTML}{7D8790}\definecolor{graybg}{HTML}{F3F4F5}\definecolor{ink}{HTML}{1A1A1A}
+\input{so_lieu.tex}
+\tikzset{
+  every node/.style={text=ink},
+  khoi/.style={draw=blue,line width=.9pt,fill=white,rounded corners=2pt,align=left,inner sep=6pt},
+  moi/.style={khoi,draw=accent,fill=accentbg,line width=1.3pt},
+  sua/.style={khoi,draw=blue,fill=light,line width=1.3pt},
+  giu/.style={khoi,draw=gray,fill=graybg},
+  mui/.style={-{Stealth[length=2.6mm]},line width=1pt,draw=navy},
+  phu/.style={mui,dashed,draw=accent},
+  tang/.style={font=\bfseries,text height=2.6mm,text depth=1mm,text=navy,align=center},
+  so/.style={circle,fill=accent,text=white,font=\bfseries\small,inner sep=1.6pt,minimum size=5mm},
+  tieude/.style={font=\bfseries\Large,text=navy,anchor=south west},
+}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\newcommand{\dau}[1]{{\bfseries\color{navy}#1}}
+\newcommand{\nho}[1]{{\small #1}}

@@ -14,7 +14,7 @@ CREATE TABLE agg_stock_balance (store_key INTEGER NOT NULL REFERENCES dim_store(
   begin_qty INTEGER NOT NULL, received_qty INTEGER NOT NULL, sold_qty INTEGER NOT NULL, end_qty INTEGER NOT NULL,
   in_begin INTEGER NOT NULL, in_receipt INTEGER NOT NULL, in_sales INTEGER NOT NULL, in_end INTEGER NOT NULL,
   PRIMARY KEY (store_key, product_key)) WITHOUT ROWID;
--- Bốn nhánh UNION ALL (nhận và bán gom trước theo cặp), rồi GROUP BY: SUM lượng, MAX cờ.
+-- Bốn nhánh UNION ALL (nhận và bán gom trước theo cặp), rồi GROUP BY: SUM lượng, MAX cột in_*.
 INSERT INTO agg_stock_balance
 SELECT store_key, product_key, SUM(begin_qty), SUM(received_qty), SUM(sold_qty), SUM(end_qty),
        MAX(in_begin), MAX(in_receipt), MAX(in_sales), MAX(in_end)
@@ -44,30 +44,74 @@ SELECT d.year_month, f.product_key, SUM(f.quantity), SUM(f.sales_cents), SUM(f.e
 FROM fact_sales_daily f JOIN dim_date d ON d.date_key = f.date_key
 GROUP BY d.year_month, f.product_key;
 
--- Mart 01: một dòng mỗi PO. Nguồn không có lượng đặt riêng, nên "đủ hàng" là lần nhận cuối quan sát được.
+-- Bán theo tháng x cửa hàng x SKU. selling_days đếm ngày phân biệt nên không cộng được qua cửa hàng hay SKU;
+-- vì vậy mart 04 vẫn đọc agg_sales_month.
+CREATE TABLE agg_sales_store_month (year_month TEXT NOT NULL,
+  store_key INTEGER NOT NULL REFERENCES dim_store(store_key),
+  product_key INTEGER NOT NULL REFERENCES dim_product(product_key),
+  quantity INTEGER NOT NULL, sales_cents INTEGER NOT NULL, selling_days INTEGER NOT NULL,
+  PRIMARY KEY (year_month, store_key, product_key)) WITHOUT ROWID;
+INSERT INTO agg_sales_store_month
+SELECT d.year_month, f.store_key, f.product_key, SUM(f.quantity), SUM(f.sales_cents), COUNT(DISTINCT f.date_key)
+FROM fact_sales_daily f JOIN dim_date d ON d.date_key = f.date_key
+GROUP BY d.year_month, f.store_key, f.product_key;
+
+-- Tồn cuối tháng tính từ tồn đầu + nhận - bán, không phải kết quả kiểm đếm. Đủ mọi tháng giữa hai mốc tồn cho mỗi
+-- cặp có tồn đầu hoặc có phát sinh. Phát sinh ngoài hai mốc không tính (kiểm tra L08 cảnh báo riêng).
+CREATE TABLE agg_stock_month (year_month TEXT NOT NULL,
+  store_key INTEGER NOT NULL REFERENCES dim_store(store_key),
+  product_key INTEGER NOT NULL REFERENCES dim_product(product_key),
+  end_qty INTEGER NOT NULL,
+  PRIMARY KEY (year_month, store_key, product_key)) WITHOUT ROWID;
+CREATE TEMP TABLE stock_window AS
+SELECT (SELECT MIN(date_key) FROM fact_inventory_snapshot WHERE snapshot_type = 'BEGIN') AS lo,
+       (SELECT MAX(date_key) FROM fact_inventory_snapshot WHERE snapshot_type = 'END') AS hi;
+CREATE TEMP TABLE stock_move (store_key INTEGER, product_key INTEGER, year_month TEXT, qty INTEGER,
+  PRIMARY KEY (store_key, product_key, year_month)) WITHOUT ROWID;
+INSERT INTO stock_move
+SELECT m.store_key, m.product_key, d.year_month, SUM(m.qty) FROM (
+  SELECT store_key, product_key, receipt_date_key AS date_key, quantity AS qty FROM fact_purchase_receipt
+  UNION ALL
+  SELECT store_key, product_key, date_key, -quantity FROM fact_sales_daily
+) m CROSS JOIN stock_window w JOIN dim_date d ON d.date_key = m.date_key
+WHERE m.date_key BETWEEN w.lo AND w.hi GROUP BY 1, 2, 3;
+INSERT INTO agg_stock_month
+SELECT m.year_month, b.store_key, b.product_key,
+       b.begin_qty + SUM(COALESCE(v.qty, 0)) OVER (PARTITION BY b.store_key, b.product_key ORDER BY m.year_month)
+FROM agg_stock_balance b
+CROSS JOIN (SELECT DISTINCT d.year_month FROM dim_date d, stock_window w WHERE d.date_key BETWEEN w.lo AND w.hi) m
+LEFT JOIN stock_move v ON v.store_key = b.store_key AND v.product_key = b.product_key AND v.year_month = m.year_month
+WHERE b.in_begin = 1 OR b.in_receipt = 1 OR b.in_sales = 1;
+DROP TABLE temp.stock_move;
+DROP TABLE temp.stock_window;
+
+-- Mart 01: một dòng mỗi PO. order_date là ngày đặt hiệu lực; po_status cho biết ngày còn tranh chấp hay không.
+-- Nguồn không có lượng đặt riêng, nên "đủ hàng" là lần nhận cuối quan sát được.
 CREATE VIEW mart_01_procurement AS
-SELECT p.po_number, v.vendor_number, v.vendor_name, p.order_date, p.first_receipt_date, p.last_receipt_date,
-  CAST(julianday(p.last_receipt_date) - julianday(p.order_date) AS INTEGER) AS days_to_full_receipt,
+SELECT p.po_number, v.vendor_number, v.vendor_name, p.eff_order_date AS order_date, p.first_receipt_date, p.last_receipt_date,
+  CAST(julianday(p.last_receipt_date) - julianday(p.eff_order_date) AS INTEGER) AS days_to_full_receipt,
   r.receipt_lines, r.store_count, r.sku_count, r.quantity, r.amount_cents / 100.0 AS po_amount,
   i.has_approval,                         -- NULL nếu PO chưa ghép hóa đơn
-  i.match_method, i.match_needs_review
+  i.match_method, i.match_needs_review, p.po_status, p.chosen_side
 FROM agg_po_receipt r JOIN dim_po p ON p.po_key = r.po_key
 JOIN dim_vendor v ON v.vendor_number = p.vendor_number
 LEFT JOIN fact_ap_invoice i ON i.po_key = r.po_key AND i.po_key <> 0;
 
 -- Mart 02: một dòng mỗi hóa đơn, kể cả chưa ghép. Cước không phân bổ xuống dòng nhận hay SKU.
--- PO và hóa đơn ghép 1-1 nên mỗi PO có một dòng cước.
+-- PO và hóa đơn ghép 1-1 nên mỗi PO có một dòng cước. invoice_date và pay_date là ngày hiệu lực; hóa đơn chưa ghép
+-- dùng ngày ghi trên hóa đơn. Ngày gốc trên hóa đơn vẫn ở fact_ap_invoice.
 CREATE VIEW mart_02_freight_ap AS
 SELECT i.source_row_no AS invoice_id, p.po_number, i.invoice_po_number, v.vendor_number, v.vendor_name,
-  di.full_date AS invoice_date, dp.full_date AS pay_date,
+  COALESCE(p.eff_invoice_date, di.full_date) AS invoice_date, COALESCE(p.eff_pay_date, dp.full_date) AS pay_date,
   i.quantity, i.amount_cents / 100.0 AS invoice_amount, i.freight_cents / 100.0 AS freight_amount,
   1.0 * i.freight_cents / NULLIF(i.amount_cents, 0) AS freight_rate,
-  CAST(julianday(dp.full_date) - julianday(di.full_date) AS INTEGER) AS days_to_pay,
-  i.match_method, i.match_needs_review
+  CAST(julianday(COALESCE(p.eff_pay_date, dp.full_date))
+       - julianday(COALESCE(p.eff_invoice_date, di.full_date)) AS INTEGER) AS days_to_pay,
+  i.match_method, i.match_needs_review, p.po_status, p.chosen_side
 FROM fact_ap_invoice i JOIN dim_po p ON p.po_key = i.po_key JOIN dim_vendor v ON v.vendor_key = i.vendor_key
 JOIN dim_date di ON di.date_key = i.invoice_date_key JOIN dim_date dp ON dp.date_key = i.pay_date_key;
 
--- Mart 03: một dòng mỗi cặp cửa hàng x SKU. Nguồn vắng được tính là 0; cờ in_* cho biết
+-- Mart 03: một dòng mỗi cặp cửa hàng x SKU. Nguồn vắng được tính là 0; cột in_* cho biết
 -- 0 là quan sát được hay là giả định.
 CREATE VIEW mart_03_inventory_balance AS
 SELECT s.store_number, s.city, d.brand, d.description, b.begin_qty, b.received_qty, b.sold_qty, b.end_qty,

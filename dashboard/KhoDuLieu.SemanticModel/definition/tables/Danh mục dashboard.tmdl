@@ -1,0 +1,87 @@
+table 'Danh mục dashboard'
+	lineageTag: 9aabaf93-c166-5415-b914-f0ce75823e91
+
+	column 'Thứ tự'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a431ccba-7397-5a91-af78-85a592e32699
+		summarizeBy: none
+		sourceColumn: Thứ tự
+
+		annotation SummarizationSetBy = User
+
+	column Dashboard
+		dataType: string
+		lineageTag: 96a28132-b7aa-5006-8361-fb4e2f724727
+		summarizeBy: none
+		sourceColumn: Dashboard
+		sortByColumn: 'Thứ tự'
+
+		annotation SummarizationSetBy = User
+
+	column Loại
+		dataType: string
+		lineageTag: ec78e83d-5c4f-5aa4-b038-48332e90192d
+		summarizeBy: none
+		sourceColumn: Loại
+
+		annotation SummarizationSetBy = User
+
+	column 'Câu hỏi'
+		dataType: string
+		lineageTag: fbb7e646-9a20-548e-aedb-9affee2a8da5
+		summarizeBy: none
+		sourceColumn: Câu hỏi
+
+		annotation SummarizationSetBy = User
+
+	column 'Người dùng'
+		dataType: string
+		lineageTag: 79c6c0e8-f262-56cd-bc6e-9b42b40d4f11
+		summarizeBy: none
+		sourceColumn: Người dùng
+
+		annotation SummarizationSetBy = User
+
+	column 'Biểu đồ'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b07c6585-aa5c-5aff-b2d5-ee8de0588a97
+		summarizeBy: sum
+		sourceColumn: Số biểu đồ
+
+		annotation SummarizationSetBy = User
+
+	column Thẻ
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3e9f43e-aa73-5aff-87ed-d4ec13a735db
+		summarizeBy: sum
+		sourceColumn: Số thẻ chỉ số
+
+		annotation SummarizationSetBy = User
+
+	column Lọc
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e73701cb-0fea-5248-8311-36a06d34e881
+		summarizeBy: sum
+		sourceColumn: Số bộ lọc
+
+		annotation SummarizationSetBy = User
+
+	partition 'Danh mục dashboard' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "danh_muc.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Thứ tự", Int64.Type}, {"Dashboard", type text}, {"Loại", type text}, {"Câu hỏi", type text}, {"Người dùng", type text}, {"Số biểu đồ", Int64.Type}, {"Số thẻ chỉ số", Int64.Type}, {"Số bộ lọc", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+
