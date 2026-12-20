@@ -1,0 +1,16 @@
+table 'Ngưỡng nhận chậm'
+	lineageTag: 4576fa7b-2bb0-50ba-99a0-9a058bcfa11a
+
+	column 'Ngưỡng (ngày)'
+		dataType: int64
+		formatString: 0
+		lineageTag: d008495f-8128-5284-a7c1-9a0da3739ab6
+		summarizeBy: none
+		sourceColumn: [Ngưỡng (ngày)]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ngưỡng nhận chậm' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(8, 14, 1), "Ngưỡng (ngày)", [Value])
+

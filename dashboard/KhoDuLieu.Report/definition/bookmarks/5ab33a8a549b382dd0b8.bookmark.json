@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "D4. Sức bán và biên lợi nhuận, Theo khối OLAP",
+  "name": "5ab33a8a549b382dd0b8",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "b3a459b25eef67e6c3da",
+      "b4d74183a3f912926909"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "64a5223503d017f4e571",
+    "sections": {
+      "64a5223503d017f4e571": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "b3a459b25eef67e6c3da": {
+            "isHidden": true
+          },
+          "b4d74183a3f912926909": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

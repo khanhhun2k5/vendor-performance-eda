@@ -1,0 +1,71 @@
+table 'Mặt hàng'
+	lineageTag: 5dd2c25a-977d-5937-9920-23494efc11dc
+
+	column product_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 1e0a7eaf-6577-5816-9e49-aa151da66f3d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column segment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e525148-284b-516d-a5e8-fee0bc177277
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Mã hàng'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b6162cc-2c6d-564f-918b-d9b37aded1af
+		summarizeBy: none
+		sourceColumn: Mã hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Mặt hàng'
+		dataType: string
+		lineageTag: dffda263-de95-5e1c-a286-a2ed1c7c8ad9
+		summarizeBy: none
+		sourceColumn: Mặt hàng
+
+		annotation SummarizationSetBy = User
+
+	column 'Dải giá'
+		dataType: string
+		lineageTag: c78df590-3548-5fa9-b9d9-80743c2436ae
+		summarizeBy: none
+		sourceColumn: Dải giá
+		sortByColumn: 'Thứ tự giá'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự giá'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b7f970e-36ec-5a0c-9a9a-1d7b63e21658
+		summarizeBy: none
+		sourceColumn: Thứ tự giá
+
+		annotation SummarizationSetBy = User
+
+	partition 'Mặt hàng' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "mat_hang.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"product_key", Int64.Type}, {"segment_key", Int64.Type}, {"Mã hàng", Int64.Type}, {"Mặt hàng", type text}, {"Dải giá", type text}, {"Thứ tự giá", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

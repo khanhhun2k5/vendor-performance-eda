@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Readme, Thống kê dự án",
+  "name": "fc637b88955d5a0be9b0",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "d58d7d77e68e769e1ea8",
+      "6b8786a34d7a0066b495"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9b73ec24f503b7ba32f1",
+    "sections": {
+      "9b73ec24f503b7ba32f1": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "d58d7d77e68e769e1ea8": {
+            "isHidden": true
+          },
+          "6b8786a34d7a0066b495": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

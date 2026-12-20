@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b4d74183a3f912926909",
+  "position": {
+    "x": 60,
+    "y": 146,
+    "z": 31000,
+    "height": 546,
+    "width": 1208,
+    "tabOrder": 31000
+  },
+  "visualGroup": {
+    "displayName": "Theo khối OLAP",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

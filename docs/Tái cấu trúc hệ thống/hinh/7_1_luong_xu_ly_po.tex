@@ -1,0 +1,19 @@
+\input{kieu.tex}
+\tikzset{hoi/.style={draw=navy,line width=1.1pt,fill=white,diamond,aspect=2.3,align=center,inner sep=1pt,text width=38mm},
+ b/.style={khoi,text width=46mm,align=center},kq/.style={b,fill=light,line width=1.2pt},co/.style={font=\small\bfseries,text=accent,fill=white,inner sep=2pt}}
+\begin{document}
+\begin{tikzpicture}
+\node[tieude] at (-2.6,1.4) {Lưu đồ xử lý một cặp PO và hóa đơn};
+\node[b] (n) at (0,0) {\dau{Đọc hai phía}\\\nho{Giữ nguyên số PO và ngày của mỗi phía}};
+\node[hoi] (h1) at (0,-3.5) {Ghép được một PO với một hóa đơn?};
+\node[kq] (k0) at (0,-7) {\dau{Chưa ghép: 0 cặp}\\\nho{Đưa vào ngoại lệ, không tính chỉ số theo PO}};
+\node[hoi] (h2) at (8.2,-3.5) {Số PO và ba ngày giống nhau?};
+\node[kq] (k1) at (8.2,-7) {\dau{Đã khớp: 4.134 cặp}\\\nho{Dùng bình thường}};
+\node[b,draw=accent,fill=accentbg,line width=1.3pt] (t) at (16.2,-3.5) {\dau{Tranh chấp: 1.409 cặp}\\\nho{Đánh dấu chỗ lệch, lưu số PO và ngày của cả hai phía}};
+\node[hoi] (h4) at (24.4,-3.5) {Đã có căn cứ chọn phía?};
+\node[b] (c) at (24.4,0) {\dau{Dùng quy ước tạm}\\\nho{Ngày đặt theo phía nhận; ngày hóa đơn và ngày trả theo hóa đơn; có nhãn cảnh báo}};
+\node[kq] (k3) at (24.4,-7) {\dau{Đã chọn phía}\\\nho{Xác minh bằng chứng từ, hoặc suy ra từ mẫu; ngày hiệu lực đổi theo phía}};
+\draw[mui] (n)--(h1); \draw[mui] (h1)--node[co]{Có}(h2); \draw[mui] (h1)--node[co]{Không}(k0); \draw[mui] (h2)--node[co]{Có}(k1);
+\draw[mui] (h2)--node[co]{Không}(t); \draw[mui] (t)--(h4); \draw[mui] (h4)--node[co]{Chưa}(c); \draw[mui] (h4)--node[co]{Có}(k3);
+\end{tikzpicture}
+\end{document}

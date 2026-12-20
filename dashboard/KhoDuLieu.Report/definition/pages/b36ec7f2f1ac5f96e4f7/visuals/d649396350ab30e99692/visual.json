@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "d649396350ab30e99692",
+  "position": {
+    "x": 48,
+    "y": 44,
+    "z": 29000,
+    "width": 236,
+    "height": 676,
+    "tabOrder": 29000
+  },
+  "visualGroup": {
+    "displayName": "Menu bộ lọc",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

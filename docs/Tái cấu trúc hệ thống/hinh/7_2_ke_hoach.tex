@@ -1,0 +1,24 @@
+\input{kieu.tex}
+\tikzset{b/.style={khoi,text width=43mm,minimum height=24mm,align=left},cong/.style={draw=accent,line width=1.1pt,fill=accentbg,diamond,aspect=1.5,align=center,inner sep=1pt,text width=25mm}}
+\begin{document}
+\begin{tikzpicture}
+\node[tieude] at (-2.5,2.1) {Sơ đồ thứ tự công việc và các cổng nghiệm thu};
+\node[b,sua] (a) at (0,0) {\dau{1. Đánh dấu và trạng thái}\\[2pt]\nho{Ngày trả hai phía, đánh dấu chỗ lệch, bảng po\_resolution rỗng}};
+\node[b,sua] (c) at (6.3,0) {\dau{2. Kho và mart}\\[2pt]\nho{Ngày hiệu lực và trạng thái trong dim\_po, mart 01 và 02}};
+\node[b,moi] (d) at (12.6,0) {\dau{3. Tồn tháng và chỉ số}\\[2pt]\nho{Tồn tháng, bán tháng theo cửa hàng, lớp chỉ số}};
+\node[b,sua] (k) at (18.9,0) {\dau{4. Kiểm tra chất lượng}\\[2pt]\nho{Kiểm tra chặn và cảnh báo mới, số kiểm soát cố định}};
+\node[cong] (g1) at (24.9,0) {Số kiểm soát không đổi?};
+\node[b,sua] (e) at (30.9,0) {\dau{5. Báo cáo}\\[2pt]\nho{Power BI và notebook đọc lớp chỉ số, hiện nhãn cảnh báo}};
+\node[b,moi] (p) at (0,-4.4) {\dau{A. Lấy 14 chứng từ}\\[2pt]\nho{Mỗi tuần đặt một cặp, giá trị lớn nhất}};
+\node[cong] (g2) at (6.3,-4.4) {Cùng chỉ về một phía?};
+\node[b,moi] (q) at (12.6,-4.4) {\dau{B. Mẫu ngẫu nhiên \sMauXacNhan\ cặp}\\[2pt]\nho{Rút từ 1.409 cặp tranh chấp}};
+\node[cong] (g3) at (18.9,-4.4) {Không có ngoại lệ?};
+\node[b,moi] (r) at (24.9,-4.4) {\dau{C. Ghi phía được chọn}\\[2pt]\nho{Có chứng từ: đã xác minh. Còn lại: suy ra từ mẫu, khi người duyệt chấp nhận}};
+\node[b,giu,text width=150mm,minimum height=12mm] (s) at (12.45,-8.2) {\dau{Rà theo từng tuần hoặc từng cặp}\quad\nho{Cặp chưa có chứng từ vẫn để trạng thái tranh chấp}};
+\draw[mui] (a)--(c); \draw[mui] (c)--(d); \draw[mui] (d)--(k); \draw[mui] (k)--(g1); \draw[mui] (g1)--node[above,font=\small\bfseries]{Đạt}(e);
+\draw[mui] (p)--(g2); \draw[mui] (g2)--node[above,font=\small\bfseries]{Có}(q); \draw[mui] (q)--(g3); \draw[mui] (g3)--node[above,font=\small\bfseries]{Đúng}(r);
+\draw[mui] (g2)--node[right,font=\small\bfseries]{Không}(g2|-s.north); \draw[mui] (g3)--node[right,font=\small\bfseries]{Sai}(g3|-s.north);
+\draw[phu] (a)--(p);
+\draw[phu] (r.east)-|(e.south);
+\end{tikzpicture}
+\end{document}

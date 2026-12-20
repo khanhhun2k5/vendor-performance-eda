@@ -1,0 +1,80 @@
+relationship b74e69a2-0648-5a04-a0ba-e26016760664
+	fromColumn: 'Bán ngày'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship 1e459f79-2890-5c0e-9cf9-cd63b5d4dc8d
+	fromColumn: 'Bán ngày'.store_key
+	toColumn: 'Cửa hàng'.store_key
+
+relationship 9dfffcef-60e7-5c14-a7a0-2c11b36a03bf
+	fromColumn: 'Bán ngày'.segment_key
+	toColumn: 'Phân khúc'.segment_key
+
+relationship d78f75f4-e2ae-5b59-978e-2b59718af73c
+	fromColumn: 'Bán tháng'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship d9c402cf-6017-5826-9e0f-a598e2c58c1b
+	fromColumn: 'Bán tháng'.store_key
+	toColumn: 'Cửa hàng'.store_key
+
+relationship e55636cc-c7b7-5512-bb11-694979e1e7e1
+	fromColumn: 'Bán tháng'.product_key
+	toColumn: 'Mặt hàng'.product_key
+
+relationship 63ebd6fb-f1a0-5f61-acf6-4d6a6a4166d5
+	fromColumn: 'Bán tháng'.vendor_key
+	toColumn: 'Nhà cung cấp'.vendor_key
+
+relationship 5bae0c0d-e25a-5a9d-a91a-7157d11bcb9d
+	fromColumn: 'Mặt hàng'.segment_key
+	toColumn: 'Phân khúc'.segment_key
+
+relationship 9a8f7f60-b598-5ce9-8c8a-be4ba0be9155
+	fromColumn: 'Nhập tháng'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship 6d2361ed-a092-58df-9750-a90078da57c2
+	fromColumn: 'Nhập tháng'.store_key
+	toColumn: 'Cửa hàng'.store_key
+
+relationship d0c22194-2627-5a8a-bfc5-0dbb06bd58be
+	fromColumn: 'Nhập tháng'.vendor_key
+	toColumn: 'Nhà cung cấp'.vendor_key
+
+relationship 39806dea-9888-5477-9089-24d7455967f2
+	fromColumn: 'Nhập tháng'.segment_key
+	toColumn: 'Phân khúc'.segment_key
+
+relationship 329eaee6-1336-55eb-acc4-815c9cc7b0ce
+	fromColumn: 'Tồn tháng'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship 5bc1f0e8-399c-5d3f-b757-70f1fd72c660
+	fromColumn: 'Tồn tháng'.store_key
+	toColumn: 'Cửa hàng'.store_key
+
+relationship 9af55291-3d30-5f63-a987-00c1140f371b
+	fromColumn: 'Tồn tháng'.segment_key
+	toColumn: 'Phân khúc'.segment_key
+
+relationship 94ae5a36-c3f3-552e-99f5-86d8479306ed
+	fromColumn: 'Tồn kỳ'.store_key
+	toColumn: 'Cửa hàng'.store_key
+
+relationship 6af7c4b2-729c-55f6-b998-247e8ca38f53
+	fromColumn: 'Tồn kỳ'.product_key
+	toColumn: 'Mặt hàng'.product_key
+
+relationship bf96328a-48d9-576b-84d6-d0484422240c
+	fromColumn: 'Hóa đơn'.'Ngày hóa đơn'
+	toColumn: Lịch.Ngày
+
+relationship 7fca3f70-0870-5f65-99ef-3acb83cb26c5
+	fromColumn: 'Hóa đơn'.vendor_key
+	toColumn: 'Nhà cung cấp'.vendor_key
+
+relationship 0fcad176-4a26-53d3-a781-72599e96c988
+	fromColumn: 'Loại biểu đồ'.Dashboard
+	toColumn: 'Danh mục dashboard'.Dashboard
+

@@ -1,4 +1,4 @@
-[Kho dữ liệu](../README.md) / 01 · Bản 0.2 · Dự thảo chờ xác nhận
+[Kho dữ liệu](../data-warehouse.html) / 01 · Bản 0.2 · Dự thảo chờ xác nhận
 
 # Nghiệp vụ chuỗi bán lẻ đồ uống
 
@@ -31,7 +31,7 @@ flowchart LR
  C --> X[Điều chỉnh kế hoạch mua]
 ```
 
-Việc bán hàng không phụ thuộc vào thời điểm trả tiền NCC. Hai nhánh gặp nhau ở quyết định mua tiếp. Xem [luồng dữ liệu](../Kiến%20trúc%20dữ%20liệu/README.md) để phân biệt quy trình thực với thứ tự nạp kho.
+Việc bán hàng không phụ thuộc vào thời điểm trả tiền NCC. Hai nhánh gặp nhau ở quyết định mua tiếp. Xem luồng dữ liệu để phân biệt quy trình thực với thứ tự nạp kho.
 
 Vai trò dưới đây là giả thuyết khảo sát. Ưu tiên doanh thu và nhận hàng vì có giao dịch ngày. Tiếp theo là rà soát hóa đơn và hai mốc tồn. Chưa đủ lịch sử để suy quy luật mùa vụ hoặc thiếu hàng trong ngày.
 
@@ -82,8 +82,6 @@ Tiền USD giả định, hiển thị 2 chữ số thập phân, % và bình qu
 | Q3 · K17 Vòng quay lượng ước tính | Lượng bán năm / ((tồn đầu + tồn cuối) / 2). Chỉ áp dụng cho cửa hàng đủ 12 tháng và mặt hàng đủ mốc. Tách 46 và 81 theo khảo sát, vẫn giữ cả hai khi đối soát toàn chuỗi. Hai số dư không phản ánh trung bình từng ngày |
 | Q4 · K18 Biên trước cước, kịch bản | Lãi ước tính = K01 trừ tổng lượng bán × đơn giá vốn tương ứng từng dòng, trừ thuế chỉ khi đã xác nhận doanh thu bao gồm thuế. Biên = lãi / K01. Chỉ tại tổng chuỗi đủ kỳ mới trừ thêm đúng một lần cước hóa đơn cùng phạm vi. Chặn công bố khi chưa xác nhận giá vốn hoặc cơ sở thuế |
 
-![KPI theo mức chi tiết](../assets/kpi.svg)
-
 K11–K18 là định nghĩa thiết kế. Tính lại ở từng cấp, không cộng tỷ lệ. Ngày giao dịch không chứng minh ngày mở hoặc đóng cửa. Mốc 28/07 của cửa hàng 46 và 30/08 của cửa hàng 81 theo khảo sát cần xác minh với hồ sơ hoạt động. Bảng vendor_sales_summary chỉ dùng làm đối chứng vì FreightCost có thể lặp theo SKU. Kết quả mẫu trong PDF không thay thế kết quả đối soát.
 
 ## Quy ước, giả định và giới hạn · NV-063–105
@@ -92,7 +90,7 @@ K11–K18 là định nghĩa thiết kế. Tính lại ở từng cấp, không 
 
 **A02 · Định danh.** Brand chỉ mặt hàng, Description có thể trùng. Đối chiếu VendorNo với VendorNumber bằng mã, cắt khoảng trắng tên. Giữ Classification dạng mã. City của Store 46 chỉ điền ở lớp hiển thị khi có một địa danh đã xác minh cho kỳ đó, gắn cờ suy bổ và giữ nguyên mã gốc.
 
-**A03 · Giá và phí.** Lấy đơn giá giao dịch để kiểm thành tiền sau làm tròn cent. Lệch từ một cent đưa vào ngoại lệ. Giữ giá 0 và đánh dấu để xác minh. Không thay bằng giá danh mục. Không phân bổ Freight xuống hàng. Giữ ba trạng thái khớp, cần xác minh, chưa tìm thấy theo [ETL](../Đặc%20tả%20ETL/README.md). Đơn mẫu 8137 của NCC 4466 phải có 15 đơn vị, 140,55 tiền hàng và phí 8,57 đúng một lần.
+**A03 · Giá và phí.** Lấy đơn giá giao dịch để kiểm thành tiền sau làm tròn cent. Lệch từ một cent đưa vào ngoại lệ. Giữ giá 0 và đánh dấu để xác minh. Không thay bằng giá danh mục. Không phân bổ Freight xuống hàng. Giữ ba trạng thái khớp, cần xác minh, chưa tìm thấy theo ETL. Đơn mẫu 8137 của NCC 4466 phải có 15 đơn vị, 140,55 tiền hàng và phí 8,57 đúng một lần.
 
 **A04 · Tồn.** So đầu + nhận − bán với cuối trên mã đủ điều kiện. Mã một mốc giữ riêng, thiếu không tự đổi thành 0. Lốc là đơn vị hàng đến khi có bảng quy đổi. Chưa công bố vòng quay theo giá vốn, ngày đủ bán, biên lợi nhuận hay tỷ lệ bán hết khi chưa xác nhận chi phí, độ phủ và các điều chỉnh. Không có chiều khách hàng, nhân viên hay khuyến mãi.
 

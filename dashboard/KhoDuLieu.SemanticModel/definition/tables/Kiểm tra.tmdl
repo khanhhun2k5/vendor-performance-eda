@@ -1,0 +1,66 @@
+table 'Kiểm tra'
+	lineageTag: c2b0ca81-7a94-5449-b41d-52e3b0673401
+
+	column 'Mã kiểm tra'
+		dataType: string
+		lineageTag: e5dc9fad-28a1-5b06-bc26-0a5b7fa46a8a
+		summarizeBy: none
+		sourceColumn: Mã kiểm tra
+
+		annotation SummarizationSetBy = User
+
+	column 'Giai đoạn'
+		dataType: string
+		lineageTag: d5968781-16bf-5106-9044-70cbcee56fcf
+		summarizeBy: none
+		sourceColumn: Giai đoạn
+
+		annotation SummarizationSetBy = User
+
+	column Mức
+		dataType: string
+		lineageTag: 25fc9bc2-341f-541e-aa03-ed6a4c881161
+		summarizeBy: none
+		sourceColumn: Mức
+
+		annotation SummarizationSetBy = User
+
+	column Đạt
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ce274f8-8fb2-5eb3-b4c8-91e172d6a8b3
+		summarizeBy: sum
+		sourceColumn: passed
+
+		annotation SummarizationSetBy = User
+
+	column 'Vi phạm'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8075df9b-84d0-560a-9f20-4169a006e50a
+		summarizeBy: sum
+		sourceColumn: violations
+
+		annotation SummarizationSetBy = User
+
+	column 'Nội dung kiểm tra'
+		dataType: string
+		lineageTag: fc88392b-554d-5d2d-b08a-ef8b832083bc
+		summarizeBy: none
+		sourceColumn: Nội dung kiểm tra
+
+		annotation SummarizationSetBy = User
+
+	partition 'Kiểm tra' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "kiem_tra.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Mã kiểm tra", type text}, {"Giai đoạn", type text}, {"Mức", type text}, {"passed", Int64.Type}, {"violations", Int64.Type}, {"Nội dung kiểm tra", type text}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

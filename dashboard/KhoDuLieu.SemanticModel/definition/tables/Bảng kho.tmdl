@@ -1,0 +1,40 @@
+table 'Bảng kho'
+	lineageTag: 81a8429c-6a01-5fdd-b887-768577361c8a
+
+	column Bảng
+		dataType: string
+		lineageTag: 551c6f98-5e29-55b3-8154-bbe63988c35e
+		summarizeBy: none
+		sourceColumn: Bảng
+
+		annotation SummarizationSetBy = User
+
+	column 'Loại bảng'
+		dataType: string
+		lineageTag: 20616445-bdec-5d64-a4e9-f02763b04e77
+		summarizeBy: none
+		sourceColumn: Loại bảng
+
+		annotation SummarizationSetBy = User
+
+	column Dòng
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27b19e44-47b7-52b3-b7c8-423d1bf4fcc6
+		summarizeBy: sum
+		sourceColumn: rows
+
+		annotation SummarizationSetBy = User
+
+	partition 'Bảng kho' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "bang_kho.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Bảng", type text}, {"Loại bảng", type text}, {"rows", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,27 @@
+table 'Lần chạy'
+	lineageTag: 1ac37178-82ea-5c5d-8af5-bf1453e84eec
+
+	column 'Ngày dựng kho'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 766dda49-6aac-54ef-ab2a-3ecab4d94906
+		summarizeBy: none
+		sourceColumn: Ngày dựng kho
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Lần chạy' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "lan_chay.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Ngày dựng kho", type date}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

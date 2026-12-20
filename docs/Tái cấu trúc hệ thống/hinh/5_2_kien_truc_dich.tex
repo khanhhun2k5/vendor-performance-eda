@@ -1,0 +1,31 @@
+\input{kieu.tex}
+\begin{document}
+\begin{tikzpicture}
+\node[tieude] at (-2.0,4.9) {Sơ đồ kiến trúc đích sau tái cấu trúc};
+\foreach \x/\t in {0/Nguồn,5.1/Staging,10.6/Đối soát,16.4/Kho dữ liệu,22.2/Chỉ số,27.4/Phân tích} \node[tang] at (\x,4.2) {\t};
+\node[giu,text width=33mm] (ng) at (0,2.3) {\dau{7 tệp CSV}\\[2pt]\nho{Giữ nguyên, không sửa số PO ở nguồn}};
+\node[moi,text width=33mm] (ct) at (0,-1.2) {\dau{Chứng từ gốc}\\[2pt]\nho{Kết quả xác minh: cặp, phía đúng, vai trò duyệt, ngày}};
+\node[giu,text width=34mm] (st) at (5.1,2.3) {\dau{staging.db}\\[2pt]\nho{Số PO và ngày của từng phía như ở nguồn}};
+\node[sua,text width=37mm] (gh) at (10.6,2.3) {\dau{audit\_po\_match}\\[2pt]\nho{Giữ cách ghép; thêm ngày trả hai phía, đánh dấu chỗ lệch}};
+\node[moi,text width=37mm] (xr) at (10.6,-1.2) {\dau{po\_resolution}\\[2pt]\nho{Trạng thái và phía được chọn; để trống khi chưa có căn cứ}};
+\node[sua,text width=39mm] (dp) at (16.4,2.3) {\dau{dim\_po}\\[2pt]\nho{Số PO và ngày hai phía, ngày hiệu lực, trạng thái}};
+\node[giu,text width=39mm] (fa) at (16.4,0) {\dau{4 bảng sự kiện, 4 chiều còn lại}\\[2pt]\nho{Không đổi cấp chi tiết}};
+\node[moi,text width=39mm] (ts) at (16.4,-2.4) {\dau{2 bảng gom theo tháng}\\[2pt]\nho{Tồn cuối tháng; bán theo tháng, SKU và cửa hàng}};
+\node[sua,text width=34mm] (ma) at (22.2,2.3) {\dau{4 mart}\\[2pt]\nho{Mart 01, 02 đọc ngày hiệu lực và trạng thái PO; mart 03, 04 giữ nguyên}};
+\node[moi,text width=34mm] (kp) at (22.2,-1.2) {\dau{Lớp chỉ số}\\[2pt]\nho{Một định nghĩa cho mỗi chỉ số: công thức, cấp, đơn vị}};
+\node[sua,text width=31mm] (bi) at (27.4,2.3) {\dau{Power BI}\\[2pt]\nho{4 trang, đọc mart và lớp chỉ số}};
+\node[sua,text width=31mm] (nb) at (27.4,-1.2) {\dau{Notebook EDA}\\[2pt]\nho{Dùng chung lớp chỉ số}};
+\draw[mui] (ng)--(st); \draw[mui] (st)--(gh); \draw[mui] (gh)--(dp); \draw[mui] (dp)--(ma); \draw[mui] (ma)--(bi);
+\draw[mui] (gh)--(xr); \draw[phu] (ct)--(xr); \draw[phu] (xr.east) -- ++(.5,0) |- ([yshift=-3mm]dp.west);
+\draw[mui] (dp)--(fa); \draw[mui] (fa)--(ts);
+\draw[mui] (fa.east) -- ++(.45,0) |- ([yshift=-4mm]ma.west); \draw[mui] (ts.east) -- ++(.7,0) |- (kp.west);
+\draw[mui] (ma)--(kp); \draw[mui] (kp)--(nb); \draw[mui] (kp.east) -- ++(.45,0) |- ([yshift=-4mm]bi.west);
+\node[sua,minimum width=258mm,align=center,anchor=north west] (dq) at (3.2,-4.1) {\dau{Cổng chất lượng}\quad 63 kiểm tra ban đầu, thêm: đếm đủ chỗ lệch số PO và ba ngày, đối chứng khóa tuần đặt, tỷ lệ lệch theo tuần, căn cứ chọn phía, tồn tháng không âm};
+\begin{scope}[shift={(-1.9,-5.9)}]
+\node[moi,minimum width=8mm,minimum height=5mm] at (0.4,0) {}; \node[anchor=west] at (1,0) {Thêm mới};
+\node[sua,minimum width=8mm,minimum height=5mm] at (4.2,0) {}; \node[anchor=west] at (4.8,0) {Sửa};
+\node[giu,minimum width=8mm,minimum height=5mm] at (7.2,0) {}; \node[anchor=west] at (7.8,0) {Giữ nguyên};
+\draw[phu] (11.2,0)--(12.4,0); \node[anchor=west] at (12.6,0) {Luồng chỉ có khi đã có căn cứ chọn phía};
+\end{scope}
+\end{tikzpicture}
+\end{document}

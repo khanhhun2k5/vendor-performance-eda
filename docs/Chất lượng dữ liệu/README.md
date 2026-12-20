@@ -1,4 +1,4 @@
-[Kho dữ liệu](../README.md)　 /　 06
+[Kho dữ liệu](../data-warehouse.html)　 /　 06
 
 # Khám phá và chất lượng dữ liệu nguồn
 
@@ -30,7 +30,7 @@ So tập ngày phân biệt với lịch 366 ngày năm 2024. SalesDate vắng 2
 
 ### D3–D5 · Đơn và hóa đơn có thể nối trực tiếp?
 
-PONumber riêng trong vendor_invoice có 5.543 giá trị phân biệt. Tuy vậy, chỉ 4.207/5.543 dòng khớp ban đầu theo nhà cung cấp, số đơn, ngày, lượng và tiền. Cụ thể, từ 25/09/2024 có 1.351 đơn mỗi phía, trong đó 15 cặp vẫn khớp đủ năm tiêu chí. Do đó số đơn phải hòa giải là 1.336, không phải toàn bộ 1.351 nêu ở trang PDF 26. Sau khi loại các cặp khớp, 1.336 hóa đơn còn lại sinh 1.490 ứng viên theo nhà cung cấp, lượng và tiền. Đây là số cặp ứng viên, chưa phải số hóa đơn khớp. Xem [luật ghép](../Đặc%20tả%20ETL/README.md). Kiểm tra riêng cực đại Price của purchase_prices ở mức 13.999,90 và Quantity hóa đơn 141.660. Giá trị lớn tự nó chưa chứng minh có lỗi. Brand trong danh mục có 12.261 giá trị phân biệt, bằng số dòng.
+PONumber riêng trong vendor_invoice có 5.543 giá trị phân biệt. Tuy vậy, chỉ 4.207/5.543 dòng khớp ban đầu theo nhà cung cấp, số đơn, ngày, lượng và tiền. Cụ thể, từ 25/09/2024 có 1.351 đơn mỗi phía, trong đó 15 cặp vẫn khớp đủ năm tiêu chí. Do đó số đơn phải hòa giải là 1.336, không phải toàn bộ 1.351 nêu ở trang PDF 26. Sau khi loại các cặp khớp, 1.336 hóa đơn còn lại sinh 1.490 ứng viên theo nhà cung cấp, lượng và tiền. Đây là số cặp ứng viên, chưa phải số hóa đơn khớp. Xem luật ghép. Kiểm tra riêng cực đại Price của purchase_prices ở mức 13.999,90 và Quantity hóa đơn 141.660. Giá trị lớn tự nó chưa chứng minh có lỗi. Brand trong danh mục có 12.261 giá trị phân biệt, bằng số dòng.
 
 ### D5 · Quan hệ danh mục và ngưỡng phê duyệt
 

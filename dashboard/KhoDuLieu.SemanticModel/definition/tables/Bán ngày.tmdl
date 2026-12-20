@@ -1,0 +1,67 @@
+table 'Bán ngày'
+	lineageTag: 7e2ef6fb-8cc8-5108-b891-13f12954aeca
+
+	column Ngày
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 897ff620-e0b9-5884-963f-70735ab61ecb
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column store_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d5f51763-625c-5853-b449-6e5731bcdd3d
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = User
+
+	column segment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9d8f83a-1a79-546a-841b-0881cc80f9f4
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = User
+
+	column Lượng
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f40346e-1687-5463-b563-8c7225a5fc14
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column Tiền
+		dataType: double
+		isHidden
+		lineageTag: bbced914-0ed8-53c9-a962-af0d4783750a
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = User
+
+	partition 'Bán ngày' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "ban_ngay.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Ngày", type date}, {"store_key", Int64.Type}, {"segment_key", Int64.Type}, {"quantity", Int64.Type}, {"amount", type number}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

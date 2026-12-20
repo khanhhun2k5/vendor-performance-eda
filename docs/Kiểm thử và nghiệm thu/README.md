@@ -1,4 +1,4 @@
-[Kho dữ liệu](../README.md)　 /　 08
+[Kho dữ liệu](../data-warehouse.html)　 /　 08
 
 # Kế hoạch kiểm thử và nghiệm thu · v0.2
 

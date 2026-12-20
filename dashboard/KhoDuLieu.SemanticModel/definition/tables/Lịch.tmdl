@@ -1,0 +1,128 @@
+table Lịch
+	lineageTag: df164a8a-919b-5310-9d5f-ddcaeb11cdd0
+	dataCategory: Time
+
+	column Ngày
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 209c0e66-1e2d-53ac-8888-8be92db1d1f2
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Năm
+		dataType: int64
+		formatString: 0
+		lineageTag: a2c93b91-55c2-5bd2-9a72-321f819b1a70
+		summarizeBy: none
+		sourceColumn: Năm
+
+		annotation SummarizationSetBy = User
+
+	column Quý
+		dataType: string
+		lineageTag: 450bb362-2cc4-5ec2-8204-293661456ef6
+		summarizeBy: none
+		sourceColumn: Quý
+		sortByColumn: 'Thứ tự quý'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự quý'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbd6dbb6-0031-5d6b-9529-1dc6c9cbeb3f
+		summarizeBy: none
+		sourceColumn: Thứ tự quý
+
+		annotation SummarizationSetBy = User
+
+	column Tháng
+		dataType: string
+		lineageTag: 64c60120-58ce-5309-9f87-db9fb55eb3a8
+		summarizeBy: none
+		sourceColumn: Tháng
+		sortByColumn: 'Thứ tự tháng'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự tháng'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84357aed-c344-5f4f-a7c6-75db90e093d2
+		summarizeBy: none
+		sourceColumn: Thứ tự tháng
+
+		annotation SummarizationSetBy = User
+
+	column 'Đầu tháng'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: ff45fa39-6d87-53ed-a0f4-f76410f094d0
+		summarizeBy: none
+		sourceColumn: Đầu tháng
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Thứ
+		dataType: string
+		lineageTag: 82543dda-81ad-5844-8ed9-a4ebe0f0a12a
+		summarizeBy: none
+		sourceColumn: Thứ
+		sortByColumn: 'Thứ tự thứ'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự thứ'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1cea2389-1d1e-5999-8c1c-99e6bca5c0d0
+		summarizeBy: none
+		sourceColumn: Thứ tự thứ
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Thời gian'
+		lineageTag: b4b60057-55c2-5a5d-bfb0-170f079850f2
+
+		level Năm
+			lineageTag: 2a713b82-4413-5db8-ab32-0c81e6c67cf7
+			column: Năm
+
+		level Quý
+			lineageTag: 9a36eaa1-823c-58e4-b85d-9d4384c4c0f0
+			column: Quý
+
+		level Tháng
+			lineageTag: c709a25a-e7e4-573d-9fbf-7367391d226a
+			column: Tháng
+
+		level Ngày
+			lineageTag: f26ff8d7-824d-531c-8ef1-c023bb278dd0
+			column: Ngày
+
+	partition Lịch = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "ngay.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Ngày", type date}, {"Năm", Int64.Type}, {"Quý", type text}, {"Thứ tự quý", Int64.Type}, {"Tháng", type text}, {"Thứ tự tháng", Int64.Type}, {"Đầu tháng", type date}, {"Thứ", type text}, {"Thứ tự thứ", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+{
+  "name": "Kho du lieu Bibitor",
+  "dataColors": ["#1F5A96", "#CC4802", "#1E9BC9", "#A9780A", "#0D2F52", "#8A94A0", "#6DA4D0", "#E7A582"],
+  "foreground": "#3C4650",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F5A96",
+  "good": "#1F5A96",
+  "neutral": "#A9780A",
+  "bad": "#CC4802",
+  "maximum": "#6DA4D0",
+  "center": "#F4EFEC",
+  "minimum": "#EAF3FB",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#0D2F52"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 9, "color": "#3C4650"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 21, "color": "#0D2F52"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E3E8ED"}}, "radius": 6, "width": 1}],
+        "dropShadow": [{"show": false}],
+        "padding": [{"top": 8, "bottom": 6, "left": 10, "right": 10}],
+        "visualHeader": [{"show": true, "background": {"solid": {"color": "#FFFFFF"}}, "foreground": {"solid": {"color": "#1F5A96"}}, "transparency": 0}],
+        "visualTooltip": [{"titleFontColor": {"solid": {"color": "#3C4650"}}, "valueFontColor": {"solid": {"color": "#0D2F52"}}, "background": {"solid": {"color": "#FFFFFF"}}}]
+      }
+    }
+  }
+}

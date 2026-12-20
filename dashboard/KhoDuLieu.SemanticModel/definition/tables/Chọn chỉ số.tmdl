@@ -1,0 +1,26 @@
+table 'Chọn chỉ số'
+	lineageTag: 1f71efe8-19bc-5bc8-a6e1-8dd8fe227c9e
+
+	column 'Chỉ số xem'
+		dataType: string
+		lineageTag: 6f0dfc80-bf50-52d4-932b-b1909059cc6a
+		summarizeBy: none
+		sourceColumn: [Chỉ số xem]
+		sortByColumn: 'Thứ tự'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17898e75-8b06-5f7a-8cc6-0e5b30ffb99c
+		summarizeBy: none
+		sourceColumn: [Thứ tự]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Chọn chỉ số' = calculated
+		mode: import
+		source = DATATABLE("Chỉ số xem", STRING, "Thứ tự", INTEGER, {{"Doanh thu", 1}, {"Lượng bán", 2}, {"Giá bán bình quân", 3}, {"Tăng trưởng tháng", 4}})
+

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "theme.json",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "book-2.svg",
+          "path": "book-2.svg",
+          "type": "Image"
+        },
+        {
+          "name": "chart-line.svg",
+          "path": "chart-line.svg",
+          "type": "Image"
+        },
+        {
+          "name": "filter-navy.svg",
+          "path": "filter-navy.svg",
+          "type": "Image"
+        },
+        {
+          "name": "home.svg",
+          "path": "home.svg",
+          "type": "Image"
+        },
+        {
+          "name": "keyboard.svg",
+          "path": "keyboard.svg",
+          "type": "Image"
+        },
+        {
+          "name": "logo.svg",
+          "path": "logo.svg",
+          "type": "Image"
+        },
+        {
+          "name": "menu-2.svg",
+          "path": "menu-2.svg",
+          "type": "Image"
+        },
+        {
+          "name": "packages.svg",
+          "path": "packages.svg",
+          "type": "Image"
+        },
+        {
+          "name": "receipt-dollar.svg",
+          "path": "receipt-dollar.svg",
+          "type": "Image"
+        },
+        {
+          "name": "shopping-cart.svg",
+          "path": "shopping-cart.svg",
+          "type": "Image"
+        },
+        {
+          "name": "theme.json",
+          "path": "theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "x-navy.svg",
+          "path": "x-navy.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "locale": "vi-VN"
+  },
+  "linguisticSchemaSyncVersion": 2
+}

@@ -1,0 +1,11 @@
+﻿Kiểm định,H0,Thống kê,p,Kết quả ở mức 5%
+Ljung-Box bậc 7,Phần dư không tự tương quan,3.54966243498215,"0,470",Không bác bỏ
+Ljung-Box bậc 14,Phần dư không tự tương quan,7.842115816266151,"0,727",Không bác bỏ
+Ljung-Box bậc 21,Phần dư không tự tương quan,15.364009206400258,"0,637",Không bác bỏ
+"Ljung-Box trên bình phương, bậc 7",Phương sai không tự tương quan,18.208947061740847,"0,011",Bác bỏ
+"Ljung-Box trên bình phương, bậc 14",Phương sai không tự tương quan,22.569578021122183,"0,068",Không bác bỏ
+ARCH-LM bậc 1,Không có hiệu ứng ARCH,10.604671888148117,"0,001",Bác bỏ
+ARCH-LM bậc 7,Không có hiệu ứng ARCH,15.947912371984868,"0,026",Bác bỏ
+ARCH-LM bậc 14,Không có hiệu ứng ARCH,18.524982461713638,"0,184",Không bác bỏ
+Jarque-Bera,Phần dư chuẩn,283.6928629960138,"<0,001",Bác bỏ
+Shapiro-Wilk,Phần dư chuẩn,0.9278631197105475,"<0,001",Bác bỏ

@@ -1,0 +1,10 @@
+﻿Chỉ tiêu,Giá trị
+"Mẫu huấn luyện, kiểm tra","7.294, 2.432"
+Tỷ lệ tồn chậm trong mẫu,"19,2%"
+Mô hình chọn theo PR-AUC CV,Rừng ngẫu nhiên
+"PR-AUC test, KTC 95% bootstrap","0,742 (0,706 đến 0,779)"
+"McNemar với Gradient boosting: đúng riêng từng bên, p","60, 45, 0,172"
+"McNemar với quy tắc 180 ngày: đúng riêng từng bên, p","68, 32, <0,001"
+"Quy tắc 180 ngày, toàn mẫu: số bắt được, số báo","1.431, 2.353"
+"Hàng tồn chậm cả chuỗi, phần nằm trong mẫu","2.362, 1.865"
+"Nhãn nửa cuối năm: tỷ lệ lớp, PR-AUC, ROC-AUC","20,2%, 0,682, 0,888"

@@ -1,0 +1,20 @@
+\input{kieu.tex}
+\usepackage{array,colortbl}
+\newcommand{\co}{\textcolor{blue}{\faCheck}}\newcommand{\mo}{\textcolor{accent}{\faPlus}}
+\newcolumntype{C}{>{\centering\arraybackslash}m{19mm}}
+\begin{document}
+\begin{tikzpicture}
+\node[inner sep=0] (b) {\renewcommand{\arraystretch}{1.75}\arrayrulecolor{gray}%
+\begin{tabular}{|>{\raggedright\arraybackslash}m{46mm}|>{\raggedright\arraybackslash}m{60mm}|C|C|C|C|C|C|}\hline
+\rowcolor{light}\dau{Quy trình} & \dau{Bảng và cấp chi tiết} & \dau{Ngày} & \dau{Cửa hàng} & \dau{Mặt hàng} & \dau{Nhà cung cấp} & \dau{PO} & \dau{Trạng thái PO}\\\hline
+Bán hàng & fact\_sales\_daily: cửa hàng, SKU, ngày & \co & \co & \co & \co & & \\\hline
+Nhận hàng & fact\_purchase\_receipt: PO, cửa hàng, SKU, ngày nhận & \co & \co & \co & \co & \co & \mo\\\hline
+Hóa đơn và cước & fact\_ap\_invoice: một hóa đơn & \co & & & \co & \co & \mo\\\hline
+Tồn kho hai mốc & fact\_inventory\_snapshot: mốc, cửa hàng, SKU & \co & \co & \co & & & \\\hline
+\rowcolor{accentbg}Tồn kho cuối tháng & agg\_stock\_month: tháng, cửa hàng, SKU & \mo & \mo & \mo & & & \\\hline
+\rowcolor{accentbg}Xác minh PO & po\_resolution: một cặp PO và hóa đơn & \mo & & & \mo & \mo & \mo\\\hline
+\end{tabular}};
+\node[tieude] at ([yshift=3mm]b.north west) {Ma trận bus: quy trình nghiệp vụ và chiều dùng chung};
+\node[anchor=north west] at ([yshift=-3mm]b.south west) {\co\enspace Đã có\qquad\mo\enspace Thêm khi tái cấu trúc};
+\end{tikzpicture}
+\end{document}

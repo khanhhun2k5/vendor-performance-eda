@@ -1,0 +1,132 @@
+table 'Hóa đơn'
+	lineageTag: ff4d408d-92ab-59bc-afbc-9f4f25ed77f3
+
+	column 'Số PO'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5d8ac21-805e-542b-bb00-ac05b10316fb
+		summarizeBy: none
+		sourceColumn: Số PO
+
+		annotation SummarizationSetBy = User
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 07f8de1b-cefd-54fd-9ef1-4a6494504842
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Ngày hóa đơn'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6cfb32d9-be36-5642-8d85-a8eaacdfd53e
+		summarizeBy: none
+		sourceColumn: Ngày hóa đơn
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Ngày đặt'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5b2f45cd-ce44-50cf-a631-2130522fd48e
+		summarizeBy: none
+		sourceColumn: Ngày đặt
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Số ngày nhận'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd2d3510-62cf-5e46-8fa5-d51262ba197c
+		summarizeBy: none
+		sourceColumn: days_receipt
+
+		annotation SummarizationSetBy = User
+
+	column 'Số ngày trả'
+		dataType: int64
+		formatString: 0
+		lineageTag: 78bf61c3-82d8-5201-abda-60f5b75ceffc
+		summarizeBy: none
+		sourceColumn: days_pay
+
+		annotation SummarizationSetBy = User
+
+	column Tiền
+		dataType: double
+		isHidden
+		lineageTag: f23f196a-9755-5042-b2f7-87c06170a4f5
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = User
+
+	column Cước
+		dataType: double
+		isHidden
+		lineageTag: 240242a9-0426-5c04-97aa-655b9bec581b
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = User
+
+	column 'Có phê duyệt'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d29a5079-07df-5504-96af-8dc441d736cc
+		summarizeBy: sum
+		sourceColumn: has_approval
+
+		annotation SummarizationSetBy = User
+
+	column 'Trạng thái PO'
+		dataType: string
+		lineageTag: a69b2169-a210-521a-a4d5-ff55dad7f0df
+		summarizeBy: none
+		sourceColumn: Trạng thái PO
+
+		annotation SummarizationSetBy = User
+
+	column 'Cỡ đơn (USD)'
+		dataType: string
+		lineageTag: ff0b6733-3fec-5f17-9de6-c324f72cad3c
+		summarizeBy: none
+		sourceColumn: Cỡ đơn
+		sortByColumn: 'Thứ tự cỡ đơn'
+
+		annotation SummarizationSetBy = User
+
+	column 'Thứ tự cỡ đơn'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 482255f9-12cb-5f73-a859-ea0238da5dec
+		summarizeBy: none
+		sourceColumn: Thứ tự cỡ đơn
+
+		annotation SummarizationSetBy = User
+
+	partition 'Hóa đơn' = m
+		mode: import
+		source =
+				let
+				    Nguon = Parquet.Document(File.Contents(ThuMucDuLieu & "hoa_don.parquet")),
+				    KieuCot = Table.TransformColumnTypes(Nguon, {{"Số PO", Int64.Type}, {"vendor_key", Int64.Type}, {"Ngày hóa đơn", type date}, {"Ngày đặt", type date}, {"days_receipt", Int64.Type}, {"days_pay", Int64.Type}, {"amount", type number}, {"freight", type number}, {"has_approval", Int64.Type}, {"Trạng thái PO", type text}, {"Cỡ đơn", type text}, {"Thứ tự cỡ đơn", Int64.Type}})
+				in
+				    KieuCot
+
+	annotation PBI_ResultType = Table
+
