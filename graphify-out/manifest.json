@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "dashboard/README.md": {
-    "mtime": 1797736308.66015,
-    "seen": 1797736371.5471017,
-    "ast_hash": "86b930d4af54493bccf7f2876230d94c",
+    "mtime": 1797745707.1590464,
+    "seen": 1797747426.6881633,
+    "ast_hash": "6192aeeb67e2e658d01af1fdbd4cb578",
     "semantic_hash": ""
   },
   "data/readme.md": {
@@ -246,62 +246,62 @@
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.pdf": {
-    "mtime": 1797702437.245449,
-    "seen": 1797702815.051667,
+    "mtime": 1797737567.292039,
+    "seen": 1797747426.6883273,
     "ast_hash": "e4f8635900c2ca882043e03170163423",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.pdf": {
-    "mtime": 1797702442.4373262,
-    "seen": 1797702815.05167,
+    "mtime": 1797737567.2950432,
+    "seen": 1797747426.6883328,
     "ast_hash": "053c1e2a119eb59e2334dfffd109ad22",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.pdf": {
-    "mtime": 1797702445.3559852,
-    "seen": 1797702815.051672,
+    "mtime": 1797737567.2980406,
+    "seen": 1797747426.6883378,
     "ast_hash": "57c1a7dd9e41bfdf832ccfbd7db63d10",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.pdf": {
-    "mtime": 1797702449.6076024,
-    "seen": 1797702815.0516741,
+    "mtime": 1797737567.3000405,
+    "seen": 1797747426.6883433,
     "ast_hash": "80853936425dd3c19d218ba2c4e783ad",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.pdf": {
-    "mtime": 1797702453.5172896,
-    "seen": 1797702815.0516765,
+    "mtime": 1797737567.3020365,
+    "seen": 1797747426.6883492,
     "ast_hash": "603ee274eee27b6b1f4b354b3ba34fa8",
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.png": {
-    "mtime": 1797702435.7321796,
-    "seen": 1797702815.0518575,
+    "mtime": 1797737514.0078726,
+    "seen": 1797747426.6896157,
     "ast_hash": "1dc7d4205d511a1901d04e93522092bf",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.png": {
-    "mtime": 1797702440.3840604,
-    "seen": 1797702815.0518596,
+    "mtime": 1797737518.2801993,
+    "seen": 1797747426.689623,
     "ast_hash": "761eab58310094183506450ce5d456c6",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.png": {
-    "mtime": 1797702444.8539543,
-    "seen": 1797702815.0518618,
+    "mtime": 1797737522.2371607,
+    "seen": 1797747426.6896286,
     "ast_hash": "ea49a54f47f84764f2f505d9669f25e4",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.png": {
-    "mtime": 1797702448.465213,
-    "seen": 1797702815.051864,
+    "mtime": 1797737525.5696807,
+    "seen": 1797747426.689634,
     "ast_hash": "01dbcb7b4ffb148b3ccc48a7c5e82fda",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.png": {
-    "mtime": 1797702452.2369506,
-    "seen": 1797702815.051866,
+    "mtime": 1797737529.062521,
+    "seen": 1797747426.6896396,
     "ast_hash": "13d7930788035bc75eee3982857cf5ed",
     "semantic_hash": ""
   },
@@ -3501,6 +3501,42 @@
     "mtime": 1797704432.6942358,
     "seen": 1797706273.355107,
     "ast_hash": "cabbfba76279052ca59d64c3b05fb2cc",
+    "semantic_hash": ""
+  },
+  "Slides/Templates/mau-bao-cao-kho-du-lieu.toc": {
+    "mtime": 1797678443.1940992,
+    "seen": 1797747426.684615,
+    "ast_hash": "7ed5d4f2a9119e10df1b09afd085e67d",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.Report/.pbi/localSettings.json": {
+    "mtime": 1797735134.852306,
+    "seen": 1797747426.6846364,
+    "ast_hash": "ebc13aaf770d40f42d40eba26c01742e",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.SemanticModel/.pbi/editorSettings.json": {
+    "mtime": 1797735134.903273,
+    "seen": 1797747426.6876767,
+    "ast_hash": "815637cf960b08cd3c7673febb99c86c",
+    "semantic_hash": ""
+  },
+  "dashboard/KhoDuLieu.SemanticModel/.pbi/localSettings.json": {
+    "mtime": 1797735134.912271,
+    "seen": 1797747426.6876836,
+    "ast_hash": "674b78b46b219366eb82402a2cfdda79",
+    "semantic_hash": ""
+  },
+  "dashboard/Start-KhoDuLieuLive.ps1": {
+    "mtime": 1797747482.5950685,
+    "seen": 1797747506.3929803,
+    "ast_hash": "56444b32ec2d13746b1a64d2baf5c6ec",
+    "semantic_hash": ""
+  },
+  "docs/checklist-giao-dien-dashboard.md": {
+    "mtime": 1797743594.4107983,
+    "seen": 1797747426.6882172,
+    "ast_hash": "11388e09b7ad406c07cbde5f99997f73",
     "semantic_hash": ""
   }
 }
