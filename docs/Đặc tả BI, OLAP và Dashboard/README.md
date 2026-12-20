@@ -1,8 +1,8 @@
-[Kho dữ liệu](../README.md) / 07 · Bản thiết kế Power BI
+[Mục lục tài liệu](../README.md) · [Báo cáo Power BI bàn giao](../../dashboard/README.md)
 
-# Phân tích đa chiều và giao diện
+# Đặc tả phân tích đa chiều và giao diện Power BI
 
-[Từ điển chỉ số K01–K18](../Khảo%20sát%20nghiệp%20vụ/README.md) quy định công thức, đơn vị, nguồn và chiều hợp lệ. Giữ năm trang D1–D5 của ảnh kiến trúc. Để đáp ứng GD-003 và GD-007, D2 mở ở chủ đề bán hàng, D5 có ngăn hướng dẫn và định nghĩa mở từ nút trợ giúp mọi trang.
+Bản thiết kế v0.2 mô tả kịch bản lọc, phân rã, điều hướng và bố cục dự kiến. Mã D1–D5 trong tài liệu theo ảnh kiến trúc của phiên bản này. D2 mở ở chủ đề bán hàng, D5 chứa hướng dẫn và định nghĩa. Công thức, đơn vị, nguồn và chiều hợp lệ nằm ở [từ điển chỉ số K01–K18](../Khảo%20sát%20nghiệp%20vụ/README.md).
 
 ## Bốn chủ điểm phân tích · OLAP-001–035
 

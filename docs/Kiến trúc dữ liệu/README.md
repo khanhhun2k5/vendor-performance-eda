@@ -1,8 +1,10 @@
-[Kho dữ liệu](../README.md)　 /　 02
+[Mục lục tài liệu](../README.md) · [Sơ đồ tổng quan](../data-warehouse.html)
 
 # Kiến trúc quản trị tồn kho chuỗi bán lẻ đồ uống
 
 **Quyết định thiết kế v0.2 · KT-001–102.** Dữ liệu vận hành (OLTP) được tái dựng từ tệp xuất của thu mua, kho, điểm bán và công nợ. Hệ phân tích (OLAP) đọc bản chụp theo lô để so sánh các kỳ, không sửa chứng từ. Tác nhân nhập liệu và hệ thống ERP/POS trong PDF trang 31 là bối cảnh mô phỏng.
+
+Tài liệu lưu phương án v0.2 và đối chiếu với bản thực hành SQLite ở thời điểm thiết kế. Xem [hướng dẫn dựng kho](../../README.md#dựng-và-kiểm-tra-kho-dữ-liệu) để chạy pipeline hiện tại và [hồ sơ tái cấu trúc](../Tái%20cấu%20trúc%20hệ%20thống/README.md) để tra các thay đổi sau đó.
 
 ## Sơ đồ kiến trúc đề xuất v0.2
 

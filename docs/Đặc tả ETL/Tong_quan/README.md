@@ -1,6 +1,6 @@
 # Sáu bước ETL cho kho dữ liệu quản trị tồn kho
 
-**Trạng thái đề xuất.** Mục tiêu là đưa sáu nguồn nghiệp vụ vào kho dùng chung cho thu mua, công nợ, tồn kho và bán hàng. Tệp thứ bảy chỉ dùng để đối chiếu. Mỗi lần chạy phải truy được về dòng CSV, giữ nguyên số liệu nghiệp vụ và có thể chạy lại mà không nhân đôi dữ liệu.
+Hai sơ đồ trình bày quy trình sáu bước và kiến trúc năm tầng của phương án ETL v0.2. Thiết kế tích hợp sáu nguồn nghiệp vụ cho thu mua, công nợ, tồn kho và bán hàng, cùng một nguồn tham chiếu để đối chiếu. Dùng các mốc bên dưới để đọc sơ đồ và rà soát DQ01–DQ08. Lệnh chạy phiên bản đã triển khai nằm ở [hướng dẫn dựng kho](../../../README.md#dựng-và-kiểm-tra-kho-dữ-liệu).
 
 ## Quy trình ETL theo sáu bước
 
@@ -22,7 +22,7 @@ Chạy `python3 ve_so_do.py` với Matplotlib để xuất lại cả hai sơ đ
 
 | Bước | Công việc | Đầu ra để chuyển bước |
 |---|---|---|
-| 01 · Chốt lô | Python gán run_id, ghi kỳ, phiên bản quy tắc, tên, dung lượng và SHA-256 của [7 tệp CSV](../../../data/raw/). | Bảng kê nguồn đã xác nhận. Thiếu tệp thì dừng. |
+| 01 · Chốt lô | Python gán run_id, ghi kỳ, phiên bản quy tắc, tên, dung lượng và SHA-256 của [7 tệp CSV](../../../data/readme.md). | Bảng kê nguồn đã xác nhận. Thiếu tệp thì dừng. |
 | 02 · Đọc và kiểm tra | Pandas đọc tối đa 200.000 bản ghi mỗi khối. Kiểm tra tiêu đề, số cột và cấu trúc CSV. Gán row_no liên tục sau tiêu đề. | Các khối dữ liệu gốc kèm mã lô, tên tệp và số bản ghi. Với mỗi bản ghi một dòng, dòng trong ảnh minh chứng bằng row_no + 1. |
 | 03 · Chuẩn hóa đầu vào | Kiểm tra kiểu, miền giá trị, mã, tên, ngày, tiền và ô trống. Giữ giá trị gốc và lý do đánh dấu. Ghi SQLite theo giao dịch cho từng tệp. | staging.db đủ 7 bảng. Hoàn tác tệp lỗi nếu số dòng ghi không khớp. |
 | 04 · Đối soát toàn lô | SQL hợp nhất danh mục, gom đơn trước khi ghép hóa đơn và cân đối tồn theo Store × Brand. Một PO có thể trải qua nhiều khối đọc. | analytics.db chứa ánh xạ đơn, ứng viên chưa xác nhận, bảng trung gian và tổng kiểm soát. |

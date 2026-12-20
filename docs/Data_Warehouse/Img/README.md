@@ -1,6 +1,8 @@
-# Các bước vẽ Data Warehouse và Data Pipeline · Vendor Performance 2024
+# Sơ đồ kiến trúc kho dữ liệu và pipeline năm 2024
 
-Hai sơ đồ trình bày quy trình của Nhóm 12 theo [khảo sát Phần I](../../../../Data/Interim/Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) (trang 15–23, 33–38), [ETL](../../../../Data/Interim/ETL_Nhom12_Hoan-chinh.pptx) (slide 2–4, 14–19, 25–30) và [OLAP V7](../../../../Data/Interim/OLAP_2.5_Nhom12_V7.pptx) (slide 2–15). Phần khảo sát xác định nghiệp vụ. Tên bảng, cách nạp và kết quả kiểm tra theo tài liệu kỹ thuật.
+Hai sơ đồ dùng để trình bày kiến trúc năm tầng và quy trình nạp sáu bước của Nhóm 12. Các mốc bên dưới thuộc bản minh họa của nhóm. Đối chiếu nghiệp vụ với [khảo sát Phần I](../../Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf), trang 15–23, 33–38, và [slide ETL](../../ETL_Nhom12_Hoan-chinh.pptx), slide 2–4, 14–19, 25–30. Phần OLAP được tóm tắt tại [nội dung slide](../../Data%20model%20OLAP/Noi_dung_slide.md).
+
+Để chỉnh trong trình duyệt, mở [bản HTML có thể chỉnh sửa](editable/README.md). Để đưa vào slide hoặc báo cáo, chọn định dạng trong bảng dưới. Xem [hướng dẫn dashboard](../../../dashboard/README.md) để tra luồng làm mới báo cáo bàn giao.
 
 | Hình | Chỉnh sửa | Chèn vào slide | In hoặc phóng to |
 |---|---|---|---|

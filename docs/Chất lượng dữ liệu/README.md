@@ -1,8 +1,8 @@
-[Kho dữ liệu](../data-warehouse.html)　 /　 06
+[Mục lục tài liệu](../README.md) · [Từ điển dữ liệu](../../data/data_dictionary.md)
 
 # Khám phá và chất lượng dữ liệu nguồn
 
-Phạm vi theo trang 3 của [bộ tiêu chí](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx). Các kết quả quét dưới đây chỉ mô tả dữ liệu nguồn. Việc kiểm định kho đích, notebook và báo cáo trực quan chưa thực hiện.
+Hồ sơ này ghi kết quả quét CSV năm 2024 theo trang 3 của [bộ tiêu chí](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx). Dùng các mốc dưới đây để kiểm tra đầu vào và truy vết ngoại lệ. Để xem phân tích đã thực hiện, mở [notebook EDA](../../notebooks/EDA.ipynb) và [bảng kết quả](../../report/table/). Các phép kiểm kho đích nằm trong [bộ kiểm thử warehouse](../../test/warehouse/).
 
 ## Kết quả quét nguồn · EDA-008–041, 076–093
 
@@ -36,7 +36,7 @@ PONumber riêng trong vendor_invoice có 5.543 giá trị phân biệt. Tuy vậ
 
 Đối chiếu trang PDF 33, 35 và 37 của khảo sát. Hợp mã NCC trong danh mục, mua, bán và hóa đơn cho đúng 132 mã. Theo khảo sát, 44 mã hàng mua và 47 mã hàng bán có thay đổi NCC. Tra sản phẩm theo Brand và NCC theo từng giao dịch để giữ cả các trường hợp này. Brand 4202 có Price bằng 0 và thiếu Description, Size, Volume. Chưa dùng giá này để thay giá bán thực tế. Trong vendor_invoice, toàn bộ Approval trống đi cùng Dollars ≤ 250.000 và ngược lại. Có thể phân nhóm theo ngưỡng để kiểm tra, nhưng cần quy chế duyệt trước khi gán nhãn “Thường”.
 
-## Kế hoạch phân tích tiếp · EDA-001–007, 011–016, 022–075, 094–107
+## Phương pháp phân tích đề xuất · EDA-001–007, 011–016, 022–075, 094–107
 
 | Câu hỏi | Phương pháp và điều kiện diễn giải |
 |---|---|
@@ -47,4 +47,4 @@ PONumber riêng trong vendor_invoice có 5.543 giá trị phân biệt. Tuy vậ
 
 Phân biệt thiếu phụ thuộc thông tin quan sát được (MAR), thiếu hoàn toàn ngẫu nhiên (MCAR) và thiếu phụ thuộc chính giá trị bị khuyết (MNAR). Với Approval, cần hỏi quy trình ghi nhận trước khi phân loại. Không tự điền bằng thông tin tương lai. Phân cụm, PCA và kiểm định mô hình chỉ đặt ra khi có câu hỏi dự báo riêng.
 
-Thống kê kiểm soát luôn dùng toàn bộ nguồn. Nếu cần mẫu điều tra, phân tầng tháng × cửa hàng, lưu hạt giống ngẫu nhiên, cỡ mẫu và phiên bản thư viện. Dự kiến lưu bảng hồ sơ và phát hiện theo lô ở `report/table`, ghi câu hỏi, bằng chứng, tác động, quy tắc ETL và câu hỏi cần kiểm tra lại. Các tiêu chí yêu cầu sinh hình, notebook hoặc chạy mô hình nằm ngoài đợt soạn tài liệu này.
+Tính thống kê kiểm soát trên toàn bộ nguồn. Khi lấy mẫu điều tra, phân tầng theo tháng và cửa hàng, lưu hạt giống ngẫu nhiên, cỡ mẫu và phiên bản thư viện. Với mỗi phát hiện, ghi câu hỏi, bằng chứng, tác động, quy tắc ETL và nội dung cần xác minh.

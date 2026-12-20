@@ -1,14 +1,14 @@
-[Kho dữ liệu](../README.md)　 /　 09
+[Mục lục tài liệu](../README.md) · [Kiểm thử và nghiệm thu](../Kiểm%20thử%20và%20nghiệm%20thu/README.md)
 
 # Triển khai và vận hành · bản thiết kế v0.2
 
-**Ghi chú thay đổi** · Bổ sung staging SQLite, chuyển đầu ra CSV sang Parquet, tách hóa đơn khỏi đơn mua, bổ sung trang D5. Chưa có bản dựng, môi trường đã khóa phiên bản hay lịch chạy thực tế. Chưa cấp quyền xuất bản.
+Tài liệu v0.2 mô tả quy trình dự kiến để phát hành, giám sát và khôi phục hệ thống. Để vận hành bộ tệp hiện tại, dùng [lệnh dựng kho](../../README.md#dựng-và-kiểm-tra-kho-dữ-liệu) và [hướng dẫn làm mới Power BI](../../dashboard/README.md).
 
 ## Sơ đồ triển khai và vận hành
 
 [PDF tổng hợp 3 trang](trien-khai-va-van-hanh.pdf) · [Mã nguồn Matplotlib](ve_trien_khai.py)
 
-Các sơ đồ mô tả phương án v0.2 theo [kiến trúc đề xuất](../Kiến%20trúc%20dữ%20liệu/README.md). [Luồng đã chạy](../Chay_lai_tu_Raw.md) dừng ở kiểm tra OLAP trong SQLite và có hướng dẫn xuất 9 CSV tùy chọn. Các bước xuất 12 Parquet, nhập PBIX, nghiệm thu và phát hành dưới đây còn chờ triển khai.
+Các sơ đồ mô tả phương án v0.2 theo [kiến trúc đề xuất](../Kiến%20trúc%20dữ%20liệu/README.md). [Bài thực hành dựng lại từ CSV](../Chay_lai_tu_Raw.md) đi đến bước kiểm tra OLAP trong SQLite và có hướng dẫn xuất 9 CSV. Quy trình bên dưới giữ cấu hình báo cáo và điều kiện phát hành của phương án v0.2.
 
 Hình thoi là điểm ra quyết định. Nhánh **Đạt** chuyển sang bước tiếp theo. Nhánh **Lỗi** hoặc **Chưa đạt** dừng phát hành và dẫn tới quy trình xử lý. Đối chiếu [T01–T11 và mức độ lỗi](../Kiểm%20thử%20và%20nghiệm%20thu/README.md) khi nghiệm thu.
 

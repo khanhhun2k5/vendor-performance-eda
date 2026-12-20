@@ -1,8 +1,8 @@
-# Vị trí chụp minh chứng trước ETL
+# Minh chứng chất lượng dữ liệu trước ETL
 
-Mở [trang minh chứng](Minh_chung.html) bằng trình duyệt và chọn mã DQ. Mỗi khung tương ứng một ảnh PNG đề xuất. Các bảng trích cột từ [CSV nguồn](../../../data/raw/) và giữ số dòng gốc, tính tiêu đề là dòng 1. Trong VS Code trên Mac, mở CSV và nhấn Control + G để đến số dòng. Với tệp lớn, có thể chụp ngay khung HTML. Ký hiệu ∅ là ô trống.
+Mở [trang minh chứng](Minh_chung.html) trong trình duyệt rồi chọn mã DQ cần đối chiếu. Mỗi khung cung cấp phần trích CSV để chụp vào báo cáo. Số dòng tính cả tiêu đề ở dòng 1 và ký hiệu ∅ biểu thị ô trống. Để tra lại bản ghi gốc, mở tệp theo [hướng dẫn dữ liệu](../../../data/readme.md) và tìm dòng trong bảng bên dưới.
 
-Mã DQ01–DQ08 tương ứng tám vấn đề theo thứ tự trong [Hiện trạng trước ETL](../Hien_trang_truoc_ETL.md).
+Mã DQ01–DQ08 tương ứng tám vấn đề trong [hiện trạng trước ETL](../Hien_trang_truoc_ETL.md). Để xem kết quả sau xử lý, mở [minh chứng sau ETL](../After_Img/Minh_chung.html).
 
 | Tên ảnh | Vấn đề | Tệp và dòng | Điểm cần thấy |
 |---|---|---|---|

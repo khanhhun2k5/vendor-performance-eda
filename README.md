@@ -1,32 +1,77 @@
-# Quản trị tồn kho chuỗi bán lẻ đồ uống
+# Kho dữ liệu quản trị tồn kho chuỗi bán lẻ đồ uống
 
-[Kiến trúc kho dữ liệu](docs/data-warehouse.html)
+Dự án tích hợp dữ liệu bán lẻ năm 2024 để phân tích thu mua, công nợ phải trả, tồn kho và sức bán. Quy trình đi từ CSV nguồn đến kho SQLite và báo cáo Power BI, kèm kiểm tra chất lượng và đối soát hóa đơn.
 
-Thư mục data chứa nguồn và từ điển. docs chứa đặc tả. notebooks dành cho khám phá, src cho xử lý, test cho kiểm thử, dashboard cho Power BI, report cho bằng chứng. graphify-out lưu đồ thị tri thức.
+[Mở báo cáo Power BI](dashboard/KhoDuLieu.pbix) · [Xem sơ đồ kho dữ liệu](docs/data-warehouse.html) · [Tra từ điển dữ liệu](data/data_dictionary.md)
 
-## Dựng kho dữ liệu
+```mermaid
+flowchart LR
+    CSV["7 CSV nguồn"] --> STG["SQLite staging"]
+    STG --> DWH["Kho dữ liệu SQLite"]
+    DWH --> PQ["Parquet cho báo cáo"]
+    PQ --> BI["Power BI"]
+```
 
-Cần Python 3.12 trở lên, bảy tệp CSV trong `data/raw/` và khoảng 6 GB trống. Gói `src/warehouse` chỉ dùng thư viện chuẩn.
+## Bắt đầu
+
+| Mục đích | Tài liệu hoặc tệp cần mở |
+|---|---|
+| Xem kết quả | Mở `dashboard/KhoDuLieu.pbix` bằng Power BI Desktop trên Windows. Bản PBIX có dữ liệu đã nhập. |
+| Dựng kho từ nguồn | Chuẩn bị bảy CSV theo [hướng dẫn dữ liệu](data/readme.md), rồi chạy lệnh bên dưới. |
+| Cập nhật báo cáo | Xuất Parquet từ kho và làm mới PBIX theo [hướng dẫn Power BI](dashboard/README.md). |
+| Đọc thiết kế và hồ sơ kiểm tra | Bắt đầu ở [mục lục tài liệu](docs/README.md). |
+
+## Dựng và kiểm tra kho dữ liệu
+
+Cần Python 3.12 trở lên, khoảng 6 GB dung lượng trống và bảy CSV trong `data/raw/`. Các lệnh chạy từ thư mục gốc trong PowerShell. Gói dựng kho dùng thư viện chuẩn Python.
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m warehouse
 ```
 
-Lệnh nạp CSV vào `data/interim/staging.db`, ghép đơn mua với hóa đơn, rồi dựng `data/processed/warehouse.db` gồm 5 bảng chiều, 4 bảng sự kiện, các bảng gom theo tháng, 4 mart và lớp chỉ số `kpi_*`. Nếu một kiểm tra chặn không đạt, bản cũ được giữ nguyên. Chạy riêng từng bước bằng `--steps staging` hoặc `--steps warehouse`. Khi dùng bộ CSV khác bộ 2024, thêm `--no-reference`.
+Lệnh tạo `data/interim/staging.db` và `data/processed/warehouse.db`. Kho gồm 5 bảng chiều, 4 bảng sự kiện, các bảng tổng hợp theo tháng, 4 data mart (tập dữ liệu theo chủ đề) và lớp chỉ số `kpi_*`. Nếu một kiểm tra mức `BLOCK` thất bại, bước tương ứng giữ lại tệp đầu ra trước đó.
 
-Có 1.409 cặp PO và hóa đơn khác nhau ở số PO hoặc ngày giữa hai bảng nguồn. Kho giữ cả hai phía, đánh dấu chỗ lệch và ghi trạng thái ở `dim_po.po_status`. Khi có chứng từ, điền phía được chọn vào `data/reference/po_resolution.csv` rồi chạy `python -m warehouse --steps warehouse`.
+- Chạy riêng từng bước bằng `python -m warehouse --steps staging` hoặc `python -m warehouse --steps warehouse`. Bước dựng kho cần staging đã nạp.
+- Với dữ liệu thử nghiệm cùng cấu trúc CSV, thêm `--no-reference` để bỏ đối chiếu với các mốc năm 2024. Các kiểm tra chất lượng của pipeline vẫn chạy.
+- Với bộ 2024, 1.409 cặp đơn mua (PO) và hóa đơn được đánh dấu tranh chấp do lệch mã hoặc ngày. Kho giữ giá trị ở cả hai nguồn để truy vết. Khi có chứng từ, cập nhật [po_resolution.csv](data/reference/po_resolution.csv) theo [quy trình xác minh PO](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md) rồi chạy lại bước dựng kho.
 
-Báo cáo Power BI gồm 4 dashboard, đọc tệp Parquet do `python -m build` xuất từ `warehouse.db`. Cách dựng và đưa lên web: xem [dashboard/README.md](dashboard/README.md).
+```powershell
+python -m pip install "pytest>=8"
+python -m pytest test/warehouse
+python -m pytest test/warehouse -m real_data
+```
 
-Kiểm thử bằng `pytest test/warehouse`. Thêm `-m real_data` để chạy trên dữ liệu thật.
+Lệnh cuối chạy riêng bài kiểm thử trên bộ CSV năm 2024 và dựng kho trong thư mục tạm.
 
 ## Khám phá dữ liệu
 
-Cần `data/processed/warehouse.db` và `data/interim/staging.db`, R 4.x với ggplot2, gridExtra, showtext và psych, font Latin Modern Sans (gói `lm` của TeX), Excel trên Windows có Analysis ToolPak. Chạy lần lượt các ô trong `notebooks/EDA.ipynb`. Mã nằm ở `src/eda/story.py`; đối soát PO ở `po.py`, kiểm định phía sai số PO ở `po_side.py`, kiểm định và hồi quy ở `regression.py`, chuỗi thời gian ở `series.py`, PCA, phân cụm và phân lớp ở `models.py`, font và màu ở `style.py`. Caption trong hình chỉ nêu tên biểu đồ, nhận định viết ở ô markdown. Hình PNG lưu ở `report/figure`, bản PDF ở `report/pdf`, bảng ở `report/table`.
+Sau khi có hai tệp SQLite, cài các gói Python và mở JupyterLab từ thư mục gốc.
 
-Sơ đồ tái cấu trúc, mô hình chỉ số, cách xử lý PO và kế hoạch nằm ở [Tái cấu trúc hệ thống](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md).
+```powershell
+python -m pip install -r requirements.txt jupyterlab
+python -m jupyterlab
+```
 
-## Trạng thái bản công bố
+Mở [EDA.ipynb](notebooks/EDA.ipynb) trong JupyterLab và chạy các ô theo thứ tự. Phần dựng hình bằng R cần R 4.x, `ggplot2`, `gridExtra`, `showtext`, `psych` và font Latin Modern Sans. Phần dùng Analysis ToolPak cần Excel trên Windows. Bảng xuất ở `report/table/`, hình PNG ở `report/figure/` và hình PDF ở `report/pdf/`.
 
-Repo lưu hồ sơ thiết kế, đặc tả nghiệp vụ, mô hình dữ liệu, checklist và đồ thị tri thức. Báo cáo Power BI nằm ở `dashboard/KhoDuLieu.pbix`. Dữ liệu nguồn trong `data/raw/` và các bản sao tài liệu tham khảo được lưu riêng. Xem [từ điển dữ liệu](data/data_dictionary.md) để tra cấu trúc bộ dữ liệu.
+## Cấu trúc repository
+
+| Thư mục | Nội dung |
+|---|---|
+| [data/](data/readme.md) | Nguồn, từ điển, quyết định đối soát và đầu ra dữ liệu |
+| [src/warehouse/](src/warehouse/) | Pipeline dựng kho, quy tắc ghép PO và các phép kiểm chất lượng |
+| [dashboard/](dashboard/README.md) | Báo cáo PBIX, bản dựng PBIP và mã xuất Parquet |
+| [notebooks/](notebooks/) và [src/eda/](src/eda/) | Notebook và mã phân tích khám phá dữ liệu (EDA) |
+| [test/warehouse/](test/warehouse/) | Kiểm thử pipeline dựng kho |
+| [docs/](docs/README.md) | Hồ sơ nghiệp vụ, thiết kế, nghiệm thu và vận hành |
+| [outputs/etl_stg/](outputs/etl_stg/README.md) | Công cụ tạo SQLite độc lập theo từng CSV để xem và truy vết nguồn |
+
+## Đồ thị tri thức
+
+Đọc [báo cáo Graphify](graphify-out/GRAPH_REPORT.md) để tra nhóm thành phần và các mối liên hệ. Mở [graph.html](graphify-out/graph.html) trong trình duyệt để khám phá đồ thị tương tác. Khi đã cài Graphify, chạy từ thư mục gốc.
+
+```powershell
+graphify query "Power BI lấy dữ liệu từ đâu?"
+graphify update .
+```

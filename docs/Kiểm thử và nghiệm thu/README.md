@@ -1,8 +1,8 @@
-[Kho dữ liệu](../data-warehouse.html)　 /　 08
+[Mục lục tài liệu](../README.md) · [Vận hành](../Triển%20khai%20và%20vận%20hành/README.md)
 
 # Kế hoạch kiểm thử và nghiệm thu · v0.2
 
-**Trạng thái** · Thiết kế ca thử, chưa chạy trên hệ thống. Các phép quét CSV trong tài liệu chất lượng chỉ xác minh đầu vào. Không thay bằng chứng kiểm thử xuyên suốt.
+Tài liệu v0.2 quy định ca thử, điều kiện đạt và trách nhiệm ký nghiệm thu. Chạy `python -m pytest test/warehouse` từ thư mục gốc để kiểm tra kho. Thêm `-m real_data` để chạy riêng với bộ CSV 2024. Biên bản nghiệm thu cần ghi thêm kết quả kiểm tra tuyến CSV → kho → Power BI và kết quả UAT (kiểm thử chấp nhận của người dùng).
 
 ## Điều kiện và trách nhiệm · KTNT-001–009
 

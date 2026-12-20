@@ -5,17 +5,17 @@
 - Cửa hàng nào bán được bao nhiêu theo tháng, nhóm sản phẩm và nhà cung cấp?
 - Tồn cuối năm có khớp với tồn đầu năm cộng nhập trừ bán không?
 
-Hướng dẫn đi theo mô hình chi tiết trong [bàn giao Dimension](../Dimension/Tong_hop_Dimension.md). Bước 1–4 chạy được bằng SQLite CLI. Bước 5–7 dùng Power BI Desktop trên Windows. Nếu đang dùng macOS, có thể hoàn thành phần SQLite và chuyển các CSV sang máy chạy Power BI.
+Đây là bài thực hành trên mô hình chi tiết trong [bàn giao Dimension](../Dimension/Tong_hop_Dimension.md). Bước 1–4 dùng SQLite CLI và Bash. Bước 5–7 dùng Power BI Desktop trên Windows. Báo cáo bàn giao hiện tại dùng [luồng xuất Parquet](../../dashboard/README.md) riêng.
 
 ## Bước 1. Chuẩn bị đầu vào
 
-Mở Terminal tại thư mục **BTL**, nơi có cả `src` và `vendor-performance-eda`. Kiểm tra ba đầu vào sau.
+Mở Bash tại thư mục gốc của repository. Trên Windows, có thể dùng WSL cho phần SQLite. Kiểm tra ba đầu vào sau.
 
 | Đầu vào | Việc cần làm |
 |---|---|
-| [staging.db](../../vendor-performance-eda/outputs/sqlite_dq/staging.db) | Lấy bốn view `ban_sach`, `nhap_sach`, `ton_sach`, `ap`. Không dùng bảng tổng hợp cũ vì bị lặp cước. |
-| [dimension.db](../../vendor-performance-eda/outputs/dimension/dimension.db) | Tra khóa kho của ngày, cửa hàng, SKU, nhà cung cấp (NCC) và đơn mua (PO). |
-| [validation_report.csv](../../vendor-performance-eda/outputs/dimension/validation_report.csv) | Kiểm tra mọi dòng đều PASS. Sử dụng đúng bộ CSV chiều được xuất cùng phiên bản DB. |
+| `outputs/sqlite_dq/staging.db` | Tạo theo [hướng dẫn nạp lại từ CSV](../Chay_lai_tu_Raw.md), sau đó kiểm tra bốn view `ban_sach`, `nhap_sach`, `ton_sach` và `ap`. |
+| [dimension.db](../../outputs/dimension/dimension.db) | Tra khóa kho của ngày, cửa hàng, SKU, nhà cung cấp (NCC) và đơn mua (PO). |
+| [validation_report.csv](../../outputs/dimension/validation_report.csv) | Kiểm tra mọi dòng đều PASS. Sử dụng bộ CSV chiều xuất cùng phiên bản với DB. |
 
 **Kết quả mong đợi** là một mô hình gồm nhiều hình sao dùng chung các chiều. Ví dụ, lọc cửa hàng 1 trên chiều cửa hàng sẽ lọc đồng thời bán, nhập và tồn. Hóa đơn không có trường cửa hàng nên không thể suy ra cước của riêng cửa hàng 1.
 
@@ -49,12 +49,14 @@ Mỗi ô ghi tên khóa ngoại trên Fact. Các cột tiêu đề ghi khóa ph�
 
 ## Bước 3. Dựng thử và kiểm tra bằng SQLite
 
-[Tệp Mo_hinh.sql](Mo_hinh.sql) mở hai DB ở chế độ chỉ đọc, dùng LEFT JOIN để giữ dòng có khóa lỗi và tạo bốn view tạm. [Tệp Kiem_tra.sql](Kiem_tra.sql) đếm dòng, kiểm tra khóa thiếu và tính tổng trên chính các view đó. Chạy cả hai trong **cùng một phiên**.
+[Mo_hinh.sql](Mo_hinh.sql) mở hai DB chỉ đọc và tạo bốn view tạm. [Kiem_tra.sql](Kiem_tra.sql) đếm dòng, kiểm tra khóa thiếu và tính tổng trên các view đó. Lệnh `sed` điều chỉnh đường dẫn của script cho thư mục hiện tại. Chạy cả hai trong **cùng một phiên** SQLite.
 
 ```sh
-sqlite3 :memory: <<'SQL'
-.read "src/Data model OLAP/Mo_hinh.sql"
-.read "src/Data model OLAP/Kiem_tra.sql"
+sed 's|file:vendor-performance-eda/outputs/|file:outputs/|g' \
+  "docs/Data model OLAP/Mo_hinh.sql" > outputs/mo_hinh_local.sql
+sqlite3 -bail :memory: <<'SQL'
+.read "outputs/mo_hinh_local.sql"
+.read "docs/Data model OLAP/Kiem_tra.sql"
 SQL
 ```
 
@@ -74,14 +76,14 @@ Tất cả cột `loi_khoa` phải bằng 0. Hóa đơn có `cho_xac_minh = 1139
 
 ## Bước 4. Xuất bốn Fact để nhập vào Power BI
 
-Sau khi đạt mốc trên, chạy khối lệnh sau từ BTL. Mỗi lần chạy tạo thư mục mới và in đường dẫn khi xuất thành công. Cần đủ chỗ cho bốn CSV, đặc biệt là Fact bán. Không mở rồi lưu lại bằng Excel vì số dòng bán và nhập vượt giới hạn một trang tính.
+Sau khi đạt mốc trên, chạy khối lệnh sau từ thư mục gốc. Mỗi lần chạy tạo thư mục mới và in đường dẫn khi xuất thành công. Cần đủ dung lượng cho bốn CSV. Tệp bán và nhập vượt giới hạn số dòng của một trang tính Excel.
 
 ```sh
 (
 set -e
-out=$(mktemp -d vendor-performance-eda/outputs/olap.XXXXXX)
+out=$(mktemp -d outputs/olap.XXXXXX)
 sqlite3 :memory: <<SQL
-.read "src/Data model OLAP/Mo_hinh.sql"
+.read "outputs/mo_hinh_local.sql"
 .headers on
 .mode csv
 .once "$out/fact_sales_daily.csv"
@@ -93,7 +95,7 @@ SELECT * FROM fact_inventory_snapshot;
 .once "$out/fact_ap_invoice.csv"
 SELECT * FROM fact_ap_invoice;
 SQL
-cp vendor-performance-eda/outputs/dimension/dim_*.csv "$out/"
+cp outputs/dimension/dim_*.csv "$out/"
 echo "$out"
 )
 ```
@@ -164,7 +166,7 @@ Hai chỉ số tồn và phép cân đối cố định theo năm 2024. Đặt t
 
 ### Đối chiếu với mô hình đã có của nhóm
 
-[Slide 18–20](Noi_dung_slide.md) và [quan hệ của dự án Power BI hiện có](../../vendor-performance-eda/data/processed/powerbi/VPA_Dashboard.SemanticModel/definition/relationships.tmdl) mô tả lớp báo cáo gộp tháng. Hướng dẫn này xây dựng mô hình mới ở mức chi tiết theo bàn giao Dimension. Hai mô hình khác nhau ở ba điểm cần lưu ý nếu tái sử dụng báo cáo cũ.
+[Slide 18–20](Noi_dung_slide.md) và [quan hệ của dự án VPA_Dashboard](../../data/processed/powerbi/VPA_Dashboard.SemanticModel/definition/relationships.tmdl) mô tả lớp báo cáo gộp tháng. Bài thực hành dựng mô hình ở mức chi tiết theo bàn giao Dimension. Khi tái sử dụng báo cáo VPA, đối chiếu ba điểm sau.
 
 - **Bán và nhập** trong báo cáo cũ gộp theo tháng × cửa hàng × SKU × NCC. Nếu cần xuất theo mức này, cộng lượng và tiền theo tháng bán hoặc nhận. Bỏ khóa PO khỏi Fact nhận đã gộp khi nhóm không còn phân biệt PO.
 - **Tồn** trong báo cáo cũ dùng chiều Ảnh tồn riêng. Mô hình thực hành dùng ngày chốt và thuộc tính moc.

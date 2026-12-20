@@ -1,19 +1,19 @@
-# Hướng dẫn xác định Dimension cho kho dữ liệu bán lẻ đồ uống
+# Xác định và kiểm tra bảng chiều cho kho dữ liệu bán lẻ đồ uống
 
 **Mục tiêu** là trả lời được mỗi chỉ số có thể phân tích theo những chiều nào, một dòng của từng chiều đại diện cho đối tượng gì và dùng khóa nào để nối đúng. Kết quả của bước này là ma trận chiều, đặc tả năm chiều và bằng chứng kiểm tra khóa trước khi viết ETL nạp kho.
 
-Hướng dẫn theo [báo cáo khảo sát Phần I](../../Data/Interim/Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) (trang PDF 15, 17–21, 35, 37–38) và kết quả thực tế trong `vendor-performance-eda/outputs/sqlite_dq/staging.db`. Năm bảng `dim_` đã được tạo trong [dimension.db](../../vendor-performance-eda/outputs/dimension/dimension.db). Các bảng `fact_` là đích thiết kế ở bước tiếp theo.
+Hướng dẫn dựa trên [báo cáo khảo sát Phần I](../Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) và bộ thực hành SQLite DQ01–DQ08. Năm bảng chiều nằm trong [dimension.db](../../outputs/dimension/dimension.db), dùng làm đầu vào của [bài thực hành OLAP](../Data%20model%20OLAP/README.md). Để tra mô hình đang cấp dữ liệu cho báo cáo bàn giao, xem [pipeline hiện tại](../../README.md).
 
 ## Mở kết quả và chạy lại
 
-[Thư mục kết quả](../../vendor-performance-eda/outputs/dimension/) chứa cơ sở dữ liệu, năm CSV cùng tên bảng và [báo cáo kiểm tra](../../vendor-performance-eda/outputs/dimension/validation_report.csv). Các CSV dùng UTF-8 có BOM, ô trống biểu diễn NULL. Dùng SQLite khi cần giữ kiểu dữ liệu. Mở từ thư mục BTL bằng lệnh sau.
+[Thư mục kết quả](../../outputs/dimension/) chứa cơ sở dữ liệu, năm CSV cùng tên bảng và [báo cáo kiểm tra](../../outputs/dimension/validation_report.csv). Các CSV dùng UTF-8 có BOM, ô trống biểu diễn NULL. Các lệnh dưới đây chạy từ thư mục gốc, bằng Bash hoặc WSL với SQLite CLI.
 
 ```sh
-sqlite3 -readonly -header -column vendor-performance-eda/outputs/dimension/dimension.db \
+sqlite3 -readonly -header -column outputs/dimension/dimension.db \
   "SELECT trang_thai,count(*) AS so_po FROM dim_po_header WHERE po_key>0 GROUP BY trang_thai"
 ```
 
-Để dựng lại, chạy `python3 vendor-performance-eda/sql/dimension/build.py` từ BTL. [Chương trình](../../vendor-performance-eda/sql/dimension/build.py) mở staging ở chế độ chỉ đọc với tên `stg`, chạy [năm script SQL](../../vendor-performance-eda/sql/dimension/) trong cơ sở dữ liệu tạm và thay các tệp kết quả khi mọi kiểm tra đạt. Nếu có bản trước, chương trình kiểm tra thêm năm phép so sánh khóa với bản đó. Khi kiểm tra thất bại, xem dòng FAIL trên Terminal. Báo cáo trên đĩa vẫn thuộc lần thành công trước.
+Để dựng lại, chuẩn bị `outputs/sqlite_dq/staging.db` theo [hướng dẫn nạp từ CSV](../Chay_lai_tu_Raw.md#2-etl-và-kiểm-tra-chất-lượng-dữ-liệu) rồi chạy `python3 sql/dimension/build.py`. [Chương trình](../../sql/dimension/build.py) mở staging chỉ đọc, chạy [năm script SQL](../../sql/dimension/) trong cơ sở dữ liệu tạm và chỉ thay kết quả khi mọi phép kiểm đạt. Nếu đã có bản trước, chương trình so sánh thêm khóa giữa hai bản. Khi kiểm tra thất bại, xem dòng `FAIL` trên Terminal.
 
 Đây là bản dựng toàn bộ cho dữ liệu 2024 với mốc kiểm tra cố định. Ngoài lịch, khóa số được cấp theo thứ tự mã nghiệp vụ. Giữ lại DB cũ khi chạy lại để phát hiện thay đổi khóa. Khi mở rộng sang kỳ mới cần cơ chế cấp khóa bền vững và cập nhật mốc kiểm tra.
 
@@ -21,11 +21,11 @@ sqlite3 -readonly -header -column vendor-performance-eda/outputs/dimension/dimen
 
 ## Bước 1. Chuẩn bị bằng chứng từ staging
 
-Mở Terminal tại thư mục `BTL` chứa cả `src` và `vendor-performance-eda`. Chạy lần lượt hai lệnh sau với SQLite CLI.
+Chạy hai lệnh sau để kiểm tra staging đã qua các bước DQ01–DQ08.
 
 ```sh
-sqlite3 -readonly -bail vendor-performance-eda/outputs/sqlite_dq/staging.db < vendor-performance-eda/sql/sqlite_dq/test.sql
-sqlite3 -readonly vendor-performance-eda/outputs/sqlite_dq/staging.db < src/Dimension/Kiem_tra_dimension.sql
+sqlite3 -readonly -bail outputs/sqlite_dq/staging.db < sql/sqlite_dq/test.sql
+sqlite3 -readonly -bail outputs/sqlite_dq/staging.db < docs/Dimension/Kiem_tra_dimension.sql
 ```
 
 Lệnh đầu kiểm tra 18 mốc DQ. Lệnh sau chạy [năm nhóm truy vấn](Kiem_tra_dimension.sql) để kiểm tra ngày, khóa, ngoại lệ, đối soát PO và độ phủ khi nối. Nhóm cuối đọc hơn 15 triệu dòng. Nếu thiếu view, kiểm tra lại đường dẫn và kết quả DQ01–DQ08. Nếu có mốc lệch, ghi lại phiên bản dữ liệu và tìm nguyên nhân trước khi dùng số liệu bên dưới.
@@ -50,7 +50,7 @@ Với mỗi câu hỏi, gạch dưới đối tượng cần đo, cụm “theo 
 3. Giữ số lượng, trị giá nhập, doanh thu, thuế, cước và tồn thực đo ở fact. Giá danh mục là thuộc tính tham chiếu của SKU. Đơn giá giao dịch lấy theo dòng nghiệp vụ.
 4. Chỉ tách đầu đơn thành chiều khi cần dùng chung mã PO, trạng thái ghép và thông tin duyệt giữa nhập hàng và AP. Giữ mã hóa đơn gốc trên fact AP để truy vết ngay cả khi chưa ghép được.
 
-**Quyết định về phạm vi.** [Slide 16–17 hiện có](Noi_dung_slide.md) mô tả lớp Power BI với chiều Ảnh tồn. Ở kho dữ liệu, hướng dẫn chọn `dim_po_header` theo khảo sát. Giữ `moc` (DAU/CUOI) trên bản ghi tồn và dùng ngày chốt để nối lịch. Khi xuất Power BI có thể tách hai giá trị này thành `dim_anh_ton`. Hai chiều có mục đích và khóa khác nhau. Xem thêm [đối chiếu kiến trúc, mục 3](../../vendor-performance-eda/docs/Data_Warehouse/dong-bo-voi-khao-sat.md).
+**Quyết định về phạm vi.** [Slide 16–17](Noi_dung_slide.md) mô tả lớp Power BI với chiều Ảnh tồn. Bài thực hành chọn `dim_po_header` theo khảo sát. Giữ `moc` (DAU/CUOI) trên bản ghi tồn và dùng ngày chốt để nối lịch. Khi xuất Power BI có thể tách hai giá trị này thành `dim_anh_ton`. Hai chiều có mục đích và khóa khác nhau. Xem thêm [đối chiếu kiến trúc, mục 3](../Data_Warehouse/dong-bo-voi-khao-sat.md).
 
 ## Bước 4. Lập ma trận fact – dimension
 
@@ -123,7 +123,7 @@ WHERE d.po = 12311;
 
 - Bỏ điều kiện cuối để lấy toàn bộ đầu đơn. Giữ ngày đặt, mã NCC nguồn, trạng thái ghép và cờ có tên duyệt. Cờ bằng 0 chỉ cho biết thiếu tên. NULL sau nối nghĩa là chưa có hóa đơn được ghép. Nếu cần phân nhóm quy mô đơn, xác nhận ngưỡng nghiệp vụ trước khi tạo thuộc tính.
 - Nhóm 4 cho 4.207 ghép trực tiếp và 197 ghép bổ sung. Với 1.139 hóa đơn chờ xác minh, giữ mã gốc, trạng thái và cước trên fact AP. Đề xuất dùng `po_key = -1` cho các dòng này, tương ứng một dòng kỹ thuật trong chiều, tổng cộng 5.544 dòng nếu áp dụng. Khi đối soát xong chỉ cập nhật liên kết và trạng thái, tránh nạp lặp hóa đơn.
-- **Ví dụ kiểm tra**. Hóa đơn 12342 đang có `po_nhap` NULL và PO nhập 12311 chưa có hóa đơn khớp trong staging. Không ép ghép theo ví dụ thuyết trình hoặc theo hai mã gốc trùng số. Quy tắc hiện hành nằm trong [DQ03](../../vendor-performance-eda/sql/sqlite_dq/03.sql).
+- **Ví dụ kiểm tra.** Trong bản staging của bài thực hành, hóa đơn 12342 có `po_nhap` là NULL và PO nhập 12311 vẫn chờ xác minh. Xem [quy tắc DQ03 của bài thực hành](../../sql/sqlite_dq/03.sql).
 
 ## Bước 6. Chốt quy tắc cập nhật và nghiệm thu
 

@@ -1,8 +1,8 @@
-[Kho dữ liệu](../data-warehouse.html) / 01 · Bản 0.2 · Dự thảo chờ xác nhận
+[Mục lục tài liệu](../README.md) · Bản 0.2, dự thảo chờ xác nhận
 
 # Nghiệp vụ chuỗi bán lẻ đồ uống
 
-**Câu hỏi trung tâm** — Nơi nào cần điều chỉnh mua hàng khi lượng bán, thời gian nhận và số dư tồn thay đổi? Trước khi quyết định, người quản lý cần biết phần dữ liệu nào đủ để so sánh.
+Dùng tài liệu này để xác định câu hỏi nghiệp vụ, tra công thức KPI (chỉ số hiệu quả) và kiểm tra giới hạn diễn giải. Câu hỏi trung tâm là nên điều chỉnh thu mua ở đâu khi lượng bán, thời gian nhận và số dư tồn thay đổi. Để xem các phép đo đã đưa vào báo cáo, mở [hướng dẫn Power BI](../../dashboard/README.md).
 
 Theo [từ điển nguồn](../../data/data_dictionary.md) và phép đếm phân biệt trên CSV, hợp hai mốc tồn có 80 cửa hàng và 68 giá trị City sau khi bỏ khoảng trắng và ô rỗng. Hợp purchases và sales có 129 mã nhà cung cấp (NCC) và 11.415 mã hàng. Đếm riêng từng mốc cho 67 City có tên như phạm vi ở báo cáo khảo sát. Đây là phạm vi quan sát, không đại diện toàn bộ danh mục đăng ký.
 

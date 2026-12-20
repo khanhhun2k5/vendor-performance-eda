@@ -1,6 +1,6 @@
-# Staging độc lập theo từng CSV năm 2024
+# Cơ sở dữ liệu staging độc lập cho từng CSV năm 2024
 
-Mở một tệp .db để xem một nguồn. Có thể sao chép riêng tệp đó sang máy khác và mở bằng SQLite. Không cần staging.db, mã ETL chung, kết nối mạng hay đường dẫn về dự án. [Bảng kê](bang_ke.csv) ghi số dòng, số cột gốc, dung lượng, giờ nạp UTC, SHA-256 của CSV và kết quả kiểm tra từng tệp.
+Dùng bộ công cụ này để xem một nguồn CSV trong SQLite và truy về dòng gốc. Mỗi tệp `.db` sau khi tạo có thể mở độc lập, kể cả trên máy khác. [Bảng kê](bang_ke.csv) lưu số dòng, số cột, thời điểm nạp và kết quả kiểm tra của bộ 2024. Để dựng kho từ tất cả nguồn, xem [hướng dẫn pipeline chính](../../README.md#dựng-và-kiểm-tra-kho-dữ-liệu).
 
 ## Chọn nguồn
 
@@ -17,7 +17,7 @@ Mở một tệp .db để xem một nguồn. Có thể sao chép riêng tệp �
 
 ## Xem nhanh
 
-Trong Terminal, chuyển vào thư mục chứa README này. Nếu đang ở vendor-performance-eda, chạy `cd outputs/etl_stg`. Ví dụ dưới đây xem các dòng thiếu thành phố của cửa hàng 46.
+Từ thư mục gốc, chạy `cd outputs/etl_stg`. Nếu còn thiếu tệp `.db`, tạo từ CSV theo mục **Tạo lại hoặc kiểm tra** bên dưới. Ví dụ này xem các dòng thiếu thành phố của cửa hàng 46.
 
 ```bash
 sqlite3 -readonly -header -column end_inventory.db
@@ -54,7 +54,7 @@ Kết quả phép đếm là 55 dòng và 123 đơn vị hàng.
 
 ## Tạo lại hoặc kiểm tra
 
-Cần Python 3 và SQLite CLI hỗ trợ .import --skip. Không cần cài thư viện Python ngoài. Chạy trong thư mục này. Đối số là đường dẫn thư mục CSV bất kỳ, không lưu đường dẫn đó trong DB. Ví dụ khi nằm tại vị trí ban đầu, thư mục nguồn là ../../data/raw.
+Cần Python 3 và SQLite CLI hỗ trợ `.import --skip`. Chạy trong thư mục này. Đối số của `tao_stg.py` là thư mục chứa [bảy CSV nguồn](../../data/readme.md). Theo cấu trúc repository, đường dẫn là `../../data/raw`. Các lệnh bên dưới dùng Bash.
 
 ```bash
 # Kiểm tra các tệp đã có

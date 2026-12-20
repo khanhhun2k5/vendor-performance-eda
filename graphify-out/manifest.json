@@ -12,21 +12,21 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797748531.1064048,
-    "seen": 1797748672.0446248,
-    "ast_hash": "97482452964020b510bc55a67f78a898",
+    "mtime": 1797755404.2046254,
+    "seen": 1797755448.601855,
+    "ast_hash": "b7be8e9715e8950a9199c662ffc1b9e3",
     "semantic_hash": ""
   },
   "dashboard/README.md": {
-    "mtime": 1797748531.9869769,
-    "seen": 1797748672.0446305,
-    "ast_hash": "6192aeeb67e2e658d01af1fdbd4cb578",
+    "mtime": 1797755404.2056353,
+    "seen": 1797755448.6018581,
+    "ast_hash": "2d23f727410eae531fe14d7cafab7595",
     "semantic_hash": ""
   },
   "data/readme.md": {
-    "mtime": 1797476093.475773,
-    "seen": 1797496243.9632215,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "mtime": 1797749255.7414584,
+    "seen": 1797755168.8654153,
+    "ast_hash": "c7b4012e17dacc13f4f6d5e9adc77bb2",
     "semantic_hash": ""
   },
   "data/requirements.txt": {
@@ -36,21 +36,21 @@
     "semantic_hash": ""
   },
   "docs/Ch\u1ea5t l\u01b0\u1ee3ng d\u1eef li\u1ec7u/README.md": {
-    "mtime": 1797748532.502729,
-    "seen": 1797748672.044661,
-    "ast_hash": "a37357f46ab2b1c87fe5dc83e47ccdf6",
+    "mtime": 1797749378.4938438,
+    "seen": 1797755168.86543,
+    "ast_hash": "ae65febce2e97a11e4b151ca625ec17f",
     "semantic_hash": ""
   },
   "docs/Kh\u1ea3o s\u00e1t nghi\u1ec7p v\u1ee5/README.md": {
-    "mtime": 1797748532.5078502,
-    "seen": 1797748672.0447423,
-    "ast_hash": "41b69f6063483d9001ab419c80edf6ce",
+    "mtime": 1797749378.4960563,
+    "seen": 1797755168.865471,
+    "ast_hash": "29237e2d382973133d54116c89524008",
     "semantic_hash": ""
   },
   "docs/Ki\u1ec3m th\u1eed v\u00e0 nghi\u1ec7m thu/README.md": {
-    "mtime": 1797748532.508841,
-    "seen": 1797748672.0447547,
-    "ast_hash": "01fc8500f39d52648330c7aee6a9e3e0",
+    "mtime": 1797749378.4980664,
+    "seen": 1797755168.8654766,
+    "ast_hash": "1e64be3bd7f0eca5493ca8f8b5e525d2",
     "semantic_hash": ""
   },
   "requirements.txt": {
@@ -246,62 +246,62 @@
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.pdf": {
-    "mtime": 1797748533.1165843,
-    "seen": 1797748672.0452209,
+    "mtime": 1797748948.945132,
+    "seen": 1797755168.865725,
     "ast_hash": "e4f8635900c2ca882043e03170163423",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.pdf": {
-    "mtime": 1797748533.1344721,
-    "seen": 1797748672.0452266,
+    "mtime": 1797748948.947477,
+    "seen": 1797755168.8657274,
     "ast_hash": "053c1e2a119eb59e2334dfffd109ad22",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.pdf": {
-    "mtime": 1797748533.1364565,
-    "seen": 1797748672.0452325,
+    "mtime": 1797748948.947477,
+    "seen": 1797755168.8657303,
     "ast_hash": "57c1a7dd9e41bfdf832ccfbd7db63d10",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.pdf": {
-    "mtime": 1797748533.1458733,
-    "seen": 1797748672.0452387,
+    "mtime": 1797748948.947477,
+    "seen": 1797755168.8657327,
     "ast_hash": "80853936425dd3c19d218ba2c4e783ad",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.pdf": {
-    "mtime": 1797748533.156386,
-    "seen": 1797748672.0452452,
+    "mtime": 1797748948.947477,
+    "seen": 1797755168.8657355,
     "ast_hash": "603ee274eee27b6b1f4b354b3ba34fa8",
     "semantic_hash": ""
   },
   "report/figure/nb_1_chat_luong.png": {
-    "mtime": 1797748533.129459,
-    "seen": 1797748672.0462263,
+    "mtime": 1797748884.4551854,
+    "seen": 1797755168.8662598,
     "ast_hash": "1dc7d4205d511a1901d04e93522092bf",
     "semantic_hash": ""
   },
   "report/figure/nb_2_phan_phoi_sales.png": {
-    "mtime": 1797748533.1364565,
-    "seen": 1797748672.046232,
+    "mtime": 1797748889.1668835,
+    "seen": 1797755168.8662622,
     "ast_hash": "761eab58310094183506450ce5d456c6",
     "semantic_hash": ""
   },
   "report/figure/nb_3_dac_trung.png": {
-    "mtime": 1797748533.1458733,
-    "seen": 1797748672.0462377,
+    "mtime": 1797748895.2242134,
+    "seen": 1797755168.866265,
     "ast_hash": "ea49a54f47f84764f2f505d9669f25e4",
     "semantic_hash": ""
   },
   "report/figure/nb_4_tuong_quan.png": {
-    "mtime": 1797748533.1549804,
-    "seen": 1797748672.0462437,
+    "mtime": 1797748898.3064473,
+    "seen": 1797755168.8662677,
     "ast_hash": "01dbcb7b4ffb148b3ccc48a7c5e82fda",
     "semantic_hash": ""
   },
   "report/figure/nb_5_khuynh_huong_sales_SalesDollars.png": {
-    "mtime": 1797748533.1650164,
-    "seen": 1797748672.0462494,
+    "mtime": 1797748902.379473,
+    "seen": 1797755168.8662705,
     "ast_hash": "13d7930788035bc75eee3982857cf5ed",
     "semantic_hash": ""
   },
@@ -966,9 +966,9 @@
     "semantic_hash": ""
   },
   "docs/T\u00e1i c\u1ea5u tr\u00fac h\u1ec7 th\u1ed1ng/README.md": {
-    "mtime": 1797748532.599548,
-    "seen": 1797748672.0447822,
-    "ast_hash": "7d3a334d46f4f30a70ebf9c1beb40d3a",
+    "mtime": 1797749426.5850947,
+    "seen": 1797755168.8654926,
+    "ast_hash": "d002799369af3aafadb9eca22ffcbeb9",
     "semantic_hash": ""
   },
   "docs/Nhom-12-Inventory-Canva.pdf": {
@@ -4194,9 +4194,9 @@
     "semantic_hash": ""
   },
   "docs/Data model OLAP/README.md": {
-    "mtime": 1797748528.7276275,
-    "seen": 1797748672.0446773,
-    "ast_hash": "cf1c6fbb0a01c9ec619ccf294ece7f31",
+    "mtime": 1797749332.914176,
+    "seen": 1797755168.8654382,
+    "ast_hash": "bba62aa525cd1d38491486e0218a59e7",
     "semantic_hash": ""
   },
   "docs/Data model OLAP/Tong_hop_OLAP.md": {
@@ -4212,15 +4212,15 @@
     "semantic_hash": ""
   },
   "docs/Data_Warehouse/Img/README.md": {
-    "mtime": 1797748528.7352314,
-    "seen": 1797748672.0446935,
-    "ast_hash": "927e8bf92711dee60ec0b552b8488d16",
+    "mtime": 1797749426.5805588,
+    "seen": 1797755168.865446,
+    "ast_hash": "e26260861799a63fb36f66133d7e8fac",
     "semantic_hash": ""
   },
   "docs/Data_Warehouse/Img/editable/README.md": {
-    "mtime": 1797748528.8045185,
-    "seen": 1797748672.0446994,
-    "ast_hash": "380d5c8c8cd258e6fd1bbfc777434d78",
+    "mtime": 1797749426.5815575,
+    "seen": 1797755168.8654487,
+    "ast_hash": "fbcc75ec6b85150daca31b897c6b3718",
     "semantic_hash": ""
   },
   "docs/Data_Warehouse/Img/editable/data-pipeline.html": {
@@ -4248,9 +4248,9 @@
     "semantic_hash": ""
   },
   "docs/Dimension/README.md": {
-    "mtime": 1797748528.8466344,
-    "seen": 1797748672.0447261,
-    "ast_hash": "a34648aa7d45308dfaf99edb7addd001",
+    "mtime": 1797749332.9131734,
+    "seen": 1797755168.865463,
+    "ast_hash": "24dd64c0a60683366bf252d64e847117",
     "semantic_hash": ""
   },
   "docs/Dimension/Tong_hop_Dimension.md": {
@@ -4266,15 +4266,15 @@
     "semantic_hash": ""
   },
   "docs/Ki\u1ebfn tr\u00fac d\u1eef li\u1ec7u/README.md": {
-    "mtime": 1797748528.8526976,
-    "seen": 1797748672.044748,
-    "ast_hash": "cadb5b43a195fa0d723a809bd876de04",
+    "mtime": 1797749378.49707,
+    "seen": 1797755168.8654737,
+    "ast_hash": "3e2fab0154c55705e3fd6f2289e4ee8e",
     "semantic_hash": ""
   },
   "docs/M\u00f4 h\u00ecnh chi\u1ec1u/README.md": {
-    "mtime": 1797748528.8824875,
-    "seen": 1797748672.04476,
-    "ast_hash": "d0f1d0da11a58df99070fd06077f6a0e",
+    "mtime": 1797749378.4995804,
+    "seen": 1797755168.8654795,
+    "ast_hash": "716e28fc1bf46a2c84c0dd08c951c4c1",
     "semantic_hash": ""
   },
   "docs/Noi_dung_chinh_sua_hai_so_do.md": {
@@ -4284,15 +4284,15 @@
     "semantic_hash": ""
   },
   "docs/Thi\u1ebft k\u1ebf v\u1eadt l\u00fd/README.md": {
-    "mtime": 1797748528.906401,
-    "seen": 1797748672.0447707,
-    "ast_hash": "6d5af06ab60b297ebfdd7ffd273f6e6b",
+    "mtime": 1797749378.5005927,
+    "seen": 1797755168.865487,
+    "ast_hash": "4fce65edc47a66a334156047a728416b",
     "semantic_hash": ""
   },
   "docs/Tri\u1ec3n khai v\u00e0 v\u1eadn h\u00e0nh/README.md": {
-    "mtime": 1797748528.9349513,
-    "seen": 1797748672.0447762,
-    "ast_hash": "3a19e5a650276ae8e65f4e7adabd8cf5",
+    "mtime": 1797749378.5015905,
+    "seen": 1797755168.8654897,
+    "ast_hash": "4fa36615481f2e20041ca29f07174395",
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/After_Img/Minh_chung.html": {
@@ -4308,9 +4308,9 @@
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/Before_Img/README.md": {
-    "mtime": 1797748528.9716127,
-    "seen": 1797748672.0448177,
-    "ast_hash": "5b9bfe0f8985c437eab8637dcf32d9d2",
+    "mtime": 1797749426.5896335,
+    "seen": 1797755168.8655179,
+    "ast_hash": "151ea378bb81e42d9dfdfe98671e5f68",
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/Hien_trang_truoc_ETL.md": {
@@ -4320,9 +4320,9 @@
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/README.md": {
-    "mtime": 1797748528.9726124,
-    "seen": 1797748672.0448282,
-    "ast_hash": "1b436b487014313d2d2c292ea8326e5f",
+    "mtime": 1797749426.588639,
+    "seen": 1797755168.8655233,
+    "ast_hash": "49808e0a4403a1bb82533cc22fff3cd4",
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/Thuc_hanh_SQLite.md": {
@@ -4338,15 +4338,15 @@
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 ETL/Tong_quan/README.md": {
-    "mtime": 1797748528.9966464,
-    "seen": 1797748672.0448437,
-    "ast_hash": "1203f51d4dbc929b4a3dbac08ad493f0",
+    "mtime": 1797749426.5916348,
+    "seen": 1797755168.8655317,
+    "ast_hash": "eb4a9bc9562722ce2d6e8ceed5ffb0ba",
     "semantic_hash": ""
   },
   "outputs/etl_stg/README.md": {
-    "mtime": 1797748529.0367055,
-    "seen": 1797748672.044849,
-    "ast_hash": "b54a1755c6112b3bb76c0a21f2e3ae58",
+    "mtime": 1797749426.592636,
+    "seen": 1797755168.8655372,
+    "ast_hash": "cad29e702d04f753486a11aa20db58d9",
     "semantic_hash": ""
   },
   "data/processed/eda/figure/01_consistency_summary.pdf": {
@@ -5076,9 +5076,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1797748682.6618018,
-    "seen": 1797748747.4923198,
-    "ast_hash": "dfa7ddc7db9cbcd1b7bb3027b7c41f16",
+    "mtime": 1797749457.7146764,
+    "seen": 1797755168.8654845,
+    "ast_hash": "a279a0845b8ff1d785321161c0fb0d13",
     "semantic_hash": ""
   },
   "docs/doi-chieu.md": {
@@ -5094,9 +5094,9 @@
     "semantic_hash": ""
   },
   "docs/\u0110\u1eb7c t\u1ea3 BI, OLAP v\u00e0 Dashboard/README.md": {
-    "mtime": 1797748683.5910113,
-    "seen": 1797748747.4923508,
-    "ast_hash": "ff99c39aa44ab60931683d8f77173b4a",
+    "mtime": 1797749426.5876338,
+    "seen": 1797755168.8655093,
+    "ast_hash": "1945e408bc497e3e85d8ac6b6c7fa5b2",
     "semantic_hash": ""
   },
   "graphify-out/converted/Checklists - Dashboard Kho d\u1eef li\u1ec7u_19b27a13.md": {
@@ -5181,6 +5181,12 @@
     "mtime": 1797748684.0464802,
     "seen": 1797748747.493102,
     "ast_hash": "2c9a512aee1d268cfbaecfeb3e4b524a",
+    "semantic_hash": ""
+  },
+  "dashboard/phim-so.ps1": {
+    "mtime": 1797755404.2071588,
+    "seen": 1797755448.601256,
+    "ast_hash": "0945d2a754336e1525824b644dba1e1c",
     "semantic_hash": ""
   }
 }

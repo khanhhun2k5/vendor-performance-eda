@@ -1,6 +1,8 @@
-[Kho dữ liệu](../README.md)　 /　 05
+[Mục lục tài liệu](../README.md) · [Chất lượng dữ liệu](../Chất%20lượng%20dữ%20liệu/README.md)
 
 # Đặc tả trích xuất, biến đổi và nạp dữ liệu
+
+Đặc tả v0.2 ghi quy tắc đối soát và kiểm chất lượng theo trang 4 của bộ tiêu chí. Để chạy pipeline hiện tại, dùng [hướng dẫn dựng kho](../../README.md#dựng-và-kiểm-tra-kho-dữ-liệu). Để xem minh chứng và thực hành từng quy tắc với SQLite, bắt đầu từ các tài liệu bên dưới.
 
 [Minh chứng trước ETL](Before_Img/Minh_chung.html) · [Minh chứng sau ETL](After_Img/Minh_chung.html) · [Tạo lại báo cáo sau khi chạy SQLite](After_Img/tao_minh_chung.py)
 
@@ -12,7 +14,7 @@
 
 [Kiến trúc năm tầng](Tong_quan/Kien_truc_ETL.png) · [Tổng quan và kiểm tra DQ01–DQ08](Tong_quan/README.md) · [PDF](Tong_quan/Quy_trinh_ETL.pdf) · [SVG](Tong_quan/Quy_trinh_ETL.svg) · [Sơ đồ kiến trúc](../assets/pipeline.svg)
 
-Thiết kế theo trang 4 của [bộ tiêu chí](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx). Đây là trình tự dự kiến, chưa có tác vụ ETL chạy sản xuất.
+Các mã ETL-001–107 tương ứng [bộ tiêu chí](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx).
 
 [Khảo sát phần I](../Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf), trang PDF 26, 33, 35–37 đề xuất chạy theo lô ban đêm và giữ khóa cửa hàng × hàng. Theo Bài 2 của giảng viên, slide 35–37, vùng staging giữ bản sao phục vụ tiền xử lý trước khi xuất bản kho. Với bộ tĩnh, chạy theo yêu cầu. Với nguồn giao hằng ngày, có thể chuyển sang lô đêm cho ngày kế tiếp sau khi xác nhận đủ tệp.
 

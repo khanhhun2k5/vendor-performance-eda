@@ -1,8 +1,8 @@
-[Kho dữ liệu](../README.md) · [Thiết kế vật lý](../Thiết%20kế%20vật%20lý/README.md)
+[Mục lục tài liệu](../README.md) · [Thiết kế vật lý](../Thiết%20kế%20vật%20lý/README.md)
 
 # Mô hình chiều · bản 0.2
 
-Thiết kế theo bốn bước Kimball trong nguồn 08, trang 4–5. Chọn quy trình và phát biểu mức chi tiết (grain) trước, sau đó mới chọn chiều và số đo. Đối chiếu sheet 5 của [checklist](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx).
+Tài liệu xác định mức chi tiết (grain) của từng bảng sự kiện, các chiều dùng chung và phạm vi cộng số đo. Thiết kế theo bốn bước Kimball trong nguồn 08, trang 4–5, tương ứng sheet 5 của [checklist](../Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx). Để tra lược đồ đang dùng trong kho, xem [schema.sql](../../src/warehouse/sql/schema.sql).
 
 ## Quy trình và mức chi tiết · MC-001–015
 
@@ -96,7 +96,7 @@ Tổng 67 trường tác nghiệp và 18 trường đối chứng khớp tiêu �
 
 [PDF hiện trạng](mo-hinh-hien-trang.pdf) · [PNG 300 dpi](mo-hinh-hien-trang.png) · [Mã vẽ hai sơ đồ](ve_mo_hinh_chieu.py)
 
-[SQL dựng mô hình](../Data%20model%20OLAP/Mo_hinh.sql) tạo bốn view tạm từ dữ liệu đã xử lý và [năm chiều](../../sql/dimension/build.py). Quan hệ trên hình thể hiện khóa tra cứu. Power BI chưa được triển khai. Các cột tiền có hậu tố `_cent` lưu số cent nguyên.
+[SQL dựng mô hình](../Data%20model%20OLAP/Mo_hinh.sql) tạo bốn view tạm từ dữ liệu đã xử lý và [năm chiều](../../sql/dimension/build.py). Sơ đồ thể hiện khóa tra cứu trong bài thực hành SQLite. Các cột tiền có hậu tố `_cent` lưu số cent nguyên. Báo cáo bàn giao dùng mô hình riêng theo [hướng dẫn Power BI](../../dashboard/README.md).
 
 | Fact trong SQLite | Vai trò của dim_date | dim_brand_product | dim_store | dim_vendor | dim_po_header |
 |---|---|---|---|---|---|

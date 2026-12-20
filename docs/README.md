@@ -1,10 +1,10 @@
-# Kho dữ liệu bán hàng và tồn kho
+# Tài liệu kho dữ liệu bán hàng và tồn kho
 
-**Phiên bản 0.2 · Thiết kế cho chuỗi bán lẻ đồ uống, kỳ 2024**
+Tài liệu phục vụ việc tra cứu nghiệp vụ, thiết kế và nghiệm thu kho dữ liệu bán lẻ đồ uống năm 2024.
 
 [Đối chiếu và phản biện](doi-chieu.md) · [Phản biện kiến trúc vòng 3](phan-bien-kien-truc.md) · [Báo cáo khảo sát](Bao_Cao_Khao_Sat_Phan_I_Slides.pptx.pdf) · [Checklist Excel](Checklists/Checklists%20-%20Dashboard%20Kho%20dữ%20liệu.xlsx) · [Tra cứu theo mã](Checklists/truy-vet.md)
 
-Bảy CSV đi qua SQLite và DuckDB. Sáu tệp hình thành dữ liệu nghiệp vụ, tệp tổng hợp cũ dùng kiểm tra. Power BI dự kiến đọc 12 Parquet và tổ chức bốn chủ điểm trên năm trang. Các số kiểm nguồn đã được tách khỏi mục tiêu hiệu năng và kết quả nghiệm thu chưa có.
+Để chạy phiên bản hiện tại, xem [hướng dẫn dựng kho](../README.md) và [hướng dẫn làm mới Power BI](../dashboard/README.md). Các tài liệu mang nhãn v0.2 lưu quyết định thiết kế cùng mốc kiểm tra tương ứng. [Tái cấu trúc hệ thống](Tái%20cấu%20trúc%20hệ%20thống/README.md) mô tả các thay đổi đối với đơn mua, bảng tổng hợp và chỉ số.
 
 ![Luồng dữ liệu](assets/luong.svg)
 
@@ -16,10 +16,12 @@ Bảy CSV đi qua SQLite và DuckDB. Sáu tệp hình thành dữ liệu nghiệ
 | ![Kiến trúc](assets/icons/luong.svg) Kiến trúc | [02 · Kiến trúc dữ liệu](Kiến%20trúc%20dữ%20liệu/README.md) · [03 · Mô hình chiều](Mô%20hình%20chiều/README.md) · [04 · Thiết kế vật lý](Thiết%20kế%20vật%20lý/README.md) |
 | ![Đối soát](assets/icons/bien.svg) Đối soát | [05 · Đặc tả ETL](Đặc%20tả%20ETL/README.md) · [06 · Chất lượng dữ liệu](Chất%20lượng%20dữ%20liệu/README.md) |
 | ![Vận hành](assets/icons/ban.svg) Bàn giao | [08 · Kiểm thử và nghiệm thu](Kiểm%20thử%20và%20nghiệm%20thu/README.md) · [09 · Triển khai và vận hành](Triển%20khai%20và%20vận%20hành/README.md) |
+| Thực hành SQLite | [Nạp lại từ CSV](Chay_lai_tu_Raw.md) · [Dựng Dimension](Dimension/README.md) · [Thực hành OLAP](Data%20model%20OLAP/README.md) |
+| Sơ đồ và minh chứng | [Hướng dẫn vẽ và xuất sơ đồ](Data_Warehouse/Img/README.md) · [Tổng quan ETL](Đặc%20tả%20ETL/Tong_quan/README.md) · [Minh chứng trước ETL](Đặc%20tả%20ETL/Before_Img/README.md) |
 
 ## Sơ đồ có thể chỉnh sửa
 
-Mọi hình được dựng từ một nguồn là [ve_hinh.py](assets/ve_hinh.py), chạy bằng `python docs/assets/ve_hinh.py`. Script dùng matplotlib và giữ chữ dạng văn bản trong SVG. Trình bày theo Guide storytelling: một màu chính, một màu nhấn, màu cảnh báo chỉ dành cho trạng thái chặn, tiêu đề là câu thông điệp. Bản DOT cũ lưu tại [assets/ban-cu](assets/ban-cu/). Bộ icon SVG nét mảnh nằm trong [assets/icons](assets/icons/).
+Các sơ đồ trong bảng dưới được dựng bằng Matplotlib. Để xuất lại, chạy `python docs/assets/ve_hinh.py` từ thư mục gốc. Tệp SVG giữ chữ dạng văn bản để chỉnh sửa. Biểu tượng nằm trong [assets/icons](assets/icons/). Hai sơ đồ tổng quan có [bản chỉnh trực tiếp trong trình duyệt](Data_Warehouse/Img/editable/README.md).
 
 | Hình | Thông điệp | Dùng tại |
 |---|---|---|
@@ -36,9 +38,9 @@ Mọi hình được dựng từ một nguồn là [ve_hinh.py](assets/ve_hinh.p
 ## Căn cứ thiết kế
 
 - [Từ điển dữ liệu](../data/data_dictionary.md), mục 1–5, xác định phạm vi, tên trường, phép đối soát và chỉ số. Các phát hiện mới trong phần chất lượng đến từ quét CSV tại data/raw.
-- [The Data Warehouse Toolkit, ấn bản 3](Tài%20liệu%20tham%20khảo/The%20Data%20Warehouse%20Toolkit,%203rd%20Edition%282013%29.pdf), chương 4, phân biệt tồn tại mốc và giao dịch.
-- Trong [kho 50 nguồn](Tài%20liệu%20tham%20khảo/Kho%20tài%20liệu%20tham%20khảo%20-%2050%20nguồn/), tài liệu 03 về mô hình tồn, 09 về ma trận quy trình và chiều, 10 về mô hình sao Power BI, 33 về các phân hệ ETL và 49 về điều hướng phân cấp là các mục tra cứu tương ứng.
-- [Guide to becoming a Data Storyteller](Tài%20liệu%20tham%20khảo/Guide_to_becoming_a_data_storyteller.pdf), trang PDF 12–18, định hướng icon, bảng màu, tương phản và phân cấp thông tin.
+- *The Data Warehouse Toolkit*, ấn bản 3, chương 4, phân biệt ảnh tồn theo mốc và giao dịch.
+- Các tài liệu mang số 03, 09, 10, 33 và 49 trong bộ 50 nguồn lần lượt trình bày mô hình tồn, ma trận quy trình và chiều, mô hình sao Power BI, các phân hệ ETL và điều hướng phân cấp.
+- *Guide to becoming a Data Storyteller*, trang PDF 12–18, định hướng biểu tượng, bảng màu, tương phản và phân cấp thông tin. Bản sao tài liệu tham khảo được lưu riêng.
 
 ## Skill đã dùng
 

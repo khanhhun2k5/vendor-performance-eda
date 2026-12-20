@@ -1,6 +1,8 @@
-[Kho dữ liệu](../README.md) · [Mô hình chiều](../Mô%20hình%20chiều/README.md)
+[Mục lục tài liệu](../README.md) · [Mô hình chiều](../Mô%20hình%20chiều/README.md)
 
-# Hợp đồng lưu trữ · bản 0.2
+# Thiết kế lưu trữ vật lý · bản 0.2
+
+Tra cách phân lớp dữ liệu, sơ đồ quan hệ (ERD), kiểu cột, khóa và điều kiện lưu trữ theo thiết kế v0.2. Để kiểm tra cấu trúc của kho hiện tại, xem [DDL của kho SQLite](../../src/warehouse/sql/schema.sql), mã khai báo bảng và ràng buộc.
 
 ## Bản vẽ thiết kế vật lý
 

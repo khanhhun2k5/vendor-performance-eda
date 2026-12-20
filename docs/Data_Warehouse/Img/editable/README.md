@@ -1,14 +1,14 @@
-# Chỉnh sơ đồ Pipeline và Warehouse
+# Chỉnh sửa sơ đồ kho dữ liệu trong trình duyệt
 
-Mở `data-pipeline.html` hoặc `data-warehouse.html` bằng Chrome. Mỗi tệp chạy độc lập, kể cả khi ngoại tuyến.
+Mở [sơ đồ pipeline](data-pipeline.html) hoặc [sơ đồ kho dữ liệu](data-warehouse.html) bằng Chrome. Mỗi tệp chạy độc lập khi ngoại tuyến. Các bản SVG, PNG và PDF gốc nằm trong [thư mục sơ đồ](../README.md).
 
 - Chọn chữ để sửa nội dung, cỡ và màu. Kéo từng đối tượng hoặc dùng phím mũi tên để di chuyển. Chữ không tự xuống dòng. Dùng **Nhân đôi** để thêm một dòng rồi kéo đến vị trí mới.
-- Chọn **Lưu bản HTML** trước khi đóng để tải bản có thể chỉnh tiếp. Thao tác trong trình duyệt không tự ghi vào mã nguồn.
+- Chọn **Lưu bản HTML** trước khi đóng để tải xuống bản có thể mở và chỉnh tiếp.
 - Dùng **Xuất SVG** để lưu hình vector kèm biểu tượng, **PNG ×3** để chèn vào slide hoặc **In / PDF** để lưu PDF.
 
-## Chỉnh bằng mã
+## Sửa SVG và dựng lại trình chỉnh sửa
 
-Sửa tệp `.svg` cùng tên trong thư mục này. Giữ ba tệp PNG bên cạnh mã SVG. Mỗi thẻ `text` là một dòng, `rect` là khung, `use` đặt biểu tượng. Giá trị `x` tăng về bên phải, `y` tăng xuống dưới. Đổi `fill` cho màu nền hoặc chữ, `stroke` cho màu viền và `font-size` cho cỡ chữ.
+Sửa [data-pipeline.svg](data-pipeline.svg) hoặc [data-warehouse.svg](data-warehouse.svg). Đặt các biểu tượng PNG cạnh SVG để script nhúng ảnh. Thẻ `text` chứa một dòng chữ, `rect` tạo khung và `use` đặt biểu tượng. Tọa độ `x` tăng về bên phải và `y` tăng xuống dưới.
 
 Ví dụ cho một dòng chữ mới trước thẻ đóng `</svg>`
 
@@ -22,4 +22,4 @@ Sau khi sửa mã SVG hoặc giao diện trong `editor.html.in`, chạy trong th
 python3 build.py
 ```
 
-Lệnh chỉ dùng thư viện chuẩn Python và ghi lại hai tệp HTML cùng tên. Hãy giữ bản đã chỉnh tay dưới tên khác. Các bản gốc trong thư mục cha vẫn được giữ nguyên.
+Lệnh dùng thư viện chuẩn Python và ghi lại hai tệp HTML trong thư mục này. Lưu bản đã chỉnh tay dưới tên khác trước khi dựng lại.
