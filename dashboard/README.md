@@ -35,6 +35,19 @@ Drill-through chỉ nối Trang chủ và bốn dashboard.
 | D3 | D4 |
 | D4 | D1, D2, D3 |
 
+### Xem trên điện thoại
+
+Năm trang menu và năm bản nền tối có bố cục riêng cho điện thoại (Mobile layout, khung rộng 324 px). Ứng dụng Power BI Mobile tự mở bố cục này khi xoay dọc, xoay ngang thì hiện bố cục máy tính. Trong Power BI Desktop, xem và chỉnh bố cục ở **View > Mobile layout**.
+
+| Phần | Trên điện thoại |
+|---|---|
+| Đầu trang | Tên trang, nút đổi nền, hàng sáu ô Quay lại và năm trang |
+| Bộ lọc | Phễu, phễu gạch chéo và dòng "Phạm vi" nằm ngay dưới đầu trang. Menu bộ lọc phủ cả màn hình, nút × để đóng |
+| Nội dung | Thẻ chỉ số, biểu đồ và bảng xếp thành một cột theo thứ tự đọc của bản máy tính. Bảng rộng cuộn ngang |
+| Chân trang | Nguồn dữ liệu, biểu tượng và ngày dựng kho |
+
+Nhãn đầu trang (mốc dữ liệu, tiền tệ) chỉ có ở bản máy tính. Thêm hoặc xóa visual trong PBIX thì bố cục điện thoại không tự cập nhật. Khi đó chỉnh tay trong Mobile layout, hoặc chạy lại `python -m build.mobile_layout KhoDuLieu.pbix KhoDuLieu.moi.pbix` từ thư mục `dashboard` (đóng PBIX trước) rồi thay file.
+
 ### Phím số chuyển trang
 
 Dùng [tiện ích phím số](phim-so.ps1) khi mở báo cáo bằng Power BI Desktop trên Windows. Chạy từ thư mục gốc của repository.
@@ -73,6 +86,7 @@ Chỉnh sửa báo cáo bàn giao trực tiếp trong PBIX. `KhoDuLieu.pbip` và
 | `build/tables.py`, `build/measures.py` | Bảng, quan hệ, phân cấp và DAX |
 | `build/pages.py` | Nội dung và bố cục từng trang |
 | `build/model.py`, `build/pbir.py` | Ghi TMDL và PBIR |
+| `build/mobile_layout.py` | Sinh bố cục điện thoại cho PBIX |
 | `assets/` | Logo, theme và biểu tượng của bản dựng ban đầu |
 | [phim-so.ps1](phim-so.ps1) | Phím số chuyển trang trong Power BI Desktop |
 
