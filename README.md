@@ -5,7 +5,7 @@
 <h1 align="center">Kho dữ liệu quản trị tồn kho chuỗi bán lẻ đồ uống</h1>
 
 <p align="center">
-  Từ 15,6 triệu dòng CSV đến kho dữ liệu đã đối soát và báo cáo Power BI
+  Từ 15.6 triệu dòng CSV đến kho dữ liệu đã đối soát và báo cáo Power BI
 </p>
 
 <p align="center">
@@ -31,9 +31,9 @@
   </picture>
 </p>
 
-Dự án biến bảy tệp CSV về bán hàng, nhập hàng, tồn kho và hóa đơn năm 2024 thành một kho dữ liệu SQLite đã đối soát và một báo cáo Power BI. Kết quả giúp trả lời câu hỏi: **vì sao tồn kho tăng 15,8% trong năm, và nên điều chỉnh việc nhập hàng ở đâu?**
+Dự án biến bảy tệp CSV về bán hàng, nhập hàng, tồn kho và hóa đơn năm 2024 thành một kho dữ liệu SQLite đã đối soát và một báo cáo Power BI. Kết quả giúp trả lời câu hỏi: **vì sao tồn kho tăng 15.8% trong năm, và nên điều chỉnh việc nhập hàng ở đâu?**
 
-- **Số liệu đối soát được.** Tồn đầu cộng nhập trừ bán khớp tồn cuối ở cả 274.649 cặp cửa hàng và mặt hàng.
+- **Số liệu đối soát được.** Tồn đầu cộng nhập trừ bán khớp tồn cuối ở cả 274,649 cặp cửa hàng và mặt hàng.
 - **Có cổng kiểm chất lượng.** Khi một kiểm tra mức `BLOCK` thất bại, pipeline giữ lại tệp đầu ra trước đó.
 - **Truy vết được nguồn.** Kho giữ giá trị của cả hai phía khi đơn mua (PO) và hóa đơn ghi khác nhau.
 - **Mở ra dùng ngay.** Tệp PBIX đã có sẵn dữ liệu, gồm bốn dashboard, nền sáng và tối, bố cục cho điện thoại.
@@ -49,27 +49,27 @@ Dự án biến bảy tệp CSV về bán hàng, nhập hàng, tồn kho và hó
 
 ## Kết quả chính
 
-**Nhập nhiều hơn bán 666.501 đơn vị.** Tồn kho tăng từ 4.219.275 lên 4.885.776 đơn vị.
+**Nhập nhiều hơn bán 666,501 đơn vị.** Tồn kho tăng từ 4,219,275 lên 4,885,776 đơn vị.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <img src="report/figure/3_8_ton_tang_theo_cua_hang.png" alt="Biểu đồ cột chênh lệch tồn cuối và tồn đầu của 80 cửa hàng, cao nhất ở cửa hàng 50, 74 và 81"><br>
-      <b>Ba cửa hàng chiếm 55,6% mức tăng ròng.</b> Đó là cửa hàng 50, 74 và 81. Cửa hàng 81 chỉ bắt đầu bán từ cuối tháng 8.
+      <b>Ba cửa hàng chiếm 55.6% mức tăng ròng.</b> Đó là cửa hàng 50, 74 và 81. Cửa hàng 81 chỉ bắt đầu bán từ cuối tháng 8.
     </td>
     <td width="50%" valign="top">
       <img src="report/figure/4_1_nhap_ban_theo_thang.png" alt="Biểu đồ lượng nhập, lượng bán và chênh lệch theo tháng, tháng 8 nhập dư nhiều nhất"><br>
-      <b>Tháng 8 nhập dư nhiều nhất.</b> Lượng nhập vượt lượng bán 435.852 đơn vị, ngay sau tháng 7 bán mạnh.
+      <b>Tháng 8 nhập dư nhiều nhất.</b> Lượng nhập vượt lượng bán 435,852 đơn vị, ngay sau tháng 7 bán mạnh.
     </td>
   </tr>
   <tr>
     <td valign="top">
       <img src="report/figure/2_2_pareto_nha_cung_cap.png" alt="Biểu đồ Pareto doanh thu theo nhà cung cấp"><br>
-      <b>Năm nhà cung cấp mang lại 44% doanh thu.</b> Riêng Diageo chiếm 15,2%.
+      <b>Năm nhà cung cấp mang lại 44% doanh thu.</b> Riêng Diageo chiếm 15.2%.
     </td>
     <td valign="top">
       <img src="report/figure/3_2_co_cau_abc.png" alt="Biểu đồ cơ cấu hạng ABC theo số mặt hàng, doanh thu và vốn tồn"><br>
-      <b>13,7% mặt hàng tạo ra 80% doanh thu.</b> Hạng C chỉ đóng góp 5% doanh thu nhưng giữ 58% vốn tồn chậm.
+      <b>13.7% mặt hàng tạo ra 80% doanh thu.</b> Hạng C chỉ đóng góp 5% doanh thu nhưng giữ 58% vốn tồn chậm.
     </td>
   </tr>
 </table>
@@ -107,7 +107,7 @@ Trang chủ tổng hợp các chỉ số chính. Từ đó, bấm chuột phải
 
 ```mermaid
 flowchart LR
-    CSV["7 tệp CSV<br/>15,6 triệu dòng"] --> STG["Staging<br/>SQLite"]
+    CSV["7 tệp CSV<br/>15.6 triệu dòng"] --> STG["Staging<br/>SQLite"]
     STG --> MATCH["Ghép PO<br/>và hóa đơn"]
     MATCH --> DWH["Kho dữ liệu<br/>5 chiều, 4 sự kiện"]
     DWH --> MART["4 data mart<br/>và lớp KPI"]
@@ -185,7 +185,7 @@ Mở [EDA.ipynb](notebooks/EDA.ipynb) và chạy các ô theo thứ tự. Phần
 
 ## Giới hạn của số liệu
 
-- **PO và hóa đơn còn lệch.** 1.409 cặp có mã hoặc ngày khác nhau giữa hai nguồn. Tiền và lượng vẫn khớp, nhưng không nên xếp hạng nhà cung cấp theo số ngày trả tiền. Khi có chứng từ, cập nhật [po_resolution.csv](data/reference/po_resolution.csv) theo [quy trình xác minh PO](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md) rồi dựng lại kho.
+- **PO và hóa đơn còn lệch.** 1,409 cặp có mã hoặc ngày khác nhau giữa hai nguồn. Tiền và lượng vẫn khớp, nhưng không nên xếp hạng nhà cung cấp theo số ngày trả tiền. Khi có chứng từ, cập nhật [po_resolution.csv](data/reference/po_resolution.csv) theo [quy trình xác minh PO](docs/Tái%20cấu%20trúc%20hệ%20thống/README.md) rồi dựng lại kho.
 - **Chỉ có dữ liệu một năm.** Chưa thể tách mùa vụ lặp lại hằng năm khỏi biến động riêng của năm 2024.
 - **Chưa công bố biên lợi nhuận và vòng quay tồn.** Giá vốn mới là ước tính theo giá mua danh mục. Xem quy tắc A04 trong [khảo sát nghiệp vụ](docs/Khảo%20sát%20nghiệp%20vụ/README.md).
 
