@@ -237,8 +237,8 @@ table 'Chỉ số'
 
 		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
 
-	/// Cước phải trả cho mỗi 1.000 USD tiền hàng.
-	measure 'Cước trên 1.000 USD hàng' = 1000 * DIVIDE([Cước nhập], [Tiền hàng hóa đơn])
+	/// Cước phải trả cho mỗi 1,000 USD tiền hàng.
+	measure 'Cước trên 1,000 USD hàng' = 1000 * DIVIDE([Cước nhập], [Tiền hàng hóa đơn])
 		formatString: #,0" USD"
 		displayFolder: 4. Mua hàng
 		lineageTag: 0b036f07-54bf-5d50-b7cf-609faa56ef64
@@ -279,7 +279,7 @@ table 'Chỉ số'
 		displayFolder: 4. Mua hàng
 		lineageTag: 7cf2211f-dc39-5e04-a294-1da904df016c
 
-	/// Số PO có cước trên 10 USD cho mỗi 1.000 USD hàng, gấp đôi mức chung.
+	/// Số PO có cước trên 10 USD cho mỗi 1,000 USD hàng, gấp đôi mức chung.
 	measure 'PO cước cao' = IF(NOT ISBLANK([Số hóa đơn]), COUNTROWS(FILTER('Hóa đơn', 1000 * 'Hóa đơn'[Cước] > 10 * 'Hóa đơn'[Tiền])) + 0)
 		formatString: #,0
 		displayFolder: 4. Mua hàng
@@ -299,8 +299,8 @@ table 'Chỉ số'
 
 		formatStringDefinition = SWITCH(TRUE(), ABS(SELECTEDMEASURE()) >= 1E7, "#,0,,."" triệu USD""", ABS(SELECTEDMEASURE()) >= 1E4, "#,0,."" nghìn USD""", "#,0"" USD""")
 
-	/// Cam khi cước trên 10 USD cho mỗi 1.000 USD hàng.
-	measure 'Màu cước' = IF([Cước trên 1.000 USD hàng] > 10, "#CC4802", "#1F5A96")
+	/// Cam khi cước trên 10 USD cho mỗi 1,000 USD hàng.
+	measure 'Màu cước' = IF([Cước trên 1,000 USD hàng] > 10, "#CC4802", "#1F5A96")
 		displayFolder: 4. Mua hàng
 		lineageTag: 3a0c3a61-1bab-5b79-ac0f-5160d62b15e1
 
@@ -455,12 +455,12 @@ table 'Chỉ số'
 		lineageTag: 0313071e-bfa8-5534-a8e2-cd93040ccf77
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Nhãn kỳ dữ liệu' = "Dữ liệu đến " & FORMAT(CALCULATE([Ngày bán cuối], ALL()), "dd/MM/yyyy", "vi-VN")
+	measure 'Nhãn kỳ dữ liệu' = "Dữ liệu đến " & FORMAT(CALCULATE([Ngày bán cuối], ALL()), "dd/MM/yyyy", "en-US")
 		displayFolder: 7. Nhãn động
 		lineageTag: 0e920def-9f82-5b34-9606-f3307b82aa07
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Nhãn cập nhật' = "Kho dữ liệu dựng ngày " & FORMAT(MAX('Lần chạy'[Ngày dựng kho]), "dd/MM/yyyy", "vi-VN")
+	measure 'Nhãn cập nhật' = "Kho dữ liệu dựng ngày " & FORMAT(MAX('Lần chạy'[Ngày dựng kho]), "dd/MM/yyyy", "en-US")
 		displayFolder: 7. Nhãn động
 		lineageTag: 36ed09af-77c5-59d3-b5b5-d7ab3542bc9c
 
@@ -470,7 +470,7 @@ table 'Chỉ số'
 		lineageTag: 67597747-87e2-5c00-9fba-379ad12a1b5c
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề doanh thu' = VAR g = [Tăng trưởng tháng cuối] RETURN IF(NOT ISBLANK(g), "T" & MONTH([Ngày bán cuối]) & " " & FORMAT(g, "▲ 0%;▼ 0%;0%", "vi-VN") & " so với tháng trước")
+	measure 'Phụ đề doanh thu' = VAR g = [Tăng trưởng tháng cuối] RETURN IF(NOT ISBLANK(g), "T" & MONTH([Ngày bán cuối]) & " " & FORMAT(g, "▲ 0%;▼ 0%;0%", "en-US") & " so với tháng trước")
 		displayFolder: 7. Nhãn động
 		lineageTag: 6982f511-fbd6-52bc-9dc9-c2450530dbf6
 
@@ -480,12 +480,12 @@ table 'Chỉ số'
 		lineageTag: 19bdef84-05e7-5f77-9db6-c68f1e218615
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề lượng bán' = "đơn vị, giá bình quân " & FORMAT([Giá bán bình quân], "#,0", "vi-VN") & " USD"
+	measure 'Phụ đề lượng bán' = "đơn vị, giá bình quân " & FORMAT([Giá bán bình quân], "#,0", "en-US") & " USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: ef3b2e70-f689-5d1f-b71e-05aefd9224db
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề nhập' = "đơn vị, nhập trừ bán " & FORMAT([Nhập trừ bán], "+#,0;-#,0;0", "vi-VN")
+	measure 'Phụ đề nhập' = "đơn vị, nhập trừ bán " & FORMAT([Nhập trừ bán], "+#,0;-#,0;0", "en-US")
 		displayFolder: 7. Nhãn động
 		lineageTag: 7edd0726-c181-5ef6-bd28-a146ed211e76
 
@@ -495,7 +495,7 @@ table 'Chỉ số'
 		lineageTag: 9b2a55f5-88ca-5abe-9a56-918147510297
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề tháng cao nhất' = VAR v = MAXX(TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Doanh thu])), [Doanh thu], DESC), [Doanh thu]) RETURN FORMAT(v / 1E6, "#,0", "vi-VN") & " triệu USD"
+	measure 'Phụ đề tháng cao nhất' = VAR v = MAXX(TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Doanh thu])), [Doanh thu], DESC), [Doanh thu]) RETURN FORMAT(v / 1E6, "#,0", "en-US") & " triệu USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: 8ee14c55-2b63-5bc7-9047-9a2f35847027
 
@@ -510,17 +510,17 @@ table 'Chỉ số'
 		lineageTag: f5bc9961-1225-5b67-928a-3e2f503f2909
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề tăng trưởng' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tăng trưởng tháng])), [Tăng trưởng tháng], DESC) RETURN IF(ISEMPTY(t), "Tăng trưởng so với tháng trước", "Tăng trưởng tháng: mạnh nhất ở " & MAXX(t, 'Lịch'[Tháng]) & " (" & FORMAT(MAXX(t, [Tăng trưởng tháng]), "+0%;-0%;0%", "vi-VN") & ")")
+	measure 'Tiêu đề tăng trưởng' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tăng trưởng tháng])), [Tăng trưởng tháng], DESC) RETURN IF(ISEMPTY(t), "Tăng trưởng so với tháng trước", "Tăng trưởng tháng: mạnh nhất ở " & MAXX(t, 'Lịch'[Tháng]) & " (" & FORMAT(MAXX(t, [Tăng trưởng tháng]), "+0%;-0%;0%", "en-US") & ")")
 		displayFolder: 7. Nhãn động
 		lineageTag: e9b0082e-e37f-55f2-9b17-90927b338e3f
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề thứ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Thứ]), NOT ISBLANK([Doanh thu bình quân ngày])), [Doanh thu bình quân ngày], DESC) RETURN MAXX(t, 'Lịch'[Thứ]) & " bán cao nhất: bình quân " & FORMAT(MAXX(t, [Doanh thu bình quân ngày]) / 1E3, "#,0", "vi-VN") & " nghìn USD mỗi ngày"
+	measure 'Tiêu đề thứ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Thứ]), NOT ISBLANK([Doanh thu bình quân ngày])), [Doanh thu bình quân ngày], DESC) RETURN MAXX(t, 'Lịch'[Thứ]) & " bán cao nhất: bình quân " & FORMAT(MAXX(t, [Doanh thu bình quân ngày]) / 1E3, "#,0", "en-US") & " nghìn USD mỗi ngày"
 		displayFolder: 7. Nhãn động
 		lineageTag: a198541f-6b74-5c29-9f72-4fa7f976e019
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề nhập bán' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR v = MAXX(t, [Nhập trừ bán]) RETURN IF(v > 0, "Nhập vượt bán nhiều nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(v, "#,0", "vi-VN") & " đơn vị", "Bán nhiều hơn nhập ở mọi tháng đang chọn")
+	measure 'Tiêu đề nhập bán' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR v = MAXX(t, [Nhập trừ bán]) RETURN IF(v > 0, "Nhập vượt bán nhiều nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(v, "#,0", "en-US") & " đơn vị", "Bán nhiều hơn nhập ở mọi tháng đang chọn")
 		displayFolder: 7. Nhãn động
 		lineageTag: 524d5b3c-ecb4-5ecd-b9d3-231c1e20bec3
 
@@ -530,47 +530,47 @@ table 'Chỉ số'
 		lineageTag: 362b513f-7bb8-53a9-83b9-d69272c69c0d
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề cửa hàng tồn tăng' = VAR t = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) VAR v = SUMX(t, [Tồn tăng]) VAR a = [Tồn tăng] RETURN IF(a > 0 && v < a, "Ba cửa hàng đầu chiếm " & FORMAT(DIVIDE(v, a), "0%", "vi-VN") & " lượng tồn tăng", "Tồn tăng theo cửa hàng")
+	measure 'Tiêu đề cửa hàng tồn tăng' = VAR t = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) VAR v = SUMX(t, [Tồn tăng]) VAR a = [Tồn tăng] RETURN IF(a > 0 && v < a, "Ba cửa hàng đầu chiếm " & FORMAT(DIVIDE(v, a), "0%", "en-US") & " lượng tồn tăng", "Tồn tăng theo cửa hàng")
 		displayFolder: 7. Nhãn động
 		lineageTag: d41bf6f0-58d8-5b17-94c5-b6d9c0e5215f
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề tồn cuối' = "đơn vị, đầu kỳ có " & FORMAT([Tồn đầu kỳ], "#,0", "vi-VN")
+	measure 'Phụ đề tồn cuối' = "đơn vị, đầu kỳ có " & FORMAT([Tồn đầu kỳ], "#,0", "en-US")
 		displayFolder: 7. Nhãn động
 		lineageTag: 84fa6aa1-d941-56e1-9e69-aa7894c43b3d
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề tồn tăng' = "đơn vị, " & FORMAT([Tỷ lệ tồn tăng], "+0%;-0%;0%", "vi-VN") & " so với đầu kỳ"
+	measure 'Phụ đề tồn tăng' = "đơn vị, " & FORMAT([Tỷ lệ tồn tăng], "+0%;-0%;0%", "en-US") & " so với đầu kỳ"
 		displayFolder: 7. Nhãn động
 		lineageTag: 94d12232-59d9-574c-a8e3-c70f90c55441
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề tồn vượt bán' = "mặt hàng, giữ " & FORMAT(DIVIDE([Giá trị tồn vượt bán], 1E6), "#,0", "vi-VN") & " triệu USD"
+	measure 'Phụ đề tồn vượt bán' = "mặt hàng, giữ " & FORMAT(DIVIDE([Giá trị tồn vượt bán], 1E6), "#,0", "en-US") & " triệu USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: 829d7879-a97b-5f29-8945-2032c1655ea4
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề giá trị PO' = "USD, " & FORMAT([Số hóa đơn], "#,0", "vi-VN") & " PO của " & DISTINCTCOUNT('Hóa đơn'[vendor_key]) & " nhà cung cấp"
+	measure 'Phụ đề giá trị PO' = "USD, " & FORMAT([Số hóa đơn], "#,0", "en-US") & " PO của " & DISTINCTCOUNT('Hóa đơn'[vendor_key]) & " nhà cung cấp"
 		displayFolder: 7. Nhãn động
 		lineageTag: 76dd30df-3e94-56b4-a86c-5cdfe6151f65
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề phê duyệt' = "chỉ có ở đơn từ 100.000 USD"
+	measure 'Phụ đề phê duyệt' = "chỉ có ở đơn từ 100,000 USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: d8d55c99-f6ea-54bb-892e-c071933872c8
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề cước cao' = "giữ " & FORMAT(DIVIDE([Cước của PO cước cao], 1E3), "#,0", "vi-VN") & " nghìn USD cước"
+	measure 'Phụ đề cước cao' = "giữ " & FORMAT(DIVIDE([Cước của PO cước cao], 1E3), "#,0", "en-US") & " nghìn USD cước"
 		displayFolder: 7. Nhãn động
 		lineageTag: fa38f55a-b6d0-5ac8-b7ee-88c58b7be3aa
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề công nợ' = "USD, " & FORMAT([Hóa đơn chưa trả], "#,0", "vi-VN") & " hóa đơn chưa trả"
+	measure 'Phụ đề công nợ' = "USD, " & FORMAT([Hóa đơn chưa trả], "#,0", "en-US") & " hóa đơn chưa trả"
 		displayFolder: 7. Nhãn động
 		lineageTag: 87539ff1-fcfa-5fb5-a475-edbe1234d132
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề đối soát' = FORMAT([Cặp lệch], "#,0", "vi-VN") & " cặp lệch, " & FORMAT([Tỷ lệ cặp hết tồn], "0%", "vi-VN") & " cặp hết tồn"
+	measure 'Phụ đề đối soát' = FORMAT([Cặp lệch], "#,0", "en-US") & " cặp lệch, " & FORMAT([Tỷ lệ cặp hết tồn], "0%", "en-US") & " cặp hết tồn"
 		displayFolder: 7. Nhãn động
 		lineageTag: c15be3b2-0b17-5665-9e0e-a2131f92fb4e
 
@@ -580,7 +580,7 @@ table 'Chỉ số'
 		lineageTag: a7ad4211-9791-59b5-bcc4-4aa13513e5bc
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề giá trị PO' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tiền hàng hóa đơn])), [Tiền hàng hóa đơn], DESC) RETURN "Giá trị PO cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Tiền hàng hóa đơn]) / 1E6, "#,0", "vi-VN") & " triệu USD"
+	measure 'Tiêu đề giá trị PO' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Tiền hàng hóa đơn])), [Tiền hàng hóa đơn], DESC) RETURN "Giá trị PO cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Tiền hàng hóa đơn]) / 1E6, "#,0", "en-US") & " triệu USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: d33eb308-90ee-5173-af96-b69c87970150
 
@@ -590,37 +590,37 @@ table 'Chỉ số'
 		lineageTag: f0b18c18-fa5c-58a5-b5b3-c3d4cbd9bff7
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề công nợ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Công nợ cuối tháng])), [Công nợ cuối tháng], DESC) RETURN "Công nợ cuối tháng cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Công nợ cuối tháng]) / 1E6, "#,0", "vi-VN") & " triệu USD"
+	measure 'Tiêu đề công nợ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Công nợ cuối tháng])), [Công nợ cuối tháng], DESC) RETURN "Công nợ cuối tháng cao nhất ở " & MAXX(t, 'Lịch'[Tháng]) & ": " & FORMAT(MAXX(t, [Công nợ cuối tháng]) / 1E6, "#,0", "en-US") & " triệu USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: 899f69fd-98d7-54b7-a04f-e667b9ba9cf8
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề hóa đơn' = "tiền hàng " & FORMAT(DIVIDE([Tiền hàng hóa đơn], 1E6), "#,0", "vi-VN") & " triệu USD"
+	measure 'Phụ đề hóa đơn' = "tiền hàng " & FORMAT(DIVIDE([Tiền hàng hóa đơn], 1E6), "#,0", "en-US") & " triệu USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: 166d7981-a58a-5853-a3db-b13c5f2a52b0
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề tranh chấp' = FORMAT([Tỷ lệ tranh chấp], "0%", "vi-VN") & " số hóa đơn, chưa chọn phía"
+	measure 'Phụ đề tranh chấp' = FORMAT([Tỷ lệ tranh chấp], "0%", "en-US") & " số hóa đơn, chưa chọn phía"
 		displayFolder: 7. Nhãn động
 		lineageTag: 5cb5741e-bb4f-5488-a66a-79b579d60d6c
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề cước' = "mỗi 1.000 USD hàng trả " & FORMAT([Cước trên 1.000 USD hàng], "#,0", "vi-VN") & " USD"
+	measure 'Phụ đề cước' = "mỗi 1,000 USD hàng trả " & FORMAT([Cước trên 1,000 USD hàng], "#,0", "en-US") & " USD"
 		displayFolder: 7. Nhãn động
 		lineageTag: 01e59efe-d1ee-50e5-92d3-522609466c9d
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề nhận chậm' = FORMAT([Tỷ lệ nhận chậm], "0%", "vi-VN") & " số đơn, quá " & [Ngưỡng ngày] & " ngày"
+	measure 'Phụ đề nhận chậm' = FORMAT([Tỷ lệ nhận chậm], "0%", "en-US") & " số đơn, quá " & [Ngưỡng ngày] & " ngày"
 		displayFolder: 7. Nhãn động
 		lineageTag: 081202f0-80f0-588b-aa71-96dce7099cbd
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Phụ đề ngày có tranh chấp' = "gồm " & FORMAT([Hóa đơn tranh chấp], "#,0", "vi-VN") & " hóa đơn tranh chấp"
+	measure 'Phụ đề ngày có tranh chấp' = "gồm " & FORMAT([Hóa đơn tranh chấp], "#,0", "en-US") & " hóa đơn tranh chấp"
 		displayFolder: 7. Nhãn động
 		lineageTag: 9d93b426-0ac0-5630-b5bb-862e9a2ac664
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề nhận hàng' = "Thời gian nhận đủ hàng: " & FORMAT([Đơn nhận chậm], "#,0", "vi-VN") & " đơn quá " & [Ngưỡng ngày] & " ngày"
+	measure 'Tiêu đề nhận hàng' = "Thời gian nhận đủ hàng: " & FORMAT([Đơn nhận chậm], "#,0", "en-US") & " đơn quá " & [Ngưỡng ngày] & " ngày"
 		displayFolder: 7. Nhãn động
 		lineageTag: 1c7c5eaa-c034-5605-8b4b-16e25a1d44ca
 
@@ -645,7 +645,7 @@ table 'Chỉ số'
 		lineageTag: 182caf49-44d9-591a-94c5-dce0fe892be9
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Tiêu đề tooltip' = VAR d = SELECTEDVALUE('Lịch'[Ngày]) VAR m = SELECTEDVALUE('Lịch'[Tháng]) RETURN SWITCH(TRUE(), NOT ISBLANK(d), FORMAT(d, "dd/MM/yyyy", "vi-VN"), NOT ISBLANK(m), "Tháng " & SUBSTITUTE(m, "T", ""), "Phạm vi đang chọn")
+	measure 'Tiêu đề tooltip' = VAR d = SELECTEDVALUE('Lịch'[Ngày]) VAR m = SELECTEDVALUE('Lịch'[Tháng]) RETURN SWITCH(TRUE(), NOT ISBLANK(d), FORMAT(d, "dd/MM/yyyy", "en-US"), NOT ISBLANK(m), "Tháng " & SUBSTITUTE(m, "T", ""), "Phạm vi đang chọn")
 		displayFolder: 7. Nhãn động
 		lineageTag: 726d3e10-7176-53aa-85dc-958758c95ad5
 
@@ -670,7 +670,7 @@ table 'Chỉ số'
 		lineageTag: 0fe4b53c-71ca-5664-ad37-22b63f5bacd1
 
 	/// Nhãn hoặc tiêu đề đổi theo bộ lọc.
-	measure 'Nhãn trang chủ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR s = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) RETURN "Năm 2024 chuỗi nhập nhiều hơn bán " & FORMAT([Tồn tăng], "#,0", "vi-VN") & " đơn vị. " & MAXX(t, 'Lịch'[Tháng]) & " dư nhiều nhất (" & FORMAT(MAXX(t, [Nhập trừ bán]), "#,0", "vi-VN") & " đơn vị), và ba cửa hàng chiếm " & FORMAT(DIVIDE(SUMX(s, [Tồn tăng]), [Tồn tăng]), "0%", "vi-VN") & " lượng tồn tăng."
+	measure 'Nhãn trang chủ' = VAR t = TOPN(1, FILTER(VALUES('Lịch'[Tháng]), NOT ISBLANK([Nhập trừ bán])), [Nhập trừ bán], DESC) VAR s = TOPN(3, FILTER(VALUES('Cửa hàng'[Cửa hàng]), NOT ISBLANK([Tồn tăng])), [Tồn tăng], DESC) RETURN "Năm 2024 chuỗi nhập nhiều hơn bán " & FORMAT([Tồn tăng], "#,0", "en-US") & " đơn vị. " & MAXX(t, 'Lịch'[Tháng]) & " dư nhiều nhất (" & FORMAT(MAXX(t, [Nhập trừ bán]), "#,0", "en-US") & " đơn vị), và ba cửa hàng chiếm " & FORMAT(DIVIDE(SUMX(s, [Tồn tăng]), [Tồn tăng]), "0%", "en-US") & " lượng tồn tăng."
 		displayFolder: 7. Nhãn động
 		lineageTag: 6fead3f7-c204-559c-bcad-469b2c3cb2bd
 

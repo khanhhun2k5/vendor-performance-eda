@@ -128,7 +128,7 @@ def write(folder: Path, name: str) -> None:
         put(definition / "tables" / f"{title}.tmdl", content)
     put(definition / "database.tmdl", "database\n\tcompatibilityLevel: 1606")
     put(definition / "model.tmdl", "\n".join([
-        "model Model", "\tculture: vi-VN", "\tdefaultPowerBIDataSourceVersion: powerBI_V3", "\tdiscourageImplicitMeasures", "\tsourceQueryCulture: vi-VN",
+        "model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3", "\tdiscourageImplicitMeasures", "\tsourceQueryCulture: en-US",
         "\tdataAccessOptions", "\t\tlegacyRedirects", "\t\treturnErrorValuesAsNull", "", "annotation __PBI_TimeIntelligenceEnabled = 0", "",
         'annotation PBI_ProTooling = ["DevMode"]', "", *[f"ref table {quoted(n)}" for n in tables]]))
     put(definition / "expressions.tmdl", f'expression ThuMucDuLieu = "{OUT}\\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'

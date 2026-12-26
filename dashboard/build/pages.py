@@ -252,12 +252,12 @@ def payable_page() -> tuple[Page, list[dict]]:
     p.add("freight", (LEFT, 410, 600, 282), visual(
         "columnChart", {"categoryAxis": axis(), "valueAxis": value_axis(), "legend": LEGEND, "dataPoint": series(**{"Cước thường": BLUE, "Cước của PO cước cao": ORANGE})},
         card("Tiêu đề cước"), {"Category": ["Lịch.Quý", "Lịch.Tháng"], "Y": ["Cước thường", "Cước của PO cước cao"],
-                               "Tooltips": ["Cước trên 1.000 USD hàng", "PO cước cao"]}, active=["Lịch.Tháng"]))
+                               "Tooltips": ["Cước trên 1,000 USD hàng", "PO cước cao"]}, active=["Lịch.Tháng"]))
     p.add("orders", (LEFT + 610, 410, 598, 282), visual(
-        "tableEx", table_objects(cell("Cước trên 1.000 USD hàng", fontColor=color("Màu cước")), bars={"Cước nhập": "#E7A582"}),
+        "tableEx", table_objects(cell("Cước trên 1,000 USD hàng", fontColor=color("Màu cước")), bars={"Cước nhập": "#E7A582"}),
         card("PO cước cao: đối chiếu báo giá vận chuyển"),
-        {"Values": ["Hóa đơn.Số PO", "Nhà cung cấp.Nhà cung cấp", "Tiền hàng hóa đơn", "Cước nhập", "Cước trên 1.000 USD hàng"]},
-        names={"Tiền hàng hóa đơn": "Giá trị PO", "Cước nhập": "Cước", "Cước trên 1.000 USD hàng": "Cước mỗi 1.000 USD"}, sort=("Cước nhập", "Descending"),
+        {"Values": ["Hóa đơn.Số PO", "Nhà cung cấp.Nhà cung cấp", "Tiền hàng hóa đơn", "Cước nhập", "Cước trên 1,000 USD hàng"]},
+        names={"Tiền hàng hóa đơn": "Giá trị PO", "Cước nhập": "Cước", "Cước trên 1,000 USD hàng": "Cước mỗi 1,000 USD"}, sort=("Cước nhập", "Descending"),
         filters=[at_least_one("orders", "PO cước cao")]))
     vendor_cta(p, LEFT + 1046, 416)
     return p, filter_menu(p, [*TIMES, *VENDOR_PICKS])

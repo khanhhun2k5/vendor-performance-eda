@@ -2,6 +2,7 @@
 
 Định dạng là chuỗi tĩnh, ``Dynamic(<DAX>)`` cho định dạng động, hoặc ``None`` cho measure trả chữ.
 Mọi số hiện ra là số nguyên (đổi sang nghìn, triệu khi lớn). Riêng số ngày có một chữ số thập phân.
+Phân cách theo en-US ở mọi nơi: dấu phẩy cho hàng nghìn, dấu chấm cho thập phân (1,000 và 9.9).
 """
 from __future__ import annotations
 
@@ -31,8 +32,8 @@ def scaled_dax(unit: str = "", sign: bool = False) -> str:
 BIG, BIG_USD, BIG_SIGNED = Dynamic(scaled_dax()), Dynamic(scaled_dax("USD")), Dynamic(scaled_dax(sign=True))
 
 
-def vn(expr: str, fmt: str = INT) -> str:
-    return f'FORMAT({expr}, "{fmt}", "vi-VN")'
+def text(expr: str, fmt: str = INT) -> str:
+    return f'FORMAT({expr}, "{fmt}", "en-US")'
 
 
 def top(values: str, by: str, n: int = 1, order: str = "DESC") -> str:
@@ -111,7 +112,7 @@ PURCHASING = [
     ("Số hóa đơn", "COUNTROWS('Hóa đơn')", INT, "Số hóa đơn theo tháng của ngày hóa đơn hiệu lực."),
     ("Tiền hàng hóa đơn", "SUM('Hóa đơn'[Tiền])", BIG, "Tổng thành tiền trên hóa đơn, USD."),
     ("Cước nhập", "SUM('Hóa đơn'[Cước])", BIG_USD, "Tổng cước, mỗi hóa đơn một lần."),
-    ("Cước trên 1.000 USD hàng", "1000 * DIVIDE([Cước nhập], [Tiền hàng hóa đơn])", '#,0" USD"', "Cước phải trả cho mỗi 1.000 USD tiền hàng."),
+    ("Cước trên 1,000 USD hàng", "1000 * DIVIDE([Cước nhập], [Tiền hàng hóa đơn])", '#,0" USD"', "Cước phải trả cho mỗi 1,000 USD tiền hàng."),
     ("Hóa đơn tranh chấp", f"IF(NOT ISBLANK([Số hóa đơn]), CALCULATE([Số hóa đơn], KEEPFILTERS({DISPUTED})) + 0)", INT,
      "Hóa đơn có số PO hoặc ngày khác nhau giữa hai bảng nguồn, chưa chọn phía."),
     ("Tỷ lệ tranh chấp", "DIVIDE([Hóa đơn tranh chấp], [Số hóa đơn])", PCT, "Hóa đơn tranh chấp chia số hóa đơn."),
@@ -121,10 +122,10 @@ PURCHASING = [
      "Bình quân số ngày từ ngày hóa đơn đến ngày trả. Không dùng để xếp hạng nhà cung cấp."),
     ("Tỷ trọng có phê duyệt", "DIVIDE(CALCULATE([Tiền hàng hóa đơn], KEEPFILTERS('Hóa đơn'[Có phê duyệt] = 1)), [Tiền hàng hóa đơn])", PCT,
      "Giá trị PO có thông tin phê duyệt chia tổng giá trị PO. Không có thông tin chưa có nghĩa là chưa duyệt."),
-    ("PO cước cao", f"IF(NOT ISBLANK([Số hóa đơn]), COUNTROWS({HIGH_FREIGHT}) + 0)", INT, "Số PO có cước trên 10 USD cho mỗi 1.000 USD hàng, gấp đôi mức chung."),
+    ("PO cước cao", f"IF(NOT ISBLANK([Số hóa đơn]), COUNTROWS({HIGH_FREIGHT}) + 0)", INT, "Số PO có cước trên 10 USD cho mỗi 1,000 USD hàng, gấp đôi mức chung."),
     ("Cước của PO cước cao", f"SUMX({HIGH_FREIGHT}, 'Hóa đơn'[Cước])", BIG_USD, "Tổng cước của các PO có cước cao."),
     ("Cước thường", "[Cước nhập] - [Cước của PO cước cao]", BIG_USD, "Cước của các PO còn lại."),
-    ("Màu cước", f'IF([Cước trên 1.000 USD hàng] > 10, "{ORANGE}", "{BLUE}")', None, "Cam khi cước trên 10 USD cho mỗi 1.000 USD hàng."),
+    ("Màu cước", f'IF([Cước trên 1,000 USD hàng] > 10, "{ORANGE}", "{BLUE}")', None, "Cam khi cước trên 10 USD cho mỗi 1,000 USD hàng."),
     ("Công nợ cuối tháng", f"{AT_DATE} RETURN IF(MIN('Lịch'[Ngày]) <= moc, CALCULATE(SUM('Hóa đơn'[Tiền]), REMOVEFILTERS('Lịch'), {UNPAID}))", BIG,
      "Tiền hàng của hóa đơn đã lập nhưng chưa trả ở ngày cuối kỳ đang chọn, muộn nhất 31/12/2024. Không có nợ mang sang từ năm 2023."),
     ("Hóa đơn chưa trả", f"{AT_DATE} RETURN CALCULATE(COUNTROWS('Hóa đơn'), REMOVEFILTERS('Lịch'), {UNPAID})", INT, "Số hóa đơn chưa trả ở ngày cuối kỳ."),
@@ -166,62 +167,62 @@ PROJECT = [
 SIGNED_PCT, SIGNED_INT = "+0%;-0%;0%", "+#,0;-#,0;0"
 FILTER_COLUMNS = (MONTH, "'Cửa hàng'[Thành phố]", STORE, "'Phân khúc'[Nhóm hàng]", "'Phân khúc'[Hạng ABC]", "'Nhà cung cấp'[Nhà cung cấp]")
 LABELS = [
-    ("Nhãn kỳ dữ liệu", f'"Dữ liệu đến " & {vn("CALCULATE([Ngày bán cuối], ALL())", "dd/MM/yyyy")}'),
-    ("Nhãn cập nhật", "\"Kho dữ liệu dựng ngày \" & " + vn("MAX('Lần chạy'[Ngày dựng kho])", "dd/MM/yyyy")),
+    ("Nhãn kỳ dữ liệu", f'"Dữ liệu đến " & {text("CALCULATE([Ngày bán cuối], ALL())", "dd/MM/yyyy")}'),
+    ("Nhãn cập nhật", "\"Kho dữ liệu dựng ngày \" & " + text("MAX('Lần chạy'[Ngày dựng kho])", "dd/MM/yyyy")),
     ("Nhãn bộ lọc", "VAR n = " + " + ".join(f"INT(ISFILTERED({c}))" for c in FILTER_COLUMNS)
      + ' RETURN IF(n = 0, "Đang xem: toàn chuỗi, cả kỳ", "Đang lọc theo " & n & " chiều")'),
-    ("Phụ đề doanh thu", f'VAR g = [Tăng trưởng tháng cuối] RETURN IF(NOT ISBLANK(g), "T" & MONTH([Ngày bán cuối]) & " " & {vn("g", GROWTH)} & " so với tháng trước")'),
+    ("Phụ đề doanh thu", f'VAR g = [Tăng trưởng tháng cuối] RETURN IF(NOT ISBLANK(g), "T" & MONTH([Ngày bán cuối]) & " " & {text("g", GROWTH)} & " so với tháng trước")'),
     ("Màu phụ đề doanh thu", f'IF([Tăng trưởng tháng cuối] < 0, "{ORANGE}", "{BLUE}")'),
-    ("Phụ đề lượng bán", f'"đơn vị, giá bình quân " & {vn("[Giá bán bình quân]")} & " USD"'),
-    ("Phụ đề nhập", f'"đơn vị, nhập trừ bán " & {vn("[Nhập trừ bán]", SIGNED_INT)}'),
+    ("Phụ đề lượng bán", f'"đơn vị, giá bình quân " & {text("[Giá bán bình quân]")} & " USD"'),
+    ("Phụ đề nhập", f'"đơn vị, nhập trừ bán " & {text("[Nhập trừ bán]", SIGNED_INT)}'),
     ("Tháng bán cao nhất", f"MAXX({top(MONTH, '[Doanh thu]')}, {MONTH})"),
-    ("Phụ đề tháng cao nhất", f"VAR v = MAXX({top(MONTH, '[Doanh thu]')}, [Doanh thu]) RETURN {vn('v / 1E6')} & \" triệu USD\""),
+    ("Phụ đề tháng cao nhất", f"VAR v = MAXX({top(MONTH, '[Doanh thu]')}, [Doanh thu]) RETURN {text('v / 1E6')} & \" triệu USD\""),
     ("Phụ đề bình quân ngày", '"USD, trên " & [Số ngày có bán] & " ngày có bán"'),
     ("Tiêu đề xu hướng", ('"Doanh thu: cao nhất ở " & [Tháng bán cao nhất] & ", thấp nhất ở " & '
      f"MAXX({top(MONTH, '[Doanh thu]', order='ASC')}, {MONTH})")),
     ("Tiêu đề tăng trưởng", (f"VAR t = {top(MONTH, '[Tăng trưởng tháng]')} RETURN IF(ISEMPTY(t), \"Tăng trưởng so với tháng trước\", "
-     f"\"Tăng trưởng tháng: mạnh nhất ở \" & MAXX(t, {MONTH}) & \" (\" & {vn('MAXX(t, [Tăng trưởng tháng])', SIGNED_PCT)} & \")\")")),
+     f"\"Tăng trưởng tháng: mạnh nhất ở \" & MAXX(t, {MONTH}) & \" (\" & {text('MAXX(t, [Tăng trưởng tháng])', SIGNED_PCT)} & \")\")")),
     ("Tiêu đề thứ", (f"VAR t = {top(WEEKDAY, '[Doanh thu bình quân ngày]')} RETURN MAXX(t, 'Lịch'[Thứ]) & \" bán cao nhất: bình quân \" & "
-     f"{vn('MAXX(t, [Doanh thu bình quân ngày]) / 1E3')} & \" nghìn USD mỗi ngày\"")),
+     f"{text('MAXX(t, [Doanh thu bình quân ngày]) / 1E3')} & \" nghìn USD mỗi ngày\"")),
     ("Tiêu đề nhập bán", (f"VAR t = {top(MONTH, '[Nhập trừ bán]')} VAR v = MAXX(t, [Nhập trừ bán]) RETURN IF(v > 0, "
-     f"\"Nhập vượt bán nhiều nhất ở \" & MAXX(t, {MONTH}) & \": \" & {vn('v')} & \" đơn vị\", \"Bán nhiều hơn nhập ở mọi tháng đang chọn\")")),
+     f"\"Nhập vượt bán nhiều nhất ở \" & MAXX(t, {MONTH}) & \": \" & {text('v')} & \" đơn vị\", \"Bán nhiều hơn nhập ở mọi tháng đang chọn\")")),
     ("Tiêu đề thác nước", '[Tiêu đề nhập bán] & " (cột: nghìn đơn vị)"'),
     ("Tiêu đề cửa hàng tồn tăng", (f"VAR t = {top(STORE, '[Tồn tăng]', 3)} VAR v = SUMX(t, [Tồn tăng]) VAR a = [Tồn tăng] RETURN "
-     f"IF(a > 0 && v < a, \"Ba cửa hàng đầu chiếm \" & {vn('DIVIDE(v, a)', PCT)} & \" lượng tồn tăng\", \"Tồn tăng theo cửa hàng\")")),
-    ("Phụ đề tồn cuối", f'"đơn vị, đầu kỳ có " & {vn("[Tồn đầu kỳ]")}'),
-    ("Phụ đề tồn tăng", f'"đơn vị, " & {vn("[Tỷ lệ tồn tăng]", SIGNED_PCT)} & " so với đầu kỳ"'),
-    ("Phụ đề tồn vượt bán", f'"mặt hàng, giữ " & {vn("DIVIDE([Giá trị tồn vượt bán], 1E6)")} & " triệu USD"'),
-    ("Phụ đề giá trị PO", f'"USD, " & {vn("[Số hóa đơn]")} & " PO của " & DISTINCTCOUNT(\'Hóa đơn\'[vendor_key]) & " nhà cung cấp"'),
-    ("Phụ đề phê duyệt", '"chỉ có ở đơn từ 100.000 USD"'),
-    ("Phụ đề cước cao", f'"giữ " & {vn("DIVIDE([Cước của PO cước cao], 1E3)")} & " nghìn USD cước"'),
-    ("Phụ đề công nợ", f'"USD, " & {vn("[Hóa đơn chưa trả]")} & " hóa đơn chưa trả"'),
-    ("Phụ đề đối soát", f'{vn("[Cặp lệch]")} & " cặp lệch, " & {vn("[Tỷ lệ cặp hết tồn]", PCT)} & " cặp hết tồn"'),
+     f"IF(a > 0 && v < a, \"Ba cửa hàng đầu chiếm \" & {text('DIVIDE(v, a)', PCT)} & \" lượng tồn tăng\", \"Tồn tăng theo cửa hàng\")")),
+    ("Phụ đề tồn cuối", f'"đơn vị, đầu kỳ có " & {text("[Tồn đầu kỳ]")}'),
+    ("Phụ đề tồn tăng", f'"đơn vị, " & {text("[Tỷ lệ tồn tăng]", SIGNED_PCT)} & " so với đầu kỳ"'),
+    ("Phụ đề tồn vượt bán", f'"mặt hàng, giữ " & {text("DIVIDE([Giá trị tồn vượt bán], 1E6)")} & " triệu USD"'),
+    ("Phụ đề giá trị PO", f'"USD, " & {text("[Số hóa đơn]")} & " PO của " & DISTINCTCOUNT(\'Hóa đơn\'[vendor_key]) & " nhà cung cấp"'),
+    ("Phụ đề phê duyệt", '"chỉ có ở đơn từ 100,000 USD"'),
+    ("Phụ đề cước cao", f'"giữ " & {text("DIVIDE([Cước của PO cước cao], 1E3)")} & " nghìn USD cước"'),
+    ("Phụ đề công nợ", f'"USD, " & {text("[Hóa đơn chưa trả]")} & " hóa đơn chưa trả"'),
+    ("Phụ đề đối soát", f'{text("[Cặp lệch]")} & " cặp lệch, " & {text("[Tỷ lệ cặp hết tồn]", PCT)} & " cặp hết tồn"'),
     ("Trạng thái biên", '"Chưa công bố"'),
     ("Tiêu đề giá trị PO", (f"VAR t = {top(MONTH, '[Tiền hàng hóa đơn]')} RETURN \"Giá trị PO cao nhất ở \" & MAXX(t, {MONTH}) & \": \" & "
-     f"{vn('MAXX(t, [Tiền hàng hóa đơn]) / 1E6')} & \" triệu USD\"")),
+     f"{text('MAXX(t, [Tiền hàng hóa đơn]) / 1E6')} & \" triệu USD\"")),
     ("Tiêu đề cước", (f"VAR t = {top(MONTH, '[PO cước cao]')} VAR n = [PO cước cao] RETURN IF(n > 0, \"Cước cao bất thường nhiều nhất ở \" & MAXX(t, {MONTH}) "
      "& \": \" & MAXX(t, [PO cước cao]) & \" trên \" & n & \" PO\", \"Không có PO cước cao trong phạm vi chọn\")")),
     ("Tiêu đề công nợ", (f"VAR t = {top(MONTH, '[Công nợ cuối tháng]')} RETURN \"Công nợ cuối tháng cao nhất ở \" & MAXX(t, {MONTH}) & \": \" & "
-     f"{vn('MAXX(t, [Công nợ cuối tháng]) / 1E6')} & \" triệu USD\"")),
-    ("Phụ đề hóa đơn", f'"tiền hàng " & {vn("DIVIDE([Tiền hàng hóa đơn], 1E6)")} & " triệu USD"'),
-    ("Phụ đề tranh chấp", f'{vn("[Tỷ lệ tranh chấp]", PCT)} & " số hóa đơn, chưa chọn phía"'),
-    ("Phụ đề cước", f'"mỗi 1.000 USD hàng trả " & {vn("[Cước trên 1.000 USD hàng]")} & " USD"'),
-    ("Phụ đề nhận chậm", f'{vn("[Tỷ lệ nhận chậm]", PCT)} & " số đơn, quá " & [Ngưỡng ngày] & " ngày"'),
-    ("Phụ đề ngày có tranh chấp", f'"gồm " & {vn("[Hóa đơn tranh chấp]")} & " hóa đơn tranh chấp"'),
-    ("Tiêu đề nhận hàng", f'"Thời gian nhận đủ hàng: " & {vn("[Đơn nhận chậm]")} & " đơn quá " & [Ngưỡng ngày] & " ngày"'),
+     f"{text('MAXX(t, [Công nợ cuối tháng]) / 1E6')} & \" triệu USD\"")),
+    ("Phụ đề hóa đơn", f'"tiền hàng " & {text("DIVIDE([Tiền hàng hóa đơn], 1E6)")} & " triệu USD"'),
+    ("Phụ đề tranh chấp", f'{text("[Tỷ lệ tranh chấp]", PCT)} & " số hóa đơn, chưa chọn phía"'),
+    ("Phụ đề cước", f'"mỗi 1,000 USD hàng trả " & {text("[Cước trên 1,000 USD hàng]")} & " USD"'),
+    ("Phụ đề nhận chậm", f'{text("[Tỷ lệ nhận chậm]", PCT)} & " số đơn, quá " & [Ngưỡng ngày] & " ngày"'),
+    ("Phụ đề ngày có tranh chấp", f'"gồm " & {text("[Hóa đơn tranh chấp]")} & " hóa đơn tranh chấp"'),
+    ("Tiêu đề nhận hàng", f'"Thời gian nhận đủ hàng: " & {text("[Đơn nhận chậm]")} & " đơn quá " & [Ngưỡng ngày] & " ngày"'),
     ("Tiêu đề OLAP", f'{OLAP_PICK} & " theo địa điểm và thời gian"'),
     ("Tiêu đề OLAP chiều", f'{OLAP_PICK} & " theo chiều đang chọn"'),
     ("Tiêu đề cửa hàng", f'SELECTEDVALUE({STORE}, "Tất cả cửa hàng")'),
     ("Tiêu đề nhà cung cấp", "SELECTEDVALUE('Nhà cung cấp'[Nhà cung cấp], \"Tất cả nhà cung cấp\")"),
     ("Tiêu đề tooltip", (f"VAR d = SELECTEDVALUE('Lịch'[Ngày]) VAR m = SELECTEDVALUE({MONTH}) RETURN "
-     f"SWITCH(TRUE(), NOT ISBLANK(d), {vn('d', 'dd/MM/yyyy')}, NOT ISBLANK(m), \"Tháng \" & SUBSTITUTE(m, \"T\", \"\"), \"Phạm vi đang chọn\")")),
+     f"SWITCH(TRUE(), NOT ISBLANK(d), {text('d', 'dd/MM/yyyy')}, NOT ISBLANK(m), \"Tháng \" & SUBSTITUTE(m, \"T\", \"\"), \"Phạm vi đang chọn\")")),
     ("Phụ đề kiểm tra", '[Kiểm tra đạt] & " trên " & [Số kiểm tra] & " kiểm tra đạt"'),
     ("Phụ đề dashboard", '[Số biểu đồ] & " biểu đồ, " & [Số bộ lọc] & " bộ lọc"'),
     ("Phụ đề kiểu biểu đồ", '"thuộc " & [Số kiểu biểu đồ] & " kiểu"'),
     ("Phụ đề dòng kho", '"dòng, trong " & [Số bảng] & " bảng"'),
     ("Nhãn trang chủ", (f"VAR t = {top(MONTH, '[Nhập trừ bán]')} VAR s = {top(STORE, '[Tồn tăng]', 3)} RETURN "
-     f"\"Năm 2024 chuỗi nhập nhiều hơn bán \" & {vn('[Tồn tăng]')} & \" đơn vị. \" & MAXX(t, {MONTH}) & \" dư nhiều nhất (\" & {vn('MAXX(t, [Nhập trừ bán])')} "
-     f"& \" đơn vị), và ba cửa hàng chiếm \" & {vn('DIVIDE(SUMX(s, [Tồn tăng]), [Tồn tăng])', PCT)} & \" lượng tồn tăng.\"")),
+     f"\"Năm 2024 chuỗi nhập nhiều hơn bán \" & {text('[Tồn tăng]')} & \" đơn vị. \" & MAXX(t, {MONTH}) & \" dư nhiều nhất (\" & {text('MAXX(t, [Nhập trừ bán])')} "
+     f"& \" đơn vị), và ba cửa hàng chiếm \" & {text('DIVIDE(SUMX(s, [Tồn tăng]), [Tồn tăng])', PCT)} & \" lượng tồn tăng.\"")),
 ]
 
 FOLDERS = {"1. Bán": SALES, "2. Tăng trưởng": GROWTHS, "3. Nhập và tồn": STOCK, "4. Mua hàng": PURCHASING, "5. OLAP": OLAP, "6. Dự án": PROJECT,

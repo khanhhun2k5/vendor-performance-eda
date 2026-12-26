@@ -94,8 +94,8 @@ QUERIES = {
                CAST(m.days_to_full_receipt AS INT) AS days_receipt, CAST(f.days_to_pay AS INT) AS days_pay,
                CAST(f.invoice_amount AS DOUBLE) AS amount, CAST(f.freight_amount AS DOUBLE) AS freight, a.has_approval,
                CASE f.po_status WHEN 'da_khop' THEN 'Đã khớp' WHEN 'tranh_chap' THEN 'Đang tranh chấp' ELSE f.po_status END AS "Trạng thái PO",
-               CASE WHEN CAST(f.invoice_amount AS DOUBLE) < 1000 THEN 'Dưới 1.000 USD' WHEN CAST(f.invoice_amount AS DOUBLE) < 10000 THEN '1.000 đến 10.000'
-                    WHEN CAST(f.invoice_amount AS DOUBLE) < 100000 THEN '10.000 đến 100.000' ELSE 'Từ 100.000 USD' END AS "Cỡ đơn",
+               CASE WHEN CAST(f.invoice_amount AS DOUBLE) < 1000 THEN 'Dưới 1,000 USD' WHEN CAST(f.invoice_amount AS DOUBLE) < 10000 THEN '1,000 đến 10,000'
+                    WHEN CAST(f.invoice_amount AS DOUBLE) < 100000 THEN '10,000 đến 100,000' ELSE 'Từ 100,000 USD' END AS "Cỡ đơn",
                CASE WHEN CAST(f.invoice_amount AS DOUBLE) < 1000 THEN 1 WHEN CAST(f.invoice_amount AS DOUBLE) < 10000 THEN 2
                     WHEN CAST(f.invoice_amount AS DOUBLE) < 100000 THEN 3 ELSE 4 END AS "Thứ tự cỡ đơn"
         FROM w.mart_02_freight_ap f JOIN w.fact_ap_invoice a ON a.source_row_no = f.invoice_id
@@ -111,7 +111,7 @@ QUERIES = {
         UNION ALL VALUES
             ('Tỷ trọng giá trị có phê duyệt', 'Giá trị PO có thông tin phê duyệt / tổng giá trị PO. Không có thông tin chưa có nghĩa là chưa duyệt', 'tỷ lệ'),
             ('Đơn nhận chậm', 'Số PO có thời gian nhận đủ hàng lớn hơn ngưỡng người xem chọn, mặc định 12 ngày', 'PO'),
-            ('PO cước cao', 'Số PO có cước trên 10 USD cho mỗi 1.000 USD hàng, gấp đôi mức chung', 'PO'),
+            ('PO cước cao', 'Số PO có cước trên 10 USD cho mỗi 1,000 USD hàng, gấp đôi mức chung', 'PO'),
             ('Công nợ cuối tháng', 'Tiền hàng của hóa đơn đã lập nhưng chưa trả ở ngày cuối tháng', 'USD'),
             ('Cặp lệch', 'Số cặp cửa hàng và SKU có tồn đầu + nhập - bán khác tồn cuối', 'cặp'),
             ('Mặt hàng tồn vượt bán', 'Số mặt hàng có tồn cuối năm lớn hơn lượng bán cả năm', 'mặt hàng'),

@@ -77,7 +77,7 @@ def write_report(folder: Path, all_pages: list[Page], bookmarks: list[dict]) -> 
             {"name": "RegisteredResources", "type": "RegisteredResources", "items": [
                 {"name": "theme.json", "path": "theme.json", "type": "CustomTheme"}, *[{"name": i.name, "path": i.name, "type": "Image"} for i in images]]}],
         "settings": {"useStylableVisualContainerHeader": True, "exportDataMode": "AllowSummarized", "defaultDrillFilterOtherVisuals": True,
-                     "allowChangeFilterTypes": False, "useEnhancedTooltips": True, "useDefaultAggregateDisplayName": True, "locale": "vi-VN"}})
+                     "allowChangeFilterTypes": False, "useEnhancedTooltips": True, "useDefaultAggregateDisplayName": True, "locale": "en-US"}})
     dump(definition / "pages/pages.json", {"$schema": f"{DEFINITION}/pagesMetadata/1.1.0/schema.json", "pageOrder": [p.name for p in all_pages],
                                            "activePageName": all_pages[0].name, "landingPageName": all_pages[0].name})
     for page in all_pages:

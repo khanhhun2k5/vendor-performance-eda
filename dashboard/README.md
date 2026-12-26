@@ -104,7 +104,8 @@ Công bố qua **Publish to web** cần tài khoản Power BI có quyền tạo 
 
 ## Quy ước số liệu
 
-- Số được làm tròn đến hàng nguyên, nghìn hoặc triệu, phân cách hàng nghìn bằng dấu phẩy (1,000). Riêng số ngày có một chữ số thập phân (9,9 ngày).
+- Số được làm tròn đến hàng nguyên, nghìn hoặc triệu, phân cách hàng nghìn bằng dấu phẩy (1,000), phân cách thập phân bằng dấu chấm. Riêng số ngày có một chữ số thập phân (9.9 ngày).
+- Báo cáo dùng ngôn ngữ `en-US` để trục biểu đồ theo cùng quy ước, nên trục ngày ở D4 ghi tháng bằng tiếng Anh (Jan 2024).
 - Đơn vị của biểu đồ (triệu, nghìn hoặc để nguyên) đổi theo phạm vi lọc và ghi ở tiêu đề.
 - Cột thời gian của bảng pivot ở D4 và bảng kết quả theo kỳ ở Trang chủ hiện quý khi chưa lọc thời gian, hiện tháng khi đã chọn quý hoặc tháng.
 - Trong bảng pivot ở D4, "Tăng trưởng so với kỳ trước" so tháng với tháng liền trước, quý với quý liền trước. Cột Tổng để trống vì không có dữ liệu năm 2023.

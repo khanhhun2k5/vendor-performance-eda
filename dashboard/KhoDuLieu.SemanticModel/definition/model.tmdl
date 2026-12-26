@@ -1,8 +1,8 @@
 model Model
-	culture: vi-VN
+	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
-	sourceQueryCulture: vi-VN
+	sourceQueryCulture: en-US
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
@@ -35,5 +35,5 @@ ref table 'Ngưỡng nhận chậm'
 ref table 'Chọn chiều'
 ref table 'Chỉ số'
 
-ref cultureInfo vi-VN
+ref cultureInfo en-US
 

@@ -1,4 +1,4 @@
-cultureInfo vi-VN
+cultureInfo en-US
 
 	linguisticMetadata =
 			{
@@ -166,13 +166,13 @@ cultureInfo vi-VN
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Chỉ số",
-			          "ConceptualProperty": "Cước trên 1.000 USD hàng"
+			          "ConceptualProperty": "Cước trên 1,000 USD hàng"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Cước mỗi 1.000 USD": {
+			          "Cước mỗi 1,000 USD": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

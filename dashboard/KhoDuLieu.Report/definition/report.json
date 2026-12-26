@@ -120,7 +120,7 @@
     "defaultDrillFilterOtherVisuals": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true,
-    "locale": "vi-VN"
+    "locale": "en-US"
   },
   "linguisticSchemaSyncVersion": 2
 }

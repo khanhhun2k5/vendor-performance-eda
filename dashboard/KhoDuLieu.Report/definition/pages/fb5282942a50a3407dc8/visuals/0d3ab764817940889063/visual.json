@@ -81,12 +81,12 @@
                       "Entity": "Chỉ số"
                     }
                   },
-                  "Property": "Cước trên 1.000 USD hàng"
+                  "Property": "Cước trên 1,000 USD hàng"
                 }
               },
-              "queryRef": "Chỉ số.Cước trên 1.000 USD hàng",
-              "nativeQueryRef": "Cước trên 1.000 USD hàng",
-              "displayName": "Cước mỗi 1.000 USD"
+              "queryRef": "Chỉ số.Cước trên 1,000 USD hàng",
+              "nativeQueryRef": "Cước trên 1,000 USD hàng",
+              "displayName": "Cước mỗi 1,000 USD"
             }
           ]
         }
@@ -305,7 +305,7 @@
                 }
               }
             ],
-            "metadata": "Chỉ số.Cước trên 1.000 USD hàng"
+            "metadata": "Chỉ số.Cước trên 1,000 USD hàng"
           }
         }
       ],
