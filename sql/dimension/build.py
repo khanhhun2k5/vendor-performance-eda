@@ -69,7 +69,6 @@ def validate(db):
     check("AP.unknown_rows", "SELECT count(*) FROM invoice_test WHERE po_key=-1", 1139)
     check("AP.unknown_cent", "SELECT sum(cuoc) FROM invoice_test WHERE po_key=-1", 39010490)
 
-    # Mỗi khóa tra cứu là duy nhất. Số dòng sau INNER JOIN phải bằng nguồn.
     for source, date, vendor, extra, expected in [
         ("ton_sach", "ngay", "p.ncc_danh_muc", "", 431018),
         ("purchases", "ReceivingDate", "s.VendorNumber",

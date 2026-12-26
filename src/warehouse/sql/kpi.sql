@@ -1,13 +1,8 @@
--- Lớp chỉ số: một nơi định nghĩa công thức cho SQL, notebook và Power BI. Chạy sau marts.sql.
--- Giá vốn là PurchasePrice danh mục nên mọi chỉ số theo giá vốn là ước tính (giá thiếu hoặc bằng 0 thì bỏ khỏi phép tính).
--- Tỷ lệ luôn tính lại từ tử số và mẫu số cộng được, không lấy trung bình tỷ lệ.
-
--- Một dòng mỗi tháng x cửa hàng: mọi cột đều cộng được qua cửa hàng. Tháng nằm ngoài hai mốc tồn có cột tồn NULL.
 CREATE TABLE agg_store_month (year_month TEXT NOT NULL,
   store_key INTEGER NOT NULL REFERENCES dim_store(store_key),
   sales_qty INTEGER NOT NULL, sales_cents INTEGER NOT NULL,
-  costed_sales_cents INTEGER NOT NULL,    -- doanh thu của SKU có giá vốn
-  cost_cents INTEGER NOT NULL,            -- giá vốn ước tính của lượng bán
+  costed_sales_cents INTEGER NOT NULL,
+  cost_cents INTEGER NOT NULL,
   end_qty INTEGER, end_cost_cents INTEGER,
   PRIMARY KEY (year_month, store_key)) WITHOUT ROWID;
 INSERT INTO agg_store_month
@@ -23,7 +18,6 @@ FROM (
     FROM agg_stock_month m JOIN dim_product d USING (product_key)
 ) GROUP BY year_month, store_key;
 
--- Thành phần cộng được theo phạm vi: scope = 'store' (một cửa hàng) hoặc 'chain' (toàn chuỗi, store_key NULL).
 CREATE VIEW kpi_component AS
 WITH m AS (
   SELECT store_key, SUM(sales_qty) AS sales_qty, SUM(sales_cents) AS sales_cents,
@@ -47,12 +41,6 @@ SELECT 'chain', NULL, SUM(sales_qty), SUM(sales_cents), SUM(costed_sales_cents),
        SUM(received_qty), SUM(sold_qty), SUM(begin_cost_cents), SUM(end_cost_cents), SUM(month_end_cost_cents),
        SUM(end_pairs), SUM(empty_pairs) FROM s;
 
--- Hai bảng chỉ số dưới đây là bảng chứ không phải view: chỉ vài chục dòng, có kiểu khai báo cho ODBC, và DuckDB 2.0.1
--- dịch sai SQL của view khi đọc SQLite qua ATTACH.
-
--- Chỉ số bán và tồn. Số chính dùng tồn bình quân của tồn đầu kỳ và mọi cuối tháng; hậu tố _2_points chỉ dùng hai mốc.
--- is_full_period = 0: cửa hàng không bán đủ mọi tháng của kỳ, không xếp hạng chung với cửa hàng đủ kỳ.
--- Giá vốn gồm cả lượng bán ngoài hai mốc tồn (nếu có), còn tồn bình quân thì không; kiểm tra L08 và W15 cảnh báo việc này.
 CREATE TABLE kpi_sales_stock (scope TEXT NOT NULL, store_number INTEGER, city TEXT,
   selling_months INTEGER NOT NULL, is_full_period INTEGER NOT NULL,
   sales_qty INTEGER NOT NULL, sales_amount REAL NOT NULL, avg_price REAL, estimated_cost REAL NOT NULL,
@@ -67,7 +55,7 @@ WITH win AS (
 k AS (SELECT c.*, 1.0 * (c.begin_cost_cents + c.month_end_cost_cents) / (w.months + 1) AS avg_cost,
              (c.begin_cost_cents + c.end_cost_cents) / 2.0 AS avg_cost_2, w.days
       FROM kpi_component c CROSS JOIN win w),
-sold AS (SELECT store_key, year_month FROM agg_store_month              -- chỉ tháng trong kỳ, bỏ tháng ngoài hai mốc tồn
+sold AS (SELECT store_key, year_month FROM agg_store_month
          WHERE sales_qty > 0 AND year_month IN (SELECT year_month FROM agg_store_month WHERE end_qty IS NOT NULL)),
 n AS (SELECT store_key, COUNT(DISTINCT year_month) AS months FROM sold GROUP BY store_key
       UNION ALL SELECT NULL, COUNT(DISTINCT year_month) FROM sold)
@@ -86,8 +74,6 @@ SELECT k.scope, s.store_number, s.city, COALESCE(n.months, 0), COALESCE(n.months
   1.0 * k.empty_pairs / NULLIF(k.end_pairs, 0) AS out_of_stock_rate
 FROM k LEFT JOIN dim_store s ON s.store_key = k.store_key LEFT JOIN n ON n.store_key IS k.store_key;
 
--- Chỉ số mua hàng và thanh toán: một dòng mỗi tháng của ngày hóa đơn hiệu lực, và một dòng toàn chuỗi.
--- disputed_invoices phải hiện cạnh mọi chỉ số theo ngày.
 CREATE TABLE kpi_purchasing (scope TEXT NOT NULL, year_month TEXT, invoices INTEGER NOT NULL,
   disputed_invoices INTEGER NOT NULL, invoice_amount REAL NOT NULL, freight_amount REAL NOT NULL, freight_rate REAL,
   approval_rate REAL, days_to_full_receipt REAL, days_to_pay REAL);
@@ -107,7 +93,6 @@ SELECT 'chain', NULL, COUNT(*), SUM(po_status = 'tranh_chap'), ROUND(SUM(invoice
   ROUND(SUM(freight_amount), 2), SUM(freight_amount) / NULLIF(SUM(invoice_amount), 0), AVG(has_approval),
   AVG(days_to_full_receipt), AVG(days_to_pay) FROM i;
 
--- Từ điển chỉ số. can_publish = 0: mục A04 của tài liệu nghiệp vụ chưa cho công bố, chỉ dùng nội bộ.
 CREATE TABLE kpi_definition (source_table TEXT NOT NULL, column_name TEXT NOT NULL, name TEXT NOT NULL,
   formula TEXT NOT NULL, unit TEXT NOT NULL, is_estimate INTEGER NOT NULL, can_publish INTEGER NOT NULL,
   PRIMARY KEY (source_table, column_name)) WITHOUT ROWID;

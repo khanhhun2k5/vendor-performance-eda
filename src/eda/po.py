@@ -73,7 +73,6 @@ def reconcile(s) -> None:
     table(g.rename(index=METHODS).reset_index().set_axis(
         ["Cách ghép", "Số cặp", "Tiền hàng (USD)", "% tiền hàng", "Cặp cần rà"], axis=1), "1_10_doi_soat_cach_ghep")
 
-    # hai quy tắc cuối tính cho cả hai cách nối: quy tắc nào cho cùng kết quả thì không giúp phân biệt cách nối đúng
     a, b = joins.values()
     wrong = a["sai_vendor_number"]
     table(pd.DataFrame([

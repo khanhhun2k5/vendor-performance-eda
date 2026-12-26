@@ -1,8 +1,3 @@
--- Ghép PO (purchases) với hóa đơn (vendor_invoice). Cần bảng TEMP param(max_day_gap) do Python tạo.
--- Chạy sau khi các kiểm tra trùng khóa và "một PO một NCC, một PODate" đã đạt.
--- Hai ràng buộc UNIQUE của audit_po_match bảo đảm không gán kép một PO hay một hóa đơn.
--- invoice_gap_days chỉ là bằng chứng kiểm tra, không dùng để ghép.
-
 CREATE TEMP TABLE po_sum AS
 SELECT po_number, MIN(vendor_number) AS vendor_number, MIN(po_date) AS po_date,
        MIN(invoice_date) AS invoice_date, MIN(pay_date) AS pay_date,
@@ -10,7 +5,6 @@ SELECT po_number, MIN(vendor_number) AS vendor_number, MIN(po_date) AS po_date,
 FROM purchases GROUP BY po_number;
 CREATE UNIQUE INDEX temp.ux_po_sum ON po_sum(po_number);
 
--- Tầng 1: trùng NCC, số PO, ngày đặt, lượng, tiền
 INSERT INTO audit_po_match (method, confidence, needs_review, vendor_number, po_number,
   invoice_row_no, invoice_po_number, quantity, amount_cents, po_order_date, invoice_order_date,
   order_gap_days, po_invoice_date, invoice_date, invoice_gap_days)
@@ -23,7 +17,6 @@ JOIN po_sum p ON p.po_number = i.po_number AND p.vendor_number = i.vendor_number
  AND p.po_date = i.po_date AND p.quantity = i.quantity AND p.amount_cents = i.dollars_cents
 ORDER BY i.row_no;
 
--- Tầng 2 (nhóm 1-1) và tầng 3 (nhóm nhiều, theo thứ tự ngày), chỉ trên phần dư
 CREATE TEMP TABLE inv_left AS
 SELECT i.*, ROW_NUMBER() OVER (PARTITION BY vendor_number, quantity, dollars_cents
                                ORDER BY po_date, po_number) AS rn,
@@ -38,9 +31,6 @@ SELECT p.*, ROW_NUMBER() OVER (PARTITION BY vendor_number, quantity, amount_cent
 FROM po_sum p
 WHERE NOT EXISTS (SELECT 1 FROM audit_po_match a WHERE a.po_number = p.po_number);
 
--- Chỉ ghép theo thứ tự khi nhóm hai phía CÙNG kích thước (i.n = p.n): thiếu một bản ghi làm lệch
--- mọi cặp sau nó. Nhóm lệch kích thước để unmatched hai phía. Cặp vượt trần ngày hoặc hóa đơn
--- lập trước ngày đặt PO cũng thành unmatched, không cố ghép lại.
 INSERT INTO audit_po_match (method, confidence, needs_review, vendor_number, po_number,
   invoice_row_no, invoice_po_number, quantity, amount_cents, po_order_date, invoice_order_date,
   order_gap_days, po_invoice_date, invoice_date, invoice_gap_days)
@@ -58,7 +48,6 @@ WHERE ABS(julianday(i.po_date) - julianday(p.po_date)) <= (SELECT max_day_gap FR
   AND i.invoice_date >= p.po_date
 ORDER BY i.row_no;
 
--- Phần còn lại: hóa đơn chưa ghép (po_* NULL) rồi PO chưa ghép (invoice_* NULL).
 INSERT INTO audit_po_match (method, confidence, needs_review, vendor_number, po_number,
   invoice_row_no, invoice_po_number, quantity, amount_cents, po_order_date, invoice_order_date,
   order_gap_days, po_invoice_date, invoice_date, invoice_gap_days)
@@ -77,7 +66,6 @@ FROM po_sum p
 WHERE NOT EXISTS (SELECT 1 FROM audit_po_match a WHERE a.po_number = p.po_number)
 ORDER BY p.po_number;
 
--- Đánh dấu chỗ lệch giữa hai phía. Không dùng để ghép và không đổi method, confidence, needs_review.
 UPDATE audit_po_match SET
   po_pay_date = (SELECT p.pay_date FROM po_sum p WHERE p.po_number = audit_po_match.po_number),
   invoice_pay_date = (SELECT i.pay_date FROM vendor_invoice i WHERE i.row_no = audit_po_match.invoice_row_no);

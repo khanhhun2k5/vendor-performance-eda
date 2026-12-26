@@ -14,7 +14,7 @@ from scipy.stats import hypergeom
 from .style import ROOT, TAB, vn
 
 OUT = ROOT / "docs" / "Tái cấu trúc hệ thống" / "hinh" / "so_lieu.tex"
-PARTIAL_STORES = (46, 81)          # 46 bán đến 28/07, 81 bán từ 30/08: không đủ 12 tháng
+PARTIAL_STORES = (46, 81)
 DAYS = 366
 
 

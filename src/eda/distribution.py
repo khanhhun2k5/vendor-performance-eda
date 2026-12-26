@@ -22,9 +22,6 @@ from .config import THRESHOLDS, Thresholds
 from .io import q
 
 
-# --------------------------------------------------------------------------
-# Hình 3 — đơn biến
-# --------------------------------------------------------------------------
 def summarize_sql(con: duckdb.DuckDBPyConnection, table: str, columns: Sequence[str]) -> pd.DataFrame:
     """Hồ sơ cột trên toàn nguồn bằng DuckDB ``SUMMARIZE`` + độ lệch, độ nhọn (excess)."""
     cols = ", ".join(q(c) for c in columns)
@@ -52,16 +49,12 @@ def describe(s: pd.Series) -> dict:
         "q1": float(q1), "median": float(med), "q3": float(q3), "max": float(d.minmax[1]),
         "iqr": float(q3 - q1), "skewness": float(d.skewness), "excess_kurtosis": float(d.kurtosis),
         "cv": sd / float(d.mean) if d.mean else np.nan,
-        # Hair RoT 2-5: mean/sd < 4 → biến đổi có tác dụng rõ
         "mean_sd_ratio": float(d.mean) / sd if sd else np.nan,
         "share_zero": float(np.mean(x == 0)),
         "fd_bins": len(np.histogram_bin_edges(x, bins="fd")) - 1,
     }
 
 
-# --------------------------------------------------------------------------
-# Hình 5 — tính chuẩn
-# --------------------------------------------------------------------------
 def normality(s: pd.Series, th: Thresholds = THRESHOLDS) -> dict:
     """Các chỉ số sai lệch so với phân phối chuẩn và kết luận "đáng kể?".
 
@@ -166,9 +159,6 @@ def assess_normality(s: pd.Series, column: str = "", th: Thresholds = THRESHOLDS
     return a
 
 
-# --------------------------------------------------------------------------
-# Hình 4 — theo nhóm và từng cặp
-# --------------------------------------------------------------------------
 def group_compare(frame: pd.DataFrame, value: str, group: str, min_n: int = 30,
                   th: Thresholds = THRESHOLDS) -> tuple[pd.DataFrame, dict]:
     """Trung vị, IQR, số điểm ngoài râu theo nhóm + Levene (phương sai đồng nhất) + Kruskal."""
@@ -186,7 +176,7 @@ def group_compare(frame: pd.DataFrame, value: str, group: str, min_n: int = 30,
     test = {"value": value, "group": group, "n_groups_tested": len(groups),
             "levene_W": np.nan, "p_levene": np.nan, "kruskal_H": np.nan, "p_kruskal": np.nan}
     if len(groups) >= 2:
-        w, pw = stats.levene(*groups, center="median")   # Brown–Forsythe, bền với phi chuẩn
+        w, pw = stats.levene(*groups, center="median")
         h, ph = stats.kruskal(*groups)
         test.update(levene_W=float(w), p_levene=float(pw), kruskal_H=float(h), p_kruskal=float(ph))
     return table, test

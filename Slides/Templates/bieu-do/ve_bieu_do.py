@@ -23,7 +23,7 @@ from eda.style import ACCENT, AutoTicks, BLUE, DIV, GRAY, INK, LIGHT, NAVY, SEQ,
 
 OUT, TAB, RAW = Path(__file__).parent, ROOT / "report/table", ROOT / "data/interim/eda"
 MM = 1 / 25.4
-WIDE, HALF, FULL = (114, 92), (84, 54), (178, 68)      # cỡ in trên slide, mm
+WIDE, HALF, FULL = (114, 92), (84, 54), (178, 68)
 
 
 def read(name: str, **kw) -> pd.DataFrame:
@@ -314,7 +314,7 @@ def cua_hang() -> None:
 
 
 if __name__ == "__main__":
-    mat_hang()          # gọi trước vì Story đặt lại style cho cỡ hình của notebook
+    mat_hang()
     use_style()
     plt.rcParams.update({"font.size": 10.5, "axes.titlesize": 11, "axes.labelsize": 10.5, "xtick.labelsize": 10.5,
                          "ytick.labelsize": 10.5, "legend.fontsize": 10.5, "axes.linewidth": 0.8,

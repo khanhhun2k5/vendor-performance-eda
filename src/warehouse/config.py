@@ -15,18 +15,18 @@ PO_RESOLUTION_CSV = ROOT / "data" / "reference" / "po_resolution.csv"
 REFERENCE_2024 = Path(__file__).with_name("reference_2024.toml")
 
 MAX_CHUNK_ROWS = 200_000
-MIN_YEAR, MAX_YEAR = 1990, 2100   # ngày ngoài khoảng này bị cách ly (chặn lỗi gõ như 0024-01-01)
+MIN_YEAR, MAX_YEAR = 1990, 2100
 
 
 class Kind(StrEnum):
     """Kiểu chuyển đổi của cột (xem bảng chuyển kiểu trong staging.convert)."""
 
-    ID = "id"        # mã số nguyên dương
-    QTY = "qty"      # số lượng không âm
-    MONEY = "money"  # tiền, lưu số nguyên cent
-    DATE = "date"    # ngày ISO yyyy-mm-dd
-    TEXT = "text"    # chuỗi giữ nguyên bản gốc
-    REAL = "real"    # số thực (chỉ cho vendor_sales_summary, nguồn đối chiếu)
+    ID = "id"
+    QTY = "qty"
+    MONEY = "money"
+    DATE = "date"
+    TEXT = "text"
+    REAL = "real"
 
 
 SQLITE_TYPE: dict[Kind, str] = {
@@ -37,17 +37,17 @@ SQLITE_TYPE: dict[Kind, str] = {
 
 @dataclass(frozen=True)
 class Column:
-    header: str            # tên trong CSV
-    name: str              # tên trong staging
+    header: str
+    name: str
     kind: Kind
     nullable: bool = False
 
 
 @dataclass(frozen=True)
 class Source:
-    name: str                       # tên bảng staging
+    name: str
     columns: tuple[Column, ...]
-    key: tuple[str, ...]            # khóa duy nhất bắt buộc (tên staging)
+    key: tuple[str, ...]
     reference_only: bool = False
 
     @property
@@ -113,7 +113,6 @@ PO_RESOLUTION = Source("po_resolution", _cols(
     "chosen_side:chosen_side:text, evidence_ref:evidence_ref:text, approver_role:approver_role:text, "
     "decided_on:decided_on:date"), ("receipt_po_number", "invoice_po_number"))
 
-# Tuần đặt hàng chạy từ thứ Tư đến thứ Ba (không phải tuần ISO), chỉ dùng cho kiểm tra M05 và M06.
 ORDER_WEEK_ANCHOR = "2023-12-20"
 
 
@@ -123,7 +122,7 @@ class RunConfig:
     staging_db: Path = ROOT / "data" / "interim" / "staging.db"
     warehouse_db: Path = ROOT / "data" / "processed" / "warehouse.db"
     chunk_rows: int = MAX_CHUNK_ROWS
-    max_day_gap: int = 7              # trần lệch ngày đặt khi ghép tầng 2, 3 (đo được tối đa 5)
+    max_day_gap: int = 7
     reference: Path | None = REFERENCE_2024
     po_resolution: Path = PO_RESOLUTION_CSV
 

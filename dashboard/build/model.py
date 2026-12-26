@@ -47,7 +47,7 @@ def _column(table: str, name: str, source: str, kind: str, opt: dict) -> list[st
     if opt.get("sort"):
         out.append(f"\t\tsortByColumn: {quoted(opt['sort'])}")
     out += ["", "\t\tannotation SummarizationSetBy = User", ""]
-    if kind == "d":  # thiếu hai dòng này Desktop hiện ngày dạng dài "31 Tháng Mười 2024"
+    if kind == "d":
         out += ["\t\tannotation UnderlyingDateTimeDataType = Date", "", '\t\tannotation PBI_FormatHint = {"isDateTimeCustom":true}', ""]
     return out
 

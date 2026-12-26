@@ -1,8 +1,4 @@
-﻿# Phím số chuyển trang cho báo cáo KhoDuLieu trong Power BI Desktop.
-# Chạy:  powershell -ExecutionPolicy Bypass -File dashboard\phim-so.ps1        Dừng: Ctrl + C hoặc đóng cửa sổ này.
-# 1 đến 5: chuyển trang theo thứ tự thanh menu.  0: đổi nền sáng, tối.
-# Phím chỉ có tác dụng khi cửa sổ báo cáo đang ở trước và con trỏ không nằm trong ô nhập.
-param([string]$Ten = "KhoDuLieu")
+﻿param([string]$Ten = "KhoDuLieu")
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Add-Type @"
@@ -53,7 +49,7 @@ function Select-ReportPage([IntPtr]$h, [int]$so) {
     $toi = [bool]($tabs | Where-Object { $_.Mo -and $_.Ten.EndsWith($DuoiToi) })
     if ($so -eq 0) {
         $goc = $Trang | Where-Object { $t = $_; $tabs | Where-Object { $_.Mo -and ($_.Ten.EndsWith($t) -or $_.Ten.EndsWith($t + $DuoiToi)) } } | Select-Object -First 1
-        if (-not $goc) { return }                          # trang không có trong menu: giữ nguyên nền
+        if (-not $goc) { return }
         $toi = -not $toi
     } else { $goc = $Trang[$so - 1] }
     $dich = $goc + $(if ($toi) { $DuoiToi } else { "" })

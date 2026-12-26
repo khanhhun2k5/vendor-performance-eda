@@ -14,7 +14,6 @@ MUTED,LINE,PALE="#415C73","#BBCFDE","#EEF5FA"
 DIMS=[("L","dim_lich","lich_key"),("S","dim_san_pham","san_pham_key"),
       ("C","dim_cua_hang","cua_hang_key"),("N","dim_ncc","ncc_key"),
       ("A","dim_anh_ton","anh_ton_key")]
-# One column per FK target, with all date roles grouped under L.
 TABLES=[
  ("fact_ban_hang","sale_id","LSCN","Bán","12.825.363"),
  ("fact_nhan_hang","receipt_id","LSCN","Nhận + 4 ngày phụ","2.372.474"),
@@ -23,7 +22,6 @@ TABLES=[
  ("audit_hoa_don","invoice_id","LN","Lập + 2 ngày phụ","5.543"),
  ("audit_ton","C + S","SC","—","274.649"),
  ("audit_dq","rule_id + scope_id","","—","Theo quy tắc")]
-# PK, FK and business fields grouped into lines. L/S/C/N/A refer to DIMS.
 FIELDS={
 "dim_lich":["PK  lich_key I","UQ  ngay D?","thu I?  ·  tuan_iso I?  ·  nam_iso I?","thang I?  ·  ten_thang T  ·  nam_thang I?","quy I?  ·  nam I?","cuoi_tuan F?  ·  ngay_le F?"],
 "dim_san_pham":["PK  san_pham_key I","UQ  brand T","ten_san_pham T  ·  size T?","volume T?  ·  classification T?","so_don_vi_loc I?"],

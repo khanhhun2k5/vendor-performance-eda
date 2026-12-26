@@ -17,9 +17,6 @@ from ..config import MISSING_TOKENS, THRESHOLDS, Source, Thresholds
 from ..io import lit, q, raw_view
 
 
-# --------------------------------------------------------------------------
-# Bước 2 — mức độ thiếu
-# --------------------------------------------------------------------------
 def missing_profile(con: duckdb.DuckDBPyConnection, source: Source) -> pd.DataFrame:
     """Đếm NULL, chuỗi trắng và chuỗi thiếu ẩn cho từng cột, một lần quét CSV.
 
@@ -82,9 +79,6 @@ def missing_patterns(con: duckdb.DuckDBPyConnection, source: Source, top: int = 
     return df[["source", "pattern", "n_rows"]]
 
 
-# --------------------------------------------------------------------------
-# Bước 3 — chẩn đoán tính ngẫu nhiên
-# --------------------------------------------------------------------------
 def missing_by_group(con: duckdb.DuckDBPyConnection, source: Source, column: str,
                      group: str) -> tuple[pd.DataFrame, dict]:
     """Tỷ lệ thiếu của ``column`` theo nhóm ``group`` + kiểm định χ² độc lập.
@@ -119,13 +113,13 @@ def little_mcar(frame: pd.DataFrame) -> float:
     from pyampute.exploration.mcar_statistical_tests import MCARTest
 
     num = frame.select_dtypes("number").astype(float)
-    num = num.loc[:, num.nunique(dropna=True) > 1]          # cột hằng làm ma trận hiệp phương sai suy biến
+    num = num.loc[:, num.nunique(dropna=True) > 1]
     if num.shape[1] < 2 or not num.isna().any().any():
         return float("nan")
     try:
         return float(MCARTest(method="little").little_mcar_test(num))
     except np.linalg.LinAlgError:
-        return float("nan")                                  # → decide_missing: "chẩn đoán lại"
+        return float("nan")
 
 
 def mcar_t_tests(frame: pd.DataFrame) -> pd.DataFrame:
@@ -136,9 +130,6 @@ def mcar_t_tests(frame: pd.DataFrame) -> pd.DataFrame:
     return MCARTest(method="ttest").mcar_t_tests(num)
 
 
-# --------------------------------------------------------------------------
-# Bốn bước của Hình 1.1
-# --------------------------------------------------------------------------
 @dataclass
 class MissingDecision:
     column: str
@@ -168,14 +159,12 @@ def decide_missing(column: str, missing_rate: float, *, ignorable: bool = False,
         d.steps.append("B2: không thiếu")
         d.mechanism, d.action = "không có", "không cần xử lý"
         return d
-    # Bước 1
     if ignorable:
         d.steps.append("B1: cơ chế thiếu có thể bỏ qua")
         d.mechanism = "bỏ qua được (theo thiết kế)"
         d.action = "áp dụng kỹ thuật chuyên biệt cho cơ chế thiếu có thể bỏ qua; ghi rõ quy tắc nghiệp vụ"
         return d
     d.steps.append("B1: không bỏ qua được")
-    # Bước 2 — mức độ (Hair RoT 2-1)
     if missing_rate < th.missing_ignorable:
         d.steps.append(f"B2: {missing_rate:.1%} < {th.missing_ignorable:.0%}, chưa đáng kể")
     else:
@@ -183,7 +172,6 @@ def decide_missing(column: str, missing_rate: float, *, ignorable: bool = False,
         if missing_rate >= th.missing_drop_candidate:
             d.steps.append(f"phân tích biến: ≥ {th.missing_drop_candidate:.0%} → ứng viên loại biến, "
                            "chỉ loại nếu có biến thay thế và so kết quả có/không loại")
-    # Bước 3 — tính ngẫu nhiên
     if randomness_p is None or np.isnan(randomness_p):
         d.steps.append("B3: chưa đủ dữ kiện chẩn đoán")
         d.mechanism = "chưa xác định"
@@ -196,7 +184,6 @@ def decide_missing(column: str, missing_rate: float, *, ignorable: bool = False,
         return d
     d.steps.append(f"B3: p = {randomness_p:.3g} ≥ {th.alpha} → chưa bác bỏ MCAR")
     d.mechanism = "MCAR (chưa bác bỏ)"
-    # Bước 4 — chọn phương pháp (Hair RoT 2-2)
     if not want_impute:
         if complete_cases_sufficient and missing_rate < th.missing_ignorable:
             d.action = "phân tích các quan sát đầy đủ"

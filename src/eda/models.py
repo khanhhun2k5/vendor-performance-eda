@@ -36,7 +36,6 @@ SKU_CLUSTER = {"price": "Giá bán", "daily_sold": "Bán bình quân ngày", "co
 STORE_CLUSTER = {"daily_sold": "Bán bình quân ngày", "sku_sold": "Số mặt hàng có bán", "cover": "Số ngày tồn", "growth": "Tồn tăng so với bán (%)"}
 
 
-# ---------------------------------------------------------------- PCA và FA
 def _factor_data(s) -> pd.DataFrame:
     """Biến đã đưa về log (trừ biên) của mặt hàng có bán và có giá. Không dùng doanh thu, số ngày tồn vì suy ra được từ biến khác."""
     reach = s.q("""SELECT p.brand, count(*) FILTER (b.sold_qty > 0)::DOUBLE AS stores, any_value(m.months)::DOUBLE AS months
@@ -134,7 +133,6 @@ def factor_analysis(s) -> None:
     save(fig, "3_12_fa")
 
 
-# ---------------------------------------------------------------- phân cụm
 def choose_k(z: np.ndarray, make, ks=range(2, 9), boots: int = 20) -> pd.DataFrame:
     """Silhouette, Calinski-Harabasz, Davies-Bouldin và độ ổn định (ARI trung bình giữa cụm gốc và cụm trên mẫu bootstrap)."""
     rng = np.random.default_rng(SEED)
@@ -170,7 +168,7 @@ def cluster_sku(s) -> None:
     table(q, "3_27_chon_k_mat_hang")
     n = pick_k(q)
     raw = _kmeans(n).fit_predict(z)
-    order = k.groupby(raw)["cover"].median().sort_values().index                  # cụm 1 có số ngày tồn ngắn nhất
+    order = k.groupby(raw)["cover"].median().sort_values().index
     k["cum"] = pd.Series(raw, index=k.index).map({c: i + 1 for i, c in enumerate(order)})
     g = k.groupby("cum")
     prof = pd.DataFrame({"Số mặt hàng": g.size()} | {f"{t} (trung vị)": g[c].median() for c, t in SKU_CLUSTER.items()} | {
@@ -237,7 +235,7 @@ def cluster_store(s) -> None:
 
     fig, (a, b) = figure("Phân cụm Ward cửa hàng: cây phân cấp và vị trí cụm", 1, 2, size=(18, 7), width_ratios=[3, 2])
     colors = {i: PALETTE[c - 1] for i, c in enumerate(d["cum"])}
-    node = dict(colors)                                                       # nhánh nhận màu cụm khi hai con cùng màu
+    node = dict(colors)
     for i, (l, r) in enumerate(tree[:, :2].astype(int)):
         node[len(d) + i] = node[l] if node[l] == node[r] else GRAY
     hierarchy.dendrogram(tree, ax=a, labels=d["store"].astype(str).to_numpy(), link_color_func=node.get, leaf_font_size=9)
@@ -258,7 +256,6 @@ def cluster_store(s) -> None:
     save(fig, "3_14_phan_cum_cua_hang")
 
 
-# ---------------------------------------------------------------- phân lớp
 NUMERIC = {"price": "Giá bán", "margin": "Biên đơn vị", "begin_qty": "Tồn đầu năm", "sold_h1": "Bán nửa đầu năm", "received_h1": "Nhập nửa đầu năm",
            "months_h1": "Số tháng có bán, nửa đầu năm", "stock_jun": "Tồn cuối tháng 6", "cover_jun": "Số ngày tồn cuối tháng 6"}
 CATEGORICAL = {"category": "Nhóm hàng", "size": "Quy cách", "vendor": "Nhà cung cấp"}
@@ -281,7 +278,7 @@ def slow_dataset(s) -> pd.DataFrame:
     d["stock_jun"] = d["begin_qty"] + d["received_h1"] - d["sold_h1"]
     start = pd.to_datetime(d["first_key"].where(d["begin_qty"].eq(0), 20240101).astype(int).astype(str))
     days = (pd.Timestamp("2024-06-30") - start).dt.days + 1
-    d["cover_jun"] = np.where(d["stock_jun"] <= 0, 0, d["stock_jun"] / (np.maximum(d["sold_h1"], 0.5) / days))   # chưa bán: coi như 0,5 đơn vị
+    d["cover_jun"] = np.where(d["stock_jun"] <= 0, 0, d["stock_jun"] / (np.maximum(d["sold_h1"], 0.5) / days))
     d["slow_h2"] = (d["end_qty"] > 0) & (d["end_qty"] >= 180 * d["sold_h2"] / 184)
     return d
 
@@ -339,7 +336,6 @@ def classify_slow(s) -> None:
         warnings.simplefilter("ignore")
         ci = bootstrap((y[te].to_numpy(), p), average_precision_score, paired=True, vectorized=False, n_resamples=1000, method="percentile",
                        rng=np.random.default_rng(SEED)).confidence_interval
-    # độ vững: nhãn chỉ dùng lượng bán nửa cuối năm
     y2 = d["slow_h2"].astype(int)
     p2 = _candidates()[best].fit(X.loc[tr], y2[tr]).predict_proba(X.loc[te])[:, 1]
     r1, r2 = test(hit, prob[ranked[1]][2]), test(hit, rule[te])

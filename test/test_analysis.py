@@ -12,7 +12,6 @@ from eda.pipeline import run
 RNG = np.random.default_rng(42)
 
 
-# ---------------------------------------------------------------- 2. phân phối
 def test_normal_sample_not_material():
     a = distribution.assess_normality(pd.Series(RNG.normal(50, 5, 3000)), "x")
     assert a.original["material"] is False
@@ -45,7 +44,6 @@ def test_group_compare_detects_variance_difference():
     assert len(tab) == 2 and test["p_levene"] < 0.01
 
 
-# ---------------------------------------------------------------- 3. đặc trưng
 def test_concentration_indices_extremes(con):
     par = features.concentration(con, "sales", "Store", "SalesDollars")
     idx = features.concentration_indices(par)
@@ -55,7 +53,6 @@ def test_concentration_indices_extremes(con):
     assert features.concentration_indices(eq)["gini"] == pytest.approx(0.0, abs=1e-9)
 
 
-# ---------------------------------------------------------------- 4. tương quan
 def test_dcor_catches_nonlinear_dependence():
     x = RNG.uniform(-1, 1, 3000)
     df = pd.DataFrame({"x": x, "y": x ** 2 + RNG.normal(0, 0.02, 3000), "z": RNG.normal(size=3000)})
@@ -75,7 +72,7 @@ def test_partial_correlation_removes_confounder():
 
 def test_within_store_differs_from_pooled_simpson():
     rows = []
-    for s in range(6):                                  # giữa cửa hàng dương, trong cửa hàng âm
+    for s in range(6):
         x = RNG.uniform(0, 1, 40) + s
         rows.append(pd.DataFrame({"Store": s, "x": x, "y": -x + 3 * s + RNG.normal(0, .05, 40)}))
     out = correlation.within_store_correlation(pd.concat(rows), "x", "y", log=False)
@@ -88,23 +85,22 @@ def test_lead_lag_recovers_planted_delay():
     idx = pd.date_range("2024-01-01", periods=300)
     x = pd.Series(RNG.normal(size=305)).rolling(1).mean().to_numpy()
     s_x = pd.Series(x[5:], index=idx)
-    s_y = pd.Series(x[:300] + RNG.normal(0, .1, 300), index=idx)  # y_t = x_{t-5}
+    s_y = pd.Series(x[:300] + RNG.normal(0, .1, 300), index=idx)
     ll = correlation.lead_lag(s_x, s_y, max_lag=10)
     assert int(ll.loc[ll["ccf"].idxmax(), "lag"]) == 5
     g = correlation.granger(s_x, s_y, max_lag=6)
     assert g.loc[g["lag"] == 6, "p_value"].iat[0] < 0.01
 
 
-# ---------------------------------------------------------------- 5. khuynh/mùa
 @pytest.fixture(scope="module")
 def series():
     idx = pd.date_range("2024-01-01", "2024-12-31")
     t = np.arange(len(idx))
     weekly = np.tile([0, 0, 0, 1, 3, 5, 2], len(idx) // 7 + 1)[: len(idx)]
-    level = np.where(t < 200, 100, 130)                 # điểm gãy ngày 200
+    level = np.where(t < 200, 100, 130)
     v = level + 0.05 * t + 8 * weekly + RNG.normal(0, 2, len(idx))
     s = pd.Series(v, index=idx)
-    s.iloc[[86, 330]] = np.nan                          # ngày trống
+    s.iloc[[86, 330]] = np.nan
     return s
 
 
@@ -150,7 +146,6 @@ def test_stationarity_returns_verdict(series):
     assert trend.stationarity(series)["stationarity"]
 
 
-# ---------------------------------------------------------------- hình, PDF
 def test_save_figure_and_pdf_with_vietnamese(tmp_path, series):
     fig = figures.weekday_bars(trend.weekday_profile(series), "Thứ Bảy bán nhiều nhất — tiếng Việt", "USD")
     paths = figures.save_figure(fig, tmp_path / "fig" / "w")
@@ -163,7 +158,6 @@ def test_save_figure_and_pdf_with_vietnamese(tmp_path, series):
     assert out.read_bytes()[:4] == b"%PDF"
 
 
-# ---------------------------------------------------------------- pipeline đầu–cuối
 def test_pipeline_end_to_end(tmp_path, raw_dir):
     cfg = RunConfig(raw_dir=raw_dir, table_dir=tmp_path / "table", figure_dir=tmp_path / "figure",
                     pdf_dir=tmp_path / "pdf", sample_rows=2000, batch_rows=500)
@@ -178,14 +172,14 @@ def test_pipeline_end_to_end(tmp_path, raw_dir):
     assert any(p.name.startswith("5_mstl_") for p in (tmp_path / "figure").glob("*.png"))
     assert any(p.name.startswith("4_corr_") for p in (tmp_path / "figure").glob("*.png"))
     raw_text = (raw_dir / "sales.csv").read_text(encoding="utf-8")
-    assert "JIM BEAM BRANDS COMPANY    " in raw_text      # raw không bị sửa
+    assert "JIM BEAM BRANDS COMPANY    " in raw_text
     assert r.files
 
 
 def test_lead_lag_same_transform_for_both_series():
     idx = pd.date_range("2024-01-01", periods=300)
-    walk = pd.Series(RNG.normal(size=300).cumsum(), index=idx)      # có nghiệm đơn vị
-    noise = pd.Series(RNG.normal(size=300), index=idx)              # đã dừng
+    walk = pd.Series(RNG.normal(size=300).cumsum(), index=idx)
+    noise = pd.Series(RNG.normal(size=300), index=idx)
     ll = correlation.lead_lag(walk, noise, max_lag=5)
     assert ll.attrs["transform"] == "sai phân bậc 1" and ll.attrs["n"] == 299
 

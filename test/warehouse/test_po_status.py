@@ -49,7 +49,7 @@ def test_trang_thai_khi_chua_co_quyet_dinh(built):
 
 
 @pytest.mark.parametrize("side,order,invoice,pay,to_receipt,to_pay", [
-    (None, "2024-04-01", "2024-04-10", "2024-05-20", 4, 40),          # quy ước tạm: đặt theo nhận hàng, còn lại theo hóa đơn
+    (None, "2024-04-01", "2024-04-10", "2024-05-20", 4, 40),
     ("nhan_hang", "2024-04-01", "2024-04-08", "2024-05-08", 4, 30),
     ("hoa_don", "2024-04-02", "2024-04-10", "2024-05-20", 3, 40)])
 def test_ngay_hieu_luc_doi_theo_phia_duoc_chon(three_days_apart, side, order, invoice, pay, to_receipt, to_pay):
@@ -61,7 +61,6 @@ def test_ngay_hieu_luc_doi_theo_phia_duoc_chon(three_days_apart, side, order, in
     assert q(c, "SELECT order_date, days_to_full_receipt, po_status, chosen_side FROM mart_01_procurement WHERE po_number = 8005") \
         == [(order, to_receipt, "da_xac_minh" if side else "tranh_chap", side)]
     assert q(c, "SELECT invoice_date, pay_date, days_to_pay FROM mart_02_freight_ap WHERE po_number = 8005") == [(invoice, pay, to_pay)]
-    # các cặp khác, ngày gốc trong hai bảng sự kiện và tổng tiền không đổi
     assert [r[1] for r in q(c, STATUS)[:4]] == ["da_khop", "da_khop", "tranh_chap", "tranh_chap"]
     assert q(c, "SELECT order_date_key, invoice_date_key, pay_date_key FROM fact_ap_invoice WHERE source_row_no = 5") \
         == [(20240402, 20240410, 20240520)]
@@ -75,19 +74,17 @@ def test_suy_ra_tu_mau_la_trang_thai_rieng(cfg):
     build_all(cfg)
     assert q(cfg, STATUS)[2] == (8003, "suy_ra_tu_mau", "nhan_hang")
     assert q(cfg, "SELECT disputed_invoices FROM kpi_purchasing WHERE scope = 'chain'") == [(2,)]
-    # M04 đếm cặp có chỗ lệch nên không đổi; W16 đếm cặp còn tranh chấp nên giảm
     assert q(cfg, "SELECT check_code, violations FROM dq_result WHERE check_code IN ('M04', 'W16') ORDER BY 1") == [("M04", 3), ("W16", 2)]
 
 
 def test_khoa_doi_chung_bao_cap_ghep_duoc_ma_de_chua_ghep(cfg, raw_frames):
-    # PO 8006 cùng NCC, lượng, tiền với 8002 nhưng khác tuần làm nhóm lệch kích thước: match.sql để cả nhóm chưa ghép
     raw_frames["purchases"].append(dict(raw_frames["purchases"][3], PONumber="8006", PODate="2024-05-01", ReceivingDate="2024-05-06",
                                         InvoiceDate="2024-05-08", PayDate="2024-06-07"))
     raw_frames["vendor_invoice"][1]["PONumber"] = "8992"
     write_raw(cfg.raw_dir, raw_frames)
     build_staging(cfg)
     assert ("unmatched_po",) in q(cfg, "SELECT method FROM audit_po_match WHERE po_number = 8002", "staging_db")
-    assert q(cfg, "SELECT violations FROM dq_result WHERE check_code = 'M06'", "staging_db")[0][0] > 2      # bộ gốc có 2
+    assert q(cfg, "SELECT violations FROM dq_result WHERE check_code = 'M06'", "staging_db")[0][0] > 2
 
 
 def test_chua_ghep_dung_ngay_cua_phia_dang_co(cfg, raw_frames):
@@ -101,7 +98,6 @@ def test_chua_ghep_dung_ngay_cua_phia_dang_co(cfg, raw_frames):
     assert q(cfg, "SELECT has_diff FROM audit_po_match WHERE method LIKE 'unmatched%'") == [(None,), (None,)]
 
 
-# tệp po_resolution.csv
 @pytest.mark.parametrize("line,message", [
     ("8005,8999,xong,hoa_don,CT-01,Kế toán,2024-12-20", "status"),
     ("8005,8999,da_xac_minh,ca_hai,CT-01,Kế toán,2024-12-20", "chosen_side"),
@@ -127,7 +123,7 @@ def test_tep_quyet_dinh_cua_du_an_doc_duoc():
     read_resolution(PO_RESOLUTION_CSV)
 
 
-@pytest.mark.parametrize("pair", ["8001,8001", "8005,8103", "1,2"])      # đã khớp; hai số của hai cặp khác nhau; không tồn tại
+@pytest.mark.parametrize("pair", ["8001,8001", "8005,8103", "1,2"])
 def test_quyet_dinh_khong_tro_vao_cap_co_cho_lech_bi_chan_va_giu_kho_cu(cfg, pair):
     build_all(cfg)
     old = cfg.warehouse_db.read_bytes()
@@ -137,13 +133,12 @@ def test_quyet_dinh_khong_tro_vao_cap_co_cho_lech_bi_chan_va_giu_kho_cu(cfg, pai
     assert cfg.warehouse_db.read_bytes() == old
 
 
-# bảng tháng
 def test_ton_cuoi_thang_tinh_tay(built):
     stock = lambda store, brand: [r[0] for r in q(built, "SELECT end_qty FROM agg_stock_month JOIN dim_store USING (store_key) "
                                                   f"JOIN dim_product USING (product_key) WHERE store_number = {store} AND brand = {brand} ORDER BY year_month")]
-    assert stock(1, 100) == [15] * 12                                   # 10 + 10 - 5 trong tháng 1
-    assert stock(1, 200) == [0, 10] + [5] * 10                          # +10 tháng 2; +20 - 25 tháng 3
-    assert stock(1, 300) == [4] * 4 + [0] * 8                           # vắng ở mốc cuối vẫn có đủ 12 tháng
+    assert stock(1, 100) == [15] * 12
+    assert stock(1, 200) == [0, 10] + [5] * 10
+    assert stock(1, 300) == [4] * 4 + [0] * 8
     assert stock(46, 100) == [7] * 3 + [6] * 9
     assert q(built, "SELECT SUM(end_qty) FROM agg_stock_month WHERE year_month = '2024-12'") == [(26,)]
 
@@ -157,10 +152,7 @@ def test_phat_sinh_sau_moc_cuoi_khong_tinh_vao_ton_nhung_van_co_doanh_thu(cfg, r
     assert q(cfg, "SELECT sales_amount FROM kpi_sales_stock WHERE scope = 'chain'") == [(325.5,)]
 
 
-# lớp chỉ số
 def test_chi_so_ban_va_ton_tinh_tay(built):
-    # vốn: 9 x 8 + 25 x 3,25 + 4 x 15 = 213,25; tồn đầu 10 x 8 + 5 x 8 + 4 x 15 = 180
-    # cuối tháng: cửa hàng 1: SKU 100 = 12 x 120, SKU 200 = 32,5 + 10 x 16,25, SKU 300 = 4 x 60; cửa hàng 46 = 3 x 56 + 9 x 48
     month_ends = 1440 + 195 + 240 + 168 + 432
     avg = (180 + month_ends) / 13
     avg2 = (180 + 120 + 16.25 + 48) / 2
@@ -174,7 +166,7 @@ def test_chi_so_ban_va_ton_tinh_tay(built):
 
 
 def test_cua_hang_khong_du_ky_duoc_danh_dau(cfg, raw_frames):
-    base = raw_frames["sales"][0]                                         # cửa hàng 1, SKU 100: bán thêm cho đủ 12 tháng
+    base = raw_frames["sales"][0]
     raw_frames["begin_inventory"][0]["onHand"] = "100"
     raw_frames["sales"] += [dict(base, SalesDate=f"2024-{m:02d}-20") for m in range(2, 13)]
     write_raw(cfg.raw_dir, raw_frames)
@@ -184,7 +176,7 @@ def test_cua_hang_khong_du_ky_duoc_danh_dau(cfg, raw_frames):
 
 
 def test_thang_ban_ngoai_ky_khong_bu_cho_thang_thieu(cfg, raw_frames):
-    base = raw_frames["sales"][0]                                         # bán tháng 1-11, thiếu tháng 12, có thêm 2025-02
+    base = raw_frames["sales"][0]
     raw_frames["begin_inventory"][0]["onHand"] = "100"
     raw_frames["sales"] += [dict(base, SalesDate=f"2024-{m:02d}-20") for m in range(2, 12)] + [dict(base, SalesDate="2025-02-01")]
     write_raw(cfg.raw_dir, raw_frames)
@@ -205,7 +197,7 @@ def test_duckdb_doc_duoc_moi_bang_va_view_bao_cao(built):
 
 
 def test_sku_thieu_gia_von_bi_loai_khoi_bien_gop(cfg, raw_frames):
-    raw_frames["purchase_prices"][1]["PurchasePrice"] = "0.00"            # SKU 200, doanh thu 137,5
+    raw_frames["purchase_prices"][1]["PurchasePrice"] = "0.00"
     write_raw(cfg.raw_dir, raw_frames)
     build_all(cfg)
     row = q(cfg, "SELECT sales_amount, estimated_cost, estimated_gross_margin, estimated_margin_rate FROM kpi_sales_stock WHERE scope = 'chain'")[0]
@@ -225,7 +217,6 @@ def test_tu_dien_chi_so_tro_vao_cot_co_that(built):
         assert {r[0] for r in q(built, f"SELECT column_name FROM kpi_definition WHERE source_table = '{view}'")} == cols
 
 
-# kiểm tra chất lượng mới: bản tốt thì đạt, làm hỏng thì bắt được
 CLEAN = {"M04": "UPDATE audit_po_match SET has_diff = 0", "M05": "UPDATE audit_po_match SET diff_po_number = 0",
          "M06": "UPDATE audit_po_match SET amount_cents = match_id", "W16": "UPDATE dim_po SET po_status = 'da_khop'"}
 
@@ -233,9 +224,9 @@ CLEAN = {"M04": "UPDATE audit_po_match SET has_diff = 0", "M05": "UPDATE audit_p
 @pytest.mark.parametrize("code,db,sabotage", [
     ("M04", "staging_db", "UPDATE audit_po_match SET has_diff = 1 WHERE match_id = 1"),
     ("M05", "staging_db", "UPDATE audit_po_match SET diff_po_number = 1 WHERE match_id = 1"),
-    ("M06", "staging_db", "UPDATE audit_po_match SET invoice_order_date = '2024-01-03' WHERE match_id = 1"),    # sang tuần khác
+    ("M06", "staging_db", "UPDATE audit_po_match SET invoice_order_date = '2024-01-03' WHERE match_id = 1"),
     ("M06", "staging_db", "UPDATE audit_po_match SET amount_cents = 7, vendor_number = 1, quantity = 1, po_order_date = '2024-01-03', "
-                          "invoice_order_date = '2024-01-09' WHERE match_id < 3"),                              # trùng khóa
+                          "invoice_order_date = '2024-01-09' WHERE match_id < 3"),
     ("W12", "warehouse_db", "INSERT INTO po_resolution VALUES (8001, 8001, 'da_xac_minh', 'hoa_don', 'x', 'x', '2024-12-20')"),
     ("W13", "warehouse_db", "UPDATE dim_po SET eff_pay_date = NULL WHERE po_key = 1"),
     ("W13", "warehouse_db", "UPDATE dim_po SET po_status = 'da_xac_minh' WHERE po_key = 1"),

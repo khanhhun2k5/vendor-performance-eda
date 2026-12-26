@@ -1,4 +1,3 @@
--- Chạy bằng SQLite CLI ở chế độ -readonly. Không tạo bảng trong staging.
 .bail on
 .headers on
 .mode column

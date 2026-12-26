@@ -19,7 +19,6 @@ MAPS = {
     "dim-fact-ngay": ("3_7_dim_fact_ngay", .7),
     "thu-va-thang": ("4_3_doanh_thu_thu_thang", 2.6),
 }
-# InfoCepts, Guide to becoming a Data Storyteller, trang PDF 14.
 SEQ = "BDDBF4 91C8ED 6CA3D0 5082A8 27517C 0D2E52 000000".split()
 DIV = "6C0000 C32010 FD6E1B DECDC6 749ED7 28517C 000615".split()
 INK = {"27517D":"guideBlue", "CC4802":"guideOrange", "0D2F52":"guideDark",
@@ -88,7 +87,6 @@ def cells(name, rect, labels):
             label = min(labels, key=lambda s: math.dist(((s['bbox'][0]+s['bbox'][2])/2,s['origin'][1]),(x+dx/2,y+dy/2)))
             expected = f"{val:.{digits}f}".replace(".",",").replace("-","−")
             assert label["text"]==expected,(name,i,j,expected,label["text"])
-            # Chọn chữ đen/trắng có tỷ lệ tương phản cao hơn cho mỗi ô.
             a, b = bytes.fromhex(palette[k]), bytes.fromhex(palette[k+1])
             rgb = [(u+(v-u)*(z-k))/255 for u,v in zip(a,b)]
             linear = [v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in rgb]

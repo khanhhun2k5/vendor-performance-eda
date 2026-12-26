@@ -22,9 +22,6 @@ from ..io import q
 Check = pa.Check
 
 
-# --------------------------------------------------------------------------
-# Quy tắc dòng (business rule screens) — trả về Series bool, True = đạt
-# --------------------------------------------------------------------------
 def date_order(earlier: str, later: str) -> Check:
     def _ok(df: pd.DataFrame) -> pd.Series:
         a, b = df[earlier], df[later]
@@ -53,14 +50,9 @@ def inventory_id_parts(store: str = "Store", brand: str = "Brand") -> Check:
                  description="Phần cửa hàng/mặt hàng trong InventoryId khác cột Store/Brand")
 
 
-# --------------------------------------------------------------------------
-# Quy tắc cột (column screens)
-# --------------------------------------------------------------------------
 _DMIN, _DMAX = (pd.Timestamp(d) for d in VALID_DATE_RANGE)
 
-# Ghi đè theo tên cột khi miền giá trị khác mặc định của kiểu.
 _COLUMN_OVERRIDES: dict[str, list[Check]] = {
-    # Hình 1.4: số lượng trên dòng bán/mua > 0 (hàng trả nếu có được lưu riêng)
     "Quantity": [Check.gt(0, name="Quantity>0")],
     "SalesQuantity": [Check.gt(0, name="SalesQuantity>0")],
     "onHand": [Check.ge(0, name="onHand>=0")],

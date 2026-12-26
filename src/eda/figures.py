@@ -20,7 +20,7 @@ from pathlib import Path
 
 import matplotlib
 
-if "ipykernel" not in sys.modules:   # chạy CLI/test: không cần cửa sổ; notebook giữ backend inline
+if "ipykernel" not in sys.modules:
     matplotlib.use("Agg")
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 import matplotlib.font_manager as fm  # noqa: E402
@@ -40,12 +40,11 @@ INK, GRAY, LGRAY, ALERT = "#1A1A1A", "#595959", "#A6A6A6", "#B2182B"
 FORMATS = ("png", "pdf")
 
 FONT = ["CMU Sans Serif", "Latin Modern Sans", "DejaVu Sans"]
-# Bản Bold của CMU Sans Serif khai báo độ rộng "expanded" nên matplotlib chọn nhầm bản thường khi in đậm.
 fm.fontManager.ttflist = [dataclasses.replace(f, stretch="normal") if f.name == FONT[0] else f
                           for f in fm.fontManager.ttflist]
 fm.fontManager._findfont_cached.cache_clear()
 STYLE = {
-    "font.family": FONT,               # danh sách = font dự phòng từng ký tự (matplotlib ≥ 3.6)
+    "font.family": FONT,
     "font.sans-serif": FONT,
     "mathtext.fontset": "custom",
     "mathtext.rm": "CMU Sans Serif",
@@ -78,7 +77,7 @@ STYLE = {
     "savefig.facecolor": "white",
 }
 plt.rcParams.update(STYLE)
-REF = {"color": LGRAY, "lw": 1.2, "zorder": 1}          # đường tham chiếu: nét liền, xám
+REF = {"color": LGRAY, "lw": 1.2, "zorder": 1}
 THOUSANDS = StrMethodFormatter("{x:,.0f}")
 
 
@@ -129,9 +128,6 @@ def save_figure(fig: plt.Figure, path: Path, formats: Sequence[str] = FORMATS, c
     return out
 
 
-# --------------------------------------------------------------------------
-# 1.1 Dữ liệu thiếu
-# --------------------------------------------------------------------------
 def missing_bar(profile: pd.DataFrame, title: str | None = None, ax: plt.Axes | None = None,
                 threshold: float = 0.10) -> plt.Figure:
     """Tỷ lệ thiếu theo nguồn.cột (chỉ cột có thiếu); nhấn màu cột vượt ngưỡng (Hair RoT 2-1)."""
@@ -171,9 +167,6 @@ def missing_by_group_plot(table: pd.DataFrame, group: str, title: str) -> plt.Fi
     return _finish(fig, ax, True, title)
 
 
-# --------------------------------------------------------------------------
-# 1.7 Bất thường
-# --------------------------------------------------------------------------
 def outlier_scatter(frame: pd.DataFrame, x: str, y: str, flags: pd.Series, title: str,
                     log: bool = True, ax: plt.Axes | None = None) -> plt.Figure:
     """Phân tán hai biến; điểm có D² vượt ngưỡng tô màu nhấn."""
@@ -205,9 +198,6 @@ def chi2_plot(d2: pd.Series, df: int, title: str, ax: plt.Axes | None = None) ->
     return _finish(fig, ax, own, title)
 
 
-# --------------------------------------------------------------------------
-# 2. Phân phối
-# --------------------------------------------------------------------------
 def _hist(ax: plt.Axes, x: np.ndarray, label: str | None = None) -> None:
     """Histogram mật độ, cột liền nhau (không khe) và đường chuẩn cùng μ, σ."""
     bins = min(len(np.histogram_bin_edges(x, bins="fd")) - 1, 120) if stats.iqr(x) > 0 else min(len(np.unique(x)), 30)
@@ -267,9 +257,6 @@ def pair_matrix(frame: pd.DataFrame, columns: Sequence[str], title: str, n: int 
     return g.figure
 
 
-# --------------------------------------------------------------------------
-# 3. Đặc trưng: mức tập trung
-# --------------------------------------------------------------------------
 def pareto_curve(pareto: pd.DataFrame, title: str, label: str, ax: plt.Axes | None = None) -> plt.Figure:
     """Đường tỷ trọng tích lũy theo % khóa đã xếp hạng; đánh dấu điểm đạt 80 %."""
     fig, ax, own = _axes(ax, (8, 5))
@@ -291,10 +278,6 @@ def pareto_curve(pareto: pd.DataFrame, title: str, label: str, ax: plt.Axes | No
     return _finish(fig, ax, own, title)
 
 
-# --------------------------------------------------------------------------
-# 4. Tương quan
-# --------------------------------------------------------------------------
-# Thang phân kỳ không dùng đỏ–xanh lá: đỏ sẫm (âm), trắng, xanh đậm (dương).
 DIVERGING = sns.blend_palette([ALERT, "#FFFFFF", BLUE], as_cmap=True)
 SEQUENTIAL = sns.blend_palette(["#FFFFFF", MID, NAVY], as_cmap=True)
 
@@ -428,9 +411,6 @@ def lead_lag_plot(ccf_df: pd.DataFrame, title: str, xlabel: str, ax: plt.Axes | 
     return _finish(fig, ax, own, title)
 
 
-# --------------------------------------------------------------------------
-# 5. Khuynh hướng và mùa vụ
-# --------------------------------------------------------------------------
 def daily_trend(s: pd.Series, dec: pd.DataFrame, title: str, ylabel: str,
                 segments: pd.DataFrame | None = None, ax: plt.Axes | None = None) -> plt.Figure:
     """Chuỗi ngày + xu hướng MSTL + mức trung bình từng đoạn giữa các điểm gãy PELT."""
@@ -520,7 +500,7 @@ def store_weekday_heatmap(idx: pd.DataFrame, title: str, top: int = 40) -> plt.F
     ax.set_xticks(np.arange(m.shape[1]) + 0.5, _wrap(m.columns, 8), rotation=0, fontsize=10.5)
     ax.set_ylabel("Cửa hàng")
     headline(fig, title)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))   # constrained layout lỗi chia 0 khi ít cửa hàng
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     return fig
 
 
@@ -567,9 +547,6 @@ def acf_plot(acf_df: pd.DataFrame, title: str, ax: plt.Axes | None = None) -> pl
     return _finish(fig, ax, own, title)
 
 
-# --------------------------------------------------------------------------
-# Panel dùng chung cho hình gộp (notebook)
-# --------------------------------------------------------------------------
 def rank_bar(labels: Sequence[str], values: Sequence[float], title: str, xlabel: str,
              threshold: float | None = None, pct: bool = False, top: int = 12,
              ax: plt.Axes | None = None, empty_text: str = "Tất cả bằng 0") -> plt.Figure:

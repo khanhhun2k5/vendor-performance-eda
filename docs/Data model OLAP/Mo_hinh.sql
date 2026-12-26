@@ -1,9 +1,7 @@
--- SQLite CLI, chạy từ BTL trong phiên :memory: mới.
 .bail on
 ATTACH 'file:vendor-performance-eda/outputs/sqlite_dq/staging.db?mode=ro' AS stg;
 ATTACH 'file:vendor-performance-eda/outputs/dimension/dimension.db?mode=ro' AS dim;
 
--- Giữ từng dòng nguồn. Tiền lưu bằng cent để cộng bằng số nguyên.
 CREATE TEMP VIEW fact_sales_daily AS
 SELECT s.row_no, d.date_key AS sales_date_key, c.store_key, p.product_key, v.vendor_key,
        s.SalesQuantity AS units_sold, CAST(round(s.SalesDollars*100) AS INTEGER) AS sales_cent,
@@ -36,7 +34,6 @@ LEFT JOIN dim.dim_store c ON c.Store=t.Store
 LEFT JOIN dim.dim_brand_product p ON p.Brand=t.Brand
 LEFT JOIN dim.dim_vendor v ON v.ma=p.ncc_danh_muc;
 
--- Chỉ dùng -1 khi staging chưa ghép. PO có mã nhưng tra sai phải hiện NULL.
 CREATE TEMP VIEW fact_ap_invoice AS
 SELECT a.PONumber AS invoice_po, a.trang_thai,
        CASE WHEN a.po_nhap IS NULL THEN -1 ELSE h.po_key END AS po_key,

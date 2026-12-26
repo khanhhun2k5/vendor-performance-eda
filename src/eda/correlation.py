@@ -49,7 +49,6 @@ LABELS_VI = {"sales_qty": "Lượng bán", "sales_usd": "Doanh thu", "avg_price"
              "excise_tax": "Thuế TTĐB", "volume_ml": "Dung tích", "selling_days": "Số ngày bán",
              "purchase_qty": "Lượng nhập", "purchase_usd": "Tiền nhập"}
 
-# Cặp cần kiểm soát biến nhiễu: (x, y, các biến kiểm soát, lý do)
 PARTIAL_SPECS = (
     ("excise_tax", "sales_usd", ["sales_qty"], "thuế và doanh thu cùng tăng theo lượng"),
     ("avg_price", "sales_qty", ["volume_ml"], "giá phụ thuộc dung tích chai"),
@@ -167,9 +166,6 @@ def within_store_correlation(frame: pd.DataFrame, x: str, y: str, subject: str =
             "r_between_means": r_between}
 
 
-# --------------------------------------------------------------------------
-# Quan hệ theo thời gian: dẫn–trễ giữa chuỗi ngày
-# --------------------------------------------------------------------------
 def _stationary(x: pd.Series, y: pd.Series) -> tuple[pd.Series, pd.Series, str]:
     """Đưa cặp chuỗi về dạng dừng bằng **cùng** một phép biến đổi.
 
@@ -191,8 +187,8 @@ def lead_lag(x: pd.Series, y: pd.Series, max_lag: int = 21) -> pd.DataFrame:
     """
     xs, ys, tr = _stationary(x, y)
     xv, yv = xs.to_numpy(), ys.to_numpy()
-    fwd = ccf(xv, yv, adjusted=False, nlags=max_lag + 1)      # corr(x_{t+k}, y_t)
-    bwd = ccf(yv, xv, adjusted=False, nlags=max_lag + 1)      # corr(y_{t+k}, x_t)
+    fwd = ccf(xv, yv, adjusted=False, nlags=max_lag + 1)
+    bwd = ccf(yv, xv, adjusted=False, nlags=max_lag + 1)
     lags = np.arange(-max_lag, max_lag + 1)
     vals = np.concatenate([fwd[1:max_lag + 1][::-1], [fwd[0]], bwd[1:max_lag + 1]])
     out = pd.DataFrame({"lag": lags, "ccf": vals})
@@ -203,7 +199,7 @@ def lead_lag(x: pd.Series, y: pd.Series, max_lag: int = 21) -> pd.DataFrame:
 def granger(x: pd.Series, y: pd.Series, max_lag: int = 14) -> pd.DataFrame:
     """Kiểm định Granger "x giúp dự báo y" (F-test SSR) cho từng độ trễ, trên chuỗi đã dừng."""
     xs, ys, _ = _stationary(x, y)
-    data = np.column_stack([ys.to_numpy(), xs.to_numpy()])   # cột 2 → cột 1
+    data = np.column_stack([ys.to_numpy(), xs.to_numpy()])
     try:
         res = grangercausalitytests(data, maxlag=max_lag, verbose=False) if _supports_verbose() \
             else grangercausalitytests(data, maxlag=max_lag)

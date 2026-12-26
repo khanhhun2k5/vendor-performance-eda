@@ -8,7 +8,6 @@ root = here.parents[2]
 db = sqlite3.connect((root/'outputs/sqlite_dq/staging.db').as_uri()+'?mode=ro', uri=True)
 db.execute('BEGIN')
 tests = (root/'sql/sqlite_dq/test.sql').read_text()
-# Chạy phần tính kết quả, chỉ dùng bảng TEMP. Từ chối xuất bản khi sai mốc.
 db.execute(tests.split(';')[0])
 db.execute(tests.split(';')[1])
 def rows(sql):

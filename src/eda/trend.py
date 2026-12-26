@@ -34,9 +34,6 @@ from .io import lit, q
 WEEKDAYS_VI = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
 
 
-# --------------------------------------------------------------------------
-# Dữ liệu
-# --------------------------------------------------------------------------
 def daily_store_frame(con: duckdb.DuckDBPyConnection, table: str, date_col: str,
                       measures: Sequence[str], start: str, end: str) -> pd.DataFrame:
     """Một lần quét: tổng từng thước đo theo cửa hàng × ngày trong kỳ."""
@@ -62,9 +59,6 @@ def store_day_matrix(frame: pd.DataFrame, measure: str, start: str, end: str) ->
     return frame.pivot_table(index="day", columns="Store", values=measure, aggfunc="sum").reindex(idx)
 
 
-# --------------------------------------------------------------------------
-# Tách thành phần
-# --------------------------------------------------------------------------
 def decompose(s: pd.Series, periods: Sequence[int] = (7, 30)) -> pd.DataFrame:
     """MSTL với các chu kỳ đủ ≥ 2 vòng; một chu kỳ → STL bền vững."""
     filled = s.interpolate(limit_direction="both")
@@ -95,9 +89,6 @@ def strength(dec: pd.DataFrame) -> dict:
     return out
 
 
-# --------------------------------------------------------------------------
-# Xu hướng, điểm gãy, tính dừng
-# --------------------------------------------------------------------------
 def trend_test(s: pd.Series) -> dict:
     """Mann–Kendall hiệu chỉnh Hamed–Rao (tự tương quan) + độ dốc Sen, bỏ ngày trống."""
     v = s.dropna().to_numpy()
@@ -135,9 +126,6 @@ def stationarity(s: pd.Series) -> dict:
             "kpss_p": float(kp_p), "stationarity": verdict}
 
 
-# --------------------------------------------------------------------------
-# Chu kỳ
-# --------------------------------------------------------------------------
 def periodogram(s: pd.Series, min_period: float = 2.1, max_period: float = 120.0,
                 n_freq: int = 2000) -> pd.DataFrame:
     """Phổ Lomb–Scargle chuẩn hóa trên các ngày có dữ liệu (không nội suy)."""

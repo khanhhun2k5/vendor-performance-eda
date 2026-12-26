@@ -13,9 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 WAREHOUSE = ROOT / "data" / "processed" / "warehouse.db"
 OUT = ROOT / "data" / "processed" / "public"
 
-# Thứ lấy theo lịch 2016: hai ngày không bán (27/03, 24/11) là Phục Sinh và Lễ Tạ ơn của 2016, xem mục 1 của notebook EDA.
 WEEKDAY_YEAR = 2016
-ABC_LIMITS = (0.80, 0.95)          # ngưỡng lũy kế doanh thu, giống abc_class trong src/eda/story.py
+ABC_LIMITS = (0.80, 0.95)
 
 SETUP = f"""
 CREATE TEMP TABLE product AS
@@ -75,7 +74,6 @@ QUERIES = {
                f.store_key, f.vendor_key, p.segment_key, CAST(SUM(f.quantity) AS BIGINT) AS quantity,
                CAST(SUM(f.amount_cents) / 100 AS DOUBLE) AS amount
         FROM w.fact_purchase_receipt f JOIN pseg p USING (product_key) GROUP BY ALL""",
-    # Chỉ có số lượng: giá trị nhập theo mặt hàng sẽ lộ giá vốn, mục A04 chưa cho công bố.
     "nhap_mat_hang": """
         SELECT make_date(CAST(f.receipt_date_key // 10000 AS INT), CAST(f.receipt_date_key // 100 % 100 AS INT), 1) AS "Ngày",
                f.store_key, f.product_key, f.vendor_key, CAST(SUM(f.quantity) AS BIGINT) AS quantity
@@ -126,7 +124,6 @@ TABLES = {"dim_date": "Chiều", "dim_store": "Chiều", "dim_product": "Chiều
 
 def connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
-    # sqlite_all_varchar tắt: cột tính của view không khai kiểu nên mọi phép tính ở trên đều CAST rõ ràng.
     con.execute(f"INSTALL sqlite; LOAD sqlite; ATTACH '{WAREHOUSE.as_posix()}' AS w (TYPE sqlite, READ_ONLY)")
     con.execute(SETUP)
     return con
@@ -161,7 +158,6 @@ def check(con: duckdb.DuckDBPyConnection) -> None:
 def export() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     con = connect()
-    # Đếm bằng SQLite: DuckDB không đếm được bảng WITHOUT ROWID.
     count = " UNION ALL ".join(f"SELECT '{t}', '{k}', COUNT(*) FROM {t}" for t, k in TABLES.items()).replace("'", "''")
     rows = f"""SELECT * FROM sqlite_query('w', '{count}') AS t("Bảng", "Loại bảng", rows)"""
     for name, sql in {**QUERIES, "bang_kho": rows}.items():

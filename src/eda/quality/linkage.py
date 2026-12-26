@@ -118,9 +118,6 @@ def reconcile_summary(rec: pd.DataFrame, measures: Sequence[str]) -> pd.DataFram
     return rec.groupby("status").agg(**agg).reset_index()
 
 
-# --------------------------------------------------------------------------
-# Các phép đối soát của dự án (từ điển §4.1–4.2, docs/Chất lượng dữ liệu)
-# --------------------------------------------------------------------------
 INVOICE_VS_PURCHASES_LEFT = """
     SELECT VendorNumber, PONumber, SUM(Quantity) AS Quantity, CAST(SUM(Dollars) AS DOUBLE) AS Dollars
     FROM purchases GROUP BY ALL"""

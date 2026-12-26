@@ -24,7 +24,6 @@ ROOT = Path(__file__).resolve().parents[2]
 FIG, PDF, TAB = (ROOT / "report" / d for d in ("figure", "pdf", "table"))
 TMP = ROOT / "data" / "interim" / "eda"
 
-# Màu lấy mẫu từ Guide to becoming a Data Storyteller tr. 12, chọn phía đậm để chiếu slide.
 NAVY, BLUE, LIGHT = "#0D2F52", "#27517D", "#6DA4D0"
 ACCENT, GRAY, INK = "#CC4802", "#B3AFAB", "#1A1A1A"
 SEQ = LinearSegmentedColormap.from_list("seq", ["#EAF3FB", "#91C9EE", "#5082A8", "#27517D", "#0D2F52"])
@@ -39,7 +38,7 @@ STYLE = {
     "axes.titlelocation": "left", "axes.labelsize": 15, "axes.linewidth": 1.6, "axes.edgecolor": INK,
     "axes.spines.top": False, "axes.spines.right": False, "xtick.labelsize": 14, "ytick.labelsize": 14,
     "legend.frameon": False, "legend.fontsize": 14, "lines.linewidth": 3,
-    "pdf.fonttype": 3,          # font OTF (CFF) nhúng kiểu 42 bị sai khai báo, một số trình đọc PDF không hiện chữ
+    "pdf.fonttype": 3,
     "figure.dpi": 80, "savefig.dpi": 300,
 }
 
@@ -69,7 +68,6 @@ def use_style() -> None:
     plt.rcParams.update(STYLE)
 
 
-# ---------------------------------------------------------------- số và nhãn
 def vn(x: float, d: int = 0) -> str:
     """Số kiểu Việt Nam: 1.234,5."""
     return f"{x:,.{d}f}".translate(str.maketrans(",.-", ".,−"))
@@ -103,7 +101,6 @@ def log_ticks() -> FuncFormatter:
     return FuncFormatter(lambda v, _: vn(v, max(0, -int(np.floor(np.log10(v))))) if v > 0 else "")
 
 
-# ---------------------------------------------------------------- hình, bảng, R
 def figure(caption: str, nrows: int = 1, ncols: int = 1, size=(12.5, 6.2), **kw):
     """Khung hình có caption. Caption chỉ nêu đây là biểu đồ gì; nhận định viết ở ô markdown của notebook."""
     fig, ax = plt.subplots(nrows, ncols, figsize=size, layout="constrained", **kw)

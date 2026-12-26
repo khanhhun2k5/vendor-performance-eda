@@ -14,7 +14,7 @@ def test_render_all_writes_png(tmp_path):
     for p in paths:
         with Image.open(p) as im:
             w, h = im.size
-            assert w >= 1500 and h >= 800  # 300 dpi như các hình đã có
+            assert w >= 1500 and h >= 800
 
 
 def test_captions_numbered():

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 HIDE = {"hide": True}
-SUM = {"sum": True}         # cột cộng được: ẩn, chỉ dùng qua measure
+SUM = {"sum": True}
 
 
 def key(name: str) -> tuple:
@@ -13,7 +13,6 @@ def same(name: str, kind: str = "s", **opt) -> tuple:
     return name, name, kind, opt
 
 
-# tên bảng: (tệp Parquet, [(tên cột, cột nguồn, kiểu, tùy chọn)]); kiểu: i số nguyên, f số thực, s chữ, d ngày
 TABLES: dict[str, tuple[str, list[tuple]]] = {
     "Lịch": ("ngay", [
         same("Ngày", "d", key=True), same("Năm", "i"), same("Quý", sort="Thứ tự quý"), same("Thứ tự quý", "i", hide=True),
@@ -68,7 +67,6 @@ RELATIONSHIPS = [
 ]
 HIERARCHIES = {"Lịch": ("Thời gian", ["Năm", "Quý", "Tháng", "Ngày"]), "Cửa hàng": ("Địa điểm", ["Thành phố", "Cửa hàng"])}
 
-# Bảng tính bằng DAX, không nối với bảng nào: lựa chọn của người xem.
 CALCULATED = {
     "Chọn chỉ số": (
         ('DATATABLE("Chỉ số xem", STRING, "Thứ tự", INTEGER, '
@@ -76,7 +74,6 @@ CALCULATED = {
         [same("Chỉ số xem", sort="Thứ tự"), same("Thứ tự", "i", hide=True)]),
     "Ngưỡng nhận chậm": ('SELECTCOLUMNS(GENERATESERIES(8, 14, 1), "Ngưỡng (ngày)", [Value])', [same("Ngưỡng (ngày)", "i")]),
 }
-# Field parameter: (nhãn, bảng, cột)
 FIELD_PARAM = ("Chọn chiều", [
     ("Thành phố", "Cửa hàng", "Thành phố"), ("Cửa hàng", "Cửa hàng", "Cửa hàng"), ("Nhà cung cấp", "Nhà cung cấp", "Nhà cung cấp"),
     ("Mặt hàng", "Mặt hàng", "Mặt hàng"), ("Dải giá", "Mặt hàng", "Dải giá"), ("Hạng ABC", "Phân khúc", "Hạng ABC"),

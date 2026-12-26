@@ -37,7 +37,6 @@ GROUP_COMPARE = {"sales": ("SalesDollars", "Store"), "purchases": ("Dollars", "S
                  "vendor_invoice": ("Freight", "VendorNumber")}
 OUTLIER_SETS = {"sales": ("SalesQuantity", "SalesDollars"), "purchases": ("Quantity", "Dollars"),
                 "vendor_invoice": ("Quantity", "Dollars", "Freight")}
-# Chuỗi thời gian: (bảng, cột ngày, thước đo, đơn vị hiển thị)
 SERIES = (("sales", "SalesDate", "SalesDollars", "USD/ngày"),
           ("sales", "SalesDate", "SalesQuantity", "đơn vị/ngày"),
           ("purchases", "ReceivingDate", "Dollars", "USD/ngày"),
@@ -58,7 +57,6 @@ class Run:
         self._samples: dict[str, pd.DataFrame] = {}
         self._daily: dict[tuple[str, str], pd.DataFrame] = {}
 
-    # ---------------------------------------------------------------- tiện ích
     def add(self, name: str, df: pd.DataFrame | dict | list) -> pd.DataFrame:
         if isinstance(df, dict):
             df = pd.DataFrame([df])
@@ -113,7 +111,6 @@ class Run:
             paths.append(p)
         return paths
 
-    # ---------------------------------------------------------------- 1. chất lượng
     def register(self) -> None:
         for s in self.sources():
             register_source(self.con, s, self.cfg.raw_dir, max_rows=self.cfg.max_rows)
@@ -263,7 +260,6 @@ class Run:
             r = top.iloc[0]
             self.finding("1", f"Thiếu nhiều nhất: {r['source']}.{r['column']} {r['missing_rate']:.1%}.")
 
-    # ---------------------------------------------------------------- 2. phân phối
     def distribution(self) -> None:
         for s in self.sources():
             ms = MEASURES.get(s.name)
@@ -305,7 +301,6 @@ class Run:
         if "2_group_tests" in self.tables:
             self.show("2", "So sánh theo nhóm: Levene (Brown–Forsythe) và Kruskal–Wallis", self.table("2_group_tests"))
 
-    # ---------------------------------------------------------------- 3. đặc trưng
     def features(self) -> None:
         self.log("[3] đặc trưng")
         specs = [("sales", "VendorNo", "SalesDollars", "nhà cung cấp"),
@@ -329,7 +324,6 @@ class Run:
         if "3_concentration_index" in self.tables:
             self.show("3", "Chỉ số tập trung", self.table("3_concentration_index"))
 
-    # ---------------------------------------------------------------- 4. tương quan
     def correlation(self) -> None:
         if not self.has("sales", "purchases"):
             return
@@ -364,7 +358,6 @@ class Run:
         if len(within):
             self.fig(figures.within_between(within, "Quan hệ trong cửa hàng khác quan hệ gộp", lab),
                      "4_within_store", "4", "Repeated-measures correlation theo cửa hàng")
-        # dẫn–trễ giữa bán và nhận hàng theo ngày
         s_sales = trend.daily_series(self.daily("sales", "SalesDate"), "SalesQuantity", *self.cfg.period)
         s_recv = trend.daily_series(self.daily("purchases", "ReceivingDate"), "Quantity", *self.cfg.period)
         if s_sales.notna().sum() > 60 and s_recv.notna().sum() > 60:
@@ -389,7 +382,6 @@ class Run:
         self.show("4", "Tương quan riêng phần", part)
         self.show("4", "Trong cửa hàng (rm_corr) so với gộp", within)
 
-    # ---------------------------------------------------------------- 5. khuynh/mùa
     def trend(self) -> None:
         self.log("[5] khuynh hướng và mùa vụ")
         start, end = self.cfg.period

@@ -10,7 +10,7 @@ from warehouse.build import build_warehouse
 from warehouse.config import PO_RESOLUTION, SOURCES, RunConfig
 from warehouse.staging import build_staging
 
-V10 = "NHÀ CUNG CẤP A   "      # khoảng trắng cuối tên phải được giữ nguyên trong staging
+V10 = "NHÀ CUNG CẤP A   "
 V20 = "BEER CO"
 
 

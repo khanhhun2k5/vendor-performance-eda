@@ -33,7 +33,6 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-# 25. chạy lại
 def test_chay_hai_lan_noi_dung_giong_het_va_khong_nhan_doi(cfg):
     build_all(cfg)
     first = (dump(cfg.staging_db), dump(cfg.warehouse_db))
@@ -47,19 +46,18 @@ def test_chay_hai_lan_noi_dung_giong_het_va_khong_nhan_doi(cfg):
         assert con.execute("SELECT staging_run_id FROM etl_run").fetchone() == (staging_run,)
 
 
-# 26. lỗi không làm hỏng bản cũ
 def test_csv_loi_khong_doi_ban_cu_va_chay_lai_thanh_cong(cfg, raw_frames):
     build_all(cfg)
     old = (cfg.staging_db.read_bytes(), cfg.warehouse_db.read_bytes())
     bad = {k: [dict(r) for r in v] for k, v in raw_frames.items()}
-    bad["sales"].append(dict(bad["sales"][0]))                   # trùng khóa
+    bad["sales"].append(dict(bad["sales"][0]))
     write_raw(cfg.raw_dir, bad)
     with pytest.raises(QualityError, match="L03_sales") as e:
         build_staging(cfg)
-    assert "staging.db.tmp" in str(e.value)                       # thông báo nêu đường dẫn bản dựng dở
+    assert "staging.db.tmp" in str(e.value)
     assert (cfg.staging_db.read_bytes(), cfg.warehouse_db.read_bytes()) == old
     tmp = cfg.staging_db.with_name("staging.db.tmp")
-    with closing(sqlite3.connect(tmp)) as con:                    # còn để điều tra
+    with closing(sqlite3.connect(tmp)) as con:
         assert con.execute("SELECT passed FROM dq_result WHERE check_code = 'L03_sales'").fetchone() == (0,)
     write_raw(cfg.raw_dir, raw_frames)
     build_all(cfg)
@@ -76,7 +74,6 @@ def test_tieu_de_hong_khong_dong_den_ban_cu(cfg, raw_frames):
     assert (cfg.staging_db.read_bytes(), cfg.warehouse_db.read_bytes()) == old
 
 
-# 27. kiểm tra W lỗi
 def test_kiem_tra_warehouse_loi_giu_nguyen_warehouse_cu(cfg, monkeypatch):
     build_all(cfg)
     old = cfg.warehouse_db.read_bytes()
@@ -97,13 +94,12 @@ def test_canh_bao_khong_chan_phat_hanh(cfg, monkeypatch):
         assert con.execute("SELECT passed, level FROM dq_result WHERE check_code = 'W98'").fetchone() == (0, "WARN")
 
 
-# 28. khóa tệp khi phát hành
 def test_os_replace_bi_tu_choi_thi_publish_error_va_giu_ban_cu(cfg, monkeypatch):
     build_all(cfg)
     old = cfg.warehouse_db.read_bytes()
 
     def deny(src, dst):
-        if src == dst:                       # phép kiểm khóa trước khi dựng vẫn qua
+        if src == dst:
             return
         raise PermissionError("bị khóa")
 
@@ -122,16 +118,14 @@ def test_khoa_that_tren_windows_khi_mot_ket_noi_doc_dang_mo(cfg):
     try:
         with pytest.raises(PublishError, match="đóng Power BI"):
             build_warehouse(cfg)
-        # báo ngay từ đầu: chưa dựng gì, không có .tmp
         assert not cfg.warehouse_db.with_name("warehouse.db.tmp").exists()
     finally:
         reader.close()
     assert cfg.warehouse_db.read_bytes() == old
-    build_warehouse(cfg)                                            # hết khóa thì phát hành được
+    build_warehouse(cfg)
     assert not cfg.warehouse_db.with_name("warehouse.db.tmp").exists()
 
 
-# 29. tham chiếu
 GOOD_REF = """
 [expected]
 total_rows_read = 28
@@ -195,7 +189,7 @@ def test_tham_chieu_stage_warehouse_sai_chan_o_buoc_warehouse(cfg, tmp_path):
     ref = tmp_path / "ref.toml"
     ref.write_text(GOOD_REF.replace("balance_pairs = 4", "balance_pairs = 5"), encoding="utf-8")
     c = replace(cfg, reference=ref)
-    build_staging(c)                                                # stage này đạt, staging được phát hành
+    build_staging(c)
     assert c.staging_db.exists()
     with pytest.raises(QualityError, match="REF_balance_pairs"):
         build_warehouse(c)
@@ -222,7 +216,6 @@ def test_tep_tham_chieu_2024_khop_voi_danh_muc_so_lieu():
     assert set(SOURCES) == {n[5:] for n in expected if n.startswith("rows_")}
 
 
-# 30. CLI
 ARGS = lambda c: ["--no-reference", "--raw-dir", str(c.raw_dir), "--staging-db", str(c.staging_db),
                   "--warehouse-db", str(c.warehouse_db), "--po-resolution", str(c.po_resolution)]
 
@@ -289,7 +282,6 @@ def test_tep_tam_cua_sqlite_nam_canh_tep_dich_va_bien_moi_truong_duoc_khoi_phuc(
     with db.build_guard(target.with_name("x.db.tmp")):
         con = db.connect(target.with_name("x.db.tmp"))
         con.execute("PRAGMA cache_size = 1")
-        # sắp xếp 300.000 dòng với bộ đệm 1 trang buộc SQLite ghi tệp tạm ra đĩa
         cur = con.execute("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 300000) "
                           "SELECT i FROM n ORDER BY i * 7919 % 100003")
         cur.fetchone()
@@ -318,7 +310,7 @@ def test_tham_chieu_khong_hop_le_bi_chan_truoc_khi_nap(cfg, tmp_path, noi_dung, 
     c = replace(cfg, reference=ref)
     with pytest.raises(WarehouseError, match=thong_diep):
         build_staging(c)
-    assert not c.staging_db.with_name("staging.db.tmp").exists()      # chưa nạp gì
+    assert not c.staging_db.with_name("staging.db.tmp").exists()
     build_staging(replace(cfg, reference=None))
     with pytest.raises(WarehouseError, match=thong_diep):
         build_warehouse(c)

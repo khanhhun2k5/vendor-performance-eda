@@ -25,7 +25,7 @@ def test_compare_exposes_swapped_po_numbers_hidden_by_totals():
     p, i = _bills()
     by_number = i[["invoice_po_number", "row_no"]].rename(columns={"invoice_po_number": "po_number"})
     d = po.compare(p, i, by_number)
-    assert d["lech_tien"].sum() == 0                       # tổng kiểm soát không thấy lỗi
+    assert d["lech_tien"].sum() == 0
     assert d["sai_vendor_number"].sum() == d["sai_amount"].sum() == 2
     right = po.compare(p, i, pd.DataFrame({"po_number": [1, 2, 3], "row_no": [1, 2, 3]}))
     assert right[[f"sai_{c}" for c in po.CHECKS]].to_numpy().sum() == 0
@@ -39,7 +39,7 @@ def test_compare_keeps_unmatched_records_of_both_sides():
 
 
 def test_zero_error_sample_matches_rule_of_three():
-    assert kpi.zero_error_sample(10**6, 0.05) == 59          # tổng thể lớn: ln(0,05) / ln(0,95)
+    assert kpi.zero_error_sample(10**6, 0.05) == 59
     assert kpi.zero_error_sample(100, 0.05) < 59
 
 
@@ -67,7 +67,7 @@ def test_influence_flags_planted_outlier():
     z = regression.influence(smf.ols("y ~ x", d).fit(), pd.Series(range(40)))
     assert z.loc[z["cook"].idxmax(), "store"] == 39
     assert z.loc[39, "p_bonf"] < 0.01 and z["high_cook"][39]
-    assert z["leverage"].sum() == pytest.approx(2)         # tổng leverage bằng số hệ số
+    assert z["leverage"].sum() == pytest.approx(2)
 
 
 def test_residual_tests_detect_heteroscedasticity():

@@ -30,13 +30,11 @@ def type_check(con: duckdb.DuckDBPyConnection, source: Source,
     parts = []
     for c in source.columns:
         col = q(c.name)
-        # văn bản không ép kiểu: không có "ép kiểu thất bại" (token thiếu ẩn đếm ở 1.1)
         fail = ("FALSE" if c.kind in _TEXT_KINDS
                 else f"{col} IS NOT NULL AND TRIM({col}) <> '' AND {cast_expr(col, c.kind)} IS NULL")
         parts += [f"COUNT({col}) AS {q(c.name + '|nonnull')}",
                   f"COUNT(*) FILTER (WHERE {fail}) AS {q(c.name + '|fail')}"]
         if c.kind in (Kind.ID_TEXT, Kind.ID_INT):
-            # số 0 đầu: ép sang số sẽ làm mất (ví dụ 00125 → 125)
             parts.append(f"COUNT(*) FILTER (WHERE regexp_matches({col}, '^0\\d')) "
                          f"AS {q(c.name + '|lead0')}")
     row = con.execute(f"SELECT {', '.join(parts)} FROM {q(raw_view(source))}").df().iloc[0]

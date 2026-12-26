@@ -37,7 +37,6 @@ CHECK_LABELS = {"khoang_trang_dau_cuoi": "khoảng trắng đầu cuối",
 WITHIN_PAIRS = (("avg_price", "sales_qty"), ("sales_qty", "purchase_qty"), ("volume_ml", "avg_price"))
 
 
-# ---------------------------------------------------------------- tiện ích
 def _fmt(sec: float) -> str:
     return f"{sec:.2f} s" if sec < 60 else f"{int(sec // 60)} phút {sec % 60:04.1f} s"
 
@@ -127,7 +126,6 @@ def _has(R: Run, *names: str) -> bool:
     return R.has(*names)
 
 
-# ---------------------------------------------------------------- 1. chất lượng
 def preprocessing(R: Run) -> None:
     _show(_set(R, "0_preprocess_log", _each(R, lambda s: preprocess.preprocess_log(R.con, s, raw_view(s)))))
 
@@ -266,7 +264,6 @@ def quality_figure(R: Run) -> plt.Figure:
                  "nb_1_chat_luong")
 
 
-# ---------------------------------------------------------------- 2. phân phối
 def univariate(R: Run, name: str = "sales") -> None:
     ms = list(MEASURES[name])
     smp = R.sample(name)
@@ -292,7 +289,6 @@ def normality(R: Run, name: str = "sales") -> plt.Figure:
                                                    "phép biến đổi đề xuất ở tiêu đề cột"), f"nb_2_phan_phoi_{name}")
 
 
-# ---------------------------------------------------------------- 3. đặc trưng
 def concentration(R: Run) -> None:
     R.state["pareto"] = {s: features.concentration(R.con, *s[:3]) for s in CONCENTRATION_SPECS if _has(R, s[0])}
     _show(_set(R, "3_concentration_index", [{"table": t, "by": by, "measure": m, **features.concentration_indices(p)}
@@ -319,7 +315,6 @@ def frequencies(R: Run) -> plt.Figure:
     return _save(R, figures.finish_grid(fig, axd, msg), "nb_3_dac_trung")
 
 
-# ---------------------------------------------------------------- 4. tương quan
 def item_month(R: Run) -> None:
     frame = correlation.item_month_frame(R.con, *R.cfg.period)
     R.state["im"] = frame.sample(min(len(frame), R.cfg.sample_rows), random_state=R.cfg.seed)
@@ -376,7 +371,6 @@ def lead_lag(R: Run) -> plt.Figure:
                                                   f"(Spearman ρ = {r:.2f})"), "nb_4_tuong_quan")
 
 
-# ---------------------------------------------------------------- 5. khuynh hướng và mùa vụ
 def choose_series(R: Run, i: int = 0) -> None:
     R.state["series"] = SERIES[i]
     t, d, m, unit = SERIES[i]

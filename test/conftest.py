@@ -10,18 +10,18 @@ import pytest
 from eda.config import SOURCES
 from eda.io import connect, register_frame, register_source
 
-STORES = {1: "HARDERSFIELD", 2: "ĐÀ LẠT", 3: "MOUNTMEND"}   # có tên tiếng Việt có dấu
+STORES = {1: "HARDERSFIELD", 2: "ĐÀ LẠT", 3: "MOUNTMEND"}
 
 
 def make_raw(rng: np.random.Generator, days: int = 200) -> dict[str, pd.DataFrame]:
     dates = pd.date_range("2024-01-01", periods=days, freq="D")
-    dates = dates[~dates.isin([pd.Timestamp("2024-03-27")])]          # một ngày trống như dữ liệu thật
+    dates = dates[~dates.isin([pd.Timestamp("2024-03-27")])]
     brands = [58, 60, 62, 64, 66]
     rows = []
     for d in dates:
         for st, city in STORES.items():
             for b in rng.choice(brands, size=3, replace=False):
-                qty = int(rng.poisson(3 + 2 * (d.dayofweek >= 4)) + 1)  # cuối tuần bán nhiều hơn
+                qty = int(rng.poisson(3 + 2 * (d.dayofweek >= 4)) + 1)
                 price = {58: 12.99, 60: 10.99, 62: 36.99, 64: 8.49, 66: 21.99}[int(b)]
                 rows.append({"InventoryId": f"{st}_{city}_{b}", "Store": st, "Brand": b,
                              "Description": f"Item {b}", "Size": "750mL", "SalesQuantity": qty,
@@ -30,9 +30,9 @@ def make_raw(rng: np.random.Generator, days: int = 200) -> dict[str, pd.DataFram
                              "ExciseTax": round(qty * 0.79, 2), "VendorNo": 12546,
                              "VendorName": "JIM BEAM BRANDS COMPANY    "})
     sales = pd.DataFrame(rows)
-    sales.loc[5, "SalesDollars"] = 999.99            # vi phạm thành tiền
-    sales.loc[7, "SalesQuantity"] = 0                # vi phạm Quantity > 0
-    sales.loc[9, "InventoryId"] = "2_ĐÀ LẠT_99999"   # phần Brand khác cột Brand
+    sales.loc[5, "SalesDollars"] = 999.99
+    sales.loc[7, "SalesQuantity"] = 0
+    sales.loc[9, "InventoryId"] = "2_ĐÀ LẠT_99999"
     purch = []
     po = 8100
     for d in dates[::3]:
@@ -49,15 +49,15 @@ def make_raw(rng: np.random.Generator, days: int = 200) -> dict[str, pd.DataFram
                           "PurchasePrice": 9.28, "Quantity": q, "Dollars": round(9.28 * q, 2),
                           "Classification": "1"})
     purchases = pd.DataFrame(purch)
-    purchases.loc[0, "PayDate"] = "2023-12-01"        # trả tiền trước hóa đơn
-    purchases.loc[1, "Size"] = None                   # thiếu Size
+    purchases.loc[0, "PayDate"] = "2023-12-01"
+    purchases.loc[1, "Size"] = None
     inv = purchases.groupby(["VendorNumber", "PONumber"], as_index=False).agg(
         Quantity=("Quantity", "sum"), Dollars=("Dollars", "sum"), PODate=("PODate", "first"),
         InvoiceDate=("InvoiceDate", "first"), PayDate=("PayDate", "max"))
     inv["VendorName"] = "ALTAMAR BRANDS LLC  "
     inv["Freight"] = (inv["Dollars"] * 0.01).round(2)
     inv["Approval"] = np.where(inv["Dollars"] > 600, "Frank Delahunt", None)
-    inv.loc[0, "Dollars"] = inv.loc[0, "Dollars"] + 50   # lệch với chi tiết mua
+    inv.loc[0, "Dollars"] = inv.loc[0, "Dollars"] + 50
     inv = inv[["VendorNumber", "VendorName", "InvoiceDate", "PONumber", "PODate", "PayDate",
                "Quantity", "Dollars", "Freight", "Approval"]]
     items = [(st, city, b) for st, city in STORES.items() for b in brands]
@@ -65,12 +65,12 @@ def make_raw(rng: np.random.Generator, days: int = 200) -> dict[str, pd.DataFram
                            "Description": f"Item {b}", "Size": "750mL", "onHand": int(rng.integers(0, 50)),
                            "Price": 12.99, "startDate": "2024-01-01"} for s, c, b in items])
     end = begin.rename(columns={"startDate": "endDate"}).assign(endDate="2024-12-31")
-    end.loc[end["Store"] == 3, "City"] = None                            # thiếu City tập trung ở cửa hàng 3
+    end.loc[end["Store"] == 3, "City"] = None
     end.loc[end["Store"] == 3, "InventoryId"] = [f"3__{b}" for b in brands]
     prices = pd.DataFrame([{"Brand": b, "Description": f"Item {b}", "Price": 12.99, "Size": "750mL",
                             "Volume": "750", "Classification": "1", "PurchasePrice": 9.28,
                             "VendorNumber": 105, "VendorName": "ALTAMAR BRANDS LLC"} for b in brands[:-1]])
-    prices.loc[0, "Volume"] = "Unknown"                                  # thiếu ẩn
+    prices.loc[0, "Volume"] = "Unknown"
     return {"sales": sales, "purchases": purchases, "vendor_invoice": inv, "begin_inventory": begin,
             "end_inventory": end, "purchase_prices": prices}
 

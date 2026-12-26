@@ -19,7 +19,6 @@ def uid(*parts: str) -> str:
     return hashlib.sha1("/".join(parts).encode()).hexdigest()[:20]
 
 
-# ---------------------------------------------------------------- biểu thức
 def lit(value) -> dict:
     """Hằng số PBIR: bool, int (L), float (D) hoặc chữ."""
     if isinstance(value, bool):
@@ -70,7 +69,6 @@ def gradient(measure: str, low: str, high: str) -> dict:
     return {"solid": {"color": {"expr": {"FillRule": {"Input": ref(measure), "FillRule": rule}}}}}
 
 
-# ---------------------------------------------------------------- bộ lọc
 def in_filter(table: str, col: str, values: list[str]) -> dict:
     """``values`` là hằng số PBIR sẵn dạng, ví dụ ``"'A'"`` hoặc ``"2024L"``."""
     column = {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}
@@ -103,7 +101,6 @@ def top_n(owner: str, name: str, n: int, by: str) -> dict:
         "Where": [{"Condition": {"In": {"Expressions": [column], "Table": {"SourceRef": {"Source": "subquery"}}}}}]}}
 
 
-# ---------------------------------------------------------------- trang
 @dataclass
 class Page:
     """Một trang báo cáo. ``kind``: dashboard, info, detail hoặc tooltip."""
@@ -114,8 +111,8 @@ class Page:
     height: int = 720
     visuals: list[dict] = field(default_factory=list)
     filters: list[dict] = field(default_factory=list)
-    drill: str | None = None                     # trường nhận drill-through
-    inside: tuple[str, float, float] | None = None   # nhóm đang chứa: (tên, x, y)
+    drill: str | None = None
+    inside: tuple[str, float, float] | None = None
 
     @property
     def name(self) -> str:
@@ -149,7 +146,6 @@ class Page:
         return out
 
 
-# ---------------------------------------------------------------- khung visual
 def _title(text: str, size: float, ink: str, bold: bool = True, fixed: bool = False) -> dict:
     value = {"expr": ref(text)} if text in MEASURE_NAMES and not fixed else lit(text)
     return props(show=True, text=value, fontSize=size, fontColor=color(ink), fontFamily=raw(FONT_BOLD if bold else FONT), titleWrap=True)

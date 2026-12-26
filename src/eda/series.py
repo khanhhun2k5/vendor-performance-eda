@@ -17,18 +17,15 @@ from statsmodels.tsa.stattools import acf as sm_acf, adfuller, kpss, pacf as sm_
 from .style import ACCENT, BLUE, AutoTicks, GRAY, INK, NAVY, figure, math, pv, save, table
 
 ALPHA = 0.05
-# statsmodels báo trước việc đổi kiểu trả về từ tuple sang đối tượng; kết quả không đổi
 warnings.filterwarnings("ignore", category=FutureWarning, message="acorr_.* currently returns")
-# Ngày lễ Mỹ và ngày sát lễ, theo lịch 2016 (hai ngày đóng cửa của dữ liệu trùng Phục Sinh và Lễ Tạ ơn 2016).
-# Chọn trước từ lịch, không chọn theo phần dư lớn.
 HOLIDAYS = {"01-01": "new_year", "05-30": "memorial", "07-04": "july4", "09-05": "labor", "11-23": "thanksgiving_eve",
             "12-24": "christmas_eve", "12-25": "christmas", "12-31": "new_year_eve"}
-BURN = 8          # bỏ phần dư đầu chuỗi do khởi tạo bộ lọc Kalman
+BURN = 8
 
 
 def _series(s) -> pd.DataFrame:
     d = s.day.set_index("date").asfreq("D")
-    d["y"] = np.log(d["revenue"].where(d["revenue"] > 0)).interpolate()                   # hai ngày không bán: nội suy
+    d["y"] = np.log(d["revenue"].where(d["revenue"] > 0)).interpolate()
     d["t"] = np.arange(len(d)) / 30.0
     return d
 
@@ -52,7 +49,6 @@ def fit_arima(s):
         fits = {}
         for p, q in sorted(itertools.product(range(3), repeat=2), key=sum):
             m = sm.tsa.SARIMAX(d["y"], exog=X, order=(p, 1, q))
-            # chạy thêm từ nghiệm của mô hình con: tránh dừng ở cực trị địa phương, nơi mô hình lớn có likelihood thấp hơn mô hình con
             nested = [fits[o].params for o in ((p - 1, 1, q), (p, 1, q - 1)) if o in fits]
             starts = [None, *(v.reindex(m.param_names, fill_value=0.0) for v in nested)]
             with warnings.catch_warnings():
@@ -76,7 +72,6 @@ def season_tests(s) -> None:
     names = list(ols.params.index)
     blocks = {"Thứ trong tuần": [n for n in names if "weekday" in n],
               "Tháng": [n for n in names if "month" in n], "Ngày lễ": [*HOLIDAYS.values(), "pre_christmas"], "Toàn mô hình": names[1:]}
-    # có đủ biến giả tháng thì hệ số của t chỉ đo độ dốc trong từng tháng, nên xu hướng cả năm kiểm ở mô hình không có tháng
     f = f"y ~ t + C(weekday) + {hol}"
     t0, t1 = smf.ols(f, d).fit(), smf.ols(f, d).fit(cov_type="HAC", cov_kwds={"maxlags": 14}, use_t=True)
     rows = [("Xu hướng tuyến tính cả năm (mô hình không có tháng)", 1, t0.tvalues["t"] ** 2, pv(t0.pvalues["t"]), t1.tvalues["t"] ** 2,
@@ -84,7 +79,6 @@ def season_tests(s) -> None:
     for b, terms in blocks.items():
         R = np.eye(len(names))[[names.index(t) for t in terms]]
         f0 = ols.f_test(R)
-        # biến giả một ngày có phần dư bằng 0 nên ma trận HAC suy biến: khối chứa ngày lễ chỉ dùng F của OLS
         f1 = None if "christmas" in terms else hac.f_test(R)
         p = float((f1 or f0).pvalue)
         rows.append((b, len(terms), float(np.squeeze(f0.fvalue)), pv(float(f0.pvalue)), float(np.squeeze(f1.fvalue)) if f1 else np.nan,
@@ -92,7 +86,6 @@ def season_tests(s) -> None:
     table(pd.DataFrame(rows, columns=["Khối hệ số", "Số hệ số", "F (OLS)", "p (OLS)", "F (HAC)", "p (HAC)", "H0: mọi hệ số bằng 0"]),
           "4_6_kiem_dinh_mua_vu")
 
-    # phi tham số trên phần còn lại sau khi trừ trung bình trượt 7 ngày (mùa tuần)
     r = (d["y"] - d["y"].rolling(7, center=True).mean()).dropna()
     kw = stats.kruskal(*[v for _, v in r.groupby(d["weekday"])])
     n_week = len(d) // 7
@@ -115,7 +108,7 @@ def _stationarity(d: pd.DataFrame) -> pd.DataFrame:
     cases += [("Sai phân bậc 1", d["y"].diff().dropna(), "c"), ("Sai phân 7 ngày", d["y"].diff(7).dropna(), "c")]
     for name, v, reg in cases:
         with warnings.catch_warnings():
-            warnings.simplefilter("ignore")               # KPSS báo khi p nằm ngoài bảng tra [0,01; 0,1]
+            warnings.simplefilter("ignore")
             a, k = adfuller(v, regression=reg, autolag="AIC"), kpss(v, regression=reg, nlags="auto")
         dung_a, dung_k = a[1] < ALPHA, k[1] >= ALPHA
         rows.append((name, a[0], pv(a[1]), k[0], "≤0,01" if k[1] <= 0.01 else "≥0,1" if k[1] >= 0.1 else pv(k[1]),
@@ -193,7 +186,7 @@ def arima_diagnostics(s) -> None:
 def garch(s) -> None:
     """So phương sai hằng, ARCH(1), GARCH(1,1) với sai số chuẩn và Student t trên phần dư ARIMA; vẽ biến động có điều kiện."""
     _, fits, best = fit_arima(s)
-    r = fits[best].resid.iloc[BURN:] * 100                        # nhân 100 để bộ tối ưu hội tụ; đơn vị: xấp xỉ %
+    r = fits[best].resid.iloc[BURN:] * 100
     specs = {"Phương sai hằng": dict(vol="Constant"), "ARCH(1)": dict(vol="ARCH", p=1), "GARCH(1,1)": dict(vol="GARCH", p=1, q=1)}
     rows, res = [], {}
     for (n, kw), (dist, dn) in itertools.product(specs.items(), (("normal", "Chuẩn"), ("t", "Student t"))):
@@ -207,7 +200,6 @@ def garch(s) -> None:
     t = pd.DataFrame(rows, columns=["Mô hình", "Phân phối sai số", "AIC", "BIC", "alpha", "p alpha", "beta", "p beta", "alpha + beta", "nu",
                                     "p ARCH-LM còn lại", "Hội tụ"]).sort_values("BIC")
     table(t, "4_12_garch")
-    # tham số kiểm định nằm trên biên của miền (không âm) nên phân phối giới hạn là hỗn hợp nửa chi bình phương bậc 1
     lr = []
     for small, big in (("Phương sai hằng", "ARCH(1)"), ("ARCH(1)", "GARCH(1,1)")):
         v = 2 * (res[big, "Student t"].loglikelihood - res[small, "Student t"].loglikelihood)

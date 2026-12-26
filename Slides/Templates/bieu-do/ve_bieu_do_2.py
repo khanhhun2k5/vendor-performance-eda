@@ -21,7 +21,6 @@ MONTHS = range(1, 13)
 GUIDE = {"27517D": "27517C", "CC4802": "CC4702", "0D2F52": "0D2E52", "6DA4D0": "6CA3D0", "B3AFAB": "DFDEDC"}
 
 
-# ---------------------------------------------------------------- PDF sang TikZ
 def to_tex(name: str) -> None:
     page = pymupdf.open(OUT / f"{name}.pdf")[0]
     colors, body = {}, []
@@ -65,7 +64,6 @@ def to_tex(name: str) -> None:
             for s in line["spans"]:
                 run, start, end = "", None, None
                 for c in [*s["chars"], None]:
-                    # PyMuPDF có thể nối hai nhãn đứng sát nhau: tách khi khoảng trống lớn bất thường
                     if c is None or (start is not None and angle == 0 and c["origin"][0] - end > 1.2):
                         if run.strip():
                             t = run.strip().replace("&", r"\&").replace("%", r"\%")
@@ -89,7 +87,6 @@ def to_tex(name: str) -> None:
     (OUT / f"{name}.tex").write_text("\n".join([*head, *body, r"\end{tikzpicture}%", ""]), encoding="utf-8")
 
 
-# ---------------------------------------------------------------- khung dùng chung
 def rows(name, labels, values, colors=BLUE, d=0, size=HALF, unit="", room=1.2, text=None, err=None) -> None:
     """Thanh ngang ghi số ở đầu thanh."""
     v = np.asarray(values, float)
@@ -125,7 +122,6 @@ def mark(values, hot) -> list[str]:
     return [ACCENT if v in hot else BLUE for v in values]
 
 
-# ---------------------------------------------------------------- EDA 1. Chất lượng
 @lru_cache
 def invoices() -> pd.DataFrame:
     d = pd.read_parquet(PUB / "hoa_don.parquet")
@@ -196,7 +192,6 @@ def nhan_thu() -> None:
          "Thứ đã hiệu chỉnh, trong ngoặc là nhãn gốc", fs=10)
 
 
-# ---------------------------------------------------------------- EDA 3. Đặc trưng
 def hop_abc() -> None:
     d = pd.read_csv(RAW / "cover.csv")
     fig, ax = canvas(HALF)
@@ -256,7 +251,6 @@ def cua_hang_80() -> None:
     save(fig, "cua-hang-80")
 
 
-# ---------------------------------------------------------------- EDA 4. Tương quan
 def tuong_quan_rieng() -> None:
     d = read("3_16_kiem_dinh_tuong_quan").set_index(["Chỉ tiêu 1", "Chỉ tiêu 2"])
     pairs = [("Nhập", "Tồn cuối"), ("Tồn đầu", "Tồn cuối"), ("Giá bán", "Tồn cuối"), ("Nhập", "Số ngày tồn"), ("Tồn đầu", "Số ngày tồn"),
@@ -281,7 +275,6 @@ def tuong_quan_rieng() -> None:
     save(fig, "tuong-quan-rieng")
 
 
-# ---------------------------------------------------------------- EDA 5. Mô hình
 def phan_du() -> None:
     for name, xl, k in (("phan_du_m1", "Tồn ước lượng (nghìn đơn vị)", 1), ("phan_du_m4", "log tồn ước lượng", 4)):
         d = pd.read_csv(RAW / f"slide_{name}.csv")
@@ -447,7 +440,6 @@ def phan_lop() -> None:
     rows("phan-lop-dac-trung", [s.replace(", nửa đầu năm", "") for s in d["Đặc trưng"]], d["Giảm PR-AUC"], [ACCENT] + [BLUE] * 6, 3)
 
 
-# ---------------------------------------------------------------- EDA 6. Khuynh hướng, mùa vụ
 def stem(name, v, n, title_y, ylim, hot=lambda k: k % 7 == 0) -> None:
     fig, ax = canvas(HALF)
     ci = 1.96 / np.sqrt(n)
@@ -492,7 +484,6 @@ def chuoi() -> None:
     save(fig, "garch")
 
 
-# ---------------------------------------------------------------- Câu chuyện dữ liệu, nguồn của dashboard
 @lru_cache
 def balance() -> pd.DataFrame:
     return pd.read_parquet(PUB / "ton_ky.parquet")
@@ -553,7 +544,7 @@ def ks_thac_nuoc() -> None:
 
 
 def ks_cua_hang() -> None:
-    code = pd.read_parquet(PUB / "cua_hang.parquet").set_index("store_key")["Số cửa hàng"]       # khóa kho khác mã cửa hàng
+    code = pd.read_parquet(PUB / "cua_hang.parquet").set_index("store_key")["Số cửa hàng"]
     b = balance().groupby("store_key")[["begin_qty", "end_qty"]].sum()
     v = ((b["end_qty"] - b["begin_qty"]) / 1e3).sort_values(ascending=False)
     top = v.head(6)

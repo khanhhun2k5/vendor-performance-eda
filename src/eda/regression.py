@@ -25,7 +25,6 @@ def _positive(x: pd.Series) -> pd.Series:
     return x[np.isfinite(x) & x.gt(0)]
 
 
-# ---------------------------------------------------------------- phân phối và nhóm
 def normality(s) -> None:
     """Kiểm định phân phối chuẩn ở thang gốc và thang log cho chỉ tiêu cấp mặt hàng, kèm đồ thị QQ."""
     rows = []
@@ -55,7 +54,7 @@ def group_tests(s) -> None:
     k["lc"] = np.log10(k["cover"])
     rows = []
     for c, name in (("abc", "Hạng ABC"), ("category", "Nhóm hàng"), ("price_band", "Dải giá"), ("size", "Quy cách"), ("vendor", "Nhà cung cấp")):
-        g = [v for _, v in k.groupby(c)["lc"] if len(v) >= 5]          # nhóm dưới 5 mặt hàng: xấp xỉ chi bình phương không tốt
+        g = [v for _, v in k.groupby(c)["lc"] if len(v) >= 5]
         n = sum(map(len, g))
         lev, kw = stats.levene(*g, center="median"), stats.kruskal(*g)
         rows.append((name, len(g), n, lev.statistic, pv(lev.pvalue), kw.statistic, pv(kw.pvalue), kw.statistic / (n - 1), _verdict(kw.pvalue)))
@@ -73,7 +72,7 @@ def correlation_tests(s) -> None:
     names = {"price": "Giá bán", "margin": "Biên đơn vị", "begin_qty": "Tồn đầu", "received": "Nhập", "sold": "Bán",
              "end_qty": "Tồn cuối", "cover": "Số ngày tồn"}
     x = s.sku[list(names)].replace([np.inf, 0], np.nan).rename(columns=names)
-    x[["Tồn đầu", "Nhập", "Bán"]] = s.sku[["begin_qty", "received", "sold"]]           # 0 là giá trị thật của ba cột này
+    x[["Tồn đầu", "Nhập", "Bán"]] = s.sku[["begin_qty", "received", "sold"]]
     x = x.dropna()
     raw = pg.pairwise_corr(x, method="spearman", padjust="holm")
     part = pg.pairwise_corr(x, method="spearman", covar="Bán", padjust="holm")
@@ -88,9 +87,8 @@ def correlation_tests(s) -> None:
     table(d.sort_values("Spearman", key=abs, ascending=False), "3_16_kiem_dinh_tuong_quan")
 
 
-# ---------------------------------------------------------------- hồi quy cửa hàng
 def _store_data(s) -> pd.DataFrame:
-    d = s.store[s.store["end_qty"] > 0].reset_index(drop=True)                          # bỏ cửa hàng 46 đã đóng
+    d = s.store[s.store["end_qty"] > 0].reset_index(drop=True)
     return d.assign(l_end=np.log(d["end_qty"]), l_sold=np.log(d["daily_sold"]), l_sku=np.log(d["sku_sold"]))
 
 
@@ -107,7 +105,6 @@ TERMS = {"Intercept": "Hệ số chặn", "daily_sold": "Bán bình quân ngày"
 def residual_tests(fit) -> dict[str, float]:
     """p-value của các kiểm định giả thiết trên một mô hình OLS cắt ngang."""
     e, X = fit.resid, fit.model.exog
-    # RESET dùng lũy thừa của giá trị ước lượng: đưa y và X về cỡ 1, nếu không ma trận thiết kế suy biến số học ở thang gốc
     unit = sm.OLS(fit.model.endog / np.abs(fit.model.endog).max(), X / np.abs(X).max(axis=0)).fit()
     return {"Shapiro-Wilk (phần dư chuẩn)": stats.shapiro(e).pvalue, "Jarque-Bera (phần dư chuẩn)": stats.jarque_bera(e).pvalue,
             "Breusch-Pagan (phương sai đều)": dg.het_breuschpagan(e, X)[1], "White (phương sai đều)": dg.het_white(e, X)[1],
@@ -196,10 +193,10 @@ def diagnostics(s) -> None:
             ax.margins(x=0.08, y=0.12)
             span = np.ptp(x)
             for i in top:
-                near = [j for j in top if j != i and abs(x[j] - x[i]) < 0.15 * span]        # hai điểm sát nhau: mỗi nhãn một phía
+                near = [j for j in top if j != i and abs(x[j] - x[i]) < 0.15 * span]
                 right = x[i] < x[near[0]] if near else x[i] > np.mean(ax.get_xlim())
                 shift = (-7 if right else 7, 3)
-                if "Q-Q" in title:                                                             # xen kẽ hai phía của đường chéo theo thứ tự x
+                if "Q-Q" in title:
                     shift = (8, -13) if x[i] < 0 or sorted(top, key=lambda j: x[j]).index(i) % 2 else (-8, 5)
                 ax.annotate(str(int(z.loc[i, "store"])), (x[i], y[i]), xytext=shift, textcoords="offset points",
                             ha="right" if shift[0] < 0 else "left", color=ACCENT, fontsize=13, fontweight="bold")

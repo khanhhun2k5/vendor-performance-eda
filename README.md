@@ -212,3 +212,7 @@ Dự án có sẵn đồ thị liên kết mã nguồn, SQL, báo cáo và tài 
 graphify query "Power BI lấy dữ liệu từ đâu?"
 graphify update .
 ```
+
+## Giấy phép
+
+Mã nguồn phát hành theo [giấy phép MIT](LICENSE).

@@ -40,7 +40,6 @@ RAIL, HEADER, LEFT, WIDTH, GAP = 48, 44, 60, 1208, 10
 LIGHT_BLUE, HEAT = "#EAF3FB", "#6DA4D0"
 RAIL_COLOR = "#12263A"
 
-# khóa, tên, biểu tượng, loại, câu hỏi, người dùng
 DASHBOARDS = [
     ("d1", "Thu mua và nhà cung cấp", "shopping-cart", "Vận hành, cảnh báo", "Mua của ai, đơn nào nhận chậm?", "Thu mua"),
     ("d2", "Cước nhập hàng và công nợ AP", "receipt-dollar", "Vận hành, tài chính", "Cước nào bất thường, còn nợ bao nhiêu?", "Kế toán"),
@@ -54,7 +53,6 @@ YEAR_2024 = ("Lịch.Năm", ["2024L"])
 PAGES = {k: uid("page", k) for k in [*(d[0] for d in DASHBOARDS), "trang_chu", "huong_dan", "phim_tat", "ct_cua_hang", "ct_ncc", "tt_thang"]}
 
 
-# ---------------------------------------------------------------- định dạng dùng chung
 def axis(**kw) -> list[dict]:
     return [props(**({"show": True, "showAxisTitle": False, "labelColor": color(MUTED), "fontSize": 9.0} | kw))]
 
@@ -70,7 +68,7 @@ def labels(**kw) -> list[dict]:
 
 
 LEGEND = [props(show=True, position="Top", showTitle=False, fontSize=9.0, labelColor=color(INK))]
-NO_AXIS = [props(show=False, showAxisTitle=False)]      # không ép gốc 0, để cột âm còn chỗ hiện
+NO_AXIS = [props(show=False, showAxisTitle=False)]
 
 
 def fill(name: str) -> list[dict]:
@@ -109,7 +107,6 @@ def table_objects(*cells: dict, total: bool = False, wrap: bool = False, bars: d
     return out
 
 
-# ---------------------------------------------------------------- khung trang
 def frame(page: Page, icon_key: str = "") -> None:
     """Đầu trang một dòng, thanh điều hướng trái và chân trang."""
     page.add("header", (0, 0, 1280, HEADER), panel(NAVY))
@@ -186,7 +183,6 @@ def cards(page: Page, items: list[tuple], y: float = 54, h: float = 86) -> None:
         page.add(f"kpi_{item[1]}", (LEFT + i * (w + GAP), y, w, h), kpi(*item))
 
 
-# ---------------------------------------------------------------- bốn dashboard D1–D4 của docs/data-warehouse.html
 STATUS_COLORS = {"Đã khớp": BLUE, "Đang tranh chấp": ORANGE}
 VENDOR_PICKS = [("Nhà cung cấp", "Nhà cung cấp.Nhà cung cấp"), ("Trạng thái PO", "Hóa đơn.Trạng thái PO"), ("Cỡ đơn (USD)", "Hóa đơn.Cỡ đơn (USD)")]
 NO_LEGEND = [props(show=False)]
@@ -352,7 +348,6 @@ def sales_page() -> tuple[Page, list[dict]]:
     return p, [*marks.values(), *filter_menu(p, TIMES + PLACES + SEGMENTS + pick)]
 
 
-# ---------------------------------------------------------------- trang chủ, hướng dẫn, chi tiết, tooltip
 def home_page() -> Page:
     p = Page("trang_chu", "Quản trị tồn kho chuỗi bán lẻ đồ uống", "info", filters=[categorical("trang_chu", *YEAR_2024)])
     frame(p)

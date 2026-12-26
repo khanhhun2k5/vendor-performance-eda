@@ -14,8 +14,8 @@ import pandera.pandas as pa
 
 from ..io import iter_batches
 
-ROW_LEVEL = "(dòng)"   # quy tắc xét nhiều cột trên cùng một dòng
-HEADER_LINES = 1   # số dòng tiêu đề CSV: dòng dữ liệu i (0-based) nằm ở dòng tệp i + 2
+ROW_LEVEL = "(dòng)"
+HEADER_LINES = 1
 
 
 def run_schema(con: duckdb.DuckDBPyConnection, sql: str, schema: pa.DataFrameSchema, *,

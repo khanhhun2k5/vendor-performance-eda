@@ -11,12 +11,10 @@ mpl.rcParams.update({"font.family":"DejaVu Sans", "pdf.fonttype":42,
                      "svg.fonttype":"none", "svg.hashsalt":"kimball-2024"})
 INK, BLUE, TEAL, MUTED = "#102943","#17558F","#00685E","#455F76"
 BORDER, PALE, MINT = "#BED3E6","#EDF5FC","#E4F4EF"
-# D = calendar, P = product, S = store, V = vendor, A = inventory snapshot, O = PO
 PROPOSED = dict(D=("dim_lich","lich_key"),P=("dim_san_pham","san_pham_key"),
     S=("dim_cua_hang","cua_hang_key"),V=("dim_ncc","ncc_key"),A=("dim_anh_ton","anh_ton_key"))
 ACTUAL = dict(D=("dim_date","date_key"),P=("dim_brand_product","product_key"),
     S=("dim_store","store_key"),V=("dim_vendor","vendor_key"),O=("dim_po_header","po_key"))
-# Heading, table, one row, measures, date roles, related dimensions
 PLAN = [
  ("Bán hàng","fact_ban_hang","Một dòng bán tại quầy","Lượng bán · Doanh thu · Thuế","Ngày bán","DSPV"),
  ("Nhận hàng","fact_nhan_hang","Một dòng nhận hàng của PO","Lượng nhận · Tiền nhận","Ngày nhận, đặt, lập hóa đơn và trả tiền","DSPV"),

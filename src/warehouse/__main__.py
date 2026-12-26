@@ -43,7 +43,7 @@ def _print_dq(path: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")   # console Windows cp1252 không in được tiếng Việt
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="warehouse", description="Dựng kho dữ liệu: CSV -> staging.db -> warehouse.db")
     ap.add_argument("--steps", nargs="+", choices=STEPS, default=list(STEPS))
     ap.add_argument("--raw-dir", type=Path)
@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         if "warehouse" in a.steps:
             last = build_warehouse(cfg)
             print(f"warehouse.db: {last} ({last.stat().st_size / 1e6:,.1f} MB)")
-    except (WarehouseError, OSError) as e:   # OSError: ổ đĩa không có, đĩa đầy lúc phát hành
+    except (WarehouseError, OSError) as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 1
     _print_dq(last)

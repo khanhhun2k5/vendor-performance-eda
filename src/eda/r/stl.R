@@ -1,7 +1,7 @@
 source("src/eda/r/theme.R", encoding = "UTF-8")
 d <- read.csv("data/interim/eda/day.csv"); d$date <- as.Date(d$date)
 y <- d$revenue / 1e6; y[y == 0] <- NA
-y <- approx(seq_along(y), y, seq_along(y))$y          # STL cần chuỗi liền: nội suy hai ngày không bán
+y <- approx(seq_along(y), y, seq_along(y))$y
 s <- stl(ts(y, frequency = 7), s.window = "periodic", t.window = 29, robust = TRUE)$time.series
 strength <- function(k) max(0, 1 - var(s[, "remainder"]) / var(s[, k] + s[, "remainder"]))
 write.csv(data.frame(trend = strength("trend"), weekly = strength("seasonal")), "data/interim/eda/stl_strength.csv", row.names = FALSE)

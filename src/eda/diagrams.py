@@ -25,7 +25,7 @@ BLUE, ORANGE, INK, LINE = "#0065A4", "#D06128", "#1A1A1A", "#56636D"
 FILL, FILL_ACCENT = "#F0F5F8", "#FCF3ED"
 FONT = ["Times New Roman", "DejaVu Serif"]
 DPI = 300
-SHADOW = 0.9          # độ lệch bóng (đơn vị lưới = 10 px ở 300 dpi)
+SHADOW = 0.9
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ def _canvas(w: float, h: float):
     fig = plt.figure(figsize=(w / 30, h / 30), dpi=DPI)
     ax = fig.add_axes((0, 0, 1, 1))
     ax.set_xlim(0, w)
-    ax.set_ylim(h, 0)            # trục y hướng xuống như tọa độ ảnh
+    ax.set_ylim(h, 0)
     ax.axis("off")
     return fig, ax
 
@@ -58,7 +58,6 @@ def _box(ax, x0, y0, x1, y1, node: Node, *, accent=False, rounded=False, title_s
         ax.text(cx, cy, node.title, ha="center", va="center", fontsize=title_size, fontweight="bold",
                 color=edge, family=FONT, zorder=3)
         return
-    # xếp khối chữ theo cỡ font: 1 pt = DPI/72 px = 0,4167 đơn vị lưới (10 px)
     unit = DPI / 72 / 10
     th, ld, gap = title_size * unit * 1.15, desc_size * unit * 1.45, 1.8
     n = desc.count("\n") + 1
@@ -122,12 +121,8 @@ def chain(steps: list[Node], final: Node, caption: str) -> plt.Figure:
     return fig
 
 
-# --------------------------------------------------------------------------
-# Nội dung sơ đồ mục 3–5 (khớp với eda.features, eda.correlation, eda.trend)
-# --------------------------------------------------------------------------
 N = Node
 DIAGRAMS: dict[str, tuple] = {
-    # 3. Đặc trưng
     "quy-trinh-phan-tich-dac-trung": ("chain", [
         N("Chọn đối tượng và thước đo", "Nhà cung cấp, mặt hàng, cửa hàng; doanh thu hoặc tiền nhập"),
         N("Xếp hạng và tính tỷ trọng tích lũy", "Tổng hợp trên toàn bộ CSV raw đã tiền xử lý tối thiểu"),
@@ -147,7 +142,6 @@ DIAGRAMS: dict[str, tuple] = {
          N("Mã chưa có nhãn", "Mã 1, 2 của Classification chưa có bảng mã.")],
         N("Ghi nhận phân bố", "Chỉ gộp nhóm hiếm hoặc gán nhãn sau khi xác minh với nghiệp vụ."),
         "Hình 6.2. Khảo sát tần suất biến phân loại"),
-    # 4. Tương quan
     "quy-trinh-phan-tich-tuong-quan": ("chain", [
         N("Tổng hợp về cùng mức chi tiết", "Cửa hàng × mặt hàng × tháng trước khi so sánh"),
         N("Đo nhiều loại hệ số tương quan", "Pearson, Spearman, Kendall và distance correlation"),
@@ -182,7 +176,6 @@ DIAGRAMS: dict[str, tuple] = {
          N("Hai chiều", "Xét cả nhận → bán và bán → nhận.")],
         N("Diễn giải thận trọng", "Đi trước có ích cho dự báo, chưa phải quan hệ nhân quả."),
         "Hình 7.4. Quan hệ dẫn – trễ theo thời gian"),
-    # 5. Khuynh hướng và mùa vụ
     "quy-trinh-khuynh-huong-mua-vu": ("chain", [
         N("Dựng chuỗi thời gian theo ngày", "Chọn mốc ngày nghiệp vụ, lịch đủ ngày, giữ ngày trống"),
         N("Tách xu hướng và mùa vụ", "MSTL với chu kỳ tuần và tháng"),

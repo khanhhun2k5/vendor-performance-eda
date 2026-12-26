@@ -27,7 +27,6 @@ def rows(path, sql):
         return con.execute(sql).fetchall()
 
 
-# 1. convert tham số hóa
 @pytest.mark.parametrize("col,text,want", [
     (MONEY, "0.0", 0), (MONEY, "12.5", 1250), (MONEY, "0.29", 29), (MONEY, "13999.90", 1399990),
     (MONEY, " 7 ", 700), (MONEY, "5.100", 510),
@@ -43,9 +42,9 @@ def test_convert_hop_le(col, text, want):
 
 @pytest.mark.parametrize("col,text", [
     (MONEY, "1.234"), (MONEY, "1,000"), (MONEY, "-1"), (MONEY, "abc"), (MONEY, "NaN"), (MONEY, "1e3"),
-    (MONEY, "٣٤"),                                   # chữ số Ả Rập, \d khớp nhưng [0-9] thì không
+    (MONEY, "٣٤"),
     (QTY, "-1"), (QTY, "1.5"), (QTY, "1e3"), (QTY, "NaN"),
-    (ID, "0"), (ID, "-3"), (ID, "1.0"), (ID, "४२"),   # chữ số Devanagari
+    (ID, "0"), (ID, "-3"), (ID, "1.0"), (ID, "४२"),
     (DATE, "2024-02-30"), (DATE, "1989-12-31"), (DATE, "2101-01-01"), (DATE, "0024-01-01"), (DATE, "20240101"), (DATE, "2024/01/01"), (DATE, "2023-02-29"),
     (REAL, "abc"),
 ])
@@ -54,7 +53,6 @@ def test_convert_loi(col, text):
         convert(text, col)
 
 
-# 2. rỗng
 @pytest.mark.parametrize("text", ["", "   ", "\t"])
 def test_rong_nullable_thanh_null_bat_buoc_thi_loi(text):
     assert convert(text, Column("x", "x", Kind.MONEY, nullable=True)) is None
@@ -64,17 +62,14 @@ def test_rong_nullable_thanh_null_bat_buoc_thi_loi(text):
             convert(text, Column("x", "x", kind))
 
 
-# 3. nạp đủ 28 dòng và giữ nguyên giá trị
 def test_nap_du_28_dong(cfg):
     build_staging(cfg)
     with closing(sqlite3.connect(cfg.staging_db)) as con:
         read = con.execute("SELECT SUM(rows_read) FROM load_audit").fetchone()[0]
         assert read == 28
         assert con.execute("SELECT COUNT(*) FROM rejected_row").fetchone()[0] == 0
-        # chuỗi tiếng Việt và khoảng trắng cuối tên NCC còn nguyên
         assert con.execute("SELECT DISTINCT vendor_name FROM purchases WHERE vendor_number = 10").fetchall() == [(V10,)]
         assert con.execute("SELECT description FROM purchase_prices WHERE brand = 100").fetchone() == ("Rượu vang Đà Lạt",)
-        # summary: "9.0" thành 9, -inf thành NULL
         assert con.execute("SELECT total_sales_quantity FROM vendor_sales_summary WHERE brand = 100").fetchone() == (9,)
         assert con.execute("SELECT profit_margin FROM vendor_sales_summary WHERE brand = 200").fetchone() == (None,)
         assert con.execute("SELECT SUM(dollars_cents) FROM purchases").fetchone() == (21750,)
@@ -90,7 +85,6 @@ def test_sha256_va_so_byte_ghi_trong_load_audit(cfg):
     assert got == (hashlib.sha256(f.read_bytes()).hexdigest(), f.stat().st_size)
 
 
-# 4. khối
 def _dump(path):
     with closing(sqlite3.connect(path)) as con:
         return {s: con.execute(f"SELECT * FROM {s} ORDER BY row_no").fetchall() for s in SOURCES}
@@ -114,7 +108,6 @@ def test_chunk_rows_ngoai_khoang_bi_tu_choi(n):
         RunConfig(chunk_rows=n)
 
 
-# 5. tiêu đề
 def _read_csv(cfg, name):
     with open(cfg.raw_dir / f"{name}.csv", encoding="utf-8", newline="") as f:
         return list(csv.reader(f))
@@ -138,7 +131,6 @@ def test_thieu_tep(cfg):
     (lambda t: [[t[0][0].lower(), *t[0][1:]], *t[1:]], "Thiếu cột"),
 ])
 def test_tieu_de_sai_chan_va_khong_nap_dong_nao(cfg, sua, thong_diep):
-    # lỗi ở tệp cuối thứ tự nạp: các tệp trước đó hợp lệ nhưng cũng chưa được nạp
     last = list(SOURCES)[-1]
     _write_csv(cfg, last, sua(_read_csv(cfg, last)))
     with pytest.raises(SourceError, match=thong_diep):
@@ -147,7 +139,6 @@ def test_tieu_de_sai_chan_va_khong_nap_dong_nao(cfg, sua, thong_diep):
     assert not cfg.staging_db.with_name("staging.db.tmp").exists()
 
 
-# 6. cấu trúc hỏng
 def _sales_lines(cfg):
     return (cfg.raw_dir / "sales.csv").read_text(encoding="utf-8").splitlines()
 
@@ -187,7 +178,7 @@ def test_bom_dau_phay_va_xuong_dong_trong_nhay_nap_duoc(cfg):
     p = cfg.raw_dir / "purchase_prices.csv"
     table = _read_csv(cfg, "purchase_prices")
     table[1][1] = 'Rượu "đặc biệt", loại 1\nxuống dòng'
-    with open(p, "w", encoding="utf-8-sig", newline="") as f:      # có BOM
+    with open(p, "w", encoding="utf-8-sig", newline="") as f:
         csv.writer(f).writerows(table)
     build_staging(cfg)
     got = rows(cfg.staging_db, "SELECT description FROM purchase_prices WHERE brand = 100")
@@ -203,12 +194,10 @@ def test_dong_trong_bi_bo_qua_khong_tinh_la_ban_ghi(cfg):
     assert rows(cfg.staging_db, "SELECT MAX(row_no) FROM vendor_invoice") == [(5,)]
 
 
-# 7. cách ly
 def test_dong_hai_loi_la_mot_ban_ghi_cach_ly(cfg, raw_frames):
     raw_frames["sales"][1]["SalesDate"] = "2024-02-30"
     raw_frames["sales"][1]["SalesDollars"] = "1.234"
     write_raw(cfg.raw_dir, raw_frames)
-    # cách ly chỉ là cảnh báo, chưa chặn (REF ở test khác); L01 phải vẫn đạt
     build_staging(cfg)
     with closing(sqlite3.connect(cfg.staging_db)) as con:
         rej = con.execute("SELECT source, row_no, reasons, raw_row FROM rejected_row").fetchall()
@@ -233,7 +222,6 @@ def test_chunk_nho_cach_ly_dung_so_dong_goc(cfg, raw_frames):
     assert rows(cfg.staging_db, "SELECT row_no FROM sales ORDER BY row_no") == [(1,), (2,), (3,), (5,)]
 
 
-# 8. trùng khóa
 @pytest.mark.parametrize("source,index", [
     ("begin_inventory", 0), ("end_inventory", 0), ("purchase_prices", 0), ("purchases", 3),
     ("sales", 0), ("vendor_invoice", 0), ("vendor_sales_summary", 0)])
@@ -244,7 +232,7 @@ def test_trung_khoa_bi_chan(cfg, raw_frames, source, index):
         build_staging(cfg)
     assert not cfg.staging_db.exists()
     tmp = cfg.staging_db.with_name("staging.db.tmp")
-    assert tmp.exists()                                    # giữ lại để tra dq_result
+    assert tmp.exists()
     assert rows(tmp, f"SELECT passed FROM dq_result WHERE check_code = 'L03_{source}'") == [(0,)]
 
 
@@ -269,7 +257,7 @@ def test_tep_hong_bao_kem_so_dong(cfg):
     header = ",".join(c.header for c in SOURCES["sales"].columns)
     body = "".join(f"x,{i},1,d,750mL,1,1.00,1.00,2024-01-01,750,1,0.01,10,V\n" for i in range(1, 600))
     p.write_bytes((header + "\n" + body).encode() + b"x,1,1,R\xf5u,750mL,1,1.00,1.00,2024-01-01,750,1,0.01,10,V\n")
-    with pytest.raises(SourceError, match=r"sales\.csv dòng [1-9]\d+:"):             # lỗi nằm sau tiêu đề, ngoài khối đầu
+    with pytest.raises(SourceError, match=r"sales\.csv dòng [1-9]\d+:"):
         build_staging(cfg)
     p.write_text(header + '\n1,1,1,"mo ta chua dong\n', encoding="utf-8")
     with pytest.raises(SourceError, match=r"sales\.csv dòng \d+"):

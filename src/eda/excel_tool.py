@@ -11,7 +11,7 @@ import pandas as pd
 
 FIELDS = {"daily_sold": "Bán bình quân ngày", "end_qty": "Tồn cuối", "received": "Nhập", "begin_qty": "Tồn đầu", "sku_count": "Số mặt hàng"}
 ATP = "ATPVBAEN.XLAM!"
-NAVY, ACCENT = 0x522F0D, 0x0248CC   # BGR của #0D2F52 và #CC4802
+NAVY, ACCENT = 0x522F0D, 0x0248CC
 
 
 def run_toolpak(stores: pd.DataFrame, xlsx: Path, focus: tuple[int, ...]) -> dict[str, float]:
@@ -58,13 +58,13 @@ def run_toolpak(stores: pd.DataFrame, xlsx: Path, focus: tuple[int, ...]) -> dic
 def _scatter(wb, ws, n: int, k: int, stores: list[int]) -> None:
     ch = wb.Charts.Add(After=wb.Worksheets(wb.Worksheets.Count))
     ch.Name = "Scatter"
-    ch.ChartType = -4169                                   # xlXYScatter
+    ch.ChartType = -4169
     while ch.SeriesCollection().Count:
         ch.SeriesCollection(1).Delete()
     for title, a, b, color, size in (("Tất cả", 2, n + 1, NAVY, 8), ("Vượt mức", k + 2, n + 1, ACCENT, 12)):
         s = ch.SeriesCollection().NewSeries()
         s.Name, s.XValues, s.Values = title, ws.Range(f"B{a}:B{b}"), ws.Range(f"C{a}:C{b}")
-        s.MarkerStyle, s.MarkerSize = 8, size              # xlMarkerStyleCircle
+        s.MarkerStyle, s.MarkerSize = 8, size
         s.MarkerBackgroundColor = color
         s.MarkerForegroundColor = color
     line = ch.SeriesCollection(1).Trendlines().Add(-4132).Format.Line
@@ -74,7 +74,7 @@ def _scatter(wb, ws, n: int, k: int, stores: list[int]) -> None:
         p = ch.SeriesCollection(2).Points(i)
         p.HasDataLabel = True
         p.DataLabel.Text = f"Cửa hàng {store}"
-        p.DataLabel.Position = 0                           # xlLabelPositionAbove
+        p.DataLabel.Position = 0
         p.DataLabel.Font.Size, p.DataLabel.Font.Bold, p.DataLabel.Font.Color = 16, True, ACCENT
     ch.HasLegend = False
     ch.HasTitle = True
@@ -88,4 +88,4 @@ def _scatter(wb, ws, n: int, k: int, stores: list[int]) -> None:
         ax.AxisTitle.Text = text
         ax.AxisTitle.Font.Size, ax.TickLabels.Font.Size = 16, 14
         ax.TickLabels.NumberFormat = fmt
-    ch.ChartArea.Border.LineStyle = -4142                  # xlNone
+    ch.ChartArea.Border.LineStyle = -4142

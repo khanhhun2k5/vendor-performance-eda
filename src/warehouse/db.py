@@ -11,7 +11,6 @@ from pathlib import Path
 SQL_DIR = Path(__file__).with_name("sql")
 log = logging.getLogger("warehouse")
 
-# Chỉ áp dụng lên tệp .tmp dựng lại được, nên bỏ nhật ký để nạp nhanh.
 PRAGMAS = (
     "journal_mode=OFF", "synchronous=OFF", "locking_mode=EXCLUSIVE",
     "cache_size=-262144", "temp_store=FILE", "foreign_keys=OFF",
@@ -77,7 +76,7 @@ def check_target_writable(target: Path) -> None:
 
 def publish(tmp: Path, target: Path) -> None:
     with open(tmp, "rb+") as f:
-        os.fsync(f.fileno())                   # dữ liệu xuống đĩa trước khi thay bản chính
+        os.fsync(f.fileno())
     try:
         os.replace(tmp, target)
     except PermissionError as e:

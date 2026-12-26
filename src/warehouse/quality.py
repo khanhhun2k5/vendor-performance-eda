@@ -18,13 +18,12 @@ from .db import QualityError, WarehouseError, log
 @dataclass(frozen=True)
 class Check:
     code: str
-    stage: str        # "load" | "match" | "warehouse"
-    level: str        # "BLOCK" | "WARN"
+    stage: str
+    level: str
     description: str
-    sql: str          # trả về 1 số: lượng vi phạm
+    sql: str
 
 
-# Lệch số lượng và tiền giữa vendor_sales_summary và dữ liệu giao dịch, chỉ trên cặp NCC x Brand có trong summary.
 _SUMMARY_JOIN = """
 FROM vendor_sales_summary m
 LEFT JOIN (SELECT vendor_number, brand, SUM(quantity) q, SUM(dollars_cents) d
@@ -62,11 +61,8 @@ def _week(col: str) -> str:
     return f"(CAST(julianday({col}) - julianday('{ORDER_WEEK_ANCHOR}') AS INTEGER) + 70000) / 7"
 
 
-# Tuần đặt (theo purchases) có trên 5% số cặp lệch số PO.
 _SQL_M05 = ("SELECT COUNT(*) FROM (SELECT 1 FROM audit_po_match WHERE diff_po_number IS NOT NULL "
             f"GROUP BY {_week('po_order_date')} HAVING AVG(diff_po_number) > 0.05)")
-# Khóa NCC, tuần đặt, lượng, tiền: số nhóm trùng ở từng phía, cộng số cặp đã ghép mà hai phía khác tuần đặt,
-# cộng số cặp mà khóa ghép được nhưng match.sql để chưa ghép.
 _SQL_M06 = ("SELECT " + " + ".join(
     f"(SELECT COUNT(*) FROM (SELECT 1 FROM audit_po_match WHERE {key} IS NOT NULL "
     f"GROUP BY vendor_number, {_week(day)}, quantity, amount_cents HAVING COUNT(*) > 1))"
@@ -76,7 +72,6 @@ _SQL_M06 = ("SELECT " + " + ".join(
       "WHERE p.method = 'unmatched_po' AND i.method = 'unmatched_invoice' "
       f"AND {_week('p.po_order_date')} = {_week('i.invoice_order_date')})")
 
-# Tồn của tháng cuối khác mốc tồn cuối kỳ (cặp vắng ở mốc cuối coi là 0).
 _SQL_STOCK_END = ("SELECT COUNT(*) FROM agg_stock_month m JOIN agg_stock_balance b USING (store_key, product_key) "
                   "WHERE m.year_month = (SELECT MAX(year_month) FROM agg_stock_month) AND m.end_qty <> b.end_qty")
 _SQL_STOCK_NEG = "SELECT COUNT(*) FROM agg_stock_month WHERE end_qty < 0"
@@ -287,7 +282,7 @@ def load_reference(path: Path | None) -> dict[str, int]:
         raise WarehouseError(f"không đọc được tệp tham chiếu {path}: {e}") from e
     if not isinstance(expected, dict) or not expected:
         raise WarehouseError(f"tệp tham chiếu {path} thiếu hoặc rỗng mục [expected]")
-    bad = sorted(k for k, v in expected.items() if type(v) is not int)   # bool và số thực đều bị loại
+    bad = sorted(k for k, v in expected.items() if type(v) is not int)
     if bad:
         raise WarehouseError(f"tệp tham chiếu {path}: giá trị phải là số nguyên: {bad}")
     unknown = sorted(set(expected) - set(METRICS))

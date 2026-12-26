@@ -11,7 +11,6 @@ plt.rcParams.update({"font.family":"DejaVu Sans","svg.fonttype":"none","pdf.font
 ink = "#132C4E"
 palette = ["#7041ce","#00835f","#c52164","#bc5100","#235dc5","#cc2e36"]
 
-# Each column contains a title, tool labels and groups of evidence or tasks.
 pipeline = [
  ("Nguồn dữ liệu",["CSV"],[
  ("6 tệp nghiệp vụ","begin_inventory\nend_inventory\npurchase_prices\npurchases\nsales\nvendor_invoice"),

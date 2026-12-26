@@ -12,7 +12,7 @@ from .pipeline import STEPS, run
 
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")   # console Windows cp1252 không in được tiếng Việt
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="eda", description="EDA trên CSV gốc theo quy trình đã chốt")
     ap.add_argument("--raw-dir", type=Path)
     ap.add_argument("--out-tables", type=Path)

@@ -33,7 +33,6 @@ def vector(cmd):
 
 
 def r_chart(page):
-    # Chỉ có các đường vẽ, không có ảnh, font hoặc tham chiếu ngoài.
     cmd = page.read_contents().decode("ascii")
     cmd = re.sub(r"([\d.]+ [\d.]+ [\d.]+) (rg|RG)", recolor, cmd)
     assert set(re.findall(r"/\w+", cmd)) <= {"/a0", "/a1"}
@@ -48,7 +47,6 @@ def positions(v, a, b, x0, x1):
 
 
 def points(x, y, size, color, opacity=1):
-    # Đoạn có hai đầu tròn trùng nhau là một điểm tròn.
     cmd = [f"1 J {size**0.5:.4f} w {rgb(color)} RG"]
     for i, (a, b) in enumerate(zip(x, y, strict=True)):
         cmd.append(f"{a:.3f} {b:.3f} m {a:.3f} {b:.3f} l")

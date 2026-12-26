@@ -22,7 +22,6 @@ pytestmark = pytest.mark.real_data
 
 @pytest.mark.skipif(not (RAW_DIR / "sales.csv").exists(), reason="không có data/raw")
 def test_chay_toan_bo_tren_du_lieu_that():
-    # Thư mục tạm trên cùng ổ với dự án (ổ D); tệp tạm của SQLite tự đi theo (db.build_guard).
     base = Path(tempfile.mkdtemp(prefix="real_data_", dir=ROOT / "data" / "interim"))
     try:
         cfg = RunConfig(staging_db=base / "staging.db", warehouse_db=base / "warehouse.db", reference=REFERENCE_2024,
@@ -33,7 +32,7 @@ def test_chay_toan_bo_tren_du_lieu_that():
         build_warehouse(cfg)
         t2 = time.perf_counter()
         if hasattr(sys.stdout, "reconfigure"):
-            sys.stdout.reconfigure(encoding="utf-8")     # console Windows cp1252 không in được tiếng Việt
+            sys.stdout.reconfigure(encoding="utf-8")
         print(f"\nstaging {t1 - t0:.0f} giây, {cfg.staging_db.stat().st_size / 1e9:.2f} GB; "
               f"warehouse {t2 - t1:.0f} giây, {cfg.warehouse_db.stat().st_size / 1e9:.2f} GB; tổng {t2 - t0:.0f} giây")
         assert t2 - t0 <= 30 * 60
@@ -55,7 +54,6 @@ def test_chay_toan_bo_tren_du_lieu_that():
                        "FROM kpi_purchasing WHERE scope = 'chain'") == (5543, 1409, 9.93, 35.47)
             assert con.execute("SELECT store_number, selling_months FROM kpi_sales_stock WHERE is_full_period = 0 ORDER BY 1").fetchall() \
                 == [(46, 7), (81, 5)]
-            # NCC 4466, hóa đơn ghi PO 8137: 15 đơn vị, 140,55, cước 8,57, đúng một dòng
             assert con.execute("SELECT quantity, invoice_amount, freight_amount FROM mart_02_freight_ap "
                                "WHERE vendor_number = 4466 AND invoice_po_number = 8137").fetchall() == [(15, 140.55, 8.57)]
     finally:

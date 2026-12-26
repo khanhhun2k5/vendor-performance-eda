@@ -7,7 +7,6 @@ CREATE TABLE dim_po_header (
      OR (trang_thai IN ('TRUC_TIEP','BO_SUNG') AND po_ap IS NOT NULL
          AND co_ten_duyet IS NOT NULL AND co_ten_duyet IN (0,1)))
 );
--- Dòng kỹ thuật chỉ dành cho hóa đơn chưa xác định được PO nhập.
 INSERT INTO dim_po_header VALUES (-1,NULL,NULL,NULL,NULL,'CHO_XAC_MINH',NULL);
 INSERT INTO dim_po_header
 SELECT row_number() OVER (ORDER BY d.po),d.po,d.ncc,d.ngay,a.PONumber,

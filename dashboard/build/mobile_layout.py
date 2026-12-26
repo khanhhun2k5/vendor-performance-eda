@@ -8,9 +8,9 @@ import json, sys, zipfile, re
 
 SRC, DST = sys.argv[1:3]
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json"
-PW = 324                 # bề rộng khung điện thoại của Power BI Desktop
-M = 8                    # lề
-W = PW - 2 * M           # bề rộng khối nội dung
+PW = 324
+M = 8
+W = PW - 2 * M
 GAP = 10
 P = "Report/definition/pages/"
 DATA_SKIP = {"shape", "image", "textbox", "actionButton"}
@@ -70,7 +70,6 @@ def layout(vs):
     top = {k: v for k, v in vs.items() if not v.get("parentGroupName")}
     groups = {k for k, v in vs.items() if "visualGroup" in v}
 
-    # ---- đầu trang
     head = {k: v for k, v in top.items() if rect(v)[1] < 56 and k not in groups}
     navs = sorted([v for v in head.values() if vtype(v) == "actionButton" and rect(v)[1] > 30 and rect(v)[2] < 120],
                   key=lambda v: rect(v)[0])
@@ -101,17 +100,15 @@ def layout(vs):
             sx, dist = nearest_slot(v)
             if dist < 60:
                 pos[k] = dict(x=sx + (SW - 22) / 2, y=60, width=22, height=22)
-        elif t == "shape" and h >= 40:            # nền ô trang đang mở
+        elif t == "shape" and h >= 40:
             sx, _ = nearest_slot(v)
             pos[k] = dict(x=sx, y=56, width=SW, height=50)
-        elif t == "shape" and h <= 4:             # gạch chân ô trang đang mở
+        elif t == "shape" and h <= 4:
             sx, _ = nearest_slot(v)
             pos[k] = dict(x=sx, y=103, width=SW, height=3)
-        elif t == "shape" and w <= 2:             # vạch ngăn Quay lại và các trang
+        elif t == "shape" and w <= 2:
             pos[k] = dict(x=6 + SW, y=62, width=1, height=36)
-        # nút nhãn đầu trang (rộng) không đưa lên điện thoại
 
-    # ---- dải lọc: phễu, xóa lọc, nhãn phạm vi
     Y = 106
     strip = [v for v in top.values() if rect(v)[0] < 40 and 56 <= rect(v)[1] < 700 and v["name"] not in groups]
     for v in strip:
@@ -127,7 +124,6 @@ def layout(vs):
     for v in scope:
         pos[v["name"]] = dict(x=8 + len(icons) * 30, y=Y, width=PW - 12 - len(icons) * 30, height=40)
 
-    # ---- menu bộ lọc (nhóm ẩn, bật bằng bookmark)
     for g in groups:
         if vs[g].get("parentGroupName"):
             continue
@@ -146,7 +142,6 @@ def layout(vs):
                 else:
                     pos[k] = dict(x=cx, y=cy, width=cw, height=ch)
 
-    # ---- nội dung
     Y += 40 + GAP
     content = {k: v for k, v in top.items() if 56 <= rect(v)[1] < 700 and k not in pos and k not in groups
                and not (rect(v)[0] < 40)}
@@ -167,7 +162,7 @@ def layout(vs):
         t = vtype(a); ax, ay, aw, ah = rect(a)
         ch = kids[a["name"]]
         piv = [c for c in ch if vtype(c) in ("pivotTable", "tableEx")]
-        if t == "shape" and piv:                 # khối bảng pivot tự chọn chiều (D4)
+        if t == "shape" and piv:
             sl = sorted([c for c in ch if vtype(c) == "slicer"], key=lambda c: rect(c)[0])
             btn = sorted([c for c in ch if vtype(c) == "actionButton"], key=lambda c: rect(c)[1])
             yy = Y + 6
@@ -199,7 +194,6 @@ def layout(vs):
             pos[c["name"]] = fit_child(c, a, M, Y, W)
         Y += H + GAP
 
-    # ---- chân trang: nguồn, biểu tượng, ngày cập nhật
     row = sorted([v for v in foot.values() if v["name"] not in pos and rect(v)[2] < 150], key=lambda v: rect(v)[0])
     x = M
     for v in row:

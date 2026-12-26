@@ -10,7 +10,6 @@ import pytest
 from warehouse.db import QualityError, attach_readonly, connect
 from warehouse.quality import run_checks
 
-# (mã kiểm tra, stage, câu SQL làm hỏng một bảng trên bản sao của db đã dựng đúng)
 STAGING_CASES = [
     ("L01", "load", "UPDATE load_audit SET rows_read = rows_read + 1 WHERE source = 'sales'"),
     ("L02", "load", "UPDATE load_audit SET rows_loaded = 0 WHERE source = 'sales'"),
@@ -50,8 +49,8 @@ WAREHOUSE_CASES = [
     ("W08", "UPDATE agg_sales_month SET quantity = quantity + 1 WHERE year_month = '2024-01'"),
     ("W08", "UPDATE agg_po_receipt SET amount_cents = amount_cents + 1 WHERE po_key = 1"),
     ("W08", "DELETE FROM agg_po_receipt WHERE po_key = 1"),
-    ("W08", "UPDATE fact_ap_invoice SET po_key = 999 WHERE source_row_no = 1"),      # mart_02 mất một hóa đơn
-    ("W08", "UPDATE dim_po SET vendor_number = 77 WHERE po_key = 1"),                # mart_01 mất một PO
+    ("W08", "UPDATE fact_ap_invoice SET po_key = 999 WHERE source_row_no = 1"),
+    ("W08", "UPDATE dim_po SET vendor_number = 77 WHERE po_key = 1"),
     ("W09", "UPDATE agg_stock_balance SET end_qty = end_qty + 1 WHERE begin_qty = 10"),
     ("W10", "UPDATE dim_product SET purchase_price_cents = NULL WHERE brand = 100"),
     ("W10", "UPDATE dim_product SET purchase_price_cents = 0 WHERE brand = 100"),
@@ -71,7 +70,7 @@ def test_kiem_tra_staging_bat_duoc_du_lieu_hong(built, tmp_path, code, stage, sa
     copy = tmp_path / "staging.db"
     shutil.copy(built.staging_db, copy)
     with closing(connect(copy)) as con:
-        if code == "M03":                                   # bộ nhỏ vốn có 3 cặp cần xác minh: bỏ đánh dấu để so sánh
+        if code == "M03":
             con.execute("UPDATE audit_po_match SET needs_review = 0")
         assert code not in failed_codes(con, stage), "bản gốc đã sai sẵn, test vô nghĩa"
         con.execute(sabotage)
@@ -113,7 +112,7 @@ def test_moi_khoa_va_ngay_cua_fact_khop_staging(built):
             "SELECT source_row_no, receipt_date_key, order_date_key, store_key, product_key, vendor_key, po_key, "
             "quantity, unit_cost_cents, amount_cents FROM fact_purchase_receipt")}
         assert got == want and len(got) == 7
-        assert any(v[0] != v[1] for v in got.values())        # ngày nhận khác ngày đặt: phép so có sức phân biệt
+        assert any(v[0] != v[1] for v in got.values())
 
         want = {}
         for kind, table in (("BEGIN", "begin_inventory"), ("END", "end_inventory")):
@@ -126,7 +125,6 @@ def test_moi_khoa_va_ngay_cua_fact_khop_staging(built):
         assert {v[1] for k, v in got.items() if k[0] == "BEGIN"} == {20240101}
         assert {v[1] for k, v in got.items() if k[0] == "END"} == {20241231}
 
-        # PO ghép theo tính tay: hóa đơn i ghép PO tương ứng (số ghi trên hóa đơn khác ở hóa đơn 3, 4, 5)
         invoice_to_po = {1: 8001, 2: 8002, 3: 8003, 4: 8004, 5: 8005}
         method = {1: "exact", 2: "exact", 3: "date_order", 4: "date_order", 5: "unique_group"}
         want = {r[0]: (vend[r[1]], po[invoice_to_po[r[0]]], r[2], key(r[3]), key(r[4]), key(r[5]), r[6], r[7], r[8],
@@ -138,4 +136,4 @@ def test_moi_khoa_va_ngay_cua_fact_khop_staging(built):
             "pay_date_key, quantity, amount_cents, freight_cents, has_approval, match_method, match_needs_review "
             "FROM fact_ap_invoice")}
         assert got == want and len(got) == 5
-        assert any(v[3] != v[4] for v in got.values())       # ngày đặt khác ngày lập hóa đơn
+        assert any(v[3] != v[4] for v in got.values())

@@ -1,4 +1,3 @@
-# Hai biểu đồ EDA vẽ bằng R (ggplot2, stl) theo cỡ in trên slide. ve_bieu_do.py gọi script này.
 source("src/eda/r/theme.R", encoding = "UTF-8")
 DIR <- "Slides/Templates/bieu-do"; TMP <- "data/interim/eda"
 theme_update(text = element_text(size = 10.5), axis.text = element_text(size = 10.5, colour = INK),
@@ -12,7 +11,6 @@ save <- function(g, name, w, h) {
 }
 wmedian <- function(x, w) { o <- order(x); x[o][which(cumsum(w[o]) >= sum(w) / 2)[1]] }
 
-# 1. Tần suất
 d <- read.csv(file.path(TMP, "sales_line.csv")); cv <- read.csv(file.path(TMP, "cover.csv"))
 hist_log <- function(x, w, title, brk) {
   b <- seq(floor(min(log10(x)) * 10) / 10, ceiling(max(log10(x)) * 10) / 10, 0.1)
@@ -35,7 +33,6 @@ save(arrangeGrob(hist_log(d$price, d$n, "Giá bán (USD)", 10^(0:3)), p2,
                  hist_log(d$price * d$qty, d$n, "Doanh thu/dòng (USD)", c(1, 100, 10000)),
                  hist_log(cv$cover, rep(1, nrow(cv)), "Số ngày tồn", c(1, 100, 10000)), ncol = 2), "phan-bo", 114, 92)
 
-# 2. Phân rã STL doanh thu ngày, cùng tham số với src/eda/r/stl.R
 d <- read.csv(file.path(TMP, "day.csv")); d$date <- as.Date(d$date)
 y <- d$revenue / 1e6; y[y == 0] <- NA; y <- approx(seq_along(y), y, seq_along(y))$y
 s <- stl(ts(y, frequency = 7), s.window = "periodic", t.window = 29, robust = TRUE)$time.series

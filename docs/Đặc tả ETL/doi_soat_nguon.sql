@@ -1,5 +1,3 @@
--- DuckDB, chạy từ thư mục vendor-performance-eda trong kết nối mới.
--- Chỉ tạo bảng tạm. Tiền USD chuyển sang cent trước khi cộng.
 CREATE TEMP TABLE nhap AS
 SELECT PONumber po, VendorNumber ncc, min(PODate) ngay,
        count(distinct PODate) so_ngay, sum(Quantity) sl,
@@ -12,7 +10,6 @@ SELECT PONumber ma_hd, VendorNumber ncc, PODate ngay, Quantity sl,
        (Dollars*100)::BIGINT tien, (Freight*100)::BIGINT cuoc
 FROM read_csv('data/raw/vendor_invoice.csv', types={'Dollars':'DECIMAL(18,2)','Freight':'DECIMAL(18,2)'});
 
--- Điều kiện của bộ 2024 cho phép dùng riêng mã PO để loại các cặp đã khóa.
 SELECT CASE WHEN count(*)=count(distinct po) AND max(so_ngay)=1 AND min(so_ngay)=1
  THEN count(*) ELSE error('Kiểm tra lại PO nhập') END AS so_po FROM nhap;
 SELECT CASE WHEN count(*)=count(distinct ma_hd) THEN count(*) ELSE error('Trùng hóa đơn') END AS so_hd FROM hd;
@@ -47,7 +44,6 @@ SELECT sum(SalesQuantity) luong_ban, sum(SalesDollars) doanh_thu,
        sum(SalesQuantity) FILTER (WHERE SalesQuantity>0 AND SalesDollars=0) luong_dq07
 FROM read_csv('data/raw/sales.csv',types={'SalesDollars':'DECIMAL(18,2)'});
 
--- Phép thử số học riêng. Giữ NULL và cờ thiếu mốc cho đánh giá nghiệp vụ.
 CREATE TEMP TABLE ton AS
 WITH d AS (SELECT Store,Brand,onHand dau FROM 'data/raw/begin_inventory.csv'),
  c AS (SELECT Store,Brand,onHand cuoi FROM 'data/raw/end_inventory.csv'),

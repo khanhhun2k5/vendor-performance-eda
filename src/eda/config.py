@@ -31,14 +31,14 @@ PDF_DIR = ROOT / "report" / "pdf"
 class Kind(StrEnum):
     """Vai trò nghiệp vụ của cột → kiểu cần dùng (Hình 1.2)."""
 
-    ID_TEXT = "id_text"      # mã định danh giữ chuỗi để bảo toàn số 0 đầu
-    ID_INT = "id_int"        # mã số nguyên (Store, Brand, PONumber…)
-    QUANTITY = "quantity"    # đại lượng đếm → số nguyên
-    MONEY = "money"          # tiền, đơn giá → DECIMAL(18,2)
-    MEASURE = "measure"      # đại lượng liên tục khác (Volume…) → DOUBLE
-    DATE = "date"            # thời gian ở mức ngày
-    CATEGORY = "category"    # mã nhóm → chuỗi
-    TEXT = "text"            # văn bản mô tả
+    ID_TEXT = "id_text"
+    ID_INT = "id_int"
+    QUANTITY = "quantity"
+    MONEY = "money"
+    MEASURE = "measure"
+    DATE = "date"
+    CATEGORY = "category"
+    TEXT = "text"
 
 
 DUCKDB_TYPE: dict[Kind, str] = {
@@ -52,27 +52,21 @@ DUCKDB_TYPE: dict[Kind, str] = {
     Kind.TEXT: "VARCHAR",
 }
 
-# Quy ước nguồn (Hình 1.3) — kiểm tra trên chuỗi thô, trước khi ép kiểu.
 DATE_FORMAT = "%Y-%m-%d"
 FORMAT_PATTERN: dict[Kind, str] = {
     Kind.ID_INT: r"^\d+$",
     Kind.QUANTITY: r"^-?\d+$",
-    Kind.MONEY: r"^-?\d+(\.\d+)?$",          # dấu chấm thập phân, không phân cách nghìn
+    Kind.MONEY: r"^-?\d+(\.\d+)?$",
     Kind.MEASURE: r"^-?\d+(\.\d+)?$",
-    Kind.DATE: r"^\d{4}-\d{2}-\d{2}$",       # ISO 8601, không mơ hồ ngày/tháng
+    Kind.DATE: r"^\d{4}-\d{2}-\d{2}$",
     Kind.CATEGORY: r"^\S(.*\S)?$",
 }
-# Dạng ngày có dấu "/" để phân loại mơ hồ dd/mm với mm/dd.
 SLASH_DATE_PATTERN = r"^(\d{1,2})/(\d{1,2})/(\d{2,4})$"
 
-# Mẫu mã InventoryId: <Store>_<City>_<Brand>; City có thể rỗng (ví dụ 46__10058).
 INVENTORY_ID_PATTERN = r"^(\d+)_([^_]*)_(\d+)$"
-# Giả định dự án: cửa sổ ngày hợp lý quanh kỳ 2024 (đơn đặt từ cuối 2023, trả tiền sang 2025).
 VALID_DATE_RANGE = ("2023-01-01", "2025-12-31")
-# Tập mã nhóm đã thấy trong từ điển; nhãn từng mã chưa xác nhận.
 CLASSIFICATION_CODES = ("1", "2")
 
-# Chuỗi được coi là "thiếu ẩn" (disguised missing) khi lập hồ sơ 1.1.
 MISSING_TOKENS: tuple[str, ...] = ("unknown", "n/a", "na", "null", "none", "-", "?")
 
 
@@ -80,7 +74,7 @@ MISSING_TOKENS: tuple[str, ...] = ("unknown", "n/a", "na", "null", "none", "-", 
 class Column:
     name: str
     kind: Kind
-    nullable: bool = False          # theo từ điển: cột được phép trống?
+    nullable: bool = False
 
     @property
     def duckdb_type(self) -> str:
@@ -92,9 +86,9 @@ class Source:
     name: str
     file: str
     columns: tuple[Column, ...]
-    key: tuple[str, ...] = ()        # ứng viên khóa (Hình 1.6)
-    group_by: tuple[str, ...] = ()   # nhóm dùng chẩn đoán cơ chế thiếu (MAR theo nhóm)
-    business: bool = True            # False: nguồn tham chiếu (vendor_sales_summary)
+    key: tuple[str, ...] = ()
+    group_by: tuple[str, ...] = ()
+    business: bool = True
 
     def column(self, name: str) -> Column:
         for c in self.columns:
@@ -147,38 +141,24 @@ SOURCES: dict[str, Source] = {s.name: s for s in (
     ), key=("PONumber",), group_by=("VendorNumber",)),
 )}
 
-# --------------------------------------------------------------------------
-# Ngưỡng
-# --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Thresholds:
     alpha: float = 0.05
-    # Hair RoT 2-1: < 10 % thiếu thường bỏ qua được nếu không theo khuôn mẫu phi ngẫu nhiên.
     missing_ignorable: float = 0.10
-    # Hair RoT 2-1: biến thiếu từ 15 % là ứng viên loại bỏ; 20–30 % thường vẫn xử lý được.
     missing_drop_candidate: float = 0.15
-    # Hair RoT 2-2: > 20 % chỉ nên dùng hồi quy (MCAR) hoặc phương pháp mô hình (MAR).
     missing_high: float = 0.20
-    # Hair RoT 2-3: điểm chuẩn ≥ 2,5 với mẫu ≤ 80; mẫu lớn nâng tới 4.
     z_small_sample: float = 2.5
     z_large_sample: float = 4.0
     small_sample_n: int = 80
-    # Tukey: ngoài [Q1 − 1,5 IQR; Q3 + 1,5 IQR] (dùng trong docs/Chất lượng dữ liệu).
     iqr_k: float = 1.5
-    # Iglewicz & Hoaglin (1993): |modified z| > 3,5 dựa trên MAD.
     robust_z: float = 3.5
-    # Hair RoT 2-3: D²/df bảo thủ ở mức .001.
     mahalanobis_alpha: float = 0.001
-    # Hair RoT 2-4: ảnh hưởng của phi chuẩn giảm rõ khi n ≥ 200.
     normality_large_n: int = 200
-    # Giả định dự án: với mẫu lớn, coi sai lệch đáng kể khi |skew| > 1 hoặc |excess kurtosis| > 3
-    # (Hair ch. 2, mục Normality: kiểm định quá nhạy khi n > 1000, kém hữu ích khi n < 30).
     practical_skew: float = 1.0
     practical_kurtosis: float = 3.0
-    shapiro_max_n: int = 5000           # giới hạn khuyến cáo của scipy.stats.shapiro
-    # Hair RoT 2-5: biến đổi có tác dụng rõ khi mean/sd < 4.
+    shapiro_max_n: int = 5000
     transform_mean_sd_ratio: float = 4.0
-    money_atol: float = 0.01 + 1e-9     # làm tròn tiền một xu (data_dictionary §4.1)
+    money_atol: float = 0.01 + 1e-9
 
 
 THRESHOLDS = Thresholds()
@@ -191,9 +171,9 @@ class RunConfig:
     figure_dir: Path = FIGURE_DIR
     pdf_dir: Path = PDF_DIR
     sources: tuple[str, ...] = tuple(SOURCES)
-    sample_rows: int = 100_000           # mẫu cho thống kê/hình; thống kê kiểm soát dùng toàn bộ nguồn
-    batch_rows: int = 500_000            # lô cho pandera
-    seed: int = 2024                     # hạt giống mẫu, lưu cùng kết quả
-    max_rows: int | None = None          # giới hạn để chạy thử; None = toàn bộ
+    sample_rows: int = 100_000
+    batch_rows: int = 500_000
+    seed: int = 2024
+    max_rows: int | None = None
     period: tuple[str, str] = ("2024-01-01", "2024-12-31")
     thresholds: Thresholds = field(default_factory=Thresholds)

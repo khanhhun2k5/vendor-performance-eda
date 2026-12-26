@@ -73,7 +73,6 @@ def register_frame(con: duckdb.DuckDBPyConnection, source: Source, frame: pd.Dat
 
 def iter_batches(con: duckdb.DuckDBPyConnection, sql: str, rows: int) -> Iterator[pd.DataFrame]:
     """Duyệt kết quả theo lô; chỉ số dòng liên tục qua các lô (= số thứ tự dòng dữ liệu)."""
-    # DuckDB ≥ 2.0: con.sql(...).to_arrow_reader() không sao chép thêm; bản cũ dùng fetch_record_batch
     rel = con.sql(sql)
     reader = rel.to_arrow_reader(rows) if hasattr(rel, "to_arrow_reader") else rel.fetch_arrow_reader(rows)
     offset = 0

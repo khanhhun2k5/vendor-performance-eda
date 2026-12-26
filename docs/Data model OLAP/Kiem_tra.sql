@@ -1,7 +1,6 @@
 .bail on
 .headers on
 .mode column
--- Mỗi hàng tổng hợp chỉ quét view tương ứng một lần.
 SELECT count(*) hoa_don,count(DISTINCT invoice_po) ma_goc,
        sum(po_key=-1) cho_xac_minh,sum(freight_cent) cuoc_cent,
        sum(CASE WHEN po_key=-1 THEN freight_cent ELSE 0 END) cho_cent,

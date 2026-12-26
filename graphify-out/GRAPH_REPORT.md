@@ -1,69 +1,64 @@
-# Graph Report - vendor-performance-eda  (2026-12-26)
+# Graph Report - vendor-performance-eda  (2026-12-27)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 13742 nodes · 16221 edges · 582 communities (531 shown, 51 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 319 edges (avg confidence: 0.89)
+- 13743 nodes · 16218 edges · 576 communities (532 shown, 44 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 315 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `e5bdf511`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- linkage.py
-- Power BI semantic model
-- Applied Statistics and Probability for Engineers (7th ed.)
+- ve_bieu_do_day.py
+- The Data Warehouse Toolkit, 3rd Edition
+- run_schema
 - Từ điển dữ liệu
 - build_staging
 - marts.sql
-- Preprocessing with tidymodels recipes
+- Common scikit-learn pitfalls and practices
 - histograms.R
 - staging.py
 - test_publish.py
-- Power BI drill mode
+- Data warehouse OLAP – Politecnico di Torino
 - ve_bieu_do.R
 - theme.R
 - Introducing the Kimball Lifecycle
-- Time series graphics
-- pandas
-- sys
-- Retail Sales dimensional model
-- Apache Airflow DAG best practices
+- Visualizing statistical relationships
+- numpy
+- trend.py
+- Data Warehouse Back to Basics
+- Workflow Orchestration
 - Azure Data Factory incremental copy
 - vn
 - Guide to becoming a Data Storyteller
 - ETL Architecture’s 34 Subsystems
 - diagrams.py
 - q
-- po_side.py
+- Kind
 - 03.sql
 - ve_hinh.py
 - docs/README.md
-- po.py
+- rules.py
 - staging.sql
 - models.py
 - ve_bieu_do_day.py
 - Tái cấu trúc kho dữ liệu, chỉ số đo lường và xử lý PO
 - match.sql
 - visualContainerObjects
-- tao_stg.py
-- The Essentials of Data Preparation
+- sqlite3
+- Data cleaning and preparation with pandas
 - position
 - visualContainerObjects
-- test_quality.py
+- pandas
 - ve_bieu_do_2.py
 - visualContainerObjects
 - report.py
 - position
 - visualContainerObjects
-- numpy
+- series.py
 - position
 - visualContainerObjects
-- Querying OLAP 11g Cubes
+- Retail Sales dimensional model
 - test_po_status.py
 - visualContainerObjects
 - figures.py
@@ -74,32 +69,34 @@
 - position
 - q
 - visualContainerObjects
-- The Kimball Approach
+- Applied Statistics and Probability for Engineers (7th ed.)
 - position
 - test_match.py
 - quality.py
 - Drill Down into a More Detailed Bus Matrix
-- Goals, Process, and Challenges of Exploratory Data Analysis
-- 01 - Slides và Kimball
+- EDA Case Studies
+- po.py
 - Exploratory and Explanatory Data Analysis
 - visualContainerObjects
-- Exploring numerical data
-- trend.py
-- run
+- Example: Sale Prices for Houses
+- Run
+- style.py
 - ve_thiet_ke_vat_ly.py
-- Tidying messy spreadsheets with OpenRefine
-- Column distribution
 - Data cleaning and preparation with pandas
+- tao_minh_chung.py
+- run_schema
 - Exploratory data analysis in R
-- distribution.py
+- Hiện trạng dữ liệu trước ETL
+- assess_normality
 - visualContainerObjects
-- rules.py
+- 05.sql
 - visualContainerObjects
 - Kết quả quét nguồn · EDA-008–041, 076–093
 - kho-du-lieu-eda
+- Column
 - Extract, Transform, Load – Aalborg University
 - Data Cube: A Relational Aggregation Operator
-- SQL for Aggregation in Data Warehouses
+- GROUPING SETS in DuckDB
 - factor.R
 - visualContainerObjects
 - visualContainerObjects
@@ -113,12 +110,10 @@
 - visualContainerObjects
 - visualContainerObjects
 - 2. Chạy thử toàn bộ báo cáo
-- Debezium Architecture
 - visualContainerObjects
 - dung_hinh.sh
 - visualContainerObjects
 - position
-- tao_minh_chung.py
 - position
 - position
 - position
@@ -128,7 +123,7 @@
 - position
 - position
 - visualContainerObjects
-- style.py
+- run_toolpak
 - position
 - position
 - The Data Warehouse Toolkit, 3rd Edition
@@ -465,7 +460,7 @@
 - f6ef73817ab7f93cebca.bookmark.json
 - 7d1d5ed8fe577651089b/page.json
 - 8419b2392a89b16b63f5/page.json
-- convert
+- staging.py
 - position
 - position
 - position
@@ -542,27 +537,23 @@
 - position
 - Tổng kết bước xây dựng mô hình OLAP năm 2024
 - 2. [Data Pipeline](Data_Warehouse/Img/data-pipeline.pdf) · 6 bước
-- Extract, transform, and load (ETL)
+- The Kimball Approach
 - 4. Làm lần lượt tám bài
 - Kimball Dimensional Modeling Techniques
 - fact_purchase_receipt
 - Xác định và kiểm tra bảng chiều cho kho dữ liệu bán lẻ đồ uống
 - ve_so_do.py
-- Hiện trạng dữ liệu trước ETL
 - Hướng dẫn triển khai ETL cho bộ dữ liệu 2024
 - draw
-- Adventure Works Multidimensional Modeling
+- Online analytical processing
 - Thực hành OLAP cho chuỗi bán lẻ đồ uống năm 2024
-- Loading a Slowly Changing Dimension Type 2
 - Chạy lại dự án trên máy khác từ 7 CSV năm 2024
-- 09 · Data model OLAP
 - doi_soat_nguon.sql
 - 45ace81e00a052d6a/page.json
 - 675c305754b35d8a8/page.json
 - 978a1a7a21135577a/page.json
 - a561de60059a5b958/page.json
 - e811921950a050c0b/page.json
-- 05.sql
 - Mô hình chiều · bản 0.2
 - Nghiệp vụ chuỗi bán lẻ đồ uống
 - Phản biện quy trình và kiến trúc · bản thiết kế 0.2
@@ -583,7 +574,6 @@
 - 03_dim_brand_product.sql
 - 04_dim_vendor.sql
 - 05_dim_po_header.sql
-- Data Warehouse Back to Basics
 - Tài liệu kho dữ liệu bán hàng và tồn kho
 - Checklist công khai báo cáo Power BI
 - Đối chiếu yêu cầu và phản biện thiết kế
@@ -604,14 +594,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `5.2. Cửa hàng` --references--> `cua_hang()`  [INFERRED]
   docs/Dimension/README.md → Slides/Templates/bieu-do/ve_bieu_do.py
-- `Đối chiếu biến động tồn kho` --semantically_similar_to--> `Semi-additive facts`  [INFERRED] [semantically similar]
-  data/data_dictionary.md → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/03 - Kimball Inventory Models and Architecture.html
 - `Column distribution` --semantically_similar_to--> `Detecting invalid entries`  [INFERRED] [semantically similar]
   docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/19 - Using the Data Profiling Tools – Microsoft Learn.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/03 - Tiền xử lý dữ liệu/22 - The Essentials of Data Preparation – Patrick Boily và Jennifer Schellinck.pdf
-- `begin_inventory.csv` --semantically_similar_to--> `Inventory periodic snapshot`  [INFERRED] [semantically similar]
-  data/data_dictionary.md → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/03 - Kimball Inventory Models and Architecture.html
-- `end_inventory.csv` --semantically_similar_to--> `Inventory periodic snapshot`  [INFERRED] [semantically similar]
-  data/data_dictionary.md → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/01 - Slides và Kimball/03 - Kimball Inventory Models and Architecture.html
+- `Exploratory Data Analysis` --semantically_similar_to--> `Goals, Process, and Challenges of Exploratory Data Analysis`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/12 - Exploratory and Explanatory Data Analysis – UC Berkeley.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf
+- `EDA Case Studies` --semantically_similar_to--> `Goals, Process, and Challenges of Exploratory Data Analysis`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/15 - EDA Case Studies – NIST-SEMATECH.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/20 - Goals, Process, and Challenges of Exploratory Data Analysis.pdf
+- `Exploratory Data Analysis` --semantically_similar_to--> `A Practical Guide to Exploratory Data Analysis with Python`  [INFERRED] [semantically similar]
+  docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/12 - Exploratory and Explanatory Data Analysis – UC Berkeley.html → docs/Tài liệu tham khảo/Kho tài liệu tham khảo - 50 nguồn/02 - EDA/11 - A Practical Guide to Introduce Exploratory Data Analysis with Python – datos.gob.es.pdf
 
 ## Import Cycles
 - None detected.
@@ -625,23 +615,19 @@
 - **Ba công cụ profiling trong Power Query** — docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_quality, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_distribution, docs_tài_liệu_tham_khảo_kho_tài_liệu_tham_khảo_50_nguồn_02_eda_19_using_the_data_profiling_tools_microsoft_learn_column_profile [EXTRACTED 1.00]
 - **Preparing data for multivariate analysis** — docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_examining_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_missing_data, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_outliers, docs_tài_liệu_tham_khảo_hair_2019_multivariatedataanalysis_testing_assumptions_of_multivariate_analysis [EXTRACTED 1.00]
 
-## Communities (582 total, 51 thin omitted)
+## Communities (576 total, 44 thin omitted)
 
-### Community 0 - "linkage.py"
-Cohesion: 0.17
-Nodes (12): linkage_checks(), calendar_gaps(), _cols(), duplicate_rows(), inventory_balance(), join_fanout(), key_profile(), locate_differences() (+4 more)
-
-### Community 2 - "Applied Statistics and Probability for Engineers (7th ed.)"
-Cohesion: 0.05
-Nodes (3): Applied Multivariate Statistical Analysis (6th ed.), Applied Statistics and Probability for Engineers (7th ed.), Multivariate Data Analysis (8th ed.)
+### Community 0 - "ve_bieu_do_day.py"
+Cohesion: 0.19
+Nodes (10): main(), points(), positions(), r_chart(), recolor(), rgb(), sku_chart(), vector() (+2 more)
 
 ### Community 3 - "Từ điển dữ liệu"
 Cohesion: 0.19
 Nodes (17): begin_inventory.csv, Brand, Chuẩn hóa quy cách, end_inventory.csv, Freight, Đối chiếu biến động tồn kho, Đối soát hóa đơn với đơn mua, InventoryId (+9 more)
 
 ### Community 4 - "build_staging"
-Cohesion: 0.11
-Nodes (31): SourceError, build_staging(), table_ddl(), test_tieu_de_hong_khong_dong_den_ban_cu(), _dump(), _read_csv(), rows(), _sales_lines() (+23 more)
+Cohesion: 0.12
+Nodes (29): build_staging(), table_ddl(), _dump(), _read_csv(), rows(), _sales_lines(), test_bom_dau_phay_va_xuong_dong_trong_nhay_nap_duoc(), test_chunk_nho_cach_ly_dung_so_dong_goc() (+21 more)
 
 ### Community 5 - "marts.sql"
 Cohesion: 0.07
@@ -653,11 +639,11 @@ Nodes (23): d, kw, lab, m, n, p, cv, d (+15 more)
 
 ### Community 8 - "staging.py"
 Cohesion: 0.08
-Nodes (21): build_warehouse(), _date_range(), date_rows(), RunConfig, attach_readonly(), build_guard(), check_target_writable(), connect() (+13 more)
+Nodes (23): build_warehouse(), _date_range(), date_rows(), RunConfig, attach_readonly(), build_guard(), check_target_writable(), connect() (+15 more)
 
 ### Community 9 - "test_publish.py"
-Cohesion: 0.07
-Nodes (28): QualityError, build_all(), write_raw(), test_chi_lech_ngay_tra_van_la_tranh_chap(), test_chua_ghep_dung_ngay_cua_phia_dang_co(), test_cua_hang_khong_du_ky_duoc_danh_dau(), test_khoa_doi_chung_bao_cap_ghep_duoc_ma_de_chua_ghep(), test_phat_sinh_sau_moc_cuoi_khong_tinh_vao_ton_nhung_van_co_doanh_thu() (+20 more)
+Cohesion: 0.08
+Nodes (18): QualityError, dump(), sha(), test_canh_bao_khong_chan_phat_hanh(), test_chay_hai_lan_noi_dung_giong_het_va_khong_nhan_doi(), test_cli_ma_0_khi_dat_va_khong_dong_den_nguon(), test_cli_ma_1_khi_loi_khong_in_traceback(), test_cli_parent_is_file_reports_message() (+10 more)
 
 ### Community 11 - "ve_bieu_do.R"
 Cohesion: 0.12
@@ -667,61 +653,65 @@ Nodes (14): cv, d, DIR, g, hist_log(), lv, p, p2 (+6 more)
 Cohesion: 0.14
 Nodes (10): ACCENT, BLUE, draw(), INK, LIGHT, NAVY, num(), OUT (+2 more)
 
-### Community 15 - "pandas"
-Cohesion: 0.05
-Nodes (39): days(), extract(), stems(), write(), series(), test_concentration_indices_extremes(), test_daily_series_keeps_gaps_as_nan(), test_dcor_catches_nonlinear_dependence() (+31 more)
+### Community 13 - "Introducing the Kimball Lifecycle"
+Cohesion: 0.08
+Nodes (4): Kimball Group – The Data Warehouse Toolkit, 3rd Edition, Introducing the Kimball Lifecycle, Mục lục The Microsoft Data Warehouse Toolkit, Mục lục tài liệu tham khảo kho dữ liệu
 
-### Community 16 - "sys"
-Cohesion: 0.15
-Nodes (3): test_captions_numbered(), test_notebook_links_existing_figures(), main()
+### Community 15 - "numpy"
+Cohesion: 0.08
+Nodes (23): coefficients(), diagnostics(), group_tests(), influence(), normality(), _positive(), residual_tests(), _store_data() (+15 more)
 
-### Community 17 - "Retail Sales dimensional model"
-Cohesion: 0.19
-Nodes (14): Business process selection, Date dimension, Degenerate dimension, Dimension selection, Fact table grain, Four-step dimensional design process, Market basket analysis, POS sales facts (+6 more)
+### Community 16 - "trend.py"
+Cohesion: 0.11
+Nodes (16): cycles(), autocorrelation(), change_points(), daily_series(), daily_store_frame(), decompose(), monthly_profile(), periodogram() (+8 more)
+
+### Community 17 - "Data Warehouse Back to Basics"
+Cohesion: 0.11
+Nodes (19): Conformed dimension, Kimball bus matrix, Slowly changing dimension, Slowly changing dimension type 2, Conformed dimension, Data warehouse, Data Warehouse Back to Basics, Date dimension (+11 more)
 
 ### Community 20 - "vn"
-Cohesion: 0.10
-Nodes (10): cluster_store(), factor_analysis(), pca(), acf(), Story, figure(), save(), table() (+2 more)
+Cohesion: 0.09
+Nodes (12): cluster_store(), factor_analysis(), pca(), abc_class(), correlation_ratio(), cramers_v(), Story, figure() (+4 more)
 
 ### Community 23 - "diagrams.py"
 Cohesion: 0.24
 Nodes (10): _box(), _canvas(), _caption(), chain(), _line(), Node, render(), render_all() (+2 more)
 
 ### Community 24 - "q"
-Cohesion: 0.11
-Nodes (35): build_with(), q(), test_agg_stock_balance_va_tong_agg(), test_brand_ngoai_danh_muc_duoc_them_voi_gia_null(), test_brand_ngoai_danh_muc_lay_volume_tu_sales(), test_city_chi_co_o_mot_moc_thi_lay_moc_do(), test_city_khong_co_o_ca_hai_moc_la_null(), test_dim_date_phu_tron_nam_nho_nhat_den_nam_lon_nhat() (+27 more)
-
-### Community 25 - "po_side.py"
 Cohesion: 0.12
-Nodes (7): change_point(), _model(), _pairs(), _plot(), shuffle(), side_tests(), week_rank_corr()
+Nodes (34): build_with(), q(), test_agg_stock_balance_va_tong_agg(), test_brand_ngoai_danh_muc_duoc_them_voi_gia_null(), test_brand_ngoai_danh_muc_lay_volume_tu_sales(), test_city_chi_co_o_mot_moc_thi_lay_moc_do(), test_city_khong_co_o_ca_hai_moc_la_null(), test_dim_date_phu_tron_nam_nho_nhat_den_nam_lon_nhat() (+26 more)
+
+### Community 25 - "Kind"
+Cohesion: 0.11
+Nodes (11): Kind, cast_expr(), clean_expr(), _lit(), preprocess_log(), _q(), _note(), sniffed_types() (+3 more)
 
 ### Community 26 - "03.sql"
-Cohesion: 0.12
-Nodes (13): hoa_don, san_pham, ap, don, ghep, po_id, sig, ung_vien (+5 more)
+Cohesion: 0.20
+Nodes (6): hoa_don, san_pham, ban_sach, brand_id, kq04, nhap_sach
 
 ### Community 27 - "ve_hinh.py"
 Cohesion: 0.35
 Nodes (15): arrow(), box(), canvas(), diamond(), headline(), save(), ve_bus(), ve_dieu_huong() (+7 more)
 
 ### Community 28 - "docs/README.md"
-Cohesion: 0.13
-Nodes (12): Chỉnh sửa sơ đồ kho dữ liệu trong trình duyệt, Sửa SVG và dựng lại trình chỉnh sửa, Lưu ý khi chụp, Minh chứng chất lượng dữ liệu trước ETL, Báo cáo Power BI, Bắt đầu, Cấu trúc repository, Dựng và kiểm tra kho dữ liệu (+4 more)
+Cohesion: 0.11
+Nodes (16): Chuẩn bị CSV nguồn, Dữ liệu dự án, Vị trí lưu trữ, Chỉnh sửa sơ đồ kho dữ liệu trong trình duyệt, Sửa SVG và dựng lại trình chỉnh sửa, Lưu ý khi chụp, Minh chứng chất lượng dữ liệu trước ETL, Báo cáo Power BI (+8 more)
 
-### Community 29 - "po.py"
-Cohesion: 0.18
-Nodes (9): mat_hang(), phan_tan(), qq(), compare(), _load(), _plot_amount(), _plot_checks(), reconcile() (+1 more)
+### Community 29 - "rules.py"
+Cohesion: 0.13
+Nodes (10): format_schema(), amount_matches(), consistency_schema(), date_order(), _default_checks(), inventory_id_parts(), _snapshot_checks(), typed_sql() (+2 more)
 
 ### Community 30 - "staging.sql"
 Cohesion: 0.33
 Nodes (5): audit_po_match, dq_result, etl_run, load_audit, rejected_row
 
 ### Community 31 - "models.py"
-Cohesion: 0.07
-Nodes (14): _best_cut(), _candidates(), choose_k(), classify_slow(), test(), cluster_sku(), _factor_data(), _features() (+6 more)
+Cohesion: 0.05
+Nodes (18): _best_cut(), _candidates(), choose_k(), cluster_sku(), _factor_data(), _features(), _kmeans(), pick_k() (+10 more)
 
 ### Community 32 - "ve_bieu_do_day.py"
-Cohesion: 0.08
-Nodes (25): cells(), chart(), path(), point(), main(), points(), positions(), r_chart() (+17 more)
+Cohesion: 0.10
+Nodes (17): cells(), chart(), path(), point(), backgrounds(), code(), path(), rgb() (+9 more)
 
 ### Community 33 - "Tái cấu trúc kho dữ liệu, chỉ số đo lường và xử lý PO"
 Cohesion: 0.13
@@ -735,9 +725,13 @@ Nodes (4): inv_left, po_left, po_sum, temp
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 36 - "tao_stg.py"
-Cohesion: 0.10
-Nodes (16): Chọn nguồn, Cách hoạt động, Cơ sở dữ liệu staging độc lập cho từng CSV năm 2024, Tạo lại hoặc kiểm tra, Xem nhanh, build(), digest(), main() (+8 more)
+### Community 36 - "sqlite3"
+Cohesion: 0.07
+Nodes (17): Chọn nguồn, Cách hoạt động, Cơ sở dữ liệu staging độc lập cho từng CSV năm 2024, Tạo lại hoặc kiểm tra, Xem nhanh, build(), digest(), main() (+9 more)
+
+### Community 37 - "Data cleaning and preparation with pandas"
+Cohesion: 0.07
+Nodes (4): Data cleaning and preprocessing, The Essentials of Data Preparation, Data cleaning and preparation with pandas, Missing Data Handling
 
 ### Community 38 - "position"
 Cohesion: 0.07
@@ -747,13 +741,13 @@ Nodes (28): fieldParameters, projections, name, position, height, tabOrder, widt
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 40 - "test_quality.py"
-Cohesion: 0.07
-Nodes (20): frame_con(), make_raw(), raw_dir(), raw_frames(), reg(), _screen(), test_consistency_flags_planted_errors_across_batches(), test_date_order_ignores_missing() (+12 more)
+### Community 40 - "pandas"
+Cohesion: 0.04
+Nodes (43): days(), extract(), stems(), write(), frame_con(), make_raw(), raw_dir(), raw_frames() (+35 more)
 
 ### Community 41 - "ve_bieu_do_2.py"
-Cohesion: 0.11
-Nodes (50): balance(), bars(), by_month(), cells(), chuoi(), cua_hang_80(), cum(), he_so() (+42 more)
+Cohesion: 0.10
+Nodes (53): balance(), bars(), by_month(), cells(), chuoi(), cua_hang_80(), cum(), he_so() (+45 more)
 
 ### Community 42 - "visualContainerObjects"
 Cohesion: 0.06
@@ -771,9 +765,9 @@ Nodes (27): name, data, general, header, items, selection, position, height (+19
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 46 - "numpy"
-Cohesion: 0.07
-Nodes (25): coefficients(), correlation_tests(), diagnostics(), group_tests(), influence(), normality(), _positive(), residual_tests() (+17 more)
+### Community 46 - "series.py"
+Cohesion: 0.09
+Nodes (17): classify_slow(), test(), _score(), correlation_tests(), acf(), arima_diagnostics(), _exog(), fit_arima() (+9 more)
 
 ### Community 47 - "position"
 Cohesion: 0.07
@@ -783,13 +777,13 @@ Nodes (27): name, data, general, header, items, selection, position, height (+19
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 49 - "Querying OLAP 11g Cubes"
-Cohesion: 0.16
-Nodes (3): Star schema, Data Warehouses – North Dakota State University, Querying OLAP 11g Cubes
+### Community 49 - "Retail Sales dimensional model"
+Cohesion: 0.19
+Nodes (14): Business process selection, Date dimension, Degenerate dimension, Dimension selection, Fact table grain, Four-step dimensional design process, Market basket analysis, POS sales facts (+6 more)
 
 ### Community 50 - "test_po_status.py"
-Cohesion: 0.11
-Nodes (21): read_resolution(), built(), cfg(), _inv(), _invoice(), make_frames(), _purchase(), raw_frames() (+13 more)
+Cohesion: 0.09
+Nodes (33): test_concentration_indices_extremes(), test_periodogram_peak_near_week(), test_weekday_effect_and_store_index(), test_best_cut_maximises_f1(), test_reset_does_not_depend_on_units(), build_all(), built(), cfg() (+25 more)
 
 ### Community 51 - "visualContainerObjects"
 Cohesion: 0.06
@@ -797,7 +791,7 @@ Nodes (34): name, data, header, items, selection, parentGroupName, position, hei
 
 ### Community 52 - "figures.py"
 Cohesion: 0.07
-Nodes (37): acf_plot(), _axes(), box_by_group(), calendar_heatmap(), chi2_plot(), corr_clustermap(), corr_heatmap(), daily_trend() (+29 more)
+Nodes (39): acf_plot(), _axes(), box_by_group(), calendar_heatmap(), chi2_plot(), corr_clustermap(), corr_heatmap(), daily_trend() (+31 more)
 
 ### Community 53 - "ve_trien_khai.py"
 Cohesion: 0.29
@@ -816,16 +810,12 @@ Cohesion: 0.07
 Nodes (27): name, data, general, header, items, selection, position, height (+19 more)
 
 ### Community 58 - "q"
-Cohesion: 0.04
-Nodes (39): Column, Kind, Source, cast_expr(), connect(), iter_batches(), lit(), q() (+31 more)
+Cohesion: 0.05
+Nodes (29): Thresholds, connect(), iter_batches(), lit(), q(), register_frame(), register_source(), sample() (+21 more)
 
 ### Community 59 - "visualContainerObjects"
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
-
-### Community 60 - "The Kimball Approach"
-Cohesion: 0.19
-Nodes (13): BI applications, Business requirements, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Slowly changing dimension, Slowly changing dimension type 2 (+5 more)
 
 ### Community 61 - "position"
 Cohesion: 0.07
@@ -836,40 +826,52 @@ Cohesion: 0.32
 Nodes (18): inv(), pairs(), po(), run(), test_bo_nho_hai_exact_mot_unique_hai_date_order(), test_date_order_ghep_theo_thu_tu_ngay_khong_theo_so(), test_hai_hoa_don_tranh_mot_po_khong_gan_kep(), test_hoa_don_ghi_so_cua_po_khac_theo_audit_khong_theo_so_ghi() (+10 more)
 
 ### Community 63 - "quality.py"
-Cohesion: 0.10
-Nodes (13): _checks(), _count(), _diff(), load_reference(), _metrics(), run_checks(), _scalar(), _week() (+5 more)
+Cohesion: 0.13
+Nodes (10): _checks(), _count(), _diff(), load_reference(), _metrics(), run_checks(), _scalar(), _week() (+2 more)
 
-### Community 66 - "Goals, Process, and Challenges of Exploratory Data Analysis"
-Cohesion: 0.12
-Nodes (3): A Practical Guide to Exploratory Data Analysis with Python, EDA Case Studies, Goals, Process, and Challenges of Exploratory Data Analysis
+### Community 66 - "EDA Case Studies"
+Cohesion: 0.11
+Nodes (5): Data profiling, A Practical Guide to Exploratory Data Analysis with Python, EDA Case Studies, Power Query data profiling tools, Goals, Process, and Challenges of Exploratory Data Analysis
+
+### Community 67 - "po.py"
+Cohesion: 0.26
+Nodes (6): compare(), _load(), _plot_amount(), _plot_checks(), reconcile(), log_ticks()
 
 ### Community 69 - "visualContainerObjects"
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 71 - "trend.py"
-Cohesion: 0.11
-Nodes (16): cycles(), autocorrelation(), change_points(), daily_series(), daily_store_frame(), decompose(), monthly_profile(), periodogram() (+8 more)
+### Community 71 - "Run"
+Cohesion: 0.12
+Nodes (8): RunConfig, concentration(), concentration_indices(), frequency(), main(), Run, run(), test_pipeline_end_to_end()
 
-### Community 72 - "run"
-Cohesion: 0.21
-Nodes (4): RunConfig, main(), run(), test_pipeline_end_to_end()
+### Community 72 - "style.py"
+Cohesion: 0.27
+Nodes (3): font_files(), run_r(), use_style()
 
 ### Community 73 - "ve_thiet_ke_vat_ly.py"
 Cohesion: 0.29
 Nodes (5): color(), columns(), keys(), Page, sqlite()
 
-### Community 79 - "distribution.py"
-Cohesion: 0.06
-Nodes (16): Thresholds, assess_normality(), describe(), group_compare(), normality(), NormalityAssessment, summarize_sql(), transforms() (+8 more)
+### Community 75 - "tao_minh_chung.py"
+Cohesion: 0.31
+Nodes (7): end(), num(), one(), rows(), start(), table(), usd()
+
+### Community 78 - "Hiện trạng dữ liệu trước ETL"
+Cohesion: 0.50
+Nodes (4): Giới hạn của kết luận phân tích, Hiện trạng dữ liệu trước ETL, Mốc đối chiếu, Tám vấn đề được ghi nhận trong khảo sát
+
+### Community 79 - "assess_normality"
+Cohesion: 0.12
+Nodes (7): assess_normality(), describe(), group_compare(), normality(), NormalityAssessment, summarize_sql(), transforms()
 
 ### Community 80 - "visualContainerObjects"
 Cohesion: 0.06
 Nodes (34): name, data, header, items, selection, parentGroupName, position, height (+26 more)
 
-### Community 81 - "rules.py"
-Cohesion: 0.18
-Nodes (8): amount_matches(), consistency_schema(), date_order(), _default_checks(), inventory_id_parts(), _snapshot_checks(), validity_schema(), Check
+### Community 81 - "05.sql"
+Cohesion: 0.67
+Nodes (3): ncc, ncc_id, ten_ncc
 
 ### Community 82 - "visualContainerObjects"
 Cohesion: 0.06
@@ -878,6 +880,10 @@ Nodes (34): name, data, header, items, selection, parentGroupName, position, hei
 ### Community 83 - "Kết quả quét nguồn · EDA-008–041, 076–093"
 Cohesion: 0.29
 Nodes (7): D1–D2 · Ngày trống có đồng nghĩa không bán hàng?, D3–D5 · Đơn và hóa đơn có thể nối trực tiếp?, D4 · Có thể so tồn trên cùng mã hàng qua hai mốc không?, D5 · Quan hệ danh mục và ngưỡng phê duyệt, Khám phá và chất lượng dữ liệu nguồn, Kết quả quét nguồn · EDA-008–041, 076–093, Phương pháp phân tích đề xuất · EDA-001–007, 011–016, 022–075, 094–107
+
+### Community 88 - "Extract, Transform, Load – Aalborg University"
+Cohesion: 0.10
+Nodes (3): Extract, Transform, Load – Aalborg University, Debezium Architecture, Validate data schema with GX
 
 ### Community 91 - "factor.R"
 Cohesion: 0.18
@@ -943,10 +949,6 @@ Nodes (34): name, data, header, items, selection, parentGroupName, position, hei
 Cohesion: 0.07
 Nodes (27): name, data, general, header, items, selection, position, height (+19 more)
 
-### Community 109 - "tao_minh_chung.py"
-Cohesion: 0.31
-Nodes (7): end(), num(), one(), rows(), start(), table(), usd()
-
 ### Community 110 - "position"
 Cohesion: 0.07
 Nodes (27): name, data, general, header, items, selection, position, height (+19 more)
@@ -965,7 +967,7 @@ Nodes (33): projections, name, bubbles, categoryAxis, dataPoint, legend, valueAx
 
 ### Community 114 - "correlation.py"
 Cohesion: 0.11
-Nodes (15): correlation_matrices(), correlation_table(), distance_correlation_matrix(), granger(), item_month_frame(), lead_lag(), nonlinearity_table(), _num() (+7 more)
+Nodes (16): correlation_matrices(), correlation_table(), distance_correlation_matrix(), granger(), item_month_frame(), lead_lag(), nonlinearity_table(), _num() (+8 more)
 
 ### Community 116 - "position"
 Cohesion: 0.06
@@ -979,10 +981,6 @@ Nodes (31): fieldParameters, projections, name, categoryAxis, dataPoint, labels,
 Cohesion: 0.06
 Nodes (31): name, data, general, header, items, selection, parentGroupName, position (+23 more)
 
-### Community 119 - "style.py"
-Cohesion: 0.10
-Nodes (8): run_toolpak(), _scatter(), abc_class(), correlation_ratio(), cramers_v(), font_files(), run_r(), use_style()
-
 ### Community 120 - "position"
 Cohesion: 0.07
 Nodes (26): name, data, header, items, selection, position, height, tabOrder (+18 more)
@@ -990,6 +988,10 @@ Nodes (26): name, data, header, items, selection, position, height, tabOrder (+1
 ### Community 121 - "position"
 Cohesion: 0.07
 Nodes (26): name, data, header, items, selection, position, height, tabOrder (+18 more)
+
+### Community 122 - "The Data Warehouse Toolkit, 3rd Edition"
+Cohesion: 0.15
+Nodes (3): Star schema, Data Warehouses – North Dakota State University, The Data Warehouse Toolkit, 3rd Edition
 
 ### Community 123 - "visualContainerObjects"
 Cohesion: 0.06
@@ -2323,9 +2325,9 @@ Nodes (17): displayName, displayOption, filterConfig, filters, height, name, obj
 Cohesion: 0.11
 Nodes (17): displayName, displayOption, filterConfig, filters, height, name, objects, background (+9 more)
 
-### Community 456 - "convert"
-Cohesion: 0.31
-Nodes (5): _cols(), Column, Kind, convert(), test_rong_nullable_thanh_null_bat_buoc_thi_loi()
+### Community 456 - "staging.py"
+Cohesion: 0.10
+Nodes (15): _cols(), Column, Kind, Source, SourceError, read_resolution(), check_header(), convert() (+7 more)
 
 ### Community 457 - "position"
 Cohesion: 0.12
@@ -2468,8 +2470,8 @@ Cohesion: 0.08
 Nodes (25): fieldParameters, projections, name, position, height, tabOrder, width, x (+17 more)
 
 ### Community 497 - "notebook.py"
-Cohesion: 0.14
-Nodes (37): build_series(), choose_series(), coefficients(), concentration(), confounding(), consistency(), data_types(), decomposition() (+29 more)
+Cohesion: 0.07
+Nodes (46): Source, raw_view(), build_series(), choose_series(), concentration(), confounding(), consistency(), data_types() (+38 more)
 
 ### Community 498 - "Sáu bước ETL cho kho dữ liệu quản trị tồn kho"
 Cohesion: 0.29
@@ -2540,8 +2542,8 @@ Cohesion: 0.10
 Nodes (21): name, reportVersionAtImport, type, name, reportVersionAtImport, type, page, report (+13 more)
 
 ### Community 515 - "Thuc_hanh_SQLite.md"
-Cohesion: 0.09
-Nodes (13): 08 · Dimension, Slide 16 · Năm chiều cung cấp ngữ cảnh cho bốn loại số liệu, Slide 17 · Vì sao có bốn con số về nhà cung cấp?, build(), validate(), write_csv(), cua_hang, dq07 (+5 more)
+Cohesion: 0.07
+Nodes (21): 09 · Data model OLAP, Slide 18 · Bốn bảng fact trả lời bốn câu hỏi, Slide 19 · Ma trận bus xác định chiều nào lọc được fact nào, Slide 20 · Cùng một thao tác cộng có thể cho kết quả sai, 08 · Dimension, Slide 16 · Năm chiều cung cấp ngữ cảnh cho bốn loại số liệu, Slide 17 · Vì sao có bốn con số về nhà cung cấp?, ap (+13 more)
 
 ### Community 516 - "position"
 Cohesion: 0.11
@@ -2611,6 +2613,10 @@ Nodes (8): 1. Bước này dùng để làm gì?, 2. Đầu vào (Input), 3. Cô
 Cohesion: 0.13
 Nodes (15): 1. [Data Warehouse](Data_Warehouse/Img/data-warehouse.pdf) · 5 tầng, 2. [Data Pipeline](Data_Warehouse/Img/data-pipeline.pdf) · 6 bước, 3. Ghi chú đối chiếu dành cho người chỉnh hình, Cột 1 · DATA SOURCES, Cột 1 · DATA SOURCES, Cột 2 · STAGING AREA, Cột 2 · Đổi EXTRACT & VALIDATION thành IMPORT CSV, Cột 3 · DATA WAREHOUSE (+7 more)
 
+### Community 533 - "The Kimball Approach"
+Cohesion: 0.15
+Nodes (10): BI applications, Business requirements, Deployment and operations, DW/BI lifecycle, ETL, ETL subsystem categories, Surrogate key lookup, The Kimball Approach (+2 more)
+
 ### Community 534 - "4. Làm lần lượt tám bài"
 Cohesion: 0.14
 Nodes (14): 1. Mở Terminal trong VS Code, 2. Nạp dữ liệu một lần, 3. Xem dữ liệu đã nạp, 4. Làm lần lượt tám bài, 5. Nghiệm thu, DQ01 · Khôi phục City và kiểm tra khóa tồn, DQ02 · Phân biệt ô trống và dữ liệu thiếu, DQ03 · Ghép PO với hóa đơn (+6 more)
@@ -2627,10 +2633,6 @@ Nodes (13): 5.1. Lịch, 5.2. Cửa hàng, 5.3. Sản phẩm, 5.4. Nhà cung c�
 Cohesion: 0.50
 Nodes (5): box(), icon(), render(), text(), tint()
 
-### Community 539 - "Hiện trạng dữ liệu trước ETL"
-Cohesion: 0.24
-Nodes (7): Chuẩn bị CSV nguồn, Dữ liệu dự án, Vị trí lưu trữ, Giới hạn của kết luận phân tích, Hiện trạng dữ liệu trước ETL, Mốc đối chiếu, Tám vấn đề được ghi nhận trong khảo sát
-
 ### Community 540 - "Hướng dẫn triển khai ETL cho bộ dữ liệu 2024"
 Cohesion: 0.17
 Nodes (12): 01. Chốt lô và cấu hình, 02. Trích xuất và xác nhận cấu trúc, 03. Làm sạch và ghi staging.db, 04. Đối soát toàn lô trong analytics.db, 05. Dựng kho và xuất 12 bảng Parquet, 06. Kiểm thử, duyệt và phát hành, 4.1. Ghép đơn mua với hóa đơn, 4.2. Cân đối tồn (+4 more)
@@ -2639,6 +2641,10 @@ Nodes (12): 01. Chốt lô và cấu hình, 02. Trích xuất và xác nhận c�
 Cohesion: 0.47
 Nodes (5): draw(), icon(), stroke(), line(), rect()
 
+### Community 542 - "Online analytical processing"
+Cohesion: 0.12
+Nodes (3): Online analytical processing, Adventure Works Multidimensional Modeling, Power BI drill mode
+
 ### Community 543 - "Thực hành OLAP cho chuỗi bán lẻ đồ uống năm 2024"
 Cohesion: 0.18
 Nodes (11): Bước 1. Chuẩn bị đầu vào, Bước 2. Chốt mức chi tiết và các quan hệ, Bước 3. Dựng thử và kiểm tra bằng SQLite, Bước 4. Xuất bốn Fact để nhập vào Power BI, Bước 5. Thiết lập mô hình trong Power BI Desktop, Bước 6. Tạo chỉ số DAX, Bước 7. Thực hành phân tích và nghiệm thu, Kết quả đã kiểm tra trên dữ liệu dự án (+3 more)
@@ -2646,10 +2652,6 @@ Nodes (11): Bước 1. Chuẩn bị đầu vào, Bước 2. Chốt mức chi ti�
 ### Community 545 - "Chạy lại dự án trên máy khác từ 7 CSV năm 2024"
 Cohesion: 0.20
 Nodes (10): 1. Chuẩn bị máy mới, 2. ETL và kiểm tra chất lượng dữ liệu, 3. Dựng năm Dimension, 4. Dựng thử bốn Fact OLAP và lưu kết quả kiểm tra, 5. Tùy chọn xuất 9 CSV cho Power BI, 6. Khi chạy lại hoặc gặp lỗi, Chạy lại dự án trên máy khác từ 7 CSV năm 2024, Công cụ và thư mục làm việc (+2 more)
-
-### Community 546 - "09 · Data model OLAP"
-Cohesion: 0.50
-Nodes (4): 09 · Data model OLAP, Slide 18 · Bốn bảng fact trả lời bốn câu hỏi, Slide 19 · Ma trận bus xác định chiều nào lọc được fact nào, Slide 20 · Cùng một thao tác cộng có thể cho kết quả sai
 
 ### Community 547 - "doi_soat_nguon.sql"
 Cohesion: 0.32
@@ -2674,10 +2676,6 @@ Nodes (8): displayName, displayOption, height, name, objects, background, $schem
 ### Community 552 - "e811921950a050c0b/page.json"
 Cohesion: 0.22
 Nodes (8): displayName, displayOption, height, name, objects, background, $schema, width
-
-### Community 553 - "05.sql"
-Cohesion: 0.67
-Nodes (3): ncc, ncc_id, ten_ncc
 
 ### Community 554 - "Mô hình chiều · bản 0.2"
 Cohesion: 0.22
@@ -2731,10 +2729,6 @@ Nodes (3): activePageName, pageOrder, $schema
 Cohesion: 0.33
 Nodes (6): Bố cục dự kiến · GD-001–045, Bốn chủ điểm phân tích · OLAP-001–035, Hành vi và khả năng tiếp cận · GD-046–107, Kịch bản tương tác · OLAP-036–102, Ánh xạ khảo sát vào giao diện, Đặc tả phân tích đa chiều và giao diện Power BI
 
-### Community 582 - "Data Warehouse Back to Basics"
-Cohesion: 0.19
-Nodes (14): Conformed dimension, Kimball bus matrix, Conformed dimension, Data warehouse, Data Warehouse Back to Basics, Date dimension, Dimension table, Dimensional modeling (+6 more)
-
 ### Community 586 - "Tài liệu kho dữ liệu bán hàng và tồn kho"
 Cohesion: 0.40
 Nodes (5): Căn cứ thiết kế, Skill đã dùng, Sơ đồ có thể chỉnh sửa, Tài liệu kho dữ liệu bán hàng và tồn kho, Đọc theo mục đích
@@ -2752,24 +2746,24 @@ Cohesion: 0.50
 Nodes (4): Kế hoạch kiểm thử và nghiệm thu · v0.2, Ma trận yêu cầu và ca thử, UAT và báo cáo · KTNT-094–106, Điều kiện và trách nhiệm · KTNT-001–009
 
 ## Knowledge Gaps
-- **21 isolated node(s):** `kho-du-lieu-eda`, `Chuẩn hóa quy cách`, `So khớp ngày dữ liệu với lịch`, `Date dimension`, `Degenerate dimension` (+16 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9595 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **21 isolated node(s):** `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension`, `Market basket analysis`, `Product dimension` (+16 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 9598 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Từ điển dữ liệu` connect `Từ điển dữ liệu` to `docs/README.md`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `AutoTicks` connect `series.py` to `numpy`, `vn`, `models.py`, `ve_bieu_do_2.py`, `po.py`, `style.py`?**
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Are the 34 inferred relationships involving `Run` (e.g. with `build_series()` and `choose_series()`) actually correct?**
   _`Run` has 34 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `kho-du-lieu-eda`, `Chuẩn hóa quy cách`, `So khớp ngày dữ liệu với lịch` to the rest of the system?**
+- **What connects `kho-du-lieu-eda`, `Date dimension`, `Degenerate dimension` to the rest of the system?**
   _21 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Power BI semantic model` be split into smaller, more focused modules?**
-  _Cohesion score 0.1341991341991342 - nodes in this community are weakly interconnected._
-- **Why does `Power BI semantic model` connect `Power BI semantic model` to `01 - Slides và Kimball`, `The Data Warehouse Toolkit, 3rd Edition`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
-- **Should `Applied Statistics and Probability for Engineers (7th ed.)` be split into smaller, more focused modules?**
-  _Cohesion score 0.05084745762711865 - nodes in this community are weakly interconnected._
-- **Why does `Thời gian đến lần nhận cuối của đơn` connect `Từ điển dữ liệu` to `Power BI semantic model`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Should `The Data Warehouse Toolkit, 3rd Edition` be split into smaller, more focused modules?**
+  _Cohesion score 0.1380952380952381 - nodes in this community are weakly interconnected._
+- **Why does `store_weekday_heatmap()` connect `figures.py` to `numpy`, `trend.py`?**
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+- **Should `run_schema` be split into smaller, more focused modules?**
+  _Cohesion score 0.08739495798319327 - nodes in this community are weakly interconnected._
+- **Should `build_staging` be split into smaller, more focused modules?**
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._

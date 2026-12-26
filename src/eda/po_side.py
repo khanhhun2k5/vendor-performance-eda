@@ -58,7 +58,7 @@ def _pairs(s) -> pd.DataFrame:
     d = (po.merge(audit[["po_number", "row_no", "method"]], on="po_number").merge(inv, on="row_no", suffixes=("_po", "_inv"))
          .merge(freight, on="row_no").rename(columns={"vendor_number_po": "vendor", "quantity_po": "quantity", "amount_po": "amount"})
          .sort_values("po_number", ignore_index=True))
-    start = d["po_date_po"].min()                                                # mỗi đợt đặt bắt đầu vào cùng một thứ
+    start = d["po_date_po"].min()
     d["week"] = (d["po_date_po"] - start).dt.days // 7
     assert d["week"].eq((d["po_date_inv"] - start).dt.days // 7).all(), "có cặp nằm ở hai đợt đặt khác nhau"
     for c in [f"{h}_{k}" for h in HEAD for k in SIDES] + ["first_receipt", "last_receipt"]:
@@ -81,7 +81,6 @@ def side_tests(s, draws: int = 2000) -> None:
     cut, gain = change_point(d["differs"])
     first_swap = int(d["po_number"][d["swapped"]].min())
     post = d[d["po_number"] >= first_swap]
-    # ngày thứ 7 của đợt chỉ có ở hai đợt đặt bổ sung nên không thuộc nền chuẩn
     pre = d.iloc[:cut][lambda t: t["po_date_po"] < 6]
 
     fixed = [int((shuffle(post, "po_number", rng) == post["po_number"]).sum()) for _ in range(draws)]

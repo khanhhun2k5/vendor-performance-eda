@@ -3,6 +3,7 @@ name = "kho-du-lieu-eda"
 version = "0.1.0"
 description = "EDA trên CSV gốc cho kho dữ liệu bán hàng và tồn kho"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "duckdb>=1.2", "pandas>=2.2", "numpy>=2.0", "scipy>=1.13", "statsmodels>=0.14",
     "scikit-learn>=1.5", "pingouin>=0.7", "pandera>=0.24", "pyampute>=0.0.3",

@@ -25,7 +25,7 @@ from .quality import load_reference, run_checks
 _ID = re.compile(r"[0-9]{1,15}")
 _QTY = re.compile(r"[0-9]{1,15}(\.0+)?")
 _MONEY = re.compile(r"[0-9]{1,13}(\.[0-9]+)?")
-_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")   # dùng [0-9], không dùng \d (khớp cả chữ số Unicode)
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 def convert(value: str, column: Column) -> int | float | str | None:
@@ -37,7 +37,7 @@ def convert(value: str, column: Column) -> int | float | str | None:
         raise ValueError("thiếu giá trị")
     kind = column.kind
     if kind is Kind.TEXT:
-        return value                      # giữ chuỗi gốc chưa cắt để truy vết
+        return value
     if kind is Kind.ID:
         if not _ID.fullmatch(text) or int(text) == 0:
             raise ValueError("mã số không hợp lệ")
@@ -63,11 +63,11 @@ def convert(value: str, column: Column) -> int | float | str | None:
         if not ok:
             raise ValueError(f"ngày không hợp lệ (hợp lệ: năm {MIN_YEAR}..{MAX_YEAR})")
         return text
-    try:                                  # Kind.REAL
+    try:
         num = float(text)
     except ValueError:
         raise ValueError("số thực không hợp lệ") from None
-    return num if num - num == 0 else None   # inf, nan thành NULL
+    return num if num - num == 0 else None
 
 
 def table_ddl(source: Source) -> str:
@@ -154,8 +154,8 @@ def load_source(con: sqlite3.Connection, source: Source, raw_dir: Path, chunk_ro
     try:
         with _open(path) as f:
             reader = csv.reader(f, strict=True)
-            line = lambda: reader.line_num                # noqa: E731  (lấy số dòng lúc lỗi)
-            next(reader, None)                         # bỏ tiêu đề
+            line = lambda: reader.line_num                # noqa: E731
+            next(reader, None)
             records = _records(reader, source)
             while chunk := list(islice(records, chunk_rows)):
                 good, rejected = _convert_chunk(source, chunk, rows_read + 1)
@@ -183,7 +183,7 @@ def match_purchase_orders(con: sqlite3.Connection, max_day_gap: int) -> None:
 
 
 def build_staging(cfg: RunConfig) -> Path:
-    load_reference(cfg.reference)            # tệp tham chiếu hỏng thì báo ngay, trước khi nạp
+    load_reference(cfg.reference)
     for source in SOURCES.values():
         check_header(source, cfg.raw_dir / source.file)
     cfg.staging_db.parent.mkdir(parents=True, exist_ok=True)

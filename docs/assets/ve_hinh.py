@@ -24,29 +24,25 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectang
 
 OUT = Path(__file__).resolve().parent
 
-# ---- Bảng màu (đồng bộ dashboard/assets/theme.json trong tài liệu 07) ----
-NAVY = "#0D2E52"    # chữ, khối được nhấn mạnh
-BLUE = "#27517C"    # màu chính: đường nối, khối thường
-LIGHT = "#679FCD"   # viền nhẹ
-PALE = "#EEF4FA"    # nền khối thường
-GRAY = "#7A8794"    # chú thích phụ
-LGRAY = "#E4E8EC"   # nền trung tính
-ALERT = "#82143D"   # chỉ dùng cho chặn / cần xác minh
+NAVY = "#0D2E52"
+BLUE = "#27517C"
+LIGHT = "#679FCD"
+PALE = "#EEF4FA"
+GRAY = "#7A8794"
+LGRAY = "#E4E8EC"
+ALERT = "#82143D"
 ALERT_PALE = "#F8EAF0"
 
 plt.rcParams.update({
     "font.family": ["Arial", "Segoe UI", "DejaVu Sans"],
     "font.size": 11,
-    "svg.fonttype": "none",       # giữ chữ dạng văn bản để chỉnh sửa được
+    "svg.fonttype": "none",
     "axes.spines.top": False,
     "axes.spines.right": False,
     "legend.frameon": False,
 })
 
 
-# --------------------------------------------------------------------------
-# Tiện ích vẽ
-# --------------------------------------------------------------------------
 def canvas(w: float, h: float, xmax: float = 100, ymax: float = 60):
     fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -109,9 +105,6 @@ def save(fig, name: str):
     print("đã ghi", path.name)
 
 
-# --------------------------------------------------------------------------
-# 1. Kiến trúc năm lớp và mặt phẳng kiểm soát
-# --------------------------------------------------------------------------
 def ve_luong():
     fig, ax = canvas(15, 6.6, 100, 46)
     headline(ax, "Một đường phát hành: báo cáo chỉ đọc bộ Parquet đã kiểm định cùng lô",
@@ -135,7 +128,6 @@ def ve_luong():
         arrow(ax, (x0 + 0.2, Y + H / 2), (x1 - 0.2, Y + H / 2))
         ax.text((x0 + x1) / 2, Y - 0.8, g, fontsize=8, color=BLUE, ha="center", va="top")
 
-    # Đường cấm: báo cáo không đọc raw
     ax.add_patch(FancyArrowPatch((cols[0][0] + W / 2, Y + H), (cols[4][0] + W / 2, Y + H),
                                  arrowstyle="-|>", mutation_scale=12, color=ALERT, lw=1.2, ls=(0, (4, 3)),
                                  connectionstyle="arc3,rad=-0.12"))
@@ -143,7 +135,6 @@ def ve_luong():
             color=ALERT, ha="center", va="center", fontweight="bold",
             bbox=dict(fc="white", ec="none", pad=1.5))
 
-    # Mặt phẳng kiểm soát
     ax.add_patch(Rectangle((2, 3.5), 95.5, 7.5, fc=LGRAY, ec="none"))
     ax.text(3.2, 9.6, "Mặt phẳng kiểm soát", fontsize=11, fontweight="bold", color=NAVY, va="top")
     ax.text(3.2, 6.9, "run_id · bảng kê SHA-256 · phiên bản quy tắc · audit_dq · nhật ký từng bước · bản tốt liền trước",
@@ -153,9 +144,6 @@ def ve_luong():
     save(fig, "luong")
 
 
-# --------------------------------------------------------------------------
-# 2. Pipeline sáu bước với cổng kiểm và đường lỗi
-# --------------------------------------------------------------------------
 def ve_pipeline():
     fig, ax = canvas(15.5, 6.4, 100, 44)
     headline(ax, "Mỗi bước chỉ mở khi cổng kiểm phía trước đạt; lỗi thì giữ bản đã duyệt",
@@ -189,9 +177,6 @@ def ve_pipeline():
     save(fig, "pipeline")
 
 
-# --------------------------------------------------------------------------
-# 3. Mô hình sao: chiều dùng chung, sự kiện và bảng kiểm toán
-# --------------------------------------------------------------------------
 def ve_sao():
     fig, ax = canvas(15, 7.6, 100, 54)
     headline(ax, "Năm chiều dùng chung lọc từng bảng sự kiện; không có đường nối giữa hai sự kiện",
@@ -237,9 +222,6 @@ def ve_sao():
     save(fig, "sao")
 
 
-# --------------------------------------------------------------------------
-# 4. Cây quyết định ghép hóa đơn với đơn mua
-# --------------------------------------------------------------------------
 def ve_ghep():
     fig, ax = canvas(11.5, 8.2, 80, 58)
     headline(ax, "Chỉ nhận cặp tốt nhất, duy nhất cả hai chiều; còn tranh chấp thì để cần xác minh",
@@ -270,9 +252,6 @@ def ve_ghep():
     save(fig, "ghep")
 
 
-# --------------------------------------------------------------------------
-# 5. Ma trận bus: quy trình × chiều (heat grid)
-# --------------------------------------------------------------------------
 def ve_bus():
     rows = [
         ("fact_ban_hang", "Bán · giao dịch", ["SalesDate", "●", "●", "VendorNo", ""]),
@@ -307,12 +286,7 @@ def ve_bus():
     save(fig, "bus")
 
 
-# --------------------------------------------------------------------------
-# 6. KPI × mức chi tiết × tính cộng được
-# --------------------------------------------------------------------------
 def ve_kpi():
-    # (mã, tên ngắn, {cấp: vai trò}, cách tổng hợp, trang)
-    # vai trò: "c" cấp chính, "p" dùng kèm
     K = [
         ("K01", "Doanh thu", {"B": "c"}, "cộng", "D1 D2"),
         ("K02", "Lượng bán, độ rộng danh mục", {"B": "c"}, "một phần", "D1 D2"),
@@ -360,7 +334,6 @@ def ve_kpi():
         ax.text(x0 + 5 * cw + 2, y + rh / 2, agg, fontsize=9, color=ALERT if agg == "bán cộng dồn" else NAVY,
                 va="center")
         ax.text(x0 + 5 * cw + 17, y + rh / 2, page, fontsize=9, color=GRAY, va="center")
-    # chú giải màu
     ly = 2.5
     lx = 2
     for lab, c in fill.items():
@@ -372,9 +345,6 @@ def ve_kpi():
     save(fig, "kpi")
 
 
-# --------------------------------------------------------------------------
-# 7. Điều hướng năm trang theo loại ứng dụng phân tích
-# --------------------------------------------------------------------------
 def ve_dieu_huong():
     fig, ax = canvas(14, 7.6, 100, 55)
     headline(ax, "D1 là điểm vào duy nhất; mỗi trang sau phục vụ một vai trò và một kiểu đọc",
@@ -407,30 +377,23 @@ def ve_dieu_huong():
     save(fig, "dieu-huong")
 
 
-# --------------------------------------------------------------------------
-# 8. Khung trang theo giải phẫu dashboard của Guide
-# --------------------------------------------------------------------------
 def ve_khung_trang():
     fig, ax = canvas(14, 8.6, 100, 62)
     headline(ax, "Khung trang D1: tóm tắt ở góc trên trái, chi tiết đi xuống, nguồn ở chân trang",
              "Giải phẫu dashboard theo Guide tr.10–11, lưới 12 cột của tài liệu 07. Hình dạng biểu đồ là minh họa, không có số liệu.")
     L, R, T, B = 2, 72, 52, 3
     ax.add_patch(Rectangle((L, B), R - L, T - B, fc="white", ec=GRAY, lw=1))
-    # header
     ax.add_patch(Rectangle((L, T - 5), R - L, 5, fc=PALE, ec="none"))
     ax.add_patch(Rectangle((L + 1, T - 4), 3.5, 3, fc=BLUE, ec="none"))
     ax.text(L + 5.5, T - 2.5, "Tổng quan bán hàng và nhập hàng", fontsize=11, fontweight="bold", color=NAVY, va="center")
     ax.text(R - 1, T - 2.5, "Dữ liệu đến dd/mm/yyyy · USD", fontsize=8.5, color=NAVY, va="center", ha="right")
-    # nav
     for i, d in enumerate(["D1", "D2", "D3", "D4", "D5"]):
         ax.add_patch(Rectangle((L + 1 + i * 6, T - 9), 5.4, 3, fc=NAVY if i == 0 else "white", ec=LIGHT, lw=0.8))
         ax.text(L + 3.7 + i * 6, T - 7.5, d, fontsize=8.5, color="white" if i == 0 else NAVY, ha="center", va="center")
     ax.text(R - 1, T - 7.5, "Đặt lại   ? Trợ giúp", fontsize=8.5, color=BLUE, ha="right", va="center")
-    # filters
     for i, f in enumerate(["Kỳ", "Thành phố / cửa hàng", "NCC"]):
         ax.add_patch(Rectangle((L + 1 + i * 16, T - 13.5), 15, 3, fc="white", ec=LGRAY))
         ax.text(L + 2 + i * 16, T - 12, f + "  ▾", fontsize=8.5, color=GRAY, va="center")
-    # KPI cards
     for i, k in enumerate(["Doanh thu", "Lượng bán", "Giá trị nhận"]):
         x = L + 1 + i * 17.3
         ax.add_patch(Rectangle((x, T - 22), 16.5, 7.5, fc=PALE if i else "#C9DDF0", ec="none"))
@@ -443,7 +406,6 @@ def ve_khung_trang():
     ax.add_patch(Rectangle((L + 53, T - 22), 16, 7.5, fc=ALERT_PALE, ec="none"))
     ax.text(L + 54, T - 15.6, "Cảnh báo độ phủ", fontsize=8.5, color=ALERT, va="top")
     ax.text(L + 54, T - 18.5, "▲ ngày thiếu dữ liệu\n▲ mã thiếu mốc", fontsize=8, color=ALERT, va="top")
-    # main trend
     ax.text(L + 1, T - 24, "Doanh thu theo tháng", fontsize=9, fontweight="bold", color=NAVY, va="top")
     mx = [L + 3 + i * 3.6 for i in range(12)]
     my = [B + 9 + v for v in (3, 4, 3.5, 5, 6, 5.5, 7, 8, 7, 6.5, 8, 10)]
@@ -451,12 +413,10 @@ def ve_khung_trang():
     ax.plot([L + 2, L + 46], [B + 7, B + 7], color=GRAY, lw=0.8)
     ax.plot(mx, my, color=BLUE, lw=1.8)
     ax.plot(mx[-1], my[-1], "o", ms=5, color=NAVY)
-    # ranking bars
     ax.text(L + 49, T - 24, "Đóng góp theo cửa hàng", fontsize=9, fontweight="bold", color=NAVY, va="top")
     for i, w in enumerate([16, 13.5, 11, 9, 7, 5.5]):
         ax.add_patch(Rectangle((L + 52, T - 29 - i * 3.0), w, 2.0, fc=NAVY if i == 0 else BLUE, ec="none"))
         ax.add_patch(Rectangle((L + 49, T - 29 - i * 3.0), 2.5, 2.0, fc=LGRAY, ec="none"))
-    # footer
     ax.add_patch(Rectangle((L, B), R - L, 3.6, fc=LGRAY, ec="none"))
     ax.text(L + 1, B + 1.8, "Nguồn · Đơn vị USD giả định · Kỳ áp dụng · run_id · Lần làm mới", fontsize=8.3,
             color=NAVY, va="center")
@@ -476,9 +436,6 @@ def ve_khung_trang():
     save(fig, "khung-trang")
 
 
-# --------------------------------------------------------------------------
-# 9. Phụ thuộc giữa các tài liệu thiết kế
-# --------------------------------------------------------------------------
 def ve_phu_thuoc():
     fig, ax = canvas(15, 7.2, 100, 51)
     headline(ax, "Thứ tự đánh số 01–09 khác thứ tự phụ thuộc: kết quả chất lượng (06) quyết định mô hình (03) và luật ETL (05)",

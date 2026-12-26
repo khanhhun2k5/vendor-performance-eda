@@ -43,7 +43,7 @@ def _date_range(con) -> tuple[date, date]:
 
 def build_warehouse(cfg: RunConfig) -> Path:
     load_reference(cfg.reference)
-    resolution = read_resolution(cfg.po_resolution)   # tệp hỏng thì báo ngay, trước khi dựng
+    resolution = read_resolution(cfg.po_resolution)
     if not cfg.staging_db.is_file():
         raise SourceError(f"chưa có {cfg.staging_db}: chạy bước staging trước")
     cfg.warehouse_db.parent.mkdir(parents=True, exist_ok=True)

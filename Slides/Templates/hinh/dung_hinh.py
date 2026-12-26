@@ -15,7 +15,6 @@ def rgb(c):
 def xy(p):
     return f'{p.x:.2f} {p.y:.2f}'
 def path(r):
-    # Vẽ lại đường thẳng, đa giác và đường cong Bézier.
     a=[]
     if r['fill'] is not None:a.append(rgb(r['fill'])+' rg')
     if r['color'] is not None:
@@ -37,7 +36,6 @@ def path(r):
     a.append({'s':'S','f':'f','fs':'B'}[r['type']]+('*' if r['even_odd'] and r['type']!='s' else ''))
     return ' '.join(a)
 
-# Họa tiết nền lấy từ bản mẫu vector cục bộ.
 def backgrounds():
     guide=pdf.open(DIR.parent/'guide-backgrounds.pdf')
     for n,page in enumerate(guide,1):

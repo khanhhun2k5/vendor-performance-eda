@@ -92,7 +92,6 @@ def abc_class(revenue: pd.Series) -> pd.Series:
     return pd.Series(out, index=s.index).reindex(revenue.index)
 
 
-# ---------------------------------------------------------------- phiên làm việc
 class Story:
     """Một phiên EDA: mở kho, gom dữ liệu một lần, mỗi phương thức cho một hình hoặc bảng."""
 
@@ -138,7 +137,6 @@ class Story:
             WHERE d.year = 2024 ORDER BY 1""")
         self.day["date"] = pd.to_datetime(self.day["date"])
 
-    # đối soát, kiểm định và mô hình
     po_reconcile = po.reconcile
     po_side_tests = po_side.side_tests
     normality = regression.normality
@@ -190,7 +188,6 @@ class Story:
     def plan(self) -> None:
         table(CHART_PLAN, "0_ke_hoach_bieu_do")
 
-    # ------------------------------------------------------------ 1. hồ sơ và chất lượng
     def profile(self) -> None:
         """Hồ sơ mọi cột của 6 bảng nguồn; hiện bản gom theo bảng, bản chi tiết lưu CSV."""
         names = {"begin_inventory": "Tồn đầu kỳ", "end_inventory": "Tồn cuối kỳ", "purchase_prices": "Danh mục giá",
@@ -310,7 +307,6 @@ class Story:
         fig.supxlabel("Thứ trong dim_date (trong ngoặc: thứ theo lịch 2016)", fontsize=15)
         save(fig, "1_4_nhan_thu")
 
-    # ------------------------------------------------------------ 2. phân phối
     def describe(self) -> None:
         """Thống kê mô tả trên dòng bán và mặt hàng, với độ nhọn dư (chuẩn = 0)."""
         line = self.q("SELECT *, price * qty AS amount FROM sales_line WHERE price > 0")
@@ -399,7 +395,6 @@ class Story:
                xlabel=f"% mặt hàng, xếp từ doanh thu cao xuống thấp ({vn(len(d))} mặt hàng)")
         save(fig, "2_3_pareto_mat_hang")
 
-    # ------------------------------------------------------------ 3. đặc trưng
     def categories(self) -> None:
         rows = []
         for t, c in (("Nhóm hàng", "category"), ("Quy cách", "size"), ("Dải giá (USD)", "price_band"),
@@ -467,7 +462,7 @@ class Story:
         names = {"price": "Giá bán", "margin": "Biên đơn vị", "begin_qty": "Tồn đầu", "received": "Nhập", "sold": "Bán",
                  "revenue": "Doanh thu", "end_qty": "Tồn cuối", "cover": "Số ngày tồn"}
         x = self.sku[list(names)].replace(np.inf, np.nan).rename(columns=names)
-        x["Số ngày tồn"] = x["Số ngày tồn"].where(x["Tồn cuối"] > 0)   # hàng đã hết không có số ngày tồn
+        x["Số ngày tồn"] = x["Số ngày tồn"].where(x["Tồn cuối"] > 0)
         x = x[x["Giá bán"] > 0]
         r = x.corr("spearman")
         table(r.rename_axis("Trường").reset_index(), "3_5_tuong_quan_fact", show=False)
@@ -577,7 +572,6 @@ class Story:
         ax.yaxis.set_major_formatter(ticks())
         save(fig, "3_8_ton_tang_theo_cua_hang")
 
-    # ------------------------------------------------------------ 4. khuynh hướng, mùa vụ
     def monthly_flow(self) -> None:
         m = self.day.groupby("month")[["received", "sold", "revenue"]].sum()
         m["net"] = m["received"] - m["sold"]
